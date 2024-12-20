@@ -1,0 +1,56 @@
+@use "./animations";
+
+:root {
+  --polpick-text-color-white: hsla(0, 0%, 100%, 1);
+  --polpick-text-color-dark: hsla(232, 79%, 6%, 1);
+  --polpick-text-color-dark-disabled: hsla(0, 0%, 100%, 0.3);
+  --polpick-text-color-primary: hsl(223, 100%, 65%);
+  --polpick-text-color-primary-l: hsla(223, 100%, 65%, 1);
+  --polpick-text-color-grey: hsl(237, 9%, 59%);
+  --polpick-text-color-bright: hsla(0, 0%, 100%, 0.5);
+  --polpick-text-color-cold: rgba(253, 222, 65, 1);
+
+  --polpick-color-test-accept: hsla(141, 63%, 51%, 1);
+  --polpick-color-primary: rgba(79, 128, 255, 1);
+  --polpick-color-primary-xxs: hsla(232, 61%, 55%, 1);
+  --polpick-color-primary-xxl: hsl(223, 85%, 62%);
+  --polpick-color-orange: hsl(30, 100%, 50%);
+
+  --polpick-color-dark: hsla(0, 0%, 0%, 0.2);
+  --polpick-color-dark-l: hsl(232deg 26.46% 18.96%);
+  --polpick-color-dark-xl: hsla(237, 38%, 21%, 1);
+  --polpick-color-dark-xls: hsl(235, 28%, 16%);
+  --polpick-color-dark-xll: hsl(239, 40%, 22%);
+  --polpick-color-dark-xll-lighter: hsl(240, 16%, 30%);
+  --polpick-color-dark-xxl: hsl(240, 33%, 5%);
+  --polpick-color-disabled: hsla(0, 0%, 100%, 0.1);
+  --polpick-color-brown: hsla(48, 2%, 58%, 1);
+  --polpick-color-brown-dark: hsla(29, 34%, 44%, 1);
+  --polpick-color-brown-dark-xxs: hsla(31, 18%, 35%, 1);
+
+  --polpick-color-accept: hsl(163, 62%, 46%);
+  --polpick-color-wrong: hsl(358, 57%, 55%);
+
+  --polpick-chart-color: var(--polpick-chart-color-def);
+
+  --polpick-chart-color-def: hsl(236, 7%, 52%);
+  --polpick-chart-color-primary: hsl(0, 76%, 62%);
+  --polpick-chart-color-accept: hsl(141, 62%, 51%);
+
+  --polpick-chest-btn-border-color: hsla(292, 81%, 24%, 1);
+  --polpick-slots-progress-bg-color: hsl(269, 76%, 31%);
+
+  --polpick-snackbar-color: radial-gradient(
+    94.04% 104.84% at 50.14% 0%,
+    #6fa5ff 0%,
+    #2158ff 100%
+  );
+
+  --polpick-animation-fade-in: polpick-fade-in 150ms forwards ease-in-out;
+  --polpick-animation-fade-out: polpick-fade-out 150ms forwards ease-in-out;
+
+  --polpick-animation-slide-in: polpick-slide-in 200ms forwards ease-in-out;
+  --polpick-animation-slide-out: polpick-slide-out 200ms forwards ease-in-out;
+
+  --polpick-app-height: var(--tg-viewport-stable-height);
+}

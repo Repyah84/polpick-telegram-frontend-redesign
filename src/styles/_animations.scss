@@ -1,0 +1,54 @@
+@keyframes polpick-slide-in {
+  0% {
+    opacity: 0;
+
+    transform: translateY(100%);
+  }
+  50% {
+    opacity: 0.5;
+
+    transform: translateY(50%);
+  }
+  100% {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes polpick-slide-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.5;
+
+    transform: translateY(50%);
+  }
+  100% {
+    opacity: 0;
+
+    transform: translateY(100%);
+  }
+}
+
+@keyframes polpick-fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes polpick-fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

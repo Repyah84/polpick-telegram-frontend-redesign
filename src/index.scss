@@ -1,0 +1,62 @@
+@use "./styles/variables";
+
+* {
+  box-sizing: border-box;
+
+  -webkit-tap-highlight-color: transparent;
+
+  outline: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  user-select: none;
+
+  &::-webkit-context-menu {
+    display: none;
+  }
+}
+
+body {
+  font-family: "SF-Pro", sans-serif;
+
+  line-height: 1.2;
+  font-size: 14px;
+
+  background: #000;
+
+  color: var(--polpick-text-color-white);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0;
+}
+
+.apexcharts-series {
+  path {
+    stroke: var(--polpick-chart-color);
+
+    transition: stroke 100ms;
+  }
+}
+
+.apexcharts-line-series.apexcharts-plot-series {
+  transform: translateX(-50px);
+}
