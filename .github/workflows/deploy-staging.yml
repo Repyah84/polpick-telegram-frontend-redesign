@@ -87,7 +87,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - service-name: polpick-telegram-frontend
+          - service-name: polpick-telegram-frontend-redesign
             version-variable: POLPICK_TELEGRAM_FRONTEND_REDESIGN_VERSION
 
     steps:
