@@ -1,0 +1,82 @@
+%boxLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 16px;
+
+  border: 1px solid #212346;
+
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    radial-gradient(
+      97.22% 100% at 50.14% 0%,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+
+  box-shadow: 8px 16px 60px 0px inset rgba(0, 0, 0, 0.1),
+    16px 16px 40px 0px inset rgba(0, 0, 0, 0.15),
+    12px 12px 20px 0px inset rgba(0, 0, 0, 0.1);
+}
+
+%container {
+  margin: 0 auto;
+
+  max-width: 353px;
+  width: 100%;
+}
+
+%navItem {
+  display: inline-block;
+
+  a {
+    display: inline-block;
+    text-decoration: none;
+  }
+}
+
+%card {
+  border-radius: 16px;
+
+  background-color: var(--polpick-color-dark);
+
+  box-shadow: 0 0 0 1px inset var(--polpick-color-disabled);
+}
+
+%imageWrapper {
+  overflow: hidden;
+
+  width: 142px;
+  height: 142px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 32px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(99, 104, 166, 0.35) 0%,
+    rgba(77, 81, 137, 0.175) 100%
+  );
+
+  box-shadow: 0 0 0 2px inset hsla(236, 28%, 42%, 0.25),
+    4px 16px 64px 0px hsla(0, 0%, 0%, 0.1),
+    6px 12px 40px 0px hsla(0, 0%, 0%, 0.2),
+    4px 12px 20px 0px hsla(0, 0%, 0%, 0.1);
+}
+
+%boxWhiteLayout {
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  box-shadow: 0px 0px 16px 0px hsla(251, 80%, 10%, 0.26);
+
+  background-color: hsla(0, 0%, 100%, 0.16);
+}

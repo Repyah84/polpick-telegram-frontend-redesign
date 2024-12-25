@@ -1,0 +1,40 @@
+@use "../../../../../styles/mixins";
+
+.arrows {
+  display: inline-flex;
+
+  align-items: center;
+
+  min-width: 14px;
+  min-height: 22px;
+
+  @include mixins.mediaBp() {
+    min-width: 20px;
+    min-height: 29px;
+  }
+
+  & > * {
+    min-width: 14px;
+    min-height: 22px;
+
+    @include mixins.mediaBp() {
+      min-width: 20px;
+      min-height: 29px;
+    }
+  }
+}
+
+.item {
+  width: 14px;
+  height: 14px;
+
+  @include mixins.mediaBp() {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.currentArrow {
+  display: inline-flex;
+  align-items: center;
+}

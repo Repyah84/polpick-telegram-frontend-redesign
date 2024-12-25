@@ -1,0 +1,68 @@
+.inputComponent {
+  --input-color-state: hsla(237, 36%, 22%, 1);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+
+  background: radial-gradient(
+    112.47% 100% at 50% 0%,
+    #14152e 0%,
+    #0d0e1f 92.42%
+  );
+
+  column-gap: 10px;
+
+  border-radius: 16px;
+
+  box-shadow: 0 0 0 2px var(--input-color-state);
+
+  transition-property: box-shadow;
+  transition-duration: 150ms;
+
+  &[input-size="medium"] .input {
+    padding: 12px 19px;
+
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  &[input-size="large"] .input {
+    padding: 20px 24px;
+
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  //   &:focus-within {
+  //     --input-color-state: var(--extension-field-active);
+  //   }
+
+  //   &[is-error="true"] {
+  //     --input-color-state: var(--extension-error);
+  //   }
+}
+
+.postfix {
+  margin-right: 10px;
+}
+
+.input {
+  flex: 1;
+
+  border: none;
+  outline: none;
+  background: none;
+
+  width: 100%;
+
+  color: var(--polpick-text-color-primary-l);
+
+  &::placeholder {
+    color: rgb(179, 179, 179);
+  }
+
+  &:read-only {
+    cursor: default;
+  }
+}

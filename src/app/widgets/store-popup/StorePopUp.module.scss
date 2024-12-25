@@ -1,0 +1,44 @@
+@use "../../../styles/layout";
+
+.store {
+  width: 313px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageWrapper {
+  @extend %imageWrapper;
+
+  margin-bottom: 40px;
+  margin-top: 20px;
+}
+
+.chip {
+  margin-bottom: 26px;
+
+  min-width: 72px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--polpick-text-color-bright);
+
+  text-align: center;
+}
+
+.textColor {
+  color: var(--polpick-text-color-primary);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.content {
+  width: 100%;
+
+  display: grid;
+}

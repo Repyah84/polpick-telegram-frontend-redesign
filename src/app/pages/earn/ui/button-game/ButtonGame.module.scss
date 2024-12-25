@@ -1,0 +1,25 @@
+@use "../../../../../styles/buttons";
+
+.buttonGame {
+  @extend %button;
+
+  overflow: hidden;
+
+  display: inline-flex;
+
+  border-radius: 9%;
+
+  cursor: pointer;
+
+  & > svg {
+    transition: transform 200ms;
+  }
+
+  &:active > svg {
+    transform: translateY(2%);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}

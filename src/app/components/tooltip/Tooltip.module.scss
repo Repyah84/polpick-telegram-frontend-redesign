@@ -1,0 +1,27 @@
+@use "../../../styles/animations";
+
+.tooltipContainer {
+  position: relative;
+
+  display: inline-flex;
+
+  cursor: pointer;
+}
+
+.tooltipContent {
+  position: absolute;
+
+  &[is-visible="true"] {
+    animation: polpick-fade-in 350ms forwards;
+  }
+
+  &[is-visible="false"] {
+    animation: polpick-fade-out 350ms forwards;
+  }
+
+  &[has-position="bottom"] {
+    top: 100%;
+
+    right: 0;
+  }
+}

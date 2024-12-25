@@ -60,3 +60,33 @@ p {
 .apexcharts-line-series.apexcharts-plot-series {
   transform: translateX(-50px);
 }
+
+.popickPage {
+  view-transition-name: popickPage;
+}
+
+::view-transition-old(popickPage) {
+  animation: slide-out 300ms ease-in-out forwards;
+}
+
+::view-transition-new(popickPage) {
+  animation: slide-in 300ms ease-in-out forwards;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

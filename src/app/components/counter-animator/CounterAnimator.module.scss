@@ -1,0 +1,52 @@
+.counterAnimator {
+  --polpick-counter-animation-delay: 0ms;
+  --polpick-counter-animation-letter-width: 0.792em;
+
+  display: grid;
+
+  // &[is-number="true"] {
+  //   min-width: var(--polpick-counter-animation-letter-width);
+  // }
+}
+
+.currentValue {
+  grid-area: 1/1 / 2/2;
+
+  &[is-animation="true"] {
+    opacity: 0;
+
+    animation: polpick-counter-animator-value 250ms forwards ease-in-out;
+    animation-delay: var(--polpick-counter-animation-delay);
+  }
+}
+
+.previousValue {
+  grid-area: 1/1 / 2/2;
+
+  &[is-animation="true"] {
+    animation: polpick-counter-animator-previousValue 250ms forwards ease-in-out;
+    animation-delay: var(--polpick-counter-animation-delay);
+  }
+}
+
+@keyframes polpick-counter-animator-value {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes polpick-counter-animator-previousValue {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(50%);
+  }
+}

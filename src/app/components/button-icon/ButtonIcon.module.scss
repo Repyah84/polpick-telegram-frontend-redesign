@@ -1,0 +1,46 @@
+@use "../../../styles/buttons";
+
+.buttonIcon {
+  @extend %button;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  &[is-size="md"] {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  &[is-size="content"],
+  &[is-type="inline"] {
+    min-width: auto;
+    min-height: auto;
+  }
+
+  &[is-type="default"] {
+    background: radial-gradient(
+      100% 100% at 50% 0%,
+      rgba(255, 255, 255, 0.05) 30.24%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+
+    box-shadow: 0 0 0 1px inset hsla(0, 0%, 100%, 0.1),
+      0 0 0 1px inset hsla(0, 0%, 100%, 0.02);
+  }
+
+  &[is-type="limpid"],
+  &[is-type="inline"] {
+    background: none;
+  }
+
+  &[is-type="inline"] {
+    padding: 2px;
+
+    border-radius: 0;
+  }
+}

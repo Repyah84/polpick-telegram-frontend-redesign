@@ -1,6 +1,11 @@
+@use "../styles/backgrounds";
+
 .app {
-  // max-width: 1280px;
-  // margin: 0 auto;
-  // padding: 2rem;
-  // text-align: center;
+  @extend %polpick-bg-dark;
+
+  margin: 0 auto;
+
+  max-width: 780px;
+  width: 100%;
+  height: var(--polpick-app-height, 100%);
 }

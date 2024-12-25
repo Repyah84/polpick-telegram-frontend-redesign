@@ -1,0 +1,49 @@
+.chips {
+  --polpick-chips-bg-color: radial-gradient(
+    85.56% 296.15% at 14.44% 50%,
+    rgba(52, 53, 84, 0.5) 0%,
+    rgba(52, 53, 84, 0) 100%
+  );
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 5px;
+
+  border-radius: 20px;
+  border: 1px solid #4c4486;
+
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--polpick-text-color-bright);
+  text-align: center;
+
+  background: var(--polpick-chips-bg-color);
+
+  box-shadow: 0 0 0 1px inset hsla(238, 24%, 27%, 0.5);
+
+  &[has-size="sm"] {
+    padding: 0 3px;
+
+    min-height: 26px;
+  }
+
+  &[has-size="md"] {
+    padding: 0 6px;
+
+    min-height: 32px;
+  }
+
+  &[is-type="accept"] {
+    --polpick-chips-bg-color: radial-gradient(
+        85.56% 296.15% at 14.44% 50%,
+        rgba(52, 53, 84, 0.5) 0%,
+        rgba(52, 53, 84, 0) 100%
+      ),
+      radial-gradient(
+        100% 100% at 50% 0%,
+        rgba(120, 97, 251, 0.1) 30.24%,
+        rgba(219, 80, 202, 0.05) 100%
+      );
+  }
+}

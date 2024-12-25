@@ -1,0 +1,26 @@
+@mixin fadeInUpAnimation($duration: 0.8s, $distance: 30px) {
+  animation: polpick-slide-up $duration ease-out;
+
+  @keyframes polpick-slide-up {
+    0% {
+      opacity: 0;
+      transform: translateY($distance);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@mixin mediaBp() {
+  @media (min-width: 393px) {
+    @content;
+  }
+}
+
+@mixin mediaBpViewHeight() {
+  @media (min-height: 700px) {
+    @content;
+  }
+}

@@ -1,0 +1,75 @@
+.bidLabel {
+  min-width: 60px;
+  height: 20px;
+  margin-top: -10px;
+
+  display: inline-flex;
+  align-items: center;
+
+  transition: transform var(--polpick-chart-animation-time) linear;
+
+  z-index: 3;
+
+  &[is-show="true"] {
+    animation: polpick-label-show 200ms forwards ease-in-out;
+  }
+
+  &[is-show="false"] {
+    animation: polpick-label-hide 200ms forwards ease-in-out;
+  }
+}
+
+.divider {
+  width: 20px;
+  height: 1px;
+
+  background-color: var(--polpick-text-color-white);
+}
+
+.dividerLong {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  right: calc((var(--polpick-bid-label-offsetX) - 20px - 100%) * -1);
+
+  height: 1px;
+
+  background-color: var(--polpick-text-color-white);
+}
+
+.label {
+  position: relative;
+
+  padding: 2px 5px;
+
+  min-width: 40px;
+
+  text-align: center;
+
+  box-shadow: 0 0 0 1px var(--polpick-text-color-white);
+
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  background-color: hsla(0, 0%, 100%, 0.1);
+}
+
+@keyframes polpick-label-show {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes polpick-label-hide {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
