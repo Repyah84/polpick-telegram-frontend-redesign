@@ -1,0 +1,97 @@
+%_text {
+  margin-top: 10px;
+  margin-bottom: 5px;
+
+  font-family: "Electrolize";
+  font-size: 24px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.container {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.textPrefix {
+  @extend %_text;
+}
+
+.textPostFix {
+  @extend %_text;
+
+  &[has-multiplayer="true"] {
+    animation: text-huge-animation 1000ms 1000ms forwards;
+  }
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: jumpIn 2.7s ease-in-out forwards, jumpOut 2.7s ease-in-out forwards;
+}
+
+.letterCoin {
+  display: inline-block;
+  opacity: 0;
+  animation: jumpIn 2.7s ease-in-out forwards, jumpOut 2.7s ease-in-out forwards;
+  color: var(--polpick-text-color-cold);
+}
+
+.coins {
+  font-family: "Electrolize";
+  gap: 0px;
+  display: inline-block;
+  animation: jumpIn 2.7s ease-in-out forwards, jumpOut 2.7s ease-in-out forwards;
+}
+
+@keyframes jumpIn {
+  0% {
+    transform: translateY(100%) translateX(100%);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(-50%) translateX(50%);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes jumpOut {
+  75% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(-50%) translateX(50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%) translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes text-huge-animation {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 1.25;
+  }
+  70% {
+    scale: 1.25;
+  }
+  100% {
+    scale: 1;
+  }
+}

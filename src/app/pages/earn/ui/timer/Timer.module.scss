@@ -1,0 +1,15 @@
+.timer {
+  display: inline-block;
+
+  font-size: 14px;
+
+  color: var(--polpick-color-primary);
+
+  &[data-step="secondPart"] {
+    color: var(--polpick-color-orange);
+  }
+
+  &[data-step="thirdPart"] {
+    color: var(--polpick-chart-color-primary);
+  }
+}

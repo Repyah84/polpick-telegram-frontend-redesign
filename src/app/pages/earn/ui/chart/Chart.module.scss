@@ -1,0 +1,34 @@
+@use "../../../../../styles/layout";
+
+.chartContainer {
+  --polpick-chart-animation-time: 0ms;
+  --poolpick-chart-point-offset: 10;
+
+  overflow: hidden;
+
+  display: grid;
+
+  width: 100%;
+  height: 100%;
+
+  transition: filter 500ms;
+
+  &[is-game-over="true"] {
+    filter: blur(5px);
+  }
+
+  & > * {
+    grid-area: 1/1 / 2/2;
+  }
+}
+
+.masc {
+  background: linear-gradient(to bottom, #13152c, #0f1023);
+
+  width: 14px;
+
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+
+  z-index: 2;
+}

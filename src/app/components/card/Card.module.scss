@@ -1,0 +1,23 @@
+@use "../../..//styles/layout";
+
+.card {
+  @extend %card;
+
+  padding: 14px 20px;
+
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0 16px;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}

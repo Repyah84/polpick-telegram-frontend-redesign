@@ -1,0 +1,49 @@
+.spinItem {
+  --polpick-counter-animation-letter-width: 0.6667em;
+  --polpick-spin-animation-delay: 0ms;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.base {
+  visibility: hidden;
+
+  min-width: var(--polpick-counter-animation-letter-width);
+}
+
+.item {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 7px;
+
+  left: 0;
+  bottom: 0;
+
+  text-align: center;
+
+  min-width: var(--polpick-counter-animation-letter-width);
+
+  animation: polpick-spin-animation 1000ms forwards linear;
+
+  animation-iteration-count: infinite;
+
+  animation-delay: var(--polpick-spin-animation-delay);
+}
+
+.itemContent {
+  display: inline-flex;
+  align-items: center;
+}
+
+@keyframes polpick-spin-animation {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}

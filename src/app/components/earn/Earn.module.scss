@@ -1,0 +1,25 @@
+.earn {
+  --polpick-earn-font-size: 14px;
+  --polpick-earn-size: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  column-gap: 5px;
+
+  font-size: var(--polpick-earn-font-size);
+
+  color: var(--polpick-text-color-cold);
+
+  &[has-size="md"] {
+    --polpick-earn-font-size: 20px;
+    --polpick-earn-size: 15px;
+  }
+}
+
+.image {
+  width: var(--polpick-earn-size);
+  height: var(--polpick-earn-size);
+  min-height: var(--polpick-earn-size);
+  min-width: var(--polpick-earn-size);
+}

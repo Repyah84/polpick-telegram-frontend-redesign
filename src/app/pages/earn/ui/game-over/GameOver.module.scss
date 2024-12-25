@@ -1,0 +1,160 @@
+.gameOver {
+  display: grid;
+
+  height: 100%;
+
+  border-radius: 16px;
+
+  &[is-show="true"] {
+    animation: polpick-game-over-show 500ms forwards ease-in-out;
+  }
+
+  &[is-show="false"] {
+    animation: polpick-game-over-hide 500ms forwards ease-in-out;
+  }
+}
+
+.content {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--polpick-text-color-white);
+}
+
+.imageContainer {
+  width: 56px;
+  height: 56px;
+}
+
+.titleWrapper {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lottie {
+  position: absolute;
+
+  top: -125px;
+  width: 350px;
+}
+
+.image {
+  position: absolute;
+
+  top: -35px;
+  left: -40px;
+
+  width: 150px;
+  height: 150px;
+}
+
+.title {
+  margin-top: 10px;
+  margin-bottom: 5px;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.gameResult {
+  margin-top: 2px;
+
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  column-gap: 5px;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  color: var(--polpick-text-color-bright);
+
+  &[is-animation="true"] {
+    animation: textSlideUp 3.3s ease-in-out forwards;
+  }
+}
+
+.titleResult {
+  --title-result-color: var(--polpick-text-color-white);
+
+  color: var(--title-result-color);
+
+  &[is-up="true"] {
+    --title-result-color: var(--polpick-color-accept);
+  }
+
+  &[is-up="false"] {
+    --title-result-color: var(--polpick-color-wrong);
+  }
+}
+
+.streak {
+  margin-top: 6px;
+  padding: 8px 12px;
+
+  display: flex;
+  align-items: center;
+
+  column-gap: 6px;
+
+  background-color: var(--polpick-color-dark-xl);
+
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  color: var(--polpick-text-color-bright);
+}
+
+@keyframes polpick-game-over-show {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes polpick-game-over-hide {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes textSlideUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  25% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}

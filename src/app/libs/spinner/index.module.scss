@@ -1,0 +1,28 @@
+.slot_wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.slot {
+  overflow: hidden;
+  display: inline-block;
+
+  text-align: center;
+  vertical-align: middle;
+
+  will-change: transform;
+}
+
+.separator {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.numbers {
+  display: block;
+}
+
+.num {
+  display: block;
+}

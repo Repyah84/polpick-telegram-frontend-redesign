@@ -1,0 +1,35 @@
+.svg {
+  width: 100%;
+}
+
+.arrow {
+  animation: polpick-arrow-slide-up infinite ease-in-out;
+}
+
+.arrow1 {
+  animation-duration: 1.8s;
+}
+
+.arrow2 {
+  animation-duration: 1.6s;
+}
+
+@keyframes polpick-arrow-slide-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+}

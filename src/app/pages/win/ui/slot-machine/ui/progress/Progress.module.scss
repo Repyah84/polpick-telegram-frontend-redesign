@@ -1,0 +1,52 @@
+%_element {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  width: 50%;
+
+  background-color: var(--polpick-slots-progress-bg-color);
+
+  transition: transform 300ms ease-in;
+}
+
+.slotsProgress {
+  --slots-progress-value: 100%;
+
+  position: relative;
+
+  display: inline-flex;
+
+  width: 100%;
+
+  clip-path: polygon(
+    0 38%,
+    5.7% 0%,
+    8.7% 40.5%,
+    91.5% 40.5%,
+    94.6% 0%,
+    100% 39%,
+    95.2% 97.5%,
+    5.2% 97.5%
+  );
+}
+
+.image {
+  width: 100%;
+}
+
+.leftItem {
+  @extend %_element;
+
+  left: 0;
+
+  transform: translateX(calc(var(--slots-progress-value) * -1));
+}
+
+.rightItem {
+  @extend %_element;
+
+  right: 0;
+
+  transform: translateX(calc(var(--slots-progress-value)));
+}

@@ -1,0 +1,21 @@
+.slotsHeader {
+  display: grid;
+}
+
+.image {
+  grid-area: 1/1 / 2/2;
+
+  width: 100%;
+}
+
+.reward {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1.5;
+
+  z-index: 2;
+}
