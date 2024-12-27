@@ -101,7 +101,7 @@
   width: 60%;
   margin: 0 auto;
 
-  translate: 0 -15%;
+  translate: 0 -16%;
 
   &[is-orion="true"] {
     animation: orion-fade-in 300ms forwards;
@@ -118,14 +118,14 @@
     opacity: 0;
   }
   100% {
-    scale: 1.4;
+    scale: 1.5;
     opacity: 1;
   }
 }
 
 @keyframes orion-fade-uot {
   0% {
-    scale: 1.4;
+    scale: 1.5;
     opacity: 1;
   }
   100% {

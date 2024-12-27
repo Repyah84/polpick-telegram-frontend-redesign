@@ -18,9 +18,9 @@ const NAVIGATION: PolPickLink[] = [
       <img
         style={{
           position: "absolute",
-          width: "60%",
-          top: "-12%",
-          left: "20%",
+          width: "70%",
+          top: "-28%",
+          left: "15%",
         }}
         src={predictIcon}
       />
