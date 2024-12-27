@@ -12,11 +12,13 @@ export const AppLayout = () => {
       <PopupContext>
         <SnackbarContext>
           <div className={style.appLayout}>
-            <div className={style.main}>
+            <div className={`${style.main} pagesViewTransition`}>
               <Outlet />
             </div>
 
-            <NavbarWidget />
+            <div className={`${style.footer}`}>
+              <NavbarWidget />
+            </div>
           </div>
         </SnackbarContext>
       </PopupContext>

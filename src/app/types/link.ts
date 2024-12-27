@@ -1,6 +1,7 @@
-import { PolPickPages } from "./pages.enum";
+import { ReactNode } from "react";
 
 export interface PolPickLink {
   readonly title: string;
-  readonly link: PolPickPages;
+  readonly link: string;
+  readonly image: ReactNode;
 }

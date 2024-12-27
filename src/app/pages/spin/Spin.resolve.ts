@@ -3,15 +3,15 @@ import { getUserInfo } from "../../api/users/info";
 import { PolPickStoreAutoPilotStatus } from "../../types/store/auto-pilot-status";
 import { PolPickUserInfo } from "../../types/user/user-info";
 
-export type WinPageResolve = [
+export type SpinPageResolve = [
   PolPickUserInfo | null,
   PolPickStoreAutoPilotStatus | null
 ];
 
-export interface WinPageResolveComplete {
+export interface SpinPageResolveComplete {
   readonly userInfo: PolPickUserInfo;
   readonly autopilotStatus: PolPickStoreAutoPilotStatus;
 }
 
-export const WinResolve = (): Promise<WinPageResolve> =>
+export const SpinResolve = (): Promise<SpinPageResolve> =>
   Promise.all([getUserInfo(), storeAutopilotStatus()]);

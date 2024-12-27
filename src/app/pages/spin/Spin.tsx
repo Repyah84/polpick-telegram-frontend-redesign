@@ -1,14 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { WinHeader } from "./ui/header/Header";
 import { SlotMachine } from "./ui/slot-machine/SlotMachine";
-import { PolPickPages } from "../../types/pages.enum";
+// import { useNavigate } from "react-router-dom";
+// import { PolPickPages } from "../../types/pages.enum";
 import { useSlots } from "../../hooks/slots";
 import { SlotsAnimation } from "./ui/slot-machine/ui/animations/Animations";
 import { useEffect, useRef, useState } from "react";
 import { PolPickSlotValue } from "../../types/slot-machine/slot-value";
 import { useStore } from "../../hooks/store";
-import { useNavigate } from "react-router-dom";
-import { WinPageResolveComplete, WinResolve } from "./Win.resolve";
+import { SpinPageResolveComplete, SpinResolve } from "./Spin.resolve";
 import { useLongPress } from "../../hooks/long-press";
 import { SlotCounterRef } from "../../libs/spinner/types/common";
 import { ANIMATION_LOADER_DATA } from "./LottieLoader";
@@ -17,7 +17,7 @@ import { SoundDataKey } from "../../contexts/sound";
 import { useMetrics } from "../../hooks/metrics";
 import { usePopup } from "../../hooks/popup";
 
-import style from "./Win.module.scss";
+import style from "./Spin.module.scss";
 
 type LottiePosition = {
   readonly top: string | number;
@@ -25,7 +25,10 @@ type LottiePosition = {
   readonly right: string | number;
 };
 
-export const Win = ({ userInfo, autopilotStatus }: WinPageResolveComplete) => {
+export const Spin = ({
+  userInfo,
+  autopilotStatus,
+}: SpinPageResolveComplete) => {
   const soundResult = useRef<Map<PolPickSlotValue, SoundDataKey>>(
     new Map([
       ["coin_bag", "slotWinCoin"],
@@ -122,7 +125,7 @@ export const Win = ({ userInfo, autopilotStatus }: WinPageResolveComplete) => {
   );
   const counterRef = useRef<SlotCounterRef | null>(null);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const { trackEvent } = useMetrics({
     header: "Slot",
@@ -209,7 +212,7 @@ export const Win = ({ userInfo, autopilotStatus }: WinPageResolveComplete) => {
 
       setIsLongPress(false);
 
-      navigate(`/${PolPickPages.EARN}`);
+      // navigate(`/${PolPickPages.EARN}`);
 
       return;
     }
@@ -294,20 +297,20 @@ export const Win = ({ userInfo, autopilotStatus }: WinPageResolveComplete) => {
   );
 };
 
-export const WinPage = () => {
-  const [loaderData, setLoaderData] = useState<WinPageResolveComplete | null>(
+export const SpinPage = () => {
+  const [loaderData, setLoaderData] = useState<SpinPageResolveComplete | null>(
     null
   );
   const [error, setError] = useState<null | string>(null);
 
   useEffect(() => {
-    WinResolve()
+    SpinResolve()
       .then((response) => {
         const [userInfo, autopilotStatus] = response;
 
         if (userInfo === null || autopilotStatus === null) {
           setError(
-            "Earn page data ic not valid [WinPage][userInfo, autopilotStatus]"
+            "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]"
           );
 
           return;
@@ -321,11 +324,11 @@ export const WinPage = () => {
   }, []);
 
   return (
-    <div className="popickPage">
+    <div className="polpickPage">
       {error !== null ? (
         <h3>{error}</h3>
       ) : loaderData !== null ? (
-        <Win {...loaderData} />
+        <Spin {...loaderData} />
       ) : (
         <h3>Loading...</h3>
       )}

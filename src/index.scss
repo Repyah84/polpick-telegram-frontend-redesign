@@ -1,4 +1,5 @@
 @use "./styles/variables";
+@use "./styles//animations";
 
 * {
   box-sizing: border-box;
@@ -61,32 +62,26 @@ p {
   transform: translateX(-50px);
 }
 
-.popickPage {
-  view-transition-name: popickPage;
+.polpickPage {
+  height: 100%;
+
+  display: grid;
 }
 
-::view-transition-old(popickPage) {
-  animation: slide-out 300ms ease-in-out forwards;
+.pagesViewTransition {
+  view-transition-name: pagesViewTransition;
 }
 
-::view-transition-new(popickPage) {
-  animation: slide-in 300ms ease-in-out forwards;
+.nonViewTransition {
+  view-transition-name: nonViewTransition;
 }
 
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+::view-transition-old(pagesViewTransition) {
+  z-index: 0;
+  animation: page-slide-out 300ms ease-in-out forwards;
 }
 
-@keyframes slide-out {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
+::view-transition-new(pagesViewTransition) {
+  z-index: 0;
+  animation: page-slide-in 300ms ease-in-out forwards;
 }

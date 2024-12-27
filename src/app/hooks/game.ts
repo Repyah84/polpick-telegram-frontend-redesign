@@ -9,16 +9,15 @@ import { PolPickWsUserEvent } from "../types/ws/user.message";
 import { PolPickWsGameEvent } from "../types/ws/game.message";
 import { PolPickGame } from "../types/game";
 import { useMetrics } from "./metrics";
-
-import { PolPickChartDataPoint } from "../pages/earn/ui/chart/types/data";
-import { EarnPageResolveComplete } from "../pages/earn/Earn.resolve";
+import { PredictPageResolveComplete } from "../pages/predict/Predict.resolve";
+import { PolPickChartDataPoint } from "../pages/predict/ui/chart/types/data";
 
 export const useGame = ({
   userInfo,
   config,
   rates,
   trading,
-}: EarnPageResolveComplete) => {
+}: PredictPageResolveComplete) => {
   const { trackEvent } = useMetrics({
     header: "Graph",
     data: {
@@ -198,7 +197,7 @@ export const useGame = ({
 
     const price = lastDataElement.y;
 
-    const data: PolPickWsStartEvent = {
+    const data = {
       event: PolPickWsEvenType.START,
       data: {
         bet,
@@ -207,7 +206,7 @@ export const useGame = ({
         startTime: new Date(lastDataElement.x).toISOString(),
         userId: userInfo.id,
       },
-    };
+    } satisfies PolPickWsStartEvent;
 
     setPrice(price);
 
