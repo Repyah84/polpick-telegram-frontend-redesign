@@ -11,7 +11,7 @@ import { useStore } from "../../hooks/store";
 import { SpinPageResolveComplete, SpinResolve } from "./Spin.resolve";
 import { useLongPress } from "../../hooks/long-press";
 import { SlotCounterRef } from "../../libs/spinner/types/common";
-import { ANIMATION_LOADER_DATA } from "./LottieLoader";
+// import { LOTTIE } from "./Lottie";
 import { useSound } from "../../hooks/sounds";
 import { SoundDataKey } from "../../contexts/sound";
 import { useMetrics } from "../../hooks/metrics";
@@ -159,9 +159,9 @@ export const Spin = ({
     autopilotStatus.active ||
     autopilotStatus.farmedReward === autopilotStatus.maxFarm;
 
-  useEffect(() => {
-    void fetchAnimation();
-  }, []);
+  // useEffect(() => {
+  //   void fetchAnimation();
+  // }, []);
 
   useEffect(() => {
     setShowAnimation(showResult);
@@ -189,13 +189,13 @@ export const Spin = ({
     };
   }, [showResult]);
 
-  const fetchAnimation = async () => {
-    for (const animation of ANIMATION_LOADER_DATA) {
-      const module = await animation.value();
+  // const fetchAnimation = async () => {
+  //   for (const animation of LOTTIE) {
+  //     const module = await animation.value();
 
-      animationsData.current[animation.key] = module.default;
-    }
-  };
+  //     animationsData.current[animation.key] = module.default;
+  //   }
+  // };
 
   const animationComplete = () => {
     setShowAnimation(false);
@@ -324,7 +324,7 @@ export const SpinPage = () => {
   }, []);
 
   return (
-    <div className="polpickPage">
+    <div className="__polpick-page__">
       {error !== null ? (
         <h3>{error}</h3>
       ) : loaderData !== null ? (

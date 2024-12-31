@@ -212,7 +212,7 @@ export const PredictPage = () => {
   }, []);
 
   return (
-    <div className="polpickPage">
+    <div className="__polpick-page__">
       {error !== null ? (
         <h3>{error}</h3>
       ) : loaderData !== null ? (

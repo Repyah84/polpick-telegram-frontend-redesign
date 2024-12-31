@@ -1,4 +1,4 @@
-import image from "../../../../../../../assets/img/webp/slots-energy.webp";
+import { energy as image } from "../../../../SpinImages";
 
 import style from "./Energy.module.scss";
 

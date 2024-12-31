@@ -1,6 +1,4 @@
-import buttonPo from "../../../../../../../assets/img/webp/slots-ap-button.webp";
-import button from "../../../../../../../assets/img/webp/slots-click-button.webp";
-import buttonStop from "../../../../../../../assets/img/webp/slots-btn-stop.webp";
+import { buttonStop, button, buttonPo } from "../../../../SpinImages";
 
 import style from "./SpinButton.module.scss";
 

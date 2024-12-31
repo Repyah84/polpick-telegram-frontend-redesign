@@ -1,6 +1,5 @@
 import { TimerComponent } from "../../../../../../components/timer/Timer";
-
-import image from "../../../../../../../assets/img/webp/slots-item.webp";
+import { item } from "../../../../SpinImages";
 
 import style from "./SlotsItem.module.scss";
 
@@ -22,7 +21,7 @@ export const SlotsItem = ({ time, showTimer }: Props) => {
         </div>
       )}
 
-      <img className={style.image} src={image} />
+      <img className={style.image} src={item} />
     </div>
   );
 };

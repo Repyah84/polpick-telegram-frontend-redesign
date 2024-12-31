@@ -22,16 +22,17 @@ import { useSound } from "../../../../hooks/sounds";
 import { ProvideUserEvent } from "../../../../hooks/long-press";
 import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
 // import { RocketBotBadgeWidget } from "../../../../widgets/rocket-bot-badge/RocketBotBadge";
-
-import commonChest from "../../../../../assets/img/webp/slots-item-chest-comm.webp";
-import legendaryChest from "../../../../../assets/img/webp/slots-item-chest-leg.webp";
-import coin from "../../../../../assets/img/webp/slots-item-coin.webp";
-import coinTreasure from "../../../../../assets/img/webp/slots-item-coins.webp";
-import energyRefill from "../../../../../assets/img/webp/slots-item-energy.webp";
-import multiplier2x from "../../../../../assets/img/webp/slots-item-multiplier_x2.webp";
-import multiplier3x from "../../../../../assets/img/webp/slots-item-multiplier_x3.webp";
-import multiplier5x from "../../../../../assets/img/webp/slots-item-multiplier_x5.webp";
-import slotImage from "../../../../../assets/img/webp/slots-machine.webp";
+import {
+  slotImage,
+  coin,
+  coinTreasure,
+  commonChest,
+  legendaryChest,
+  energyRefill,
+  multiplier2x,
+  multiplier3x,
+  multiplier5x,
+} from "../../SpinImages";
 
 import style from "./SlotMachine.module.scss";
 

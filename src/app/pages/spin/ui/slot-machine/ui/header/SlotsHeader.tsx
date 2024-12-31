@@ -1,5 +1,5 @@
-import image from "../../../../../../../assets/img/webp/slots-top.webp";
 import { EarnComponent } from "../../../../../../components/earn/Earn";
+import { topItem as image } from "../../../../SpinImages";
 
 import style from "./SlotsHeader.module.scss";
 

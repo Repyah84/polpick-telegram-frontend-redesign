@@ -1,4 +1,5 @@
 import { DetailedHTMLProps } from "react";
+
 import style from "./Orion.module.scss";
 
 interface Props

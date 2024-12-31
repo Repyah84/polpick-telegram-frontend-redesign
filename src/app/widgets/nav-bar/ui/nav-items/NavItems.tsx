@@ -79,18 +79,17 @@ export const NavItems = ({
   className,
   ...props
 }: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
-  const { navigationWithTransition, location } = useNavigateWithTransition();
+  const { navigationWithTransition } = useNavigateWithTransition();
 
   return (
     <div {...props} className={`${style.navItems} ${className}`}>
       {NAVIGATION.map(({ link, title, image }) => (
         <NavItem
-          link={link}
           key={link}
-          title={title}
-          image={image}
+          href={link}
+          linkTitle={title}
+          linkImage={image}
           className={style.link}
-          isActive={location.pathname === link}
           onClick={navigationWithTransition(link)}
         />
       ))}

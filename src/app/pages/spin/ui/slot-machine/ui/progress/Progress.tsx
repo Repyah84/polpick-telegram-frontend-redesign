@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-
-import gradient from "../../../../../../../assets/img/svg/slots-energy-gradient.svg";
+import { gradient } from "../../../../SpinImages";
 
 import style from "./Progress.module.scss";
 

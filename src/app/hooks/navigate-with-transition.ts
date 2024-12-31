@@ -1,4 +1,4 @@
-import { flushSync } from "react-dom";
+// import { flushSync } from "react-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 
 export const useNavigateWithTransition = () => {
@@ -13,17 +13,7 @@ export const useNavigateWithTransition = () => {
         return;
       }
 
-      if (document.startViewTransition === undefined) {
-        navigate(link);
-
-        return;
-      }
-
-      document.startViewTransition(() => {
-        flushSync(() => {
-          navigate(link);
-        });
-      });
+      navigate(link);
     };
 
   return { navigationWithTransition, location, navigate };

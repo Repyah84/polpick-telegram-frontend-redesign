@@ -1,30 +1,36 @@
-import { AnchorHTMLAttributes, ReactNode } from "react";
-import { PolPickLink } from "../../../../types/link";
+import { AnchorHTMLAttributes, DetailedHTMLProps, ReactNode } from "react";
 
 import style from "./NavItem.module.scss";
+import { useMatch } from "react-router-dom";
 
-type Props = AnchorHTMLAttributes<HTMLAnchorElement> &
-  PolPickLink & {
-    readonly isActive: boolean;
-    readonly image: ReactNode;
-  };
+type Props = DetailedHTMLProps<
+  AnchorHTMLAttributes<HTMLAnchorElement>,
+  HTMLAnchorElement
+> & {
+  readonly linkImage: ReactNode;
+  readonly linkTitle: string;
+};
 
 export const NavItem = ({
-  link,
-  title,
-  image,
+  linkTitle,
+  linkImage,
   className,
-  isActive,
+  href,
   ...props
 }: Props) => {
-  return (
-    <a {...props} href={link} className={`${style.navItem} ${className}`}>
-      <div is-active={isActive.toString()} className={style.layout} />
+  const pathState = useMatch(href as string);
 
-      <div className={style.imageContainer}>{image}</div>
+  return (
+    <a {...props} href={href} className={`${style.navItem} ${className}`}>
+      <div
+        is-active={(pathState !== null).toString()}
+        className={style.layout}
+      />
+
+      <div className={style.imageContainer}>{linkImage}</div>
 
       <div className={style.content}>
-        <span>{title}</span>
+        <span>{linkTitle}</span>
       </div>
     </a>
   );

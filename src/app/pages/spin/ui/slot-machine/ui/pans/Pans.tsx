@@ -1,11 +1,11 @@
-import image from "../../../../../../../assets/img/webp/slots-pens.webp";
+import { pens } from "../../../../SpinImages";
 
 import style from "./Pans.module.scss";
 
 export const SlotsPans = () => {
   return (
     <div className={style.slotsPans}>
-      <img src={image} className={style.image} />
+      <img src={pens} className={style.image} />
     </div>
   );
 };

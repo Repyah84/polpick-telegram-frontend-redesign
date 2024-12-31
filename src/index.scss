@@ -62,26 +62,8 @@ p {
   transform: translateX(-50px);
 }
 
-.polpickPage {
+.__polpick-page__ {
   height: 100%;
 
   display: grid;
-}
-
-.pagesViewTransition {
-  view-transition-name: pagesViewTransition;
-}
-
-.nonViewTransition {
-  view-transition-name: nonViewTransition;
-}
-
-::view-transition-old(pagesViewTransition) {
-  z-index: 0;
-  animation: page-slide-out 300ms ease-in-out forwards;
-}
-
-::view-transition-new(pagesViewTransition) {
-  z-index: 0;
-  animation: page-slide-in 300ms ease-in-out forwards;
 }

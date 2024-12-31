@@ -1,0 +1,42 @@
+.orionContainer {
+  position: relative;
+
+  grid-area: 1/1 / 3/2;
+
+  display: inline-flex;
+  align-items: center;
+  width: 60%;
+  margin: 0 auto;
+
+  translate: 0 -16%;
+
+  &[is-orion="true"] {
+    animation: orion-fade-in 300ms forwards;
+  }
+
+  &[is-orion="false"] {
+    animation: orion-fade-uot 300ms forwards;
+  }
+}
+
+@keyframes orion-fade-in {
+  0% {
+    scale: 1;
+    opacity: 0;
+  }
+  100% {
+    scale: 1.4;
+    opacity: 1;
+  }
+}
+
+@keyframes orion-fade-uot {
+  0% {
+    scale: 1.4;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}

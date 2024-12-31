@@ -2,7 +2,7 @@ import style from "./Store.module.scss";
 
 export const StorePage = () => {
   return (
-    <div className="polpickPage">
+    <div className="__polpick-page__">
       <h2>Store Page</h2>
 
       <div className={style.orionOrange}>

@@ -5,7 +5,7 @@ export type LottieLoadData = {
   value: () => Promise<{ default: unknown }>;
 };
 
-export const ANIMATION_LOADER_DATA: LottieLoadData[] = [
+export const LOTTIE: LottieLoadData[] = [
   // { key: "coin_bag", value: () => import("../../../assets/lotties/coin.json") },
   // {
   //   key: "coin_treasure",
