@@ -1,0 +1,91 @@
+.cardContainer {
+  width: 97px;
+  display: flex;
+  justify-content: end;
+  position: relative;
+}
+
+.card {
+  width: 77px;
+  height: 33px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cardIcon {
+  position: absolute;
+  top: -50%;
+  left: 0%;
+  z-index: 30;
+  transform: translate(-15%, 15%);
+
+}
+
+.cardIcon img {
+  display: block;
+}
+
+.cardBody {
+  width: 100%;
+  height: 100%;
+}
+
+.cardBorder {
+  background: radial-gradient(55.84% 427.73% at 50.36% 43.94%, #67C4FE 33.5%, #1B005B 100%);
+  border-radius: 4px;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  position: relative;
+}
+
+.cardBorder::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  background:
+    linear-gradient(261.46deg, #3E0C84 30.63%, rgba(255, 89, 0, 0.6) 82.24%);
+  background-size: cover;
+  box-shadow: 0px 2px 9.6px 0px rgba(7, 0, 35, 1) inset;
+  z-index: 20;
+  border-radius: 4px;
+}
+
+.cardContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  color: white;
+  font-size: 16px;
+  line-height: 17px;
+  max-width: 77px;
+  font-family: 'Bangers';
+  display: flex;
+  flex-direction: column;
+  text-wrap-mode: nowrap;
+  margin-left: 5px;
+}
+
+.cardSubtextWrapper {
+  display: flex;
+  line-height: 10px;
+}
+
+.cardSubtext {
+  font-family: 'Bangers';
+  color: rgba(188, 228, 255, 1);
+  font-size: 9px;
+}
+
+.cardSubtextInfo {
+  margin-left: 2px;
+  color: rgba(181, 196, 252, 1);
+  font-size: 8px;
+  font-family: 'InriaSans-Bold';
+}
