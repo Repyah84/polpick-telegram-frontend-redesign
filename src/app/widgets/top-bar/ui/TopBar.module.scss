@@ -1,0 +1,177 @@
+.topBarWrapper {
+  position: relative;
+  max-height: 54px;
+  backdrop-filter: blur(9.5px)
+}
+
+.topBarContent {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+
+  position: relative;
+}
+
+.topBarBg {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, #13033d 75.5%);
+  z-index: 10;
+  border-radius: 6px;
+}
+
+.leftPart,
+.rightPart,
+.centerPart {
+  background: linear-gradient(180deg, #3700ff -0.2%, #840498 100.2%);
+  width: 23%;
+}
+
+.leftPart {
+  border-radius: 6px 3px 3px 6px;
+  box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
+  min-height: 54px;
+
+}
+
+.rightPart {
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
+  min-height: 54px;
+
+}
+
+.centerPart {
+  width: 54%;
+  height: 50px;
+}
+
+// center part
+.topSection,
+.bottomSection {
+  position: relative;
+}
+
+.bottomSection {
+  height: 100%;
+  width: 100%;
+}
+
+.topLine,
+.bottomLine {
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottomLine {
+  bottom: 0;
+}
+
+.line {
+  height: 2px;
+  width: 6px;
+  border-radius: 2px;
+}
+
+.topCenterLine,
+.bottomCenterLine {
+  width: 100%;
+  height: 2px;
+  border-radius: 40px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%);
+  background-color: #3700ff;
+
+}
+
+.topLeftLine {
+  background: #3700ff;
+  transform: translate(-4px, -1px) rotate(30deg);
+}
+
+.topRightLine {
+  background: #3700ff;
+  transform: translate(4px, -1px) rotate(-30deg);
+}
+
+.bottomLeftLine {
+  background: #840498;
+  transform: translate(-4px, 1px) rotate(-30deg);
+}
+
+.bottomCenterLine {
+  background-color: #840498;
+}
+
+.bottomRightLine {
+  background: #840498;
+  transform: translate(4px, 1px) rotate(30deg);
+}
+
+// top & bottom lines
+.hotYellowLineContainer {
+  position: absolute;
+  top: -3px;
+  left: 0%;
+  right: 0%;
+  height: 3px;
+  z-index: 30;
+
+  display: flex;
+  justify-content: center;
+}
+
+.hotYellowLine {
+  width: 54%;
+  height: 100%;
+  background-image: radial-gradient(34.38% 239.06% at 49.21% 37.5%,
+      #ffdd00 0%,
+      #f9f900 40.5%,
+      #ef6400 100%);
+  clip-path: polygon(0 25%, 100% 25%, 98% 100%, 2% 100%);
+}
+
+.skyBlueLineContainer {
+  position: absolute;
+  bottom: -3px;
+  left: 0%;
+  right: 0%;
+  height: 3px;
+  z-index: 30;
+
+  display: flex;
+  justify-content: center;
+}
+
+.skyBlueLine {
+  width: 54%;
+  height: 100%;
+  clip-path: polygon(0 25%, 100% 25%, 98% 100%, 2% 100%);
+  background: linear-gradient(180deg, #5CDCFF 0%, #13586B 100%);
+  transform: rotate(180deg)
+}
+
+.cardWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 10px;
+}
