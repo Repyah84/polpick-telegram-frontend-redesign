@@ -2,8 +2,9 @@ import { FC } from "react";
 
 import styles from "./Currency.module.scss";
 
-import MeteorImage from "../../../../../assets/img/webp/meteor.webp";
+import MeteorIcon from "../../../../../assets/img/svg/meteor.svg";
 import RocketImage from "../../../../../assets/img/webp/rocket.webp";
+
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 interface CurrencyCountProps {
@@ -12,16 +13,15 @@ interface CurrencyCountProps {
   currencyPerHour?: string;
 }
 
-const currencyStyles: Record<
-  CurrencyCountProps["type"],
-  {
-    imageSrc: string;
-    transformClassName: string;
-    borderClassName: string;
-  }
-> = {
+interface CurrencyStyles {
+  imageSrc: string;
+  transformClassName: string;
+  borderClassName: string;
+}
+
+const currencyStyles: Record<CurrencyCountProps["type"], CurrencyStyles> = {
   meteor: {
-    imageSrc: MeteorImage,
+    imageSrc: MeteorIcon,
     transformClassName: "meteorTransform",
     borderClassName: "meteorBorder",
   },
@@ -32,7 +32,7 @@ const currencyStyles: Record<
   },
 };
 
-const CurrencyCount: FC<CurrencyCountProps> = ({
+export const CurrencyCount: FC<CurrencyCountProps> = ({
   currencyAmount,
   type,
   currencyPerHour = "",
@@ -48,7 +48,7 @@ const CurrencyCount: FC<CurrencyCountProps> = ({
       <div
         className={mergeClassNames(styles.cardIcon, styles[transformClassName])}
       >
-        <img src={imageSrc} alt="USDT" />
+        <img src={imageSrc} alt={type} />
       </div>
       <div className={styles.card}>
         <div className={styles.cardBody}>
@@ -69,7 +69,6 @@ const CurrencyCount: FC<CurrencyCountProps> = ({
               <div className={styles.cardText}>{currencyAmount}</div>
               <div className={styles.cardSubtextWrapper}>
                 <div className={styles.cardSubtext}>{currencyPerHour}</div>
-
                 <div className={styles.cardSubtextInfo}>per hour</div>
               </div>
             </div>
@@ -85,5 +84,3 @@ const CurrencyCount: FC<CurrencyCountProps> = ({
     </div>
   );
 };
-
-export default CurrencyCount;

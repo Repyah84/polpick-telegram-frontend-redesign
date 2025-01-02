@@ -1,4 +1,4 @@
-import CurrencyCount from "./ui/components/CurrencyCount";
+import { CurrencyCount } from "./ui/components/CurrencyCount";
 
 import { mergeClassNames } from "../../libs/spinner/utils";
 
