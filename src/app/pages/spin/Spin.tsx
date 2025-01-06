@@ -1,5 +1,4 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { WinHeader } from "./ui/header/Header";
 import { SlotMachine } from "./ui/slot-machine/SlotMachine";
 // import { useNavigate } from "react-router-dom";
 // import { PolPickPages } from "../../types/pages.enum";
@@ -254,12 +253,12 @@ export const Spin = ({
   };
 
   return (
-    <div className={style.winPage}>
-      <div className={style.container}>
+    <div className={style.spinPage}>
+      {/* <div className={style.container}>
         <WinHeader userBalance={userState.balance} />
-      </div>
+      </div> */}
 
-      <div className={style.slotsContainer}>
+      <div className={style.spinContainer}>
         <SlotMachine
           autopilotStatus={autopilotStatus}
           hasAutoPilotBadge={hasAutoPilotBadge}

@@ -5,6 +5,8 @@ import { NavbarWidget } from "../../widgets/nav-bar/NavBar";
 import { TopBarWidget } from "../../widgets/top-bar/TopBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 
+import bgImage from "../../../assets/img/webp/win-bg.webp";
+
 import style from "./AppLayout.module.scss";
 
 export const AppLayout = () => {
@@ -12,7 +14,12 @@ export const AppLayout = () => {
     <SoundContext>
       <PopupContext>
         <SnackbarContext>
-          <div className={`${style.appLayout}`}>
+          <div
+            style={{
+              backgroundImage: `url(${bgImage})`,
+            }}
+            className={`${style.appLayout}`}
+          >
             <TopBarWidget className={style.header} />
 
             <VewTransition className={style.main} />
