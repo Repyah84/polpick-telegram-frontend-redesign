@@ -3,7 +3,7 @@ import { FC } from "react";
 import styles from "./Currency.module.scss";
 
 import MeteorIcon from "../../../../../assets/img/svg/meteor.svg";
-import RocketImage from "../../../../../assets/img/webp/rocket.webp";
+import RocketImage from "../../../../../assets/img/webp/rocket-coin.webp";
 
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
