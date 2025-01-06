@@ -1,0 +1,237 @@
+.chest {
+  background: linear-gradient(90deg, #D3D3D3 -0.52%, #3E00DE 100.52%);
+  box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
+  width: 168px;
+  height: 200px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.starlight {
+  background: linear-gradient(90deg, #459CFF -0.52%, #3E00DE 100.52%);
+}
+
+.galactic {
+  background: linear-gradient(90deg, #AE24FF -0.52%, #3E00DE 100.52%);
+}
+
+.eternal {
+  background: linear-gradient(90deg, #FFE016 -0.52%, #FF7C04 100.52%);
+}
+
+.chestContent::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 4px;
+  background: linear-gradient(218.31deg, #CCCCCC 3.18%, #000000 64.43%);
+  z-index: 10;
+}
+
+.starlight .chestContent::before {
+  background: linear-gradient(38.31deg, #1300C2 1.12%, #0A0A0A 96.82%);
+}
+
+.galactic .chestContent::before {
+  background: linear-gradient(38.31deg, #580579 1.12%, #0A0A0A 96.82%);
+}
+
+.eternal .chestContent::before {
+  background: linear-gradient(218.31deg, #FFE016 3.18%, #8C0656 98.88%);
+}
+
+.chestTitle {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translate(-50%);
+  color: white;
+  z-index: 20;
+  font-size: 16px;
+  line-height: 17px;
+
+  font-family: "Bangers";
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.chestBorder {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.chestBorder img {
+  display: block;
+  width: 158px;
+  height: 175px;
+}
+
+.chestImage {
+  position: absolute;
+  top: calc(50% + 4px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+
+.chestImage img {
+  display: block;
+  width: 157px;
+  height: 172px;
+}
+
+// points
+.point {
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  background: linear-gradient(90deg, #00FFFF -2.39%, #3E00DE 102.39%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pointsStarlight,
+.pointsGalactic {
+  background: linear-gradient(90deg, #AE24FF -2.39%, #3E00DE 102.39%);
+}
+
+.pointsEternal {
+  background: linear-gradient(90deg, #FFE016 -2.39%, #FF7C04 102.39%);
+}
+
+.pointContent {
+  height: 8px;
+  width: 8px;
+  background: var(--polpick-text-color-white);
+  border-radius: 50%;
+}
+
+.pointsStarlight .pointContent,
+.pointsGalactic .pointContent {
+  background: rgba(107, 14, 235, 1);
+}
+
+.pointsEternal .pointContent {
+  background: rgba(255, 124, 4, 1);
+}
+
+.t3 {
+  top: 3px;
+}
+
+.l3 {
+  left: 3px;
+}
+
+.r3 {
+  right: 3px;
+}
+
+.b3 {
+  bottom: 3px;
+}
+
+// bottom circles
+.chestBottomCircles {
+  position: absolute;
+  width: 82px;
+  height: 3px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  bottom: 5px;
+  z-index: 20;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottomCirclesMeteor div {
+  background: var(--polpick-text-color-white);
+}
+
+.bottomCirclesStarlight div {
+  background: rgba(89, 180, 255, 1);
+}
+
+.bottomCirclesGalactic div {
+  background: rgba(248, 75, 255, 1);
+}
+
+.bottomCirclesEternal div {
+  background: rgba(255, 224, 22, 1);
+}
+
+.chestBottomRectCircle {
+  height: 3px;
+  width: 4px;
+  border-radius: 4px;
+}
+
+.chestBottomCircle {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+}
+
+// amount and price
+.chestAmountAndPrice {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 133px;
+}
+
+.chestAmountWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.chestAmount {
+  font-family: 'Bangers';
+  font-size: 18px;
+  line-height: 19px;
+  letter-spacing: 2px;
+  margin-right: 4px;
+
+  background-image: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.chestAmountImageWrapper img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.chestPriceWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.chestPrice {
+  background-image: linear-gradient(184.2deg, #FFC300 -53.86%, #FFFFFF 71.01%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-family: 'Bangers';
+  font-size: 18px;
+  line-height: 19px;
+  letter-spacing: 2px;
+}
