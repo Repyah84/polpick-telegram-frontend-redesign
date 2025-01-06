@@ -13,7 +13,7 @@ export const AppLayout = () => {
       <PopupContext>
         <SnackbarContext>
           <div className={`${style.appLayout}`}>
-            <TopBarWidget />
+            <TopBarWidget className={style.header} />
 
             <VewTransition className={style.main} />
 

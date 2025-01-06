@@ -1,7 +1,7 @@
 .topBarWrapper {
   position: relative;
   max-height: 54px;
-  backdrop-filter: blur(9.5px)
+  backdrop-filter: blur(9.5px);
 }
 
 .topBarContent {
@@ -130,10 +130,12 @@
 .hotYellowLine {
   width: 54%;
   height: 100%;
-  background-image: radial-gradient(34.38% 239.06% at 49.21% 37.5%,
-      #ffdd00 0%,
-      #f9f900 40.5%,
-      #ef6400 100%);
+  background-image: radial-gradient(
+    34.38% 239.06% at 49.21% 37.5%,
+    #ffdd00 0%,
+    #f9f900 40.5%,
+    #ef6400 100%
+  );
   clip-path: polygon(0 25%, 100% 25%, 98% 100%, 2% 100%);
 }
 
@@ -152,8 +154,8 @@
   width: 54%;
   height: 100%;
   clip-path: polygon(0 25%, 100% 25%, 98% 100%, 2% 100%);
-  background: linear-gradient(180deg, #5CDCFF 0%, #13586B 100%);
-  transform: rotate(180deg)
+  background: linear-gradient(180deg, #5cdcff 0%, #13586b 100%);
+  transform: rotate(180deg);
 }
 
 .cardWrapper {

@@ -1,11 +1,14 @@
 import { CurrencyCount } from "./ui/components/CurrencyCount";
-
 import { mergeClassNames } from "../../libs/spinner/utils";
+import { DetailedHTMLProps } from "react";
 
 import styles from "./TopBar.module.scss";
 
-export const TopBarWidget = () => (
-  <div className={styles.container}>
+export const TopBarWidget = ({
+  className,
+  ...props
+}: DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
+  <div {...props} className={mergeClassNames(styles.container, className)}>
     <div className={styles.topBarWrapper}>
       <div className={styles.hotYellowLineContainer}>
         <div className={styles.hotYellowLine} />
