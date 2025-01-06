@@ -11,12 +11,17 @@ import GalacticChest from "../../../../../assets/img/webp/chests/galactic.webp";
 import EternalChest from "../../../../../assets/img/webp/chests/eternal.webp";
 import SmallChest from "../../../../../assets/img/webp/chests/small-chest.webp";
 
-// Chests borders
-import MeteorBorder from "../../../../../assets/img/webp/chests/meteor-border.webp";
-import StarlightAndGalacticBorder from "../../../../../assets/img/webp/chests/starlight-and-galactic-border.webp";
-import EternalBorder from "../../../../../assets/img/webp/chests/eternal-border.webp";
+// Chests backgrounds
+import StarlightBackground from "../../../../../assets/img/svg/chest-backgrounds/starlight.svg";
+import GalacticBackground from "../../../../../assets/img/svg/chest-backgrounds/galactic.svg";
+import EternalBackground from "../../../../../assets/img/svg/chest-backgrounds/eternal.svg";
 
-import TelegramStar from "../../../../components/icons/telegram-star/TelegramStar";
+// Chests borders
+import MeteorBorder from "../../../../../assets/img/svg/chest-borders/meteor-border.svg";
+import StarlightAndGalacticBorder from "../../../../../assets/img/svg/chest-borders/starlight-and-galactic.svg";
+import EternalBorder from "../../../../../assets/img/svg/chest-borders/eternal.svg";
+
+import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
 
 interface ChestProps {
   type: "meteor" | "starlight" | "galactic" | "eternal";
@@ -30,6 +35,7 @@ interface ChestParameters {
   bottomCirclesClassName: string;
   pointsClassName: string;
   title: string;
+  chestBackground: string;
 }
 
 const chestParameters: Record<ChestProps["type"], ChestParameters> = {
@@ -39,6 +45,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     bottomCirclesClassName: "bottomCirclesEternal",
     pointsClassName: "pointsEternal",
     title: "Eternal",
+    chestBackground: EternalBackground,
   },
   galactic: {
     border: StarlightAndGalacticBorder,
@@ -46,6 +53,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     bottomCirclesClassName: "bottomCirclesGalactic",
     pointsClassName: "pointsGalactic",
     title: "Galactic",
+    chestBackground: GalacticBackground,
   },
   meteor: {
     border: MeteorBorder,
@@ -53,6 +61,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     bottomCirclesClassName: "bottomCirclesMeteor",
     pointsClassName: "pointsMeteor",
     title: "Meteor",
+    chestBackground: StarlightBackground,
   },
   starlight: {
     border: StarlightAndGalacticBorder,
@@ -60,6 +69,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     bottomCirclesClassName: "bottomCirclesStarlight",
     pointsClassName: "pointsStarlight",
     title: "Starlight",
+    chestBackground: StarlightBackground,
   },
 };
 
@@ -72,69 +82,74 @@ export const Chest: FC<ChestProps> = ({ chestAmount, chestPrice, type }) => {
       <div className={styles.chestContent}>
         <div className={styles.chestTitle}>{title}</div>
 
+        <div
+          className={mergeClassNames(
+            styles.point,
+            styles[pointsClassName],
+            styles.t20,
+            styles.l9
+          )}
+        >
+          <div className={styles.pointContent} />
+        </div>
+        <div
+          className={mergeClassNames(
+            styles.point,
+            styles[pointsClassName],
+            styles.t20,
+            styles.r9
+          )}
+        >
+          <div className={styles.pointContent} />
+        </div>
+        <div
+          className={mergeClassNames(
+            styles.point,
+            styles[pointsClassName],
+            styles.b20,
+            styles.l9
+          )}
+        >
+          <div className={styles.pointContent} />
+        </div>
+        <div
+          className={mergeClassNames(
+            styles.point,
+            styles[pointsClassName],
+            styles.b20,
+            styles.r9
+          )}
+        >
+          <div className={styles.pointContent} />
+        </div>
+
         <div className={styles.chestBorder}>
           <img src={border} alt={`${type}-border`} />
         </div>
 
         <div className={styles.chestImage}>
-          <div
-            className={mergeClassNames(
-              styles.point,
-              styles[pointsClassName],
-              styles.t3,
-              styles.l3
-            )}
-          >
-            <div className={styles.pointContent} />
-          </div>
-          <div
-            className={mergeClassNames(
-              styles.point,
-              styles[pointsClassName],
-              styles.t3,
-              styles.r3
-            )}
-          >
-            <div className={styles.pointContent} />
-          </div>
-          <div
-            className={mergeClassNames(
-              styles.point,
-              styles[pointsClassName],
-              styles.b3,
-              styles.l3
-            )}
-          >
-            <div className={styles.pointContent} />
-          </div>
-          <div
-            className={mergeClassNames(
-              styles.point,
-              styles[pointsClassName],
-              styles.b3,
-              styles.r3
-            )}
-          >
-            <div className={styles.pointContent} />
-          </div>
-
           <img src={img} alt={`${type}-border`} />
         </div>
 
-        <div className={styles.chestAmountAndPrice}>
-          <div className={styles.chestAmountWrapper}>
-            <div className={styles.chestAmount}>{chestAmount}</div>
+        <div className={styles.chestAmountWrapper}>
+          <div className={styles.chestAmount}>{chestAmount}</div>
 
-            <div className={styles.chestAmountImageWrapper}>
-              <img src={SmallChest} alt="small-chest" />
-            </div>
+          <div className={styles.chestAmountImageWrapper}>
+            <img src={SmallChest} alt="small-chest" />
           </div>
+        </div>
 
-          <div className={styles.chestPriceWrapper}>
-            <TelegramStar />
+        <div className={styles.chestPriceWrapper}>
+          <img src={TelegramStar} alt="telegram-star" />
 
-            <div className={styles.chestPrice}>{chestPrice}k</div>
-          </div>
+          <div className={styles.chestPrice}>{chestPrice}k</div>
+        </div>
+
+        <div className={styles.chestBackground}>
+          <img
+            src={chestParameters[type].chestBackground}
+            alt="chest-background"
+          />
         </div>
 
         <div
