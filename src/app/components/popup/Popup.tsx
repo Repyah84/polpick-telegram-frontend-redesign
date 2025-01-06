@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useMount } from "../../hooks/mount";
 
 import style from "./Popup.module.scss";
@@ -48,7 +48,7 @@ export const PopupComponent = ({
             "--polpick-popup-x-item-position": `${itemPosition}`,
             "--polpick-popup-animation-slide-in": `var(${animate.in})`,
             "--polpick-popup-animation-slide-out": `var(${animate.out})`,
-          } as React.CSSProperties
+          } as CSSProperties
         }
         className={style.popup}
       >

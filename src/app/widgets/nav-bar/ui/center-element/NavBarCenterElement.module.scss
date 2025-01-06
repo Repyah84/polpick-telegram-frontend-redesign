@@ -1,0 +1,40 @@
+@use "../../../../../styles/backgrounds";
+
+%_layout {
+  grid-area: 1/1 / 2/2;
+
+  border-radius: calc(0% + 100px);
+}
+
+.navBarCenterElement {
+  width: 100%;
+
+  display: grid;
+
+  border-radius: calc(0% + 100px);
+}
+
+.layout {
+  @extend %_layout;
+
+  z-index: 1;
+}
+
+.bgLayout {
+  @extend %navItem;
+  @extend %_layout;
+
+  padding-top: 35%;
+}
+
+.navItems {
+  grid-area: 1/1 / 2/2;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+}
+
+.navItem {
+  z-index: 2;
+}

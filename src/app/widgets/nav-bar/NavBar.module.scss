@@ -1,20 +1,29 @@
 .navBarWidget {
-  padding: 10px;
-
   width: 100%;
 
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  display: grid;
 }
 
-.link {
-  display: inline-flex;
-  padding: 10px;
+.navItems {
+  grid-area: 1/1 / 2/2;
 
-  color: white;
+  translate: 0 -38%;
 
-  &[is-active="true"] {
-    box-shadow: 0 0 0 1px inset #ffffff;
-  }
+  z-index: 2;
+}
+
+.layout {
+  grid-area: 1/1 / 2/2;
+
+  filter: drop-shadow(0px 0px 10px hsla(25, 100%, 54%, 0.4));
+}
+
+.liner {
+  grid-area: 1/1 / 2/2;
+
+  padding: 0 7px 3%;
+
+  align-items: end;
+
+  z-index: 1;
 }

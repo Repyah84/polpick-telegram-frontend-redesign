@@ -1,0 +1,41 @@
+.bgNavContainer {
+  --nav-bar-item-bg: none;
+
+  background: var(--nav-bar-item-bg);
+
+  &[has-color="blue"] {
+    --nav-bar-item-bg: linear-gradient(90deg, #0daeb4 0%, #31165f 66.5%);
+  }
+
+  &[has-color="orange"] {
+    --nav-bar-item-bg: linear-gradient(90deg, #31165f 33.5%, #f17900 100%);
+  }
+
+  &[is-exist="true"] {
+    animation: bg-container-fade-in 500ms forwards;
+  }
+
+  &[is-exist="false"] {
+    animation: bg-container-fade-out 500ms forwards;
+  }
+
+  z-index: 1;
+}
+
+@keyframes bg-container-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bg-container-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

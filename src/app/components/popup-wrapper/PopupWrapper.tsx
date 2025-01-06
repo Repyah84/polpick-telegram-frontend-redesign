@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 import { ButtonIconComponent } from "../button-icon/ButtonIcon";
 
 import cross from "../../../assets/img/svg/cross.svg";
@@ -27,7 +27,7 @@ export const PopupWrapper = ({
         {
           "--polpick-popup-mt": `${top}px`,
           "--polpick-popup-mb": `${bottom}px`,
-        } as React.CSSProperties
+        } as CSSProperties
       }
       className={style.popupWrapper}
     >

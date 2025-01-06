@@ -5,5 +5,11 @@
 }
 
 .main {
-  max-height: 100%;
+  overflow: hidden;
+
+  grid-area: 1/1 / 2/2;
+}
+
+.footer {
+  grid-area: 2/1 / 3/2;
 }

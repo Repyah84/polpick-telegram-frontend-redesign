@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { InputHTMLAttributes, useState, type ReactNode } from "react";
 
 import style from "./input.module.scss";
 
-interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
+interface Props extends InputHTMLAttributes<HTMLInputElement> {
   readonly inputSize?: "medium" | "large";
   readonly inputPrefix?: ReactNode;
   readonly inputPostfix?: ReactNode;

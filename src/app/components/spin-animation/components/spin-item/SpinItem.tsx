@@ -1,4 +1,5 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
+
 import style from "./SpinItem.module.scss";
 
 interface Props {
@@ -18,7 +19,7 @@ export const SpinItemComponent = ({ value, delay = 0, items }: Props) => {
         style={
           {
             "--polpick-spin-animation-delay": `${delay}ms`,
-          } as React.CSSProperties
+          } as CSSProperties
         }
         className={style.item}
       >
