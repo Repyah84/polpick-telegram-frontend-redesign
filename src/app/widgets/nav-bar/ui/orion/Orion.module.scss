@@ -1,0 +1,72 @@
+.navBarItemOrion {
+  --polpick-orion-bg-color: none;
+  --polpick-orion-bsh-color: none;
+  --polpick-orion-bsh-size: 100%;
+  --polpick-orion-bg-core-color: none;
+  --polpick-orion-bsh-core-color: none;
+
+  position: relative;
+
+  width: var(--polpick-orion-bsh-size);
+  padding-top: 100%;
+
+  display: inline-flex;
+
+  border-radius: 50%;
+
+  background: var(--polpick-orion-bg-color);
+
+  box-shadow: var(--polpick-orion-bsh-color);
+
+  &[has-color="orange"] {
+    --polpick-orion-bg-color: radial-gradient(
+      49.94% 49.94% at 50.89% 50.26%,
+      #ff9500 75%,
+      #56063a 97%
+    );
+
+    --polpick-orion-bsh-color: 0px 0px 5.8px 0px #ffcc0099;
+  }
+
+  &[has-color="blue"] {
+    --polpick-orion-bg-color: radial-gradient(
+      49.49% 49.49% at 50.89% 50.26%,
+      #00ffff 42%,
+      #280b38 100%
+    );
+
+    --polpick-orion-bsh-color: 0px 0px 3.81px 0px #00ffff;
+  }
+}
+
+.core {
+  position: absolute;
+  inset: 12%;
+
+  border-radius: 50%;
+
+  background: var(--polpick-orion-bg-core-color);
+
+  box-shadow: var(--polpick-orion-bsh-core-color);
+
+  &[has-color="orange"] {
+    --polpick-orion-bg-core-color: radial-gradient(
+      50% 50% at 50% 50%,
+      #ffff04 0%,
+      #994d00 100%
+    );
+
+    --polpick-orion-bsh-core-color: 0px 0px 4px 0px #d79437,
+      0 0 0 0.5px inset #ffff0099;
+  }
+
+  &[has-color="blue"] {
+    --polpick-orion-bg-core-color: radial-gradient(
+      50% 50% at 50% 50%,
+      #00ffff 0%,
+      #033145 100%
+    );
+
+    --polpick-orion-bsh-color: 0 0 0 0.5px inset #00857a;
+  }
+}

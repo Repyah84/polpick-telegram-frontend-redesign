@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
-import { memo, useEffect, useState } from "react";
+import { CSSProperties, memo, useEffect, useState } from "react";
 
 import style from "./CounterAnimator.module.scss";
 
@@ -53,7 +53,7 @@ export const CounterAnimatorComponent = memo(
           {
             "--polpick-counter-animation-delay": `${delay}ms`,
             // "--polpick-counter-animation-letter-width": `${letterWidth}px`,
-          } as React.CSSProperties
+          } as CSSProperties
         }
         is-number={isNumber.toString()}
         className={style.counterAnimator}

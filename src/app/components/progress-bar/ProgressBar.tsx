@@ -1,3 +1,5 @@
+import { CSSProperties } from "react";
+
 import style from "./ProgressBar.module.scss";
 
 interface Props {
@@ -11,7 +13,7 @@ export const ProgressBarComponent = ({ progress }: Props) => {
         style={
           {
             "--polpick-progress-bar-value": `${progress}%`,
-          } as React.CSSProperties
+          } as CSSProperties
         }
         className={style.progress}
       ></div>
