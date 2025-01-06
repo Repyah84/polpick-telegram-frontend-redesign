@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
+import { ButtonHTMLAttributes, ReactNode } from "react";
+
 import style from "./ButtonIcon.module.scss";
 
-interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly btnType?: "default" | "limpid" | "inline";
   readonly btnSize?: "md" | "content";
   readonly children: ReactNode;

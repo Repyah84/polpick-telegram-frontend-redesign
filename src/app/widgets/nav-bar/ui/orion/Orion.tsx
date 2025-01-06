@@ -1,12 +1,10 @@
-import { DetailedHTMLProps } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./Orion.module.scss";
 
 interface Props
-  extends DetailedHTMLProps<
-    React.HTMLAttributes<HTMLDivElement>,
-    HTMLDivElement
-  > {
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly color: "orange" | "blue";
 }
 
@@ -15,7 +13,7 @@ export const NavBarItemOrion = ({ color, className, ...props }: Props) => {
     <div
       has-color={color}
       {...props}
-      className={`${style.navBarItemOrion} ${className}`}
+      className={mergeClassNames(style.navBarItemOrion, className)}
     >
       <div has-color={color} className={style.core}></div>
     </div>

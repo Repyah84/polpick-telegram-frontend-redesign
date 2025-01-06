@@ -1,15 +1,16 @@
-import { DetailedHTMLProps, ReactNode } from "react";
+import { AnchorHTMLAttributes, DetailedHTMLProps, ReactNode } from "react";
 import { NavItemColor } from "../center-element/NavBarCenterElement";
 import { useMatch } from "react-router-dom";
 import { useNavigateWithTransition } from "../../../../hooks/navigate-with-transition";
 import { OrionContainer } from "../orion-container/OrionContainer";
 import { NavBarItemOrion } from "../orion/Orion";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./OrionNavItem.module.scss";
 
 interface Props
   extends DetailedHTMLProps<
-    React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    AnchorHTMLAttributes<HTMLAnchorElement>,
     HTMLAnchorElement
   > {
   readonly title: string;
@@ -35,8 +36,8 @@ export const OrionNavItem = ({
     <a
       href={href}
       is-active={isActive.toString()}
-      className={`${style.orionNavItem} ${className}`}
-      onClick={navigationWithTransition(href as string)}
+      className={mergeClassNames(style.orionNavItem, className)}
+      onClick={navigationWithTransition(href)}
       {...props}
     >
       <OrionContainer

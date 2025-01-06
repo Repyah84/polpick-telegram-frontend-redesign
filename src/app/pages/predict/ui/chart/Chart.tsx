@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import ReactApexChart from "react-apexcharts";
 
-import { memo, useEffect, useRef, useState } from "react";
+import { CSSProperties, memo, useEffect, useRef, useState } from "react";
 
 import { StartPointComponent } from "./ui/start-point/StartPoint";
 import { EndpointComponent } from "./ui/end-point/EndPoint";
@@ -322,7 +322,7 @@ export const ChartComponent = memo(
           {
             "--polpick-chart-animation-time": `${animationTimeRef.current}ms`,
             "--polpick-chart-color": `var(${color})`,
-          } as React.CSSProperties
+          } as CSSProperties
         }
         className={style.chartContainer}
       >

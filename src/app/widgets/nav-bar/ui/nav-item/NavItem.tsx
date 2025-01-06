@@ -1,7 +1,8 @@
 import { AnchorHTMLAttributes, DetailedHTMLProps, ReactNode } from "react";
+import { useMatch } from "react-router-dom";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./NavItem.module.scss";
-import { useMatch } from "react-router-dom";
 
 type Props = DetailedHTMLProps<
   AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -21,7 +22,11 @@ export const NavItem = ({
   const pathState = useMatch(href as string);
 
   return (
-    <a {...props} href={href} className={`${style.navItem} ${className}`}>
+    <a
+      {...props}
+      href={href}
+      className={mergeClassNames(style.navItem, className)}
+    >
       <div
         is-active={(pathState !== null).toString()}
         className={style.layout}

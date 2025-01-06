@@ -1,13 +1,14 @@
-import { DetailedHTMLProps } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./Liner.module.scss";
 
 export const NavBarLiner = ({
   className,
   ...props
-}: DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
+}: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
   return (
-    <div {...props} className={`${style.navBarLiner} ${className}`}>
+    <div {...props} className={mergeClassNames(style.navBarLiner, className)}>
       <svg viewBox="0 0 361 4" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M360.328.25H.672l2.999 2.589a3.75 3.75 0 002.45.911H354.88a3.75 3.75 0 002.45-.911L360.328.25z"

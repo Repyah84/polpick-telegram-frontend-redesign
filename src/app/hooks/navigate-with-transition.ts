@@ -6,10 +6,11 @@ export const useNavigateWithTransition = () => {
   const location = useLocation();
 
   const navigationWithTransition =
-    (link: string) => (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    (link: string | undefined) =>
+    (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
       e.preventDefault();
 
-      if (location.pathname === link) {
+      if (link === undefined || location.pathname === link) {
         return;
       }
 

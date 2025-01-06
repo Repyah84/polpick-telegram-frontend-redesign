@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { CSSProperties, useMemo } from "react";
 import { gradient } from "../../../../SpinImages";
 
 import style from "./Progress.module.scss";
@@ -20,7 +20,7 @@ export const SlotsProgress = ({ currentEnergy, maxEnergy }: Progress) => {
       style={
         {
           "--slots-progress-value": `${getProgress}%`,
-        } as React.CSSProperties
+        } as CSSProperties
       }
       className={style.slotsProgress}
     >

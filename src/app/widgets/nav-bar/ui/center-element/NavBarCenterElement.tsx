@@ -3,6 +3,7 @@ import { PolPickLink } from "../../../../types/link";
 import { PolPickPages } from "../../../../types/pages.enum";
 import { OrionNavItem } from "../orion-nav-item/OrionNavItem";
 import { BgNavContainer } from "../bg-nav-container/BgNavContainer";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import predictIcon from "../../../../../assets/img/svg/metric.svg";
 import spin from "../../../../../assets/img/svg/lightning-big.svg";
@@ -53,7 +54,10 @@ export const NavBarCenterElement = ({
   ...props
 }: DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
   return (
-    <div {...props} className={`${style.navBarCenterElement} ${className}`}>
+    <div
+      {...props}
+      className={mergeClassNames(style.navBarCenterElement, className)}
+    >
       <div className={style.bgLayout} />
 
       {NAVIGATION.map(({ link, orionColor }) => (

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   CSSProperties,
   DetailedHTMLProps,
@@ -10,13 +9,14 @@ import {
 } from "react";
 import { useLocation, useOutlet } from "react-router-dom";
 import { VIEW_TRANSITION_INDX } from "./VewTransitionIndex";
+import { mergeClassNames } from "../../libs/spinner/utils";
 
 import style from "./ViewTransition.module.scss";
 
 interface OutletData {
   readonly outlet: ReactElement<
-    any,
-    string | JSXElementConstructor<any>
+    unknown,
+    string | JSXElementConstructor<unknown>
   > | null;
   readonly path: string;
   readonly key: string;
@@ -109,11 +109,11 @@ export const VewTransition = ({
         } as CSSProperties
       }
       {...props}
-      className={`${style.viewTransition} ${className}`}
+      className={mergeClassNames(style.viewTransition, className)}
     >
-      {outletsList.map(({ outlet, path }, index) => (
+      {outletsList.map(({ outlet, key }, index) => (
         <div
-          key={path}
+          key={key}
           has-transition={(outletsList.length > 1).toString()}
           className={
             index === outletsList.length - 1

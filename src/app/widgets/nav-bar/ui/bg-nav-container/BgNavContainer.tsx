@@ -1,15 +1,13 @@
-import { DetailedHTMLProps } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { NavItemColor } from "../center-element/NavBarCenterElement";
 import { useMatch } from "react-router-dom";
 import { useMount } from "../../../../hooks/mount";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./BgNavContainer.module.scss";
 
 interface Props
-  extends DetailedHTMLProps<
-    React.HTMLAttributes<HTMLDivElement>,
-    HTMLDivElement
-  > {
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly color: NavItemColor;
   readonly link: string;
 }
@@ -28,7 +26,7 @@ export const BgNavContainer = ({ className, color, link, ...props }: Props) => {
         onAnimationEnd={animationEnd}
         has-color={color}
         is-exist={isExist.toString()}
-        className={`${style.bgNavContainer} ${className}`}
+        className={mergeClassNames(style.bgNavContainer, className)}
       />
     )
   );

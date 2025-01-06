@@ -1,4 +1,6 @@
+import { CSSProperties } from "react";
 import { useMount } from "../../../../../../hooks/mount";
+
 import style from "./BidLabel.module.scss";
 
 interface Props {
@@ -37,7 +39,7 @@ export const BidLabelComponent = ({
             style={
               {
                 "--polpick-bid-label-offsetX": `${dividerRight}px`,
-              } as React.CSSProperties
+              } as CSSProperties
             }
             className={style.dividerLong}
           />

@@ -4,6 +4,7 @@ import { PolPickPages } from "../../../../types/pages.enum";
 import { useNavigateWithTransition } from "../../../../hooks/navigate-with-transition";
 import { NavItem } from "../nav-item/NavItem";
 import { NavBarCenterElement } from "../center-element/NavBarCenterElement";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import chest from "../../../../../assets/img/webp/chest-common.webp";
 import coin from "../../../../../assets/img/webp/coin.webp";
@@ -82,7 +83,7 @@ export const NavItems = ({
   const { navigationWithTransition } = useNavigateWithTransition();
 
   return (
-    <div {...props} className={`${style.navItems} ${className}`}>
+    <div {...props} className={mergeClassNames(style.navItems, className)}>
       {NAVIGATION.map(({ link, title, image }) => (
         <NavItem
           key={link}
