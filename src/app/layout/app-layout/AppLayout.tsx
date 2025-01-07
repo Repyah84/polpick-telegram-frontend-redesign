@@ -20,7 +20,9 @@ export const AppLayout = () => {
             }}
             className={`${style.appLayout}`}
           >
-            <TopBarWidget className={style.header} />
+            <div className={style.headerContainer}>
+              <TopBarWidget className={style.header} />
+            </div>
 
             <VewTransition className={style.main} />
 

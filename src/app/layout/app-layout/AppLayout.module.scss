@@ -10,12 +10,16 @@
   background-size: cover;
 }
 
-.header {
-  @extend %container;
-
+.headerContainer {
   margin-top: 20px;
 
   grid-area: 1/1 / 2/2;
+
+  padding: 0 16px;
+}
+
+.header {
+  @extend %container;
 }
 
 .main {

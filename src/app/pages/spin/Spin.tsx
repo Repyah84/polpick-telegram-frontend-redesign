@@ -12,113 +12,18 @@ import { useLongPress } from "../../hooks/long-press";
 import { SlotCounterRef } from "../../libs/spinner/types/common";
 // import { LOTTIE } from "./Lottie";
 import { useSound } from "../../hooks/sounds";
-import { SoundDataKey } from "../../contexts/sound";
 import { useMetrics } from "../../hooks/metrics";
 import { usePopup } from "../../hooks/popup";
+import { SOUND_RESULT } from "./SoundsResult";
+import { ANIMATION_POSITION } from "./AnimationPosition";
 
 import style from "./Spin.module.scss";
-
-type LottiePosition = {
-  readonly top: string | number;
-  readonly left: string | number;
-  readonly right: string | number;
-};
+import { SpinHeader } from "./ui/header/SpinHeader";
 
 export const Spin = ({
   userInfo,
   autopilotStatus,
 }: SpinPageResolveComplete) => {
-  const soundResult = useRef<Map<PolPickSlotValue, SoundDataKey>>(
-    new Map([
-      ["coin_bag", "slotWinCoin"],
-      ["coin_treasure", "slotWinCoins"],
-      ["common_chest", "slotWinChest"],
-      ["legendary_chest", "slotWinChestLeg"],
-      ["energy_refill", "slotWinEnergy"],
-      ["multiplier_2x", "slotWinMultiplayer2"],
-      ["multiplier_3x", "slotWinMultiplayer3"],
-      ["multiplier_5x", "slotWinMultiplayer5"],
-      ["energy_fixed", "slotWinEnergy"],
-    ])
-  );
-
-  const animationPosition = useRef<Map<PolPickSlotValue, LottiePosition>>(
-    new Map([
-      [
-        "coin_bag",
-        {
-          top: "-30%",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "coin_treasure",
-        {
-          top: "-40%",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "common_chest",
-        {
-          top: "-65%",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "energy_refill",
-        {
-          top: "3%",
-          left: "30%",
-          right: "30%",
-        },
-      ],
-      [
-        "energy_fixed",
-        {
-          top: "3%",
-          left: "30%",
-          right: "30%",
-        },
-      ],
-      [
-        "legendary_chest",
-        {
-          top: "-65%",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "multiplier_2x",
-        {
-          top: "-260px",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "multiplier_3x",
-        {
-          top: "-260px",
-          left: 0,
-          right: 0,
-        },
-      ],
-      [
-        "multiplier_5x",
-        {
-          top: "-260px",
-          left: 0,
-          right: 0,
-        },
-      ],
-    ])
-  );
-
   const animationsData = useRef<Record<PolPickSlotValue, unknown>>(
     {} as Record<PolPickSlotValue, unknown>
   );
@@ -174,7 +79,7 @@ export const Spin = ({
     }
 
     if (showResult && slotsResult && slotsResult.reward) {
-      const result = soundResult.current.get(slotsResult.reward.value);
+      const result = SOUND_RESULT.get(slotsResult.reward.value);
 
       if (result) {
         startPlaySound(result);
@@ -254,9 +159,9 @@ export const Spin = ({
 
   return (
     <div className={style.spinPage}>
-      {/* <div className={style.container}>
-        <WinHeader userBalance={userState.balance} />
-      </div> */}
+      <div className={style.container}>
+        <SpinHeader />
+      </div>
 
       <div className={style.spinContainer}>
         <SlotMachine
@@ -282,7 +187,7 @@ export const Spin = ({
         animationsData.current[slotsResult.reward.value] !== undefined && (
           <div className={style.animations}>
             <div
-              style={animationPosition.current.get(slotsResult.reward.value)}
+              style={ANIMATION_POSITION.get(slotsResult.reward.value)}
               className={style.animationsContainer}
             >
               <SlotsAnimation

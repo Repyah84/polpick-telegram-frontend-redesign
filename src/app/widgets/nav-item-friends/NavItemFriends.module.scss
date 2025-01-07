@@ -1,0 +1,32 @@
+.navItemFriends {
+  display: inline-flex;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+.friendsItem {
+  overflow: hidden;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 67px;
+  height: 28px;
+
+  border-radius: 4px;
+
+  background: var(--polpick-color-primary-xxx);
+
+  box-shadow: 0px -4px 9.6px 0px hsla(251, 86%, 12%, 1) inset;
+}
+
+.image {
+  position: relative;
+  top: 0;
+  left: 0;
+}

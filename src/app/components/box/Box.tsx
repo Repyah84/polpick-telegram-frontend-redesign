@@ -5,7 +5,7 @@ import style from "./Box.module.scss";
 
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
-  readonly boxColor: "blue" | "orange" | "green";
+  readonly boxColor: "blue" | "orange" | "green" | "red" | "darkBlue";
   readonly boxContent: ReactNode;
 }
 
