@@ -2,6 +2,8 @@ import { FC } from "react";
 
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
+import { ChestType } from "../../../../types/chest/chest-type";
+
 import styles from "./Chest.module.scss";
 
 // Chests
@@ -24,7 +26,7 @@ import EternalBorder from "../../../../../assets/img/svg/chest-borders/eternal.s
 import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
 
 interface ChestProps {
-  type: "meteor" | "starlight" | "galactic" | "eternal";
+  type: ChestType;
   chestAmount: number;
   chestPrice: number;
 }
@@ -38,8 +40,8 @@ interface ChestParameters {
   chestBackground: string;
 }
 
-const chestParameters: Record<ChestProps["type"], ChestParameters> = {
-  eternal: {
+const chestParameters: Record<ChestType, ChestParameters> = {
+  EternalChest: {
     border: EternalBorder,
     img: EternalChest,
     bottomCirclesClassName: "bottomCirclesEternal",
@@ -47,7 +49,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     title: "Eternal",
     chestBackground: EternalBackground,
   },
-  galactic: {
+  GalaxyChest: {
     border: StarlightAndGalacticBorder,
     img: GalacticChest,
     bottomCirclesClassName: "bottomCirclesGalactic",
@@ -55,7 +57,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     title: "Galactic",
     chestBackground: GalacticBackground,
   },
-  meteor: {
+  CommonChest: {
     border: MeteorBorder,
     img: MeteorChest,
     bottomCirclesClassName: "bottomCirclesMeteor",
@@ -63,7 +65,7 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
     title: "Meteor",
     chestBackground: StarlightBackground,
   },
-  starlight: {
+  LegendaryChest: {
     border: StarlightAndGalacticBorder,
     img: StarlightChest,
     bottomCirclesClassName: "bottomCirclesStarlight",
@@ -73,7 +75,11 @@ const chestParameters: Record<ChestProps["type"], ChestParameters> = {
   },
 };
 
-export const Chest: FC<ChestProps> = ({ chestAmount, chestPrice, type }) => {
+export const Chest: FC<ChestProps> = ({
+  chestAmount = 0,
+  chestPrice = 0,
+  type,
+}) => {
   const { img, border, bottomCirclesClassName, pointsClassName, title } =
     chestParameters[type];
 

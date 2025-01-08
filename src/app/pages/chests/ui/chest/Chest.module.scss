@@ -11,15 +11,15 @@
   padding: 0 2px 10px;
 }
 
-.starlight {
+.LegendaryChest {
   background: linear-gradient(90deg, #459CFF -0.52%, #3E00DE 100.52%);
 }
 
-.galactic {
+.GalaxyChest {
   background: linear-gradient(90deg, #AE24FF -0.52%, #3E00DE 100.52%);
 }
 
-.eternal {
+.EternalChest {
   background: linear-gradient(90deg, #FFE016 -0.52%, #FF7C04 100.52%);
 }
 
@@ -35,15 +35,15 @@
   z-index: 1;
 }
 
-.starlight .chestContent::before {
+.LegendaryChest .chestContent::before {
   background: linear-gradient(38.31deg, #1300C2 1.12%, #0A0A0A 96.82%);
 }
 
-.galactic .chestContent::before {
+.GalaxyChest .chestContent::before {
   background: linear-gradient(38.31deg, #580579 1.12%, #0A0A0A 96.82%);
 }
 
-.eternal .chestContent::before {
+.EternalChest .chestContent::before {
   background: linear-gradient(218.31deg, #FFE016 3.18%, #8C0656 98.88%);
 }
 
