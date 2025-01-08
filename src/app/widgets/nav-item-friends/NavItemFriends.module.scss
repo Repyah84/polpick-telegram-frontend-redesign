@@ -26,7 +26,14 @@
 }
 
 .image {
-  position: relative;
-  top: 0;
-  left: 0;
+  position: absolute;
+
+  top: -4px;
+  left: -2px;
+  width: 44%;
+}
+
+.title {
+  z-index: 2;
+  translate: 5px 0;
 }

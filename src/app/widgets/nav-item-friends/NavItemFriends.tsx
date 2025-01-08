@@ -2,6 +2,8 @@ import { BoxComponent } from "../../components/box/Box";
 
 // import starBlick from "../../../assets/img/svg/star-blick.svg";
 
+import roboTImage from "../../../assets/img/svg/robot.svg";
+
 import style from "./NavItemFriends.module.scss";
 
 export const NavItemFriends = () => {
@@ -11,13 +13,9 @@ export const NavItemFriends = () => {
         boxColor="blue"
         boxContent={
           <div className={style.friendsItem}>
-            {/* <img
-              width={40}
-              className={style.image}
-              src={starBlick}
-              alt="Star"
-            /> */}
-            <span>FRIENDS</span>
+            <img className={style.image} src={roboTImage} alt="Robot" />
+
+            <span className={style.title}>FRIENDS</span>
           </div>
         }
       />

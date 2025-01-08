@@ -1,6 +1,7 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { BoxComponent } from "../../components/box/Box";
 import { mergeClassNames } from "../../libs/spinner/utils";
+import { multiplier5x } from "../../layout/app-layout/AppImages";
 
 import style from "./NavItemBoosters.module.scss";
 
@@ -16,7 +17,9 @@ export const NavItemBoosters = ({ className, ...props }: Props) => {
         boxColor="red"
         boxContent={
           <div className={style.boostersItem}>
-            <span>Boosters</span>
+            <img className={style.image} src={multiplier5x} alt="Robot" />
+
+            <span className={style.title}>BOOSTERS</span>
           </div>
         }
       />

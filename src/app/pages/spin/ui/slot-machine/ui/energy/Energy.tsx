@@ -1,4 +1,4 @@
-import { energy as image } from "../../../../SpinImages";
+import { energy as image } from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./Energy.module.scss";
 

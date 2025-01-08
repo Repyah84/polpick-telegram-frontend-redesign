@@ -32,7 +32,7 @@ import {
   multiplier2x,
   multiplier3x,
   multiplier5x,
-} from "../../SpinImages";
+} from "../../../../layout/app-layout/AppImages";
 
 import style from "./SlotMachine.module.scss";
 
