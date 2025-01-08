@@ -1,12 +1,5 @@
 import { UserChests } from "./user-chests";
-
-import { ChestType } from "../chest/chest-type";
-
-interface ChestAndPrice {
-  amount: number;
-  price: number;
-  chestType: ChestType;
-}
+import { ChestAndPrice } from "../chest/chest-and-price";
 
 export interface PolPickUserInfo {
   readonly id: number;

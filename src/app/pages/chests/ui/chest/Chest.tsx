@@ -27,8 +27,8 @@ import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
 
 interface ChestProps {
   type: ChestType;
-  chestAmount: number;
-  chestPrice: number;
+  amount: number;
+  price: number;
 }
 
 interface ChestParameters {
@@ -75,11 +75,7 @@ const chestParameters: Record<ChestType, ChestParameters> = {
   },
 };
 
-export const Chest: FC<ChestProps> = ({
-  chestAmount = 0,
-  chestPrice = 0,
-  type,
-}) => {
+export const Chest: FC<ChestProps> = ({ amount, price, type }) => {
   const { img, border, bottomCirclesClassName, pointsClassName, title } =
     chestParameters[type];
 
@@ -138,7 +134,7 @@ export const Chest: FC<ChestProps> = ({
         </div>
 
         <div className={styles.chestAmountWrapper}>
-          <div className={styles.chestAmount}>{chestAmount}</div>
+          <div className={styles.chestAmount}>{amount}</div>
 
           <div className={styles.chestAmountImageWrapper}>
             <img src={SmallChest} alt="small-chest" />
@@ -148,7 +144,7 @@ export const Chest: FC<ChestProps> = ({
         <div className={styles.chestPriceWrapper}>
           <img src={TelegramStar} alt="telegram-star" />
 
-          <div className={styles.chestPrice}>{chestPrice}k</div>
+          <div className={styles.chestPrice}>{price}k</div>
         </div>
 
         <div className={styles.chestBackground}>
