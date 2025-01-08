@@ -20,7 +20,7 @@ const getChestParameters = (
   };
 };
 
-const CHESTS_TYPE_SEQUENCE = [
+const CHESTS_TYPE_SEQUENCE: ChestType[] = [
   "CommonChest",
   "LegendaryChest",
   "GalaxyChest",
@@ -62,8 +62,8 @@ export const ChestsPage = () => {
               {CHESTS_TYPE_SEQUENCE.map((chestType) => (
                 <Chest
                   key={chestType}
-                  type="CommonChest"
-                  {...getChestParameters(chestsAndPrices, "CommonChest")}
+                  type={chestType}
+                  {...getChestParameters(chestsAndPrices, chestType)}
                 />
               ))}
             </div>
