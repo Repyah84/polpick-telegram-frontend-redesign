@@ -21,7 +21,7 @@ const getChestParameters = (
 };
 
 export const ChestsPage = () => {
-  const [userInfo, setUserInfo] = useState<ChestAndPrice[]>([]);
+  const [chestsAndPrices, setChestsAndPrices] = useState<ChestAndPrice[]>([]);
   const [error, setError] = useState<null | string>(null);
 
   useEffect(() => {
@@ -29,15 +29,13 @@ export const ChestsPage = () => {
       .then((data) => {
         const [info] = data;
 
-        console.log(info);
-
         if (info === null) {
           setError("Chests page data is not valid [ChestsPage][info]");
 
           return;
         }
 
-        setUserInfo(info.chestsAndPrices || []);
+        setChestsAndPrices(info.chestsAndPrices || []);
       })
       .catch((error) => {
         setError(error);
@@ -56,22 +54,22 @@ export const ChestsPage = () => {
             <div className={styles.chestList}>
               <Chest
                 type="CommonChest"
-                {...getChestParameters(userInfo, "CommonChest")}
+                {...getChestParameters(chestsAndPrices, "CommonChest")}
               />
 
               <Chest
                 type="LegendaryChest"
-                {...getChestParameters(userInfo, "LegendaryChest")}
+                {...getChestParameters(chestsAndPrices, "LegendaryChest")}
               />
 
               <Chest
                 type="GalaxyChest"
-                {...getChestParameters(userInfo, "GalaxyChest")}
+                {...getChestParameters(chestsAndPrices, "GalaxyChest")}
               />
 
               <Chest
                 type="EternalChest"
-                {...getChestParameters(userInfo, "EternalChest")}
+                {...getChestParameters(chestsAndPrices, "EternalChest")}
               />
             </div>
           </div>
