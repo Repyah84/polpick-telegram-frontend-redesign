@@ -8,6 +8,8 @@ import style from "./NavItemLeaderboard.module.scss";
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const NavItemLeaderboard = ({ className, ...props }: Props) => {
+  //TODO ad navigation => useNavigate()
+
   return (
     <div
       {...props}

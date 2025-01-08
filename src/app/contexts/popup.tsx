@@ -16,7 +16,8 @@ export type PopupType =
   | "out-of-energy"
   | "tutorial-multiplier"
   | "leader-board-win-reward"
-  | "leader-board-reward";
+  | "leader-board-reward"
+  | "booster";
 
 export interface Popup {
   readonly type: PopupType | null;

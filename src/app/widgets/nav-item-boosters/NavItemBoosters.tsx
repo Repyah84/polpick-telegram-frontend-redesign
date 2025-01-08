@@ -8,6 +8,8 @@ import style from "./NavItemBoosters.module.scss";
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const NavItemBoosters = ({ className, ...props }: Props) => {
+  //TODO ad navigation => useNavigate()
+
   return (
     <div
       {...props}

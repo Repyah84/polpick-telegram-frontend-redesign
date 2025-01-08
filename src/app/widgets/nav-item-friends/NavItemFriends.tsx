@@ -1,14 +1,21 @@
 import { BoxComponent } from "../../components/box/Box";
-
-// import starBlick from "../../../assets/img/svg/star-blick.svg";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { mergeClassNames } from "../../libs/spinner/utils";
 
 import roboTImage from "../../../assets/img/svg/robot.svg";
 
 import style from "./NavItemFriends.module.scss";
 
-export const NavItemFriends = () => {
+type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+
+export const NavItemFriends = ({ className, ...props }: Props) => {
+  //TODO ad navigation => useNavigate()
+
   return (
-    <div className={style.navItemFriends}>
+    <div
+      {...props}
+      className={mergeClassNames(style.navItemFriends, className)}
+    >
       <BoxComponent
         boxColor="blue"
         boxContent={
