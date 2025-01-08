@@ -45,7 +45,7 @@ export const ChestsPage = () => {
   }, []);
 
   return (
-    <div>
+    <>
       {error !== null ? (
         <h3>{error}</h3>
       ) : (
@@ -77,6 +77,6 @@ export const ChestsPage = () => {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };
