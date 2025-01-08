@@ -1,0 +1,260 @@
+.chest {
+  flex: 0 0 168px;
+
+  background: linear-gradient(90deg, #D3D3D3 -0.52%, #3E00DE 100.52%);
+  box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
+  width: 168px;
+  height: 200px;
+  border-radius: 4px;
+  position: relative;
+
+  padding: 0 2px 10px;
+}
+
+.LegendaryChest {
+  background: linear-gradient(90deg, #459CFF -0.52%, #3E00DE 100.52%);
+}
+
+.GalaxyChest {
+  background: linear-gradient(90deg, #AE24FF -0.52%, #3E00DE 100.52%);
+}
+
+.EternalChest {
+  background: linear-gradient(90deg, #FFE016 -0.52%, #FF7C04 100.52%);
+}
+
+.chestContent::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 4px;
+  background: linear-gradient(218.31deg, #CCCCCC 3.18%, #000000 64.43%);
+  z-index: 1;
+}
+
+.LegendaryChest .chestContent::before {
+  background: linear-gradient(38.31deg, #1300C2 1.12%, #0A0A0A 96.82%);
+}
+
+.GalaxyChest .chestContent::before {
+  background: linear-gradient(38.31deg, #580579 1.12%, #0A0A0A 96.82%);
+}
+
+.EternalChest .chestContent::before {
+  background: linear-gradient(218.31deg, #FFE016 3.18%, #8C0656 98.88%);
+}
+
+.chestTitle {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translate(-50%);
+  color: var(--polpick-text-color-white);
+  z-index: 2;
+  font-size: 16px;
+  line-height: 17px;
+
+  font-family: "Bangers";
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.chestBorder {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.chestBorder img {
+  display: block;
+  width: 160px;
+  height: 180px;
+}
+
+.chestImage {
+  position: absolute;
+  top: calc(50% + 8px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.chestImage img {
+  display: block;
+  width: 127px;
+  height: 93px;
+}
+
+.chestBackground {
+  position: absolute;
+  top: calc(50% + 10px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.chestBackground img {
+  display: block;
+  width: 158px;
+  height: 163px;
+}
+
+// points
+.point {
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  background: linear-gradient(90deg, #00FFFF -2.39%, #3E00DE 102.39%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 3;
+}
+
+.pointsStarlight,
+.pointsGalactic {
+  background: linear-gradient(90deg, #AE24FF -2.39%, #3E00DE 102.39%);
+}
+
+.pointsEternal {
+  background: linear-gradient(90deg, #FFE016 -2.39%, #FF7C04 102.39%);
+}
+
+.pointContent {
+  height: 8px;
+  width: 8px;
+  background: var(--polpick-text-color-white);
+  border-radius: 50%;
+}
+
+.pointsStarlight .pointContent,
+.pointsGalactic .pointContent {
+  background: rgba(107, 14, 235, 1);
+}
+
+.pointsEternal .pointContent {
+  background: rgba(255, 124, 4, 1);
+}
+
+.t20 {
+  top: 20px;
+}
+
+.l9 {
+  left: 9px;
+}
+
+.r9 {
+  right: 9px;
+}
+
+.b20 {
+  bottom: 11px;
+}
+
+// bottom circles
+.chestBottomCircles {
+  position: absolute;
+  width: 82px;
+  height: 3px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  bottom: 3.5px;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottomCirclesMeteor div {
+  background: var(--polpick-text-color-white);
+}
+
+.bottomCirclesStarlight div {
+  background: rgba(89, 180, 255, 1);
+}
+
+.bottomCirclesGalactic div {
+  background: rgba(248, 75, 255, 1);
+}
+
+.bottomCirclesEternal div {
+  background: rgba(255, 224, 22, 1);
+}
+
+.chestBottomRectCircle {
+  height: 3px;
+  width: 4px;
+  border-radius: 4px;
+}
+
+.chestBottomCircle {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+}
+
+// amount and price
+.chestAmountWrapper {
+  display: flex;
+  align-items: center;
+
+  position: absolute;
+  top: 33px;
+  left: 11px;
+  z-index: 3;
+}
+
+.chestAmount {
+  font-family: 'Bangers';
+  font-size: 18px;
+  line-height: 19px;
+  letter-spacing: 1px;
+  margin-right: 4px;
+
+  background-image: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.chestAmountImageWrapper img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.chestPriceWrapper {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+}
+
+.chestPriceWrapper img {
+  display: block;
+  width: 20px;
+  height: 18px;
+}
+
+.chestPrice {
+  background-image: linear-gradient(184.2deg, #FFC300 -53.86%, #FFFFFF 71.01%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-family: 'Bangers';
+  font-size: 18px;
+  line-height: 19px;
+  letter-spacing: 1px;
+}
