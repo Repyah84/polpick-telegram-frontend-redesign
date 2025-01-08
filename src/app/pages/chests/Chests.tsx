@@ -20,6 +20,13 @@ const getChestParameters = (
   };
 };
 
+const CHESTS_TYPE_SEQUENCE = [
+  "CommonChest",
+  "LegendaryChest",
+  "GalaxyChest",
+  "EternalChest",
+];
+
 export const ChestsPage = () => {
   const [chestsAndPrices, setChestsAndPrices] = useState<ChestAndPrice[]>([]);
   const [error, setError] = useState<null | string>(null);
@@ -52,25 +59,13 @@ export const ChestsPage = () => {
 
           <div className={styles.chestListWrapper}>
             <div className={styles.chestList}>
-              <Chest
-                type="CommonChest"
-                {...getChestParameters(chestsAndPrices, "CommonChest")}
-              />
-
-              <Chest
-                type="LegendaryChest"
-                {...getChestParameters(chestsAndPrices, "LegendaryChest")}
-              />
-
-              <Chest
-                type="GalaxyChest"
-                {...getChestParameters(chestsAndPrices, "GalaxyChest")}
-              />
-
-              <Chest
-                type="EternalChest"
-                {...getChestParameters(chestsAndPrices, "EternalChest")}
-              />
+              {CHESTS_TYPE_SEQUENCE.map((chestType) => (
+                <Chest
+                  key={chestType}
+                  type="CommonChest"
+                  {...getChestParameters(chestsAndPrices, "CommonChest")}
+                />
+              ))}
             </div>
           </div>
         </div>
