@@ -8,10 +8,5 @@ export type SpinPageResolve = [
   PolPickStoreAutoPilotStatus | null
 ];
 
-export interface SpinPageResolveComplete {
-  readonly userInfo: PolPickUserInfo;
-  readonly autopilotStatus: PolPickStoreAutoPilotStatus;
-}
-
 export const SpinResolve = (): Promise<SpinPageResolve> =>
   Promise.all([getUserInfo(), storeAutopilotStatus()]);

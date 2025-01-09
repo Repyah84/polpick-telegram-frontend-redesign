@@ -23,10 +23,10 @@ const setAnimationTime = ({ reward }: PolPickSlotMachineSpin): number => {
     : 3000;
 };
 
-export const useSlots = (userIno: PolPickUserInfo) => {
+export const useSlots = (userIno: PolPickUserInfo | null) => {
   const animationTime = useRef(3000);
 
-  const { lastMessage } = useWs(userIno.id, "user_state");
+  const { lastMessage } = useWs(userIno?.id, "user_state");
 
   const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -34,13 +34,21 @@ export const useSlots = (userIno: PolPickUserInfo) => {
 
   const [gameStarted, setGameStarted] = useState(false);
   const [showResult, setShowResult] = useState(false);
-  const [userBalanceBuffer, setUserBalanceBuffer] = useState(userIno.balance);
+  const [userBalanceBuffer, setUserBalanceBuffer] = useState(
+    userIno?.balance ?? 0
+  );
   const [slotsResult, setSlotsResult] = useState<PolPickSlotMachineSpin | null>(
     null
   );
   const [currentState, setCurrentState] =
     useState<PolPickSlot[]>(INITIAL_VALUE);
   const [previousState, setPreviousState] = useState(INITIAL_VALUE);
+
+  useEffect(() => {
+    if (userIno !== null) {
+      stateUpdate({ ...userIno });
+    }
+  }, [userIno]);
 
   useEffect(() => {
     if (lastMessage === null) {

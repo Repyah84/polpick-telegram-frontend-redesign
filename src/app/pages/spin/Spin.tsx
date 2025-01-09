@@ -6,8 +6,7 @@ import { useSlots } from "../../hooks/slots";
 import { SlotsAnimation } from "./ui/slot-machine/ui/animations/Animations";
 import { useEffect, useRef, useState } from "react";
 import { PolPickSlotValue } from "../../types/slot-machine/slot-value";
-import { useStore } from "../../hooks/store";
-import { SpinPageResolveComplete, SpinResolve } from "./Spin.resolve";
+import { SpinPageResolve, SpinResolve } from "./Spin.resolve";
 import { useLongPress } from "../../hooks/long-press";
 import { SlotCounterRef } from "../../libs/spinner/types/common";
 // import { LOTTIE } from "./Lottie";
@@ -16,14 +15,15 @@ import { useMetrics } from "../../hooks/metrics";
 import { usePopup } from "../../hooks/popup";
 import { SOUND_RESULT } from "./SoundsResult";
 import { ANIMATION_POSITION } from "./AnimationPosition";
-
-import style from "./Spin.module.scss";
 import { SpinHeader } from "./ui/header/SpinHeader";
 
+import style from "./Spin.module.scss";
+
 export const Spin = ({
-  userInfo,
-  autopilotStatus,
-}: SpinPageResolveComplete) => {
+  data: [userInfo, autopilotStatus],
+}: {
+  data: SpinPageResolve;
+}) => {
   const animationsData = useRef<Record<PolPickSlotValue, unknown>>(
     {} as Record<PolPickSlotValue, unknown>
   );
@@ -37,8 +37,6 @@ export const Spin = ({
       ["Slot"]: "View",
     },
   });
-
-  const { autoPilotCollectReward } = useStore();
 
   const {
     userState,
@@ -58,14 +56,6 @@ export const Spin = ({
   const { handlers, isLongPress, setIsLongPress } = useLongPress(300);
 
   const { startPlaySound } = useSound();
-
-  const hasAutoPilotBadge =
-    autopilotStatus.active ||
-    autopilotStatus.farmedReward === autopilotStatus.maxFarm;
-
-  // useEffect(() => {
-  //   void fetchAnimation();
-  // }, []);
 
   useEffect(() => {
     setShowAnimation(showResult);
@@ -131,7 +121,7 @@ export const Spin = ({
   };
 
   const onSpin = () => {
-    if (userState.energy < 1) {
+    if (userState !== null && userState.energy < 1) {
       openPopup({
         type: "out-of-energy",
       });
@@ -160,13 +150,11 @@ export const Spin = ({
   return (
     <div className={style.spinPage}>
       <div className={style.container}>
-        <SpinHeader />
+        <SpinHeader autopilotStatus={autopilotStatus} />
       </div>
 
       <div className={style.spinContainer}>
         <SlotMachine
-          autopilotStatus={autopilotStatus}
-          hasAutoPilotBadge={hasAutoPilotBadge}
           isLongPress={isLongPress}
           gameStarted={gameStarted}
           showResult={showResult}
@@ -176,7 +164,6 @@ export const Spin = ({
           slotsResult={slotsResult}
           animationTime={animationTime.current}
           handlers={handlers}
-          clime={autoPilotCollectReward}
           spin={onSpin}
           handleRef={handleRef}
         />
@@ -202,9 +189,7 @@ export const Spin = ({
 };
 
 export const SpinPage = () => {
-  const [loaderData, setLoaderData] = useState<SpinPageResolveComplete | null>(
-    null
-  );
+  const [loaderData, setLoaderData] = useState<SpinPageResolve>([null, null]);
   const [error, setError] = useState<null | string>(null);
 
   useEffect(() => {
@@ -216,11 +201,9 @@ export const SpinPage = () => {
           setError(
             "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]"
           );
-
-          return;
         }
 
-        setLoaderData({ userInfo, autopilotStatus });
+        setLoaderData(response);
       })
       .catch((error) => {
         setError(error);
@@ -229,13 +212,9 @@ export const SpinPage = () => {
 
   return (
     <div className="__polpick-page__">
-      {error !== null ? (
-        <h3>{error}</h3>
-      ) : loaderData !== null ? (
-        <Spin {...loaderData} />
-      ) : (
-        <h3>Loading...</h3>
-      )}
+      <Spin data={loaderData} />
+
+      {error && <div className={style.error}>{error}</div>}
     </div>
   );
 };

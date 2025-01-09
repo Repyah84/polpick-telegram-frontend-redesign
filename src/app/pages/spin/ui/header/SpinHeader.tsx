@@ -10,11 +10,14 @@ import { PopupAutopilotData } from "../../../../widgets/popup-autopilot/PopupAut
 import { PopupType } from "../../../../contexts/popup";
 
 import style from "./SpinHeader.module.scss";
+import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
-> & {};
+> & {
+  readonly autopilotStatus: PolPickStoreAutoPilotStatus | null;
+};
 
 interface Booster {
   readonly name: string;
@@ -40,7 +43,9 @@ const BOOSTERS: Booster[] = [
   // },
 ];
 
-export const SpinHeader = ({ className, ...props }: Props) => {
+export const SpinHeader = ({ autopilotStatus, className, ...props }: Props) => {
+  console.log(autopilotStatus);
+
   const { open } = usePopup([
     {
       type: "autopilot",
