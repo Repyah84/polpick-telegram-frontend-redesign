@@ -1,10 +1,14 @@
+@use "../../../styles/layout";
+
 .popupWrapper {
+  @extend %container_x;
+
   position: relative;
 
   margin-top: var(--polpick-popup-mt);
   margin-bottom: var(--polpick-popup-mb);
 
-  padding: 20px;
+  padding-bottom: 50px;
 
   max-height: calc(
     var(--polpick-app-height) - var(--polpick-popup-mb) -
@@ -12,22 +16,62 @@
   );
 
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
 
-  border-radius: 24px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
 
-  background: linear-gradient(0deg, #191a39, #191a39),
-    radial-gradient(301.34% 100% at 50.14% 0%, #1a1b3b 22.19%, #101125 92.2%);
+  box-shadow: 0px -12px 16px 0px hsla(240, 7%, 5%, 0.6);
 
-  box-shadow: 0 0 0 2px inset hsla(237, 36%, 22%, 1);
+  &[has-color="blue"] {
+    background: linear-gradient(
+      180deg,
+      #078cc6 0%,
+      #005682 9.5%,
+      #1d003d 54.5%
+    );
+  }
+
+  &[has-color="darkBlue"] {
+    background: linear-gradient(
+      180deg,
+      #5a6bc5 0%,
+      #43428f 21.5%,
+      #2b185b 72.5%,
+      #1d003d 100%
+    );
+  }
+
+  &[has-color="violet"] {
+    background: linear-gradient(180deg, #000100 0%, #140742 100%);
+  }
+
+  &[has-color="gold"] {
+    background: linear-gradient(180.02deg, #000100 39.38%, #f4d400 128.51%);
+  }
+
+  &[has-color="grey"] {
+    background: linear-gradient(180deg, #000100 0%, #1c2840 100%);
+  }
+
+  &[has-color="cherry"] {
+    background: linear-gradient(180deg, #000100 0%, #520c7b 100%);
+  }
 
   &[is-fill="true"] {
     height: 100%;
   }
 }
 
-.buttonWrapper {
+.image {
   grid-area: 1/1 / 2/2;
+
+  z-index: 10;
+}
+
+.buttonWrapper {
+  padding: 0 10px;
+  grid-area: 2/1 / 3/2;
 
   display: flex;
   justify-content: end;
@@ -36,5 +80,5 @@
 }
 
 .content {
-  grid-area: 1/1 / 3/2;
+  grid-area: 3/1 / 4/2;
 }

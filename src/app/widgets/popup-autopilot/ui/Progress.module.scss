@@ -1,0 +1,23 @@
+.popupAutopilotProgress {
+  display: inline-flex;
+  align-items: center;
+
+  font-family: "Bangers", "serif";
+  font-size: 22px;
+}
+
+.image {
+  translate: 2px -3px;
+  scale: 1.1;
+}
+
+.currentValue {
+  background: -webkit-linear-gradient(#ffd289 0%, #e29511 100%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.maxValue {
+  color: var(--polpick-text-color-white);
+}

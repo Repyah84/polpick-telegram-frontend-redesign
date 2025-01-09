@@ -4,11 +4,12 @@ import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFrie
 import { NavItemLeaderboard } from "../../../../widgets/nav-item-leaderboard/NavItemLeaderboard";
 import { NavItemBoosters } from "../../../../widgets/nav-item-boosters/NavItemBoosters";
 import { BoosterWidget } from "../../../../widgets/booster/Booster";
-
 import { getBoosterImage } from "../../../../widgets/booster/utils/GetBoosterImage";
+import { usePopup } from "../../../../hooks/popup";
+import { PopupAutopilotData } from "../../../../widgets/popup-autopilot/PopupAutopilot";
+import { PopupType } from "../../../../contexts/popup";
 
 import style from "./SpinHeader.module.scss";
-import { usePopup } from "../../../../hooks/popup";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -17,37 +18,45 @@ type Props = DetailedHTMLProps<
 
 interface Booster {
   readonly name: string;
-  readonly type: string;
+  readonly type: PopupType;
   readonly time: number;
 }
 
 const BOOSTERS: Booster[] = [
   {
     name: "Rocket",
-    type: "rocket",
+    type: "autopilot",
     time: 600000,
   },
-  {
-    name: "Energy",
-    type: "energy",
-    time: 600000,
-  },
-  {
-    name: "Multiplier X5",
-    type: "multiplier_x5",
-    time: 600000,
-  },
+  // {
+  //   name: "Energy",
+  //   type: "energy",
+  //   time: 600000,
+  // },
+  // {
+  //   name: "Multiplier X5",
+  //   type: "multiplier_x5",
+  //   time: 600000,
+  // },
 ];
 
 export const SpinHeader = ({ className, ...props }: Props) => {
-  const { openPopup } = usePopup();
+  const { open } = usePopup([
+    {
+      type: "autopilot",
+      data: {
+        boosterTitle: "Autopilot",
+        boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
+        boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
+        boosterTimer: 600000,
+        currentValue: 800,
+        maxValue: 1000,
+      } satisfies PopupAutopilotData,
+    },
+  ]);
 
-  const opPopupOpen = () => {
-    console.log("open");
-
-    openPopup({
-      type: "booster",
-    });
+  const opPopupOpen = (value: PopupType) => () => {
+    open(value);
   };
 
   return (
@@ -64,7 +73,7 @@ export const SpinHeader = ({ className, ...props }: Props) => {
         {BOOSTERS.map(({ name, time, type }) => (
           <BoosterWidget
             key={type}
-            onClick={opPopupOpen}
+            onClick={opPopupOpen(type)}
             boosterImage={<img {...getBoosterImage(type)} />}
             boosterName={name}
             boosterTime={time}

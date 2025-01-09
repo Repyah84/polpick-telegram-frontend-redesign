@@ -1,5 +1,6 @@
 import { multiplier5x } from "../../../layout/app-layout/AppImages";
 import { CSSProperties } from "react";
+import { PopupType } from "../../../contexts/popup";
 
 import alien from "../../../../assets/img/webp/alien.webp";
 import energy from "../../../../assets/img/webp/battery-up.webp";
@@ -9,9 +10,9 @@ export interface BoosterMeta {
   readonly style: CSSProperties;
 }
 
-const BOOSTER_META_DATA = new Map<string, BoosterMeta>([
+const BOOSTER_META_DATA = new Map<PopupType, BoosterMeta>([
   [
-    "rocket",
+    "autopilot",
     {
       src: alien,
       style: {
@@ -23,7 +24,7 @@ const BOOSTER_META_DATA = new Map<string, BoosterMeta>([
     },
   ],
   [
-    "energy",
+    "store-double-rewards",
     {
       src: energy,
       style: {
@@ -34,9 +35,8 @@ const BOOSTER_META_DATA = new Map<string, BoosterMeta>([
       },
     },
   ],
-
   [
-    "multiplier_x5",
+    "bets-history",
     {
       src: multiplier5x,
       style: {
@@ -49,6 +49,6 @@ const BOOSTER_META_DATA = new Map<string, BoosterMeta>([
   ],
 ]);
 
-export const getBoosterImage = (value: string) => {
+export const getBoosterImage = (value: PopupType) => {
   return BOOSTER_META_DATA.get(value);
 };

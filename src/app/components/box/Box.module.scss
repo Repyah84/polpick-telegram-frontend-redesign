@@ -44,6 +44,15 @@
       #1d16e4 87%
     );
   }
+
+  &[has-color="darkGreen"] {
+    background: linear-gradient(
+      0deg,
+      rgba(0, 83, 134, 0.2) 0%,
+      rgba(86, 90, 255, 0.2) 48%,
+      rgba(0, 255, 255, 0.2) 100%
+    );
+  }
 }
 
 .content {
