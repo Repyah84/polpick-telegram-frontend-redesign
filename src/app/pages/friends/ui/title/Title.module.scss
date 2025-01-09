@@ -1,0 +1,62 @@
+.mainText {
+    background: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Bangers';
+    font-size: 32px;
+    text-align: center;
+    min-width: 255px;
+    z-index: 20;
+}
+
+.coinsQuantity {
+    background: radial-gradient(94.04% 104.84% at 50.14% 0%, #FFD289 0%, #E29511 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Bangers';
+    font-size: 26px;
+    width: fit-content;
+    width: 52px;
+    z-index: 20;
+}
+
+.subtitleContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    z-index: 20;
+}
+
+.subtitle {
+    font-size: 22px;
+    color: #FFFFFF;
+    font-family: 'Bangers';
+    z-index: 20;
+}
+
+.descr {
+    font-size: 14px;
+    text-align: center;
+    font-family: 'Inria Sans';
+    max-width: 243px;
+    margin-top: 12px;
+
+}
+
+.mainContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin-top: 50px;
+}
+
+.absoluteContainer {
+    position: absolute;
+    bottom: -60px;
+    z-index: 20;
+}

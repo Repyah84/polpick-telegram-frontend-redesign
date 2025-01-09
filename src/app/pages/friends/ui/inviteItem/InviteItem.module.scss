@@ -1,0 +1,42 @@
+.item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    // gap: 20px;
+    z-index: 20;
+    padding: 0 30px;
+    padding-bottom: 11px;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    padding-left: 8px;
+}
+
+.image {
+    z-index: 20;
+    width: 45px;
+}
+
+.title {
+    background: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 18px;
+    font-family: "Bangers";
+    z-index: 20;
+}
+
+.subTitle {
+    font-family: "Inria Sans";
+    font-size: 14px;
+    width: 200px;
+}
+
+.help {
+    height: fit-content;
+}

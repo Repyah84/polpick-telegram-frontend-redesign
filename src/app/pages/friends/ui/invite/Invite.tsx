@@ -1,0 +1,27 @@
+import group from "../../../../../assets/img/Group.png";
+import { InviteItem } from "../inviteItem/InviteItem";
+import robot from "../../../../../assets/img/svg/robot.svg";
+import coins from "../../../../../assets/img/svg/coin_rare.svg";
+import styles from "./Invite.module.scss";
+import { Button, CopyButton } from "../button/Button";
+
+export const Invite = () => {
+	return (
+		<div className={styles.inviteContainer}>
+			<div className={styles.inviteBlock}>
+				<img src={group} alt="" className={styles.group} />
+
+				<InviteItem image={robot} title="Refer your friends" subTitle="Earn up to 5000 coins each" />
+				<InviteItem
+					image={coins}
+					title="Bonus points"
+					subTitle="Earn 20% of your friend's in-game earnings, up to a maximum of 10,000 coins per friend."
+				/>
+			</div>
+			<div className={styles.buttonGroup}>
+				<Button text="Invite friend" onClick={() => {}} />
+				<CopyButton />
+			</div>
+		</div>
+	);
+};
