@@ -28,6 +28,7 @@ export const OrionComponent = ({
       {(isMulti || orionType === "lg") && (
         <div className={mergeClassNames(style.orion, style.jg)}>
           <svg
+            className={style.svg}
             viewBox="0 0 437 437"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -47,6 +48,7 @@ export const OrionComponent = ({
           className={mergeClassNames(style.orion, style.sm)}
         >
           <svg
+            className={style.svg}
             viewBox="0 0 226 226"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
