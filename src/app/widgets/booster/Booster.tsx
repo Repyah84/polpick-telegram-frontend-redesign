@@ -1,6 +1,9 @@
 import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { TimerComponent } from "../../components/timer/Timer";
+import { OrionComponent } from "../../components/orion/Orion";
+
+import blur from "../../../assets/img/svg/blur-blue.svg";
 
 import style from "./Booster.module.scss";
 
@@ -21,6 +24,14 @@ export const BoosterWidget = ({
 }: Props) => {
   return (
     <div {...props} className={mergeClassNames(style.boosterWidget, className)}>
+      <img className={style.blur} src={blur} />
+
+      <OrionComponent
+        orionColor="white"
+        orionType="sm"
+        className={style.orion}
+      />
+
       <div className={style.imageContainer}>{boosterImage}</div>
 
       <div className={style.container}>

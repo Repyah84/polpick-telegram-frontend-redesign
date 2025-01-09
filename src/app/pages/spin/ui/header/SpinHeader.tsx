@@ -8,9 +8,9 @@ import { getBoosterImage } from "../../../../widgets/booster/utils/GetBoosterIma
 import { usePopup } from "../../../../hooks/popup";
 import { PopupAutopilotData } from "../../../../widgets/popup-autopilot/PopupAutopilot";
 import { PopupType } from "../../../../contexts/popup";
+import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
 
 import style from "./SpinHeader.module.scss";
-import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -31,16 +31,16 @@ const BOOSTERS: Booster[] = [
     type: "autopilot",
     time: 600000,
   },
-  // {
-  //   name: "Energy",
-  //   type: "energy",
-  //   time: 600000,
-  // },
-  // {
-  //   name: "Multiplier X5",
-  //   type: "multiplier_x5",
-  //   time: 600000,
-  // },
+  {
+    name: "Energy",
+    type: "store-double-rewards",
+    time: 600000,
+  },
+  {
+    name: "Multiplier X5",
+    type: "bets-history",
+    time: 600000,
+  },
 ];
 
 export const SpinHeader = ({ autopilotStatus, className, ...props }: Props) => {

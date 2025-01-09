@@ -31,10 +31,22 @@
   top: -9px;
   left: -15px;
   width: 88%;
+
+  z-index: 1;
 }
 
 .title {
   z-index: 2;
 
   translate: 5px 0;
+}
+
+.orion {
+  position: absolute;
+
+  width: 65px;
+  top: -14px;
+  left: -8px;
+
+  filter: blur(1px);
 }

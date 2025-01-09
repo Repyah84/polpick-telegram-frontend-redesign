@@ -1,4 +1,6 @@
 .boosterWidget {
+  position: relative;
+
   overflow: hidden;
 
   padding: 4px 2px;
@@ -39,4 +41,22 @@
 .boosterName {
   font-family: "Bangers";
   font-size: 10px;
+}
+
+.orion {
+  position: absolute;
+
+  width: 60px;
+  top: -7px;
+  left: -4px;
+
+  filter: blur(1px);
+}
+
+.blur {
+  position: absolute;
+
+  top: -5px;
+  left: -2px;
+  width: 60px;
 }

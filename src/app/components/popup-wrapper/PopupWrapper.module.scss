@@ -3,6 +3,8 @@
 .popupWrapper {
   @extend %container_x;
 
+  overflow: hidden;
+
   position: relative;
 
   margin-top: var(--polpick-popup-mt);

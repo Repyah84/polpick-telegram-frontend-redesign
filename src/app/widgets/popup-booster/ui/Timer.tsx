@@ -8,8 +8,6 @@ export const PopupBoosterTimer = ({ value }: { value: number }) => {
     time: { h, m, s },
   } = useCountdownTimer(value);
 
-  console.log(h, m, s);
-
   return (
     <div className={style.popupBoosterTimer}>
       <TimerItem value={h} title="Hours" />
