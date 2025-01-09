@@ -1,4 +1,4 @@
-import { pens } from "../../../../SpinImages";
+import { pens } from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./Pans.module.scss";
 

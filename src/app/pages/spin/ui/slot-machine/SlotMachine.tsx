@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useRef, useEffect, useState, useMemo } from "react";
 import { SlotCounter } from "../../../../libs/spinner/core/slotCounter";
 import { SlotCounterRef } from "../../../../libs/spinner/types/common";
@@ -20,8 +19,6 @@ import {
 } from "../../SlotsAnimations";
 import { useSound } from "../../../../hooks/sounds";
 import { ProvideUserEvent } from "../../../../hooks/long-press";
-import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
-// import { RocketBotBadgeWidget } from "../../../../widgets/rocket-bot-badge/RocketBotBadge";
 import {
   slotImage,
   coin,
@@ -32,13 +29,13 @@ import {
   multiplier2x,
   multiplier3x,
   multiplier5x,
-} from "../../SpinImages";
+} from "../../../../layout/app-layout/AppImages";
 
 import style from "./SlotMachine.module.scss";
 
 interface Props {
   readonly gameStarted: boolean;
-  readonly userInfo: PolPickUserInfo;
+  readonly userInfo: PolPickUserInfo | null;
   readonly previousState: PolPickSlot[];
   readonly currentState: PolPickSlot[];
   readonly slotsResult: PolPickSlotMachineSpin | null;
@@ -46,9 +43,6 @@ interface Props {
   readonly animationTime: number;
   readonly isLongPress: boolean;
   readonly handlers: ProvideUserEvent;
-  readonly hasAutoPilotBadge: boolean;
-  readonly autopilotStatus: PolPickStoreAutoPilotStatus;
-  readonly clime: () => Promise<unknown>;
   readonly spin: () => void;
   readonly handleRef: (ref: SlotCounterRef | null) => void;
 }
@@ -63,9 +57,6 @@ export const SlotMachine = ({
   handlers,
   gameStarted,
   isLongPress,
-  // autopilotStatus,
-  // hasAutoPilotBadge,
-  // clime,
   spin,
   handleRef,
 }: Props) => {
@@ -250,19 +241,22 @@ export const SlotMachine = ({
 
       <div className={style.progress}>
         <SlotsProgress
-          currentEnergy={userInfo.energy}
-          maxEnergy={userInfo.maxEnergy}
+          currentEnergy={userInfo?.energy || 0}
+          maxEnergy={userInfo?.maxEnergy || 0}
         />
       </div>
 
       <div className={style.energy}>
-        <SlotsEnergy energy={userInfo.energy} maxEnergy={userInfo.maxEnergy} />
+        <SlotsEnergy
+          energy={userInfo?.energy || 0}
+          maxEnergy={userInfo?.maxEnergy || 0}
+        />
       </div>
 
       <div className={style.slotsItem}>
         <SlotsItem
-          showTimer={userInfo.energy < userInfo.maxEnergy}
-          time={userInfo.energyRefillTime}
+          showTimer={userInfo !== null && userInfo.energy < userInfo.maxEnergy}
+          time={userInfo?.energyRefillTime || 0}
         />
       </div>
 
@@ -274,15 +268,6 @@ export const SlotMachine = ({
           onClick={onSpin}
         />
       </div>
-
-      {/* {hasAutoPilotBadge && (
-        <div className={style.autopilotContainer}>
-          <RocketBotBadgeWidget
-            autopilotStatus={autopilotStatus}
-            clime={clime}
-          />
-        </div>
-      )} */}
     </div>
   );
 };

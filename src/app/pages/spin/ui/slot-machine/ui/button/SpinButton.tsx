@@ -1,4 +1,8 @@
-import { buttonStop, button, buttonPo } from "../../../../SpinImages";
+import {
+  buttonStop,
+  button,
+  buttonPo,
+} from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./SpinButton.module.scss";
 

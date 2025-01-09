@@ -1,0 +1,33 @@
+import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
+import { mergeClassNames } from "../../libs/spinner/utils";
+
+import style from "./Box.module.scss";
+
+interface Props
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
+  readonly boxColor:
+    | "blue"
+    | "orange"
+    | "green"
+    | "red"
+    | "darkBlue"
+    | "darkGreen";
+  readonly boxContent: ReactNode;
+}
+
+export const BoxComponent = ({
+  boxColor,
+  className,
+  boxContent,
+  ...props
+}: Props) => {
+  return (
+    <div
+      {...props}
+      has-color={boxColor}
+      className={mergeClassNames(style.boxComponent, className)}
+    >
+      <div className={style.content}>{boxContent}</div>
+    </div>
+  );
+};

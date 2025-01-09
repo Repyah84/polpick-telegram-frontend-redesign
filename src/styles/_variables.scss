@@ -1,17 +1,22 @@
 :root {
   --polpick-text-color-white: hsla(0, 0%, 100%, 1);
+  --polpick-text-color-white-xll: hsla(0, 0%, 85%, 1);
   --polpick-text-color-dark: hsla(232, 79%, 6%, 1);
   --polpick-text-color-dark-disabled: hsla(0, 0%, 100%, 0.3);
   --polpick-text-color-primary: hsl(223, 100%, 65%);
   --polpick-text-color-primary-l: hsla(223, 100%, 65%, 1);
   --polpick-text-color-grey: hsl(237, 9%, 59%);
+  --polpick-text-color-grey-xxl: hsla(173, 7%, 46%, 1);
   --polpick-text-color-bright: hsla(0, 0%, 100%, 0.5);
   --polpick-text-color-cold: rgba(253, 222, 65, 1);
 
   --polpick-color-test-accept: hsla(141, 63%, 51%, 1);
+
   --polpick-color-primary: rgba(79, 128, 255, 1);
   --polpick-color-primary-xxs: hsla(232, 61%, 55%, 1);
   --polpick-color-primary-xxl: hsl(223, 85%, 62%);
+  --polpick-color-primary-xxx: hsla(235, 86%, 59%, 1);
+
   --polpick-color-orange: hsl(30, 100%, 50%);
 
   --polpick-color-dark: hsla(0, 0%, 0%, 0.2);
@@ -47,8 +52,8 @@
   --polpick-animation-fade-in: polpick-fade-in 150ms forwards ease-in-out;
   --polpick-animation-fade-out: polpick-fade-out 150ms forwards ease-in-out;
 
-  --polpick-animation-slide-in: polpick-slide-in 200ms forwards ease-in-out;
-  --polpick-animation-slide-out: polpick-slide-out 200ms forwards ease-in-out;
+  --polpick-animation-slide-in: polpick-slide-in 300ms forwards ease-in-out;
+  --polpick-animation-slide-out: polpick-slide-out 300ms forwards ease-in-out;
 
   --polpick-app-height: var(--tg-viewport-stable-height);
   --polpick-app-width: 375px;

@@ -1,0 +1,46 @@
+.popupBoosterTimer {
+  max-width: 272px;
+
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.box {
+  border-radius: 8px;
+}
+
+.timerItem {
+  width: 78px;
+  height: 64px;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 5px;
+
+  border-radius: 8px;
+
+  background: radial-gradient(
+    117.74% 117.74% at 50.15% -17.74%,
+    rgba(17, 118, 234, 0.2) 0%,
+    rgba(10, 5, 51, 0.2) 82%
+  );
+}
+
+.timerItemValue {
+  font-family: "Bangers", serif;
+  font-size: 18px;
+
+  color: cvar(--polpick-text-color-white);
+}
+
+.timerItemTitle {
+  font-size: 12px;
+  font-weight: 400;
+
+  color: var(--polpick-text-color-grey-xxl);
+}

@@ -1,0 +1,62 @@
+.boosterWidget {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 4px 2px;
+
+  width: 56px;
+  height: 56px;
+
+  display: grid;
+
+  color: var(--polpick-text-color-white);
+
+  border: 0.5px solid hsl(258, 20%, 41%);
+
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+.imageContainer {
+  position: relative;
+
+  grid-area: 1/1 / 2/2;
+
+  z-index: 1;
+}
+
+.container {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+
+  z-index: 2;
+}
+
+.boosterName {
+  font-family: "Bangers";
+  font-size: 10px;
+}
+
+.orion {
+  position: absolute;
+
+  width: 60px;
+  top: -7px;
+  left: -4px;
+
+  filter: blur(1px);
+}
+
+.blur {
+  position: absolute;
+
+  top: -5px;
+  left: -2px;
+  width: 60px;
+}

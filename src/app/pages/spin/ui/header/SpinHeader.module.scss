@@ -1,0 +1,29 @@
+@use "../../../../../styles/mixins";
+@use "../../../../../styles/layout";
+
+.spinHeader {
+  @extend %container;
+
+  position: relative;
+
+  font-family: "Bangers";
+  font-size: 12px;
+}
+
+.naItems {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: grid;
+  gap: 8px;
+}
+
+.boosters {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  display: grid;
+  gap: 8px;
+}

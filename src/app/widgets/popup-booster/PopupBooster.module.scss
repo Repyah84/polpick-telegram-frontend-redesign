@@ -1,0 +1,47 @@
+.popupBooster {
+  padding: 0 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.boosterTitle {
+  margin-bottom: 8px;
+
+  font-family: "Bangers", serif;
+  font-size: 22px;
+
+  color: var(--polpick-text-color-white);
+}
+
+.boosterDescription {
+  margin-bottom: 24px;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  text-align: center;
+
+  color: var(--polpick-text-color-white-xll);
+}
+
+.boosterRemarkContainer {
+  margin: 24px 0;
+
+  max-width: 272px;
+
+  display: flex;
+
+  align-items: start;
+  column-gap: 8px;
+}
+
+.boosterRemark {
+  font-size: 12px;
+  font-weight: 400;
+
+  text-align: left;
+
+  color: var(--polpick-text-color-white-xll);
+}

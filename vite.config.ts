@@ -13,4 +13,7 @@ export default defineConfig({
       certDir: "/Users/.../.devServer/cert",
     }),
   ],
+  build: {
+    assetsInlineLimit: 5120,
+  },
 });

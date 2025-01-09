@@ -1,5 +1,5 @@
 import { TimerComponent } from "../../../../../../components/timer/Timer";
-import { item } from "../../../../SpinImages";
+import { item } from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./SlotsItem.module.scss";
 
