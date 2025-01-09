@@ -10,38 +10,38 @@ import { StorePage } from "../../pages/store/Store";
 import { FriendsPage } from "../../pages/friends/Friends";
 
 export const router = createBrowserRouter([
-	{
-		path: "/",
-		element: <AppLayout />,
-		children: [
-			{
-				index: true,
-				element: <SpinPage />,
-			},
-			{
-				path: PolPickPages.PREDICT,
-				element: <PredictPage />,
-			},
-			{
-				path: PolPickPages.CHESTS,
-				element: <ChestsPage />,
-			},
-			{
-				path: PolPickPages.BUILD,
-				element: <BuildPage />,
-			},
-			{
-				path: PolPickPages.EARN,
-				element: <EarnPage />,
-			},
-			{
-				path: PolPickPages.STORE,
-				element: <StorePage />,
-			},
-			{
-				path: PolPickPages.FRIENDS,
-				element: <FriendsPage />,
-			},
-		],
-	},
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      {
+        index: true,
+        element: <SpinPage />,
+      },
+      {
+        path: PolPickPages.PREDICT,
+        element: <PredictPage />,
+      },
+      {
+        path: PolPickPages.CHESTS,
+        element: <ChestsPage />,
+      },
+      {
+        path: PolPickPages.BUILD,
+        element: <BuildPage />,
+      },
+      {
+        path: PolPickPages.EARN,
+        element: <EarnPage />,
+      },
+      {
+        path: PolPickPages.STORE,
+        element: <StorePage />,
+      },
+      {
+        path: PolPickPages.FRIENDS,
+        element: <FriendsPage />,
+      },
+    ],
+  },
 ]);

@@ -1,9 +1,9 @@
 export enum PolPickPages {
-	SPIN = "/",
-	PREDICT = "predict",
-	CHESTS = "chests",
-	EARN = "earn",
-	BUILD = "build",
-	STORE = "store",
-	FRIENDS = "friends",
+  SPIN = "/",
+  PREDICT = "predict",
+  CHESTS = "chests",
+  EARN = "earn",
+  BUILD = "build",
+  STORE = "store",
+  FRIENDS = "friends",
 }
