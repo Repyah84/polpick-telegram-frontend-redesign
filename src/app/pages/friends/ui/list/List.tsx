@@ -1,4 +1,4 @@
-import coin from "../../../../../assets/img/svg/coin_rare.svg";
+import coin from "../../../../../assets/img/webp/coin.webp";
 import robot from "../../../../../assets/img/svg/robot.svg";
 import { ListItem } from "../listItem/ListItem";
 import styles from "./List.module.scss";

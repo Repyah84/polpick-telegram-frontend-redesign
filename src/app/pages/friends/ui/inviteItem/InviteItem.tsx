@@ -1,5 +1,5 @@
 import styles from "./InviteItem.module.scss";
-import help from "../../../../../assets/img/svg/help.svg";
+import help from "../../../../../assets/img/svg/remark.svg";
 
 interface InviteItemProps {
   image: string;

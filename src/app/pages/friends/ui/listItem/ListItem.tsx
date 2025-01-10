@@ -1,5 +1,5 @@
 import styles from "./ListItem.module.scss";
-import coin from "../../../../../assets/img/svg/coin_rare.svg";
+import coin from "../../../../../assets/img/webp/coin.webp";
 
 interface ListItemProps {
   img: string;

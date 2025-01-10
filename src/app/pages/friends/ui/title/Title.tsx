@@ -1,5 +1,5 @@
 import styles from "./Title.module.scss";
-import coin from "../../../../../assets/img/svg/coin_rare.svg";
+import coin from "../../../../../assets/img/webp/coin.webp";
 import { Hero } from "../hero/Hero";
 
 interface TitleProps {

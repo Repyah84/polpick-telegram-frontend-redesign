@@ -1,7 +1,7 @@
-import group from "../../../../../assets/img/Group.png";
+import group from "../../../../../assets/img/svg/Vector.svg";
 import { InviteItem } from "../inviteItem/InviteItem";
 import robot from "../../../../../assets/img/svg/robot.svg";
-import coins from "../../../../../assets/img/svg/coin_rare.svg";
+import coins from "../../../../../assets/img/webp/coin.webp";
 import styles from "./Invite.module.scss";
 import { Button, CopyButton } from "../button/Button";
 
