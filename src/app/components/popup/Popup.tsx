@@ -26,7 +26,7 @@ export const PopupComponent = ({
   children,
   hasPopup,
   hasOverlay = true,
-  itemPosition = "center",
+  itemPosition = "end",
   animate = DEFAULT_ANIMATION,
   onCloseClick,
 }: Props) => {

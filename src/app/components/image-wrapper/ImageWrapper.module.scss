@@ -1,0 +1,17 @@
+@use "../../../styles/buttons";
+@use "../../../styles/mixins";
+
+.imageWrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.imageContent {
+  position: absolute;
+
+  & > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+}

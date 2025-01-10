@@ -1,5 +1,5 @@
 import { EarnComponent } from "../../../../../../components/earn/Earn";
-import { topItem as image } from "../../../../SpinImages";
+import { topItem as image } from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./SlotsHeader.module.scss";
 

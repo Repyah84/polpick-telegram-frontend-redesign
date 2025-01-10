@@ -1,29 +1,20 @@
 @use "../../../styles/layout";
 @use "../../../styles/mixins";
 
-.winPage {
+.spinPage {
   position: relative;
 
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr;
 
   font-family: "Electrolize";
 }
 
-.container {
-  grid-area: 1/1 / 2/2;
+.spinContainer {
+  display: grid;
+  align-items: end;
 
-  padding: 20px 20px 0;
-}
-
-.slotsContainer {
-  grid-area: 2/1 / 3/2;
-
-  // translate: 0 60px;
-
-  // @include mixins.mediaBpViewHeight {
-  //   translate: 0 20px;
-  // }
+  translate: 0 20px;
 }
 
 .animations {
@@ -34,4 +25,23 @@
 
 .animationsContainer {
   position: absolute;
+}
+
+.container {
+  padding: 0 16px;
+
+  margin-top: 17px;
+
+  z-index: 2;
+}
+
+.error {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  background: dark;
+
+  color: wheat;
 }

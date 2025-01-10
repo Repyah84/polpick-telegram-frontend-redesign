@@ -1,0 +1,42 @@
+.orionComponent {
+  display: grid;
+
+  filter: blur(8px);
+
+  &[has-color="white"] {
+    --polpick-orion-color: white;
+  }
+
+  &[has-color="blue"] {
+    --polpick-orion-color: hsla(197, 67%, 49%, 1);
+  }
+
+  &[has-color="darkBlue"] {
+    --polpick-orion-color: hsla(219, 59%, 70%, 1);
+  }
+
+  &[has-color="green"] {
+    --polpick-orion-color: hsla(136, 66%, 68%, 1);
+  }
+}
+
+.orion {
+  display: inline-flex;
+  grid-area: 1/1 / 2/2;
+}
+
+.sm {
+  &[is-multi="true"] {
+    padding: 0 20%;
+  }
+}
+
+.svgPath {
+  fill: var(--polpick-orion-color);
+
+  opacity: 0.5;
+}
+
+.svg {
+  width: 100%;
+}

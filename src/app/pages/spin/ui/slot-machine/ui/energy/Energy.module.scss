@@ -14,8 +14,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  column-gap: 3px;
 
-  font-size: 12px;
+  font-family: "Bangers", "serif";
+  font-size: 14px;
   color: var(--polpick-text-color-white);
 
   transform: translateY(13%);

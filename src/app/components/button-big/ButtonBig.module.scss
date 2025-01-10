@@ -1,0 +1,50 @@
+@use "../../../styles/buttons";
+
+.buttonBigComponent {
+  @extend %button;
+
+  max-width: 343px;
+  width: 100%;
+
+  display: inline-flex;
+
+  font-family: "Bangers", "serif";
+  font-size: 24px;
+
+  color: var(--polpick-text-color-white);
+
+  cursor: pointer;
+}
+
+.buttonBigComponent:active .active {
+  opacity: 1;
+}
+
+.buttonContainer {
+  flex: 1;
+  display: grid;
+}
+
+.buttonContent {
+  position: relative;
+
+  grid-area: 1/1 / 2/2;
+
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svgButton {
+  grid-area: 1/1 / 2/2;
+
+  width: 100%;
+}
+
+.active {
+  transition: opacity 300ms;
+
+  opacity: 0;
+}

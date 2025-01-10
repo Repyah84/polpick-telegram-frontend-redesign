@@ -1,8 +1,14 @@
-import { CurrencyCount } from "./ui/components/CurrencyCount";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { DetailedHTMLProps } from "react";
+import { MeteorWidget } from "./ui/meteor/Meteor";
+import { RocketWidget } from "./ui/rocket/Rocket";
 
 import styles from "./TopBar.module.scss";
+
+//TODO move in to function
+// const formattedCurrencyAmount = currencyAmount
+// .toString()
+// .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 export const TopBarWidget = ({
   className,
@@ -15,12 +21,13 @@ export const TopBarWidget = ({
       </div>
 
       <div className={styles.cardWrapper}>
-        <CurrencyCount
-          currencyAmount={3231}
-          type="meteor"
-          currencyPerHour="0.004"
+        <MeteorWidget
+          className={styles.card}
+          currencyAmount={1000}
+          currencyPerHour={0.004}
         />
-        <CurrencyCount currencyAmount={2000} type="rocket" />
+
+        <RocketWidget currencyAmount={500} className={styles.card} />
       </div>
 
       <div className={styles.topBarContent}>

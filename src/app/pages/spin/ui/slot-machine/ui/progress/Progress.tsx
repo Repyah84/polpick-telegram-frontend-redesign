@@ -1,5 +1,5 @@
 import { CSSProperties, useMemo } from "react";
-import { gradient } from "../../../../SpinImages";
+import { gradient } from "../../../../../../layout/app-layout/AppImages";
 
 import style from "./Progress.module.scss";
 
