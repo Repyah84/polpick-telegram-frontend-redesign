@@ -25,7 +25,7 @@ export const Spin = ({
   data: SpinPageResolve;
 }) => {
   const animationsData = useRef<Record<PolPickSlotValue, unknown>>(
-    {} as Record<PolPickSlotValue, unknown>,
+    {} as Record<PolPickSlotValue, unknown>
   );
   const counterRef = useRef<SlotCounterRef | null>(null);
 
@@ -199,7 +199,7 @@ export const SpinPage = () => {
 
         if (userInfo === null || autopilotStatus === null) {
           setError(
-            "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]",
+            "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]"
           );
         }
 
