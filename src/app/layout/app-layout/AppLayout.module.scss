@@ -4,12 +4,7 @@
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(3, 1, 4, 0.8) 57.33%
-    ),
-    url("../../../assets/img/bg.png");
+  background: url("../../../assets/img/webp/win-bg.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -17,9 +12,7 @@
 
 .headerContainer {
   margin-top: 20px;
-
   grid-area: 1/1 / 2/2;
-
   padding: 0 16px;
 }
 
@@ -37,7 +30,6 @@
 
 .footer {
   @extend %container_x;
-  z-index: 9999;
-
+  z-index: 9;
   grid-area: 3/1 / 4/2;
 }

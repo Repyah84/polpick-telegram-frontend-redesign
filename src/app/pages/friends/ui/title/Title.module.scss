@@ -7,7 +7,7 @@
     font-size: 32px;
     text-align: center;
     min-width: 255px;
-    z-index: 20;
+    z-index: 9;
 }
 
 .coinsQuantity {
@@ -19,7 +19,7 @@
     font-size: 26px;
     width: fit-content;
     width: 52px;
-    z-index: 20;
+    z-index: 8;
 }
 
 .subtitleContainer {
@@ -28,14 +28,14 @@
     align-items: center;
     justify-content: center;
     height: 42px;
-    z-index: 20;
+    z-index: 8;
 }
 
 .subtitle {
     font-size: 22px;
     color: #FFFFFF;
     font-family: 'Bangers';
-    z-index: 20;
+    z-index: 8;
 }
 
 .descr {
@@ -58,5 +58,5 @@
 .absoluteContainer {
     position: absolute;
     bottom: -60px;
-    z-index: 20;
+    z-index: 8;
 }
