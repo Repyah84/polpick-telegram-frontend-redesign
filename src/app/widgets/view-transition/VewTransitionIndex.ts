@@ -7,4 +7,5 @@ export const VIEW_TRANSITION_INDX: Map<string, number> = new Map([
   [PolPickPages.SPIN, 3],
   [`/${PolPickPages.BUILD}`, 4],
   [`/${PolPickPages.STORE}`, 5],
+  [`/${PolPickPages.LEADERBOARD}`, 6],
 ]);

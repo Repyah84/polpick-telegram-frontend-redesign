@@ -7,6 +7,9 @@ import { SpinPage } from "../../pages/spin/Spin";
 import { BuildPage } from "../../pages/build/Build";
 import { EarnPage } from "../../pages/earn/Earn";
 import { StorePage } from "../../pages/store/Store";
+import { LeaderboardPage } from "../../pages/leaderboard/Leaderboard";
+import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/LeaderboardCurrency";
+import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +39,20 @@ export const router = createBrowserRouter([
       {
         path: PolPickPages.STORE,
         element: <StorePage />,
+      },
+      {
+        path: PolPickPages.LEADERBOARD,
+        element: <LeaderboardPage />,
+        children: [
+          {
+            index: true,
+            element: <LeaderboardCurrencyPage />,
+          },
+          {
+            path: `${PolPickPages.LEADERBOARD}/${PolPickPages.LEADERBOARD_REFERRALS}`,
+            element: <LeaderboardReferralsPage />,
+          },
+        ],
       },
     ],
   },
