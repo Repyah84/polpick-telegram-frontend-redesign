@@ -49,7 +49,7 @@ export const router = createBrowserRouter([
             element: <LeaderboardCurrencyPage />,
           },
           {
-            path: `${PolPickPages.LEADERBOARD}/${PolPickPages.LEADERBOARD_REFERRALS}`,
+            path: PolPickPages.LEADERBOARD_REFERRALS,
             element: <LeaderboardReferralsPage />,
           },
         ],

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useLocation, useOutlet } from "react-router-dom";
+import { useLocation, useMatch, useOutlet } from "react-router-dom";
 import { VIEW_TRANSITION_INDX } from "./VewTransitionIndex";
 import { mergeClassNames } from "../../libs/spinner/utils";
 
@@ -25,16 +25,24 @@ interface OutletData {
 
 const TRANSITION_TIME = 300;
 
-export const VewTransition = ({
-  className,
-  ...props
-}: DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
+type Props = DetailedHTMLProps<
+  React.HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {};
+
+export const VewTransition = ({ className, ...props }: Props) => {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const location = useLocation();
   const outlet = useOutlet();
 
   const [outletsList, setOutletsList] = useState<OutletData[]>([]);
+
+  const match = useMatch(location.pathname);
+
+  useEffect(() => {
+    console.log("match", match);
+  }, [match]);
 
   useEffect(() => {
     addCurrentView();

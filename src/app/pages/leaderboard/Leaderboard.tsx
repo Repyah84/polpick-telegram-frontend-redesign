@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
+// import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 
 import style from "./Leaderboard.module.scss";
 
@@ -13,14 +14,14 @@ export const LeaderboardPage = () => {
           LeaderBoard Meteor
         </NavLink>
 
-        <NavLink
-          to={`${PolPickPages.LEADERBOARD}/${PolPickPages.LEADERBOARD_REFERRALS}`}
-        >
+        <NavLink to={`${PolPickPages.LEADERBOARD_REFERRALS}`}>
           LeaderBoard Referrals
         </NavLink>
       </div>
 
-      <Outlet />
+      <div className={style.content}>
+        <Outlet />
+      </div>
     </div>
   );
 };

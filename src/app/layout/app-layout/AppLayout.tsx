@@ -28,6 +28,10 @@ export const AppLayout = () => {
 
               <VewTransition className={style.main} />
 
+              {/* <div className={style.main}>
+                <Outlet />
+              </div> */}
+
               <NavbarWidget className={style.footer} />
             </div>
 
