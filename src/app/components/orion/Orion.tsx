@@ -1,7 +1,7 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
 
-import style from "./Orion.module.scss";
+import style from "./orion.module.scss";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
