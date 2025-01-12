@@ -1,137 +1,170 @@
 import {
   CSSProperties,
   DetailedHTMLProps,
-  JSXElementConstructor,
-  ReactElement,
+  memo,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
-import { useLocation, useMatch, useOutlet } from "react-router-dom";
-import { VIEW_TRANSITION_INDX } from "./VewTransitionIndex";
+import { useOutlet } from "react-router-dom";
 import { mergeClassNames } from "../../libs/spinner/utils";
+import { isObject } from "../../utils/is-object";
 
 import style from "./ViewTransition.module.scss";
 
-interface OutletData {
-  readonly outlet: ReactElement<
-    unknown,
-    string | JSXElementConstructor<unknown>
-  > | null;
-  readonly path: string;
-  readonly key: string;
-  readonly index: number;
+interface RouterMatch {
+  readonly pathname: string;
+  readonly pathnameBase: string;
+  readonly route: {
+    readonly id: string;
+    readonly element: JSX.Element;
+    readonly path: string;
+  };
 }
-
-const TRANSITION_TIME = 300;
 
 type Props = DetailedHTMLProps<
   React.HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
-> & {};
+> & {
+  readonly matchesLevel: number;
+};
 
-export const VewTransition = ({ className, ...props }: Props) => {
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+const TRANSITION_TIME = 300;
 
-  const location = useLocation();
-  const outlet = useOutlet();
+const getMatches = (
+  matchesLevel: number,
+  data: unknown
+): RouterMatch | null => {
+  if (isObject(data) && data !== null) {
+    if ("matches" in data && "outlet" in data) {
+      const matches = data.matches as RouterMatch[];
 
-  const [outletsList, setOutletsList] = useState<OutletData[]>([]);
-
-  const match = useMatch(location.pathname);
-
-  useEffect(() => {
-    console.log("match", match);
-  }, [match]);
-
-  useEffect(() => {
-    addCurrentView();
-
-    startTransition();
-
-    return () => {
-      clearTimer();
-
-      removePreviousView();
-    };
-  }, [location]);
-
-  const addCurrentView = () => {
-    setOutletsList((state) => {
-      if (state.some(({ path }) => path === location.pathname)) {
-        return state;
+      if (matches.length === matchesLevel) {
+        return matches[matches.length - 1];
       }
 
-      const index = VIEW_TRANSITION_INDX.get(location.pathname) || 0;
-
-      return [
-        ...state,
-        {
-          key: location.key,
-          outlet,
-          path: location.pathname,
-          index,
-        },
-      ];
-    });
-  };
-
-  const removePreviousView = () => {
-    setOutletsList((state) => {
-      if (state.length < 2) {
-        return state;
-      }
-
-      state.shift();
-
-      return [...state];
-    });
-  };
-
-  const startTransition = () => {
-    timer.current = setInterval(removePreviousView, TRANSITION_TIME);
-  };
-
-  const clearTimer = () => {
-    if (timer.current === null) {
-      return;
+      return getMatches(matchesLevel, data.outlet);
     }
 
-    clearTimeout(timer.current);
+    if ("routeContext" in data) {
+      return getMatches(matchesLevel, data.routeContext);
+    }
 
-    timer.current = null;
-  };
+    if ("props" in data) {
+      return getMatches(matchesLevel, data.props);
+    }
 
-  const offset =
-    outletsList[outletsList.length - 1]?.index <
-    outletsList[outletsList.length - 2]?.index
-      ? -1
-      : 1;
+    if ("children" in data) {
+      return getMatches(matchesLevel, data.children);
+    }
+  }
 
-  return (
-    <div
-      style={
-        {
-          "--polpick-view-transition-offset": offset,
-          "--polpick-view-transition-time": `${TRANSITION_TIME}ms`,
-        } as CSSProperties
-      }
-      {...props}
-      className={mergeClassNames(style.viewTransition, className)}
-    >
-      {outletsList.map(({ outlet, key }, index) => (
-        <div
-          key={key}
-          has-transition={(outletsList.length > 1).toString()}
-          className={
-            index === outletsList.length - 1
-              ? style.currentView
-              : style.previousView
-          }
-        >
-          {outlet}
-        </div>
-      ))}
-    </div>
-  );
+  return null;
 };
+
+export const VewTransition = memo(
+  ({ matchesLevel, className, ...props }: Props) => {
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const outlet = useOutlet();
+
+    const [elementList, setElementList] = useState<RouterMatch[]>([]);
+
+    const offset = useMemo(() => {
+      if (elementList.length < 2) {
+        return -1;
+      }
+
+      const firstId = elementList[0].route.id.split("-");
+      const secondId = elementList[1].route.id.split("-");
+
+      return firstId[firstId.length - 1] > secondId[secondId.length - 1]
+        ? -1
+        : 1;
+    }, [elementList]);
+
+    useEffect(() => {
+      addCurrentView(outlet);
+
+      startTransition();
+
+      return () => {
+        clearTimer();
+      };
+    }, [outlet]);
+
+    const addCurrentView = (
+      outlet: React.ReactElement<
+        unknown,
+        string | React.JSXElementConstructor<unknown>
+      > | null
+    ) => {
+      setElementList((state) => {
+        const match = getMatches(matchesLevel, outlet);
+
+        if (
+          match === null ||
+          state.some(({ route: { id } }) => id === match.route.id)
+        ) {
+          return state;
+        }
+
+        return [...state, match];
+      });
+    };
+
+    const removePreviousView = () => {
+      setElementList((state) => {
+        if (state.length < 2) {
+          return state;
+        }
+
+        state.shift();
+
+        return [...state];
+      });
+    };
+
+    const startTransition = () => {
+      timer.current = setInterval(removePreviousView, TRANSITION_TIME);
+    };
+
+    const clearTimer = () => {
+      if (timer.current === null) {
+        return;
+      }
+
+      clearTimeout(timer.current);
+
+      timer.current = null;
+    };
+
+    return (
+      <div
+        style={
+          {
+            "--polpick-view-transition-offset": offset,
+            "--polpick-view-transition-time": `${TRANSITION_TIME}ms`,
+          } as CSSProperties
+        }
+        {...props}
+        className={mergeClassNames(style.viewTransition, className)}
+      >
+        {elementList.map(({ route: { id, element } }, index) => (
+          <div
+            key={id}
+            has-transition={(elementList.length > 1).toString()}
+            className={
+              index === elementList.length - 1
+                ? style.currentView
+                : style.previousView
+            }
+          >
+            {element}
+          </div>
+        ))}
+      </div>
+    );
+  }
+);

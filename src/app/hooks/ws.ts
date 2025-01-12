@@ -1,7 +1,7 @@
 import useWebSocket, { ReadyState } from "react-use-websocket";
 import { ws } from "../const/ws-url";
 import { WsSubscriptions } from "../types/ws/subscriptions";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 
 export const useWs = (
   userId: number | undefined,
@@ -36,9 +36,9 @@ export const useWs = (
     }[readyState];
   }, [readyState]);
 
-  useEffect(() => {
-    console.log("wsStateConnection", wsStateConnection);
-  }, [wsStateConnection]);
+  // useEffect(() => {
+  //   console.log("wsStateConnection", wsStateConnection);
+  // }, [wsStateConnection]);
 
   return { getWebSocket, lastMessage, wsStateConnection, sendMessage };
 };

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { RouteObject } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
 import { PolPickPages } from "../../types/pages.enum";
 import { ChestsPage } from "../../pages/chests/Chests";
@@ -11,30 +11,30 @@ import { LeaderboardPage } from "../../pages/leaderboard/Leaderboard";
 import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/LeaderboardCurrency";
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: "/",
     element: <AppLayout />,
     children: [
       {
-        index: true,
-        element: <SpinPage />,
+        path: PolPickPages.CHESTS,
+        element: <ChestsPage />,
+      },
+      {
+        path: PolPickPages.EARN,
+        element: <EarnPage />,
       },
       {
         path: PolPickPages.PREDICT,
         element: <PredictPage />,
       },
       {
-        path: PolPickPages.CHESTS,
-        element: <ChestsPage />,
+        index: true,
+        element: <SpinPage />,
       },
       {
         path: PolPickPages.BUILD,
         element: <BuildPage />,
-      },
-      {
-        path: PolPickPages.EARN,
-        element: <EarnPage />,
       },
       {
         path: PolPickPages.STORE,
@@ -56,4 +56,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];

@@ -26,11 +26,7 @@ export const AppLayout = () => {
                 <TopBarWidget className={style.header} />
               </div>
 
-              <VewTransition className={style.main} />
-
-              {/* <div className={style.main}>
-                <Outlet />
-              </div> */}
+              <VewTransition matchesLevel={2} className={style.main} />
 
               <NavbarWidget className={style.footer} />
             </div>

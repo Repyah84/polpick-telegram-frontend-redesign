@@ -31,13 +31,13 @@
     translate: calc(100% * var(--polpick-view-transition-offset)) 0;
   }
   100% {
-    translate: 0 0;
+    translate: 0;
   }
 }
 
 @keyframes old-vew-transition-fade-out {
   0% {
-    translate: 0 0;
+    translate: 0;
   }
   100% {
     translate: calc(-100% * var(--polpick-view-transition-offset)) 0;
