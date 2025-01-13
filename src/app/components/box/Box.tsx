@@ -8,10 +8,12 @@ interface Props
   readonly boxColor:
     | "blue"
     | "orange"
+    | "orangeDark"
     | "green"
     | "red"
     | "darkBlue"
-    | "darkGreen";
+    | "darkGreen"
+    | "outline";
   readonly boxContent: ReactNode;
 }
 

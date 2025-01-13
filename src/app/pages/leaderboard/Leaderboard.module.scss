@@ -1,20 +1,13 @@
+@use "../../../styles/layout";
+
 .leaderboardPage {
+  @extend %container;
+
   display: grid;
 
   font-family: "Bangers", "serif";
 }
 
-.navItems {
-  display: flex;
-}
-
-a {
-  color: darkgray;
-
-  text-decoration: none;
-  font-size: 18px;
-}
-
-.content {
-  display: grid;
+.navbar {
+  margin-top: 16px;
 }

@@ -18,8 +18,9 @@ export const LeaderBoardHeader = ({ className, ...props }: Props) => {
       <img className={style.rings} width={235} src={rings} alt="Rings" />
 
       <OrionComponent
+        orionOpacity={1}
         className={style.orion}
-        orionColor="blue"
+        orionColor="orangeLight"
         orionType="sm"
       />
 

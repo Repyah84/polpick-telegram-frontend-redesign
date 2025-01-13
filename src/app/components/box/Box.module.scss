@@ -1,4 +1,6 @@
 .boxComponent {
+  flex: 1;
+
   padding: 1px;
 
   display: inline-flex;
@@ -19,6 +21,10 @@
       #faff73 0%,
       #ff7c04 71.5%
     );
+  }
+
+  &[has-color="orangeDark"] {
+    background: linear-gradient(90deg, #ffc549 0%, #300e44 100%);
   }
 
   &[has-color="green"] {
@@ -52,6 +58,10 @@
       rgba(86, 90, 255, 0.2) 48%,
       rgba(0, 255, 255, 0.2) 100%
     );
+  }
+
+  &[has-color="outline"] {
+    background: none;
   }
 }
 
