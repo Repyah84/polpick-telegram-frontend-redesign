@@ -1,0 +1,52 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 4px;
+    border: 0.5px solid;
+    border-color: #110476;
+    background: radial-gradient(117.74% 117.74% at 50.15% -17.74%, rgba(17, 118, 234, 0.3) 0%, rgba(10, 5, 51, 0.3) 82%);
+    border-radius: 4px;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+        font-family: "Bangers";
+        font-size: 22px;
+    }
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.common {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+
+    img {
+        width: 18px;
+        height: 18px;
+    }
+
+    span {
+        font-family: "Bangers";
+        font-size: 12px;
+    }
+}
+
+#premium {
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(34, 0, 128, 0) 53%, #C756D4 100%);
+}

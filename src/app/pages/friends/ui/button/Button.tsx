@@ -2,12 +2,12 @@ import styles from "./Button.module.scss";
 import copy from "../../../../../assets/img/svg/copy.svg";
 interface ButtonProps {
   text: string;
-  onClick: () => void;
+  handleClick: () => void;
 }
 
-export const Button = ({ onClick, text }: ButtonProps) => {
+export const Button = ({ handleClick, text }: ButtonProps) => {
   return (
-    <button className={styles.button} onClick={onClick}>
+    <button className={styles.button} onClick={() => handleClick()}>
       {text}
     </button>
   );

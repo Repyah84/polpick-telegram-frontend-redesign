@@ -1,0 +1,59 @@
+.bigCard {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 7px;
+    gap: 8px;
+    background: linear-gradient(117.43deg, #11EADF -23.54%, #110476 50.77%);
+    border: 0.5px solid;
+    border-color: #11EADF;
+    box-shadow: 3px 3px 8px 0px #0A0069 inset;
+    border-radius: 4px;
+
+    .robot {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+#premium {
+    background: linear-gradient(102.29deg, #FFA900 13.44%, #5F006D 33.24%, #110476 75.97%, #110476 104.08%);
+    border-color: #FFA900;
+}
+
+.bigCardContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.bigCardContentItem {
+    display: flex;
+    flex-direction: column;
+
+    span {
+        font-size: 10px;
+        font-family: sans-serif;
+    }
+}
+
+.coins {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+
+    span {
+        font-family: "Bangers";
+        font-size: 16px;
+    }
+
+    img {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.percent {
+    font-family: "Bangers";
+    font-size: 16px;
+}

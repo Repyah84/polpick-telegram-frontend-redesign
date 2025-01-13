@@ -7,7 +7,6 @@
 }
 
 .inviteBlock {
-    width: 343px;
     height: 210px;
     border-radius: 4px;
     background: linear-gradient(0deg, #4C0086 10.4%, #160543 61.02%);
@@ -17,7 +16,6 @@
         0px 0px 10px 0px #060AC2,
         inset 0px -6px 17.4px 0px #000000;
     position: relative;
-
 }
 
 .inviteBlock> :nth-child(2) {
@@ -26,7 +24,6 @@
 
 .group {
     position: absolute;
-    width: 324px;
     height: 186px;
     top: 50%;
     left: 50%;
@@ -38,6 +35,6 @@
     flex-direction: row;
     gap: 8px;
     position: absolute;
-    left: 44px;
+    left: 40px;
     bottom: -30px;
 }

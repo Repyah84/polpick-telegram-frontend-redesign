@@ -4,8 +4,20 @@ import robot from "../../../../../assets/img/svg/robot.svg";
 import coins from "../../../../../assets/img/webp/coin.webp";
 import styles from "./Invite.module.scss";
 import { Button, CopyButton } from "../button/Button";
+import { PopupType } from "../../../../contexts/popup";
+import { usePopup } from "../../../../hooks/popup";
 
 export const Invite = () => {
+  const { open } = usePopup([
+    {
+      type: "invite-friends",
+    },
+  ]);
+
+  const onPopupOpen = (value: PopupType) => {
+    open(value);
+  };
+
   return (
     <div className={styles.inviteContainer}>
       <div className={styles.inviteBlock}>
@@ -23,7 +35,12 @@ export const Invite = () => {
         />
       </div>
       <div className={styles.buttonGroup}>
-        <Button text="Invite friend" onClick={() => {}} />
+        <Button
+          text="Invite friend"
+          handleClick={() => {
+            onPopupOpen("invite-friends");
+          }}
+        />
         <CopyButton />
       </div>
     </div>
