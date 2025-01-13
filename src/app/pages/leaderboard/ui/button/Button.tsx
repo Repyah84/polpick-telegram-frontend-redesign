@@ -35,6 +35,7 @@ export const Button = ({
       className={mergeClassNames(style.button, className)}
     >
       <BoxComponent
+        className={style.boxComponent}
         boxColor={borderColor}
         boxContent={<div className={style.buttonContent}>{buttonContent}</div>}
       />
