@@ -3,20 +3,19 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    z-index: 8;
     padding: 0 30px;
     padding-bottom: 11px;
+    position: relative;
+    z-index: 1;
 }
 
 .text {
     display: flex;
     flex-direction: column;
-    z-index: 8;
     padding-left: 8px;
 }
 
 .image {
-    z-index: 8;
     width: 45px;
     height: 45px;
 }
@@ -28,7 +27,6 @@
     background-clip: text;
     font-size: 18px;
     font-family: "Bangers";
-    z-index: 8;
 }
 
 .subTitle {
@@ -41,5 +39,4 @@
     height: fit-content;
     width: 20px;
     height: 20px;
-    z-index: 2;
 }
