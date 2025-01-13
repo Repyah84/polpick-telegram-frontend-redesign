@@ -60,6 +60,23 @@
     );
   }
 
+  &[has-color="darkGreen"] {
+    background: linear-gradient(
+      0deg,
+      rgba(0, 83, 134, 0.2) 0%,
+      rgba(86, 90, 255, 0.2) 48%,
+      rgba(0, 255, 255, 0.2) 100%
+    );
+  }
+
+  &[has-color="dark"] {
+    background: linear-gradient(
+      90deg,
+      rgba(16, 19, 58, 0.6) -0.52%,
+      rgba(62, 0, 222, 0.6) 91.43%
+    );
+  }
+
   &[has-color="outline"] {
     background: none;
   }

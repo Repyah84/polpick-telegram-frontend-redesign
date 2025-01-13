@@ -3,6 +3,7 @@ import { LeaderBoardHeader } from "./ui/header/LeaderBoardHeader";
 
 import style from "./Leaderboard.module.scss";
 import { LeaderboardNavBar } from "./ui/nav-bar/LeaderboardNavBar";
+import { LeaderBoardHero } from "./ui/hero/Hero";
 
 export const LeaderboardPage = () => {
   return (
@@ -10,6 +11,8 @@ export const LeaderboardPage = () => {
       <LeaderBoardHeader />
 
       <LeaderboardNavBar className={style.navbar} />
+
+      <LeaderBoardHero className={style.hero} />
 
       <div className={style.content}>
         <VewTransition matchesLevel={3} />

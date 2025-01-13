@@ -4,8 +4,8 @@
   @extend %button;
 
   --polpick-button-bg-color: none;
-  --polpick-button-bg-opacity: 1;
-  --polpick-button-bg-content-opacity: 1;
+  --polpick-button-opacity: 1;
+  --polpick-button-content-opacity: 1;
 
   overflow: hidden;
 
@@ -33,7 +33,7 @@
 
     background: var(--polpick-button-bg-color);
 
-    opacity: var(--polpick-button-bg-content-opacity);
+    opacity: var(--polpick-button-content-opacity);
 
     transition: opacity 200ms;
 
@@ -49,8 +49,8 @@
   }
 
   &[has-type="outline"] {
-    --polpick-button-bg-content-opacity: 0;
-    --polpick-button-bg-opacity: 0.5;
+    --polpick-button-content-opacity: 0;
+    --polpick-button-opacity: 0.5;
   }
 }
 
@@ -62,7 +62,7 @@
   justify-content: center;
   gap: 5px;
 
-  opacity: vaR(--polpick-button-bg-opacity);
+  opacity: vaR(--polpick-button-opacity);
 
   transition: opacity 200ms;
 

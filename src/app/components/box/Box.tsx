@@ -13,7 +13,8 @@ interface Props
     | "red"
     | "darkBlue"
     | "darkGreen"
-    | "outline";
+    | "outline"
+    | "dark";
   readonly boxContent: ReactNode;
 }
 

@@ -25,7 +25,7 @@ export const Button = ({
       ? "outline"
       : buttonColor === "primary"
       ? "orangeDark"
-      : "orange";
+      : "outline";
 
   return (
     <button

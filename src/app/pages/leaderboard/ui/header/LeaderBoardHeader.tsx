@@ -1,11 +1,11 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { OrionComponent } from "../../../../components/orion/Orion";
 
 import rings from "../../../../../assets/img/svg/rings.svg";
 import coinGroup from "../../../../../assets/img/webp/coin-group.webp";
 
 import style from "./LeaderBoardHeader.module.scss";
-import { OrionComponent } from "../../../../components/orion/Orion";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
