@@ -1,0 +1,52 @@
+.leaderboardTableRow {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/4;
+}
+
+.rowContent {
+  --polpick-leaderboard-table-row-bg: radial-gradient(
+    117.74% 117.74% at 50.15% -17.74%,
+    hsl(213, 51%, 20%) 0%,
+    hsl(249, 24%, 11%) 82%
+  );
+
+  padding: 0 16px;
+
+  height: 49px;
+
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/4;
+  align-items: center;
+
+  background: var(--polpick-leaderboard-table-row-bg);
+
+  border-radius: 4px;
+
+  box-shadow: 0px 4px 4px 0px hsla(0, 0%, 0%, 0.25);
+
+  &[has-rink="1"] {
+    --polpick-leaderboard-table-row-bg: radial-gradient(
+      117.74% 117.74% at 50.15% -17.74%,
+      hsl(43, 36%, 25%) 20.5%,
+      hsl(252, 77%, 11%) 82%
+    );
+  }
+
+  &[has-rink="2"] {
+    --polpick-leaderboard-table-row-bg: radial-gradient(
+      117.74% 117.74% at 50.15% -17.74%,
+      hsl(218, 45%, 33%) 0%,
+      hsl(252, 84%, 9%) 82%
+    );
+  }
+
+  &[has-rink="3"] {
+    --polpick-leaderboard-table-row-bg: radial-gradient(
+      117.74% 117.74% at 50.15% -17.74%,
+      hsl(319, 32%, 12%) 0%,
+      hsl(316, 33%, 11%) 82%
+    );
+  }
+}

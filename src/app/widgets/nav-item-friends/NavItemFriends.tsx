@@ -1,11 +1,11 @@
 import { BoxComponent } from "../../components/box/Box";
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
+import { OrionComponent } from "../../components/orion/Orion";
 
 import roboTImage from "../../../assets/img/svg/robot.svg";
 
 import style from "./NavItemFriends.module.scss";
-import { OrionComponent } from "../../components/orion/Orion";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 

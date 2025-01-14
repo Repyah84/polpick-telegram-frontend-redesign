@@ -1,8 +1,10 @@
 import { RouterProvider } from "react-router-dom";
-import { router } from "../layout/app-layout/AppLayuot.routers";
 
-const AppLayoutLAzy = () => {
-  return <RouterProvider router={router} />;
+import { createBrowserRouter } from "react-router-dom";
+import { routes } from "../layout/app-layout/AppLayout.routes";
+
+const AppLayoutLazy = () => {
+  return <RouterProvider router={createBrowserRouter(routes)} />;
 };
 
-export default AppLayoutLAzy;
+export default AppLayoutLazy;

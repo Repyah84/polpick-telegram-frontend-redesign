@@ -5,4 +5,6 @@ export enum PolPickPages {
   EARN = "earn",
   BUILD = "build",
   STORE = "store",
+  LEADERBOARD = "leaderboard",
+  LEADERBOARD_REFERRALS = "leaderboard-referrals",
 }

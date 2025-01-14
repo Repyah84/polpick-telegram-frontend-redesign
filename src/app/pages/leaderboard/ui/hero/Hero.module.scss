@@ -1,0 +1,75 @@
+%_element {
+  grid-area: 1/1 / 2/2;
+}
+
+.leaderBoardHero {
+  display: grid;
+}
+
+.heroContent {
+  flex: 1;
+
+  display: grid;
+  padding: 8px 10px;
+
+  border-radius: 4px;
+
+  background: linear-gradient(0deg, #4c0086 0%, #160543 99.29%);
+
+  box-shadow: 0px 0px 10px 0px hsla(262, 100%, 34%, 1),
+    0px -6px 17.4px 0px hsla(0, 0%, 0%, 1) inset;
+}
+
+.svgContainer {
+  @extend %_element;
+
+  display: inline-flex;
+}
+
+.content {
+  @extend %_element;
+
+  display: flex;
+
+  align-items: center;
+}
+
+.imageContainer {
+  position: relative;
+
+  padding-top: 20%;
+
+  width: 45%;
+}
+
+.image {
+  position: absolute;
+  top: -68%;
+  left: 4px;
+  width: 105%;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  font-family: "Bangers", "serif";
+
+  font-size: 18px;
+
+  color: var(--polpick-text-color-white);
+}
+
+.textPrimary {
+  font-size: 22px;
+
+  background: -webkit-linear-gradient(#60c2ff 10%, #ffffff 69%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cast {
+  visibility: hidden;
+}

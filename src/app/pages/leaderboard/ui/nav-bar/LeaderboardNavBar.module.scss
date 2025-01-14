@@ -1,0 +1,17 @@
+.leaderboardNavBar {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+
+  border-radius: 4px;
+
+  background: hsla(234, 98%, 19%, 1);
+}
+
+.navItemContent {
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+}

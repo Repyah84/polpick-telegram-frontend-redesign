@@ -5,6 +5,7 @@ import { NavbarWidget } from "../../widgets/nav-bar/NavBar";
 import { TopBarWidget } from "../../widgets/top-bar/TopBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { PopupEntity } from "../../entities/popup";
+import { LeaderboardContext } from "../../contexts/leaderboard";
 
 import bgImage from "../../../assets/img/webp/win-bg.webp";
 
@@ -26,7 +27,9 @@ export const AppLayout = () => {
                 <TopBarWidget className={style.header} />
               </div>
 
-              <VewTransition className={style.main} />
+              <LeaderboardContext>
+                <VewTransition matchesLevel={2} className={style.main} />
+              </LeaderboardContext>
 
               <NavbarWidget className={style.footer} />
             </div>
