@@ -6,8 +6,6 @@ import { TopBarWidget } from "../../widgets/top-bar/TopBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { PopupEntity } from "../../entities/popup";
 
-import bgImage from "../../../assets/img/webp/win-bg.webp";
-
 import style from "./AppLayout.module.scss";
 
 export const AppLayout = () => {
@@ -16,12 +14,7 @@ export const AppLayout = () => {
       <PopupContext>
         <SnackbarContext>
           <>
-            <div
-              style={{
-                backgroundImage: `url(${bgImage})`,
-              }}
-              className={`${style.appLayout}`}
-            >
+            <div className={`${style.appLayout}`}>
               <div className={style.headerContainer}>
                 <TopBarWidget className={style.header} />
               </div>

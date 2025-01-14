@@ -49,4 +49,11 @@
 #premium {
     border-radius: 2px;
     background: linear-gradient(180deg, rgba(34, 0, 128, 0) 53%, #C756D4 100%);
+    position: relative;
+
+    .star {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+    }
 }

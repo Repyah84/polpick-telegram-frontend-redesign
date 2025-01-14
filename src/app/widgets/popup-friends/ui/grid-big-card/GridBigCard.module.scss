@@ -19,6 +19,15 @@
 #premium {
     background: linear-gradient(102.29deg, #FFA900 13.44%, #5F006D 33.24%, #110476 75.97%, #110476 104.08%);
     border-color: #FFA900;
+    position: relative;
+
+    .star {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        left: -5px;
+        top: -5px;
+    }
 }
 
 .bigCardContent {
