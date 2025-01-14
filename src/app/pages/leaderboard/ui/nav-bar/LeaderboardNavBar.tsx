@@ -35,7 +35,7 @@ export const LeaderboardNavBar = memo(({ className, ...props }: Props) => {
       className={mergeClassNames(style.leaderboardNavBar, className)}
     >
       {navItems.map((navItem) => (
-        <LeaderBoardNavItem {...navItem} />
+        <LeaderBoardNavItem key={navItem.link} {...navItem} />
       ))}
     </div>
   );

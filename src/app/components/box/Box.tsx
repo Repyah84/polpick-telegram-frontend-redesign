@@ -14,7 +14,11 @@ interface Props
     | "darkBlue"
     | "darkGreen"
     | "outline"
-    | "dark";
+    | "dark"
+    | "darkBlueX"
+    | "orangeDarkX"
+    | "white"
+    | "psychotic";
   readonly boxContent: ReactNode;
 }
 
@@ -30,7 +34,7 @@ export const BoxComponent = ({
       has-color={boxColor}
       className={mergeClassNames(style.boxComponent, className)}
     >
-      <div className={style.content}>{boxContent}</div>
+      {boxContent}
     </div>
   );
 };

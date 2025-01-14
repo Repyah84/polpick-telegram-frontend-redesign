@@ -5,6 +5,24 @@
 
   border-radius: 4px;
 
+  &[has-color="white"] {
+    background: linear-gradient(
+      0deg,
+      rgba(29, 20, 88, 0.8) 0%,
+      rgba(174, 173, 171, 0.8) 48%,
+      rgba(255, 255, 254, 0.8) 100%
+    );
+  }
+
+  &[has-color="psychotic"] {
+    background: linear-gradient(
+      0deg,
+      rgba(51, 91, 176, 0.8) 0%,
+      rgba(163, 149, 64, 0.8) 48%,
+      rgba(209, 170, 102, 0.8) 100%
+    );
+  }
+
   &[has-color="blue"] {
     background: radial-gradient(
       55.84% 427.73% at 50.36% 43.94%,
@@ -23,6 +41,15 @@
 
   &[has-color="orangeDark"] {
     background: linear-gradient(90deg, #ffc549 0%, #300e44 100%);
+  }
+
+  &[has-color="orangeDarkX"] {
+    background: linear-gradient(
+      0deg,
+      rgba(29, 20, 88, 0.8) 0%,
+      rgba(255, 174, 0, 0.8) 48%,
+      rgba(255, 224, 22, 0.8) 100%
+    );
   }
 
   &[has-color="green"] {
@@ -58,7 +85,7 @@
     );
   }
 
-  &[has-color="darkGreen"] {
+  &[has-color="darkBlueX"] {
     background: linear-gradient(
       0deg,
       rgba(0, 83, 134, 0.2) 0%,
@@ -78,11 +105,4 @@
   &[has-color="outline"] {
     background: none;
   }
-}
-
-.content {
-  flex: 1;
-
-  display: flex;
-  align-items: center;
 }

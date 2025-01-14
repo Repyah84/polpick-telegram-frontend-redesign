@@ -9,17 +9,17 @@ import style from "./Leaderboard.module.scss";
 export const LeaderboardPage = () => {
   return (
     <div className={style.leaderboardPage}>
-      <LeaderBoardHeader />
-
-      <LeaderboardNavBar className={style.navbar} />
-
-      <LeaderBoardHero className={style.hero} />
-
-      <LeaderboardTimer className={style.timer} time={518400000} />
-
       <div className={style.content}>
-        <VewTransition matchesLevel={3} />
+        <LeaderBoardHeader />
+
+        <LeaderboardNavBar />
+
+        <LeaderBoardHero />
+
+        <LeaderboardTimer className={style.timer} time={518400000} />
       </div>
+
+      <VewTransition className={style.outlet} matchesLevel={3} />
     </div>
   );
 };

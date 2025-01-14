@@ -1,27 +1,29 @@
 @use "../../../styles/layout";
 
 .leaderboardPage {
-  @extend %container;
+  overflow: hidden;
+
+  padding: 0 16px;
+
+  height: 100%;
 
   display: grid;
 
+  grid-template-rows: auto 1fr;
+
   font-family: "Bangers", "serif";
-}
 
-.navbar {
-  margin-top: 16px;
-}
-
-.hero {
-  margin-top: 16px;
+  gap: 16px;
 }
 
 .content {
-  margin-top: 20px;
+  @extend %container;
+
+  display: grid;
+  gap: 16px;
 }
 
 .timer {
-  margin-top: 16px;
   margin-left: auto;
   margin-right: auto;
 }
