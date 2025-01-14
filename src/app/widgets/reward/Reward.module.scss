@@ -1,0 +1,22 @@
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.primary {
+  background: -webkit-linear-gradient(#e189ff 0%, #b011e2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.secondary {
+  background: -webkit-linear-gradient(#6fa5ff 0%, #2158ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accept {
+  background: -webkit-linear-gradient(#ffd289 0%, #e29511 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

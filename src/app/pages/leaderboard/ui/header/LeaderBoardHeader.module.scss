@@ -19,6 +19,13 @@
   justify-content: center;
 
   z-index: 1;
+
+  opacity: 1;
+  transition: opacity 200ms;
+
+  &[is-visible="false"] {
+    opacity: 0;
+  }
 }
 
 .orion {
@@ -29,10 +36,14 @@
 
   width: 177px;
 
-  filter: blur(6px);
-}
+  opacity: 1;
+  transition: opacity 200ms;
 
-.coinGroup {
+  filter: blur(6px);
+
+  &[is-visible="false"] {
+    opacity: 0;
+  }
 }
 
 .title {

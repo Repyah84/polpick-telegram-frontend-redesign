@@ -6,9 +6,18 @@ import alien from "../../../../../assets/img/webp/alien-with-chest.webp";
 
 import style from "./Hero.module.scss";
 
-type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+type Props = DetailedHTMLProps<
+  HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly maxWinPrise: string;
+};
 
-export const LeaderBoardHero = ({ className, ...props }: Props) => {
+export const LeaderBoardHero = ({
+  maxWinPrise,
+  className,
+  ...props
+}: Props) => {
   return (
     <div
       {...props}
@@ -64,7 +73,10 @@ export const LeaderBoardHero = ({ className, ...props }: Props) => {
               </div>
 
               <div className={style.description}>
-                <span className={style.textPrimary}>Be in top 100</span>
+                <span className={style.textPrimary}>
+                  Be in top {maxWinPrise}
+                  <span className={style.cast}>1</span>
+                </span>
 
                 <span>to win a prize </span>
               </div>

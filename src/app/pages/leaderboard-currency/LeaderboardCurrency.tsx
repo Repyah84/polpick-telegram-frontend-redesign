@@ -6,12 +6,16 @@ import {
 import { LeaderboardTable } from "../../widgets/leaderboard-table/LeaderboardTable";
 import { LeaderboardTableRow } from "../../widgets/leaderboard-table/ui/row/LeaderboardTableRow";
 import { LeaderboardTableFooter } from "../../widgets/leaderboard-table/ui/footer/LeaderboardFooter";
+import { useLeaderBoard } from "../../hooks/Leaderboard";
+import { LeaderboardRewards } from "./ui/rewards/LeaderBoardRewards";
 
 import meteor from "../../../assets/img/svg/meteor.svg";
 
 import style from "./LeaderboardCurrency.module.scss";
 
 export const LeaderboardCurrencyPage = () => {
+  const { getRewards } = useLeaderBoard();
+
   const [currencyData, setCurrencyData] =
     useState<LeaderBoardCurrencyPageResolve>(null);
 
@@ -30,6 +34,7 @@ export const LeaderboardCurrencyPage = () => {
           className={style.table}
           tableFooter={
             <LeaderboardTableFooter
+              className={style.leaderboardFooter}
               rank={currencyData.me.rank}
               useName={currencyData.me.name}
               farm={
@@ -48,7 +53,13 @@ export const LeaderboardCurrencyPage = () => {
             <LeaderboardTableRow
               key={rank}
               rank={rank}
-              rowContent={<span className={style.rowContent}>{name}</span>}
+              rowContent={
+                <div className={style.rewards}>
+                  <span className={style.rowContent}>{name}</span>
+
+                  <LeaderboardRewards rewards={getRewards(rank)} />
+                </div>
+              }
               user={
                 <div className={style.rowFarm}>
                   <span>{score}</span>

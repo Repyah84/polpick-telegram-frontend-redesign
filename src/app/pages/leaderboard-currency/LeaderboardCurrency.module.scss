@@ -23,6 +23,15 @@
   width: 100%;
 }
 
+.leaderboardFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.rewards {
+  display: grid;
+}
+
 .rowFarm {
   @extend %_rowElement;
 

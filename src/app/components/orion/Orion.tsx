@@ -8,7 +8,13 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly orionType: "sm" | "lg" | "multi";
-  readonly orionColor: "white" | "blue" | "darkBlue" | "green" | "orangeLight";
+  readonly orionColor:
+    | "white"
+    | "blue"
+    | "darkBlue"
+    | "green"
+    | "orangeLight"
+    | "greenDark";
   readonly orionOpacity?: number;
 };
 
