@@ -1,2 +1,47 @@
+@use "../../../styles/layout";
+
+%_rowElement {
+  font-size: 16px;
+}
+
 .leaderboardReferralsPage {
+  height: 100%;
+}
+
+.table {
+  @extend %container;
+
+  padding-bottom: 6%;
+}
+
+.rowContent {
+  @extend %_rowElement;
+
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+}
+
+.rowFarm {
+  @extend %_rowElement;
+
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.footerFarm {
+  position: relative;
+  display: inline-flex;
+}
+
+.footerValue {
+  z-index: 1;
+}
+
+.footerImage {
+  position: absolute;
+  top: -37px;
+  left: -30px;
 }

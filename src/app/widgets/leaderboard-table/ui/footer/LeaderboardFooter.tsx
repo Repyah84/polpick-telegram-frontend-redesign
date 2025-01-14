@@ -2,6 +2,7 @@ import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./LeaderboardFooter.module.scss";
+import { LeaderboardPositionColor } from "../leaderboard-position-color/LeaderboardPositionColor";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -12,7 +13,7 @@ type Props = DetailedHTMLProps<
   readonly farm: ReactNode;
 };
 
-export const LeaderBoardFooter = ({
+export const LeaderboardTableFooter = ({
   rank,
   useName,
   farm,
@@ -25,9 +26,9 @@ export const LeaderBoardFooter = ({
       {...props}
     >
       <div className={style.content}>
-        <span>#{rank}</span>
+        <LeaderboardPositionColor rank={rank} />
 
-        <span>{useName}</span>
+        <span className={style.userName}>{useName}</span>
 
         {farm}
       </div>

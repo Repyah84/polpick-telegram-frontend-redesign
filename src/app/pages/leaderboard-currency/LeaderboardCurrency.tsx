@@ -3,21 +3,20 @@ import {
   LeaderBoardCurrencyPageResolve,
   LeaderBoardCurrencyResolve,
 } from "./LeaderBoardCurrency.resolve";
-
 import { LeaderboardTable } from "../../widgets/leaderboard-table/LeaderboardTable";
 import { LeaderboardTableRow } from "../../widgets/leaderboard-table/ui/row/LeaderboardTableRow";
-import { LeaderBoardFooter } from "../../widgets/leaderboard-table/ui/footer/LeaderboardFooter";
+import { LeaderboardTableFooter } from "../../widgets/leaderboard-table/ui/footer/LeaderboardFooter";
+
+import meteor from "../../../assets/img/svg/meteor.svg";
 
 import style from "./LeaderboardCurrency.module.scss";
-
-const data = LeaderBoardCurrencyResolve();
 
 export const LeaderboardCurrencyPage = () => {
   const [currencyData, setCurrencyData] =
     useState<LeaderBoardCurrencyPageResolve>(null);
 
   useEffect(() => {
-    data.then((response) => {
+    LeaderBoardCurrencyResolve().then((response) => {
       setCurrencyData(response);
     });
   }, []);
@@ -30,10 +29,18 @@ export const LeaderboardCurrencyPage = () => {
         <LeaderboardTable
           className={style.table}
           tableFooter={
-            <LeaderBoardFooter
+            <LeaderboardTableFooter
               rank={currencyData.me.rank}
               useName={currencyData.me.name}
-              farm={<span>{currencyData.me.score}</span>}
+              farm={
+                <div className={style.footerFarm}>
+                  <span className={style.footerValue}>
+                    {currencyData.me.score}
+                  </span>
+
+                  <img className={style.footerImage} width={50} src={meteor} />
+                </div>
+              }
             />
           }
         >
@@ -41,8 +48,14 @@ export const LeaderboardCurrencyPage = () => {
             <LeaderboardTableRow
               key={rank}
               rank={rank}
-              rowContent={<span>{name}</span>}
-              user={<span>{score}</span>}
+              rowContent={<span className={style.rowContent}>{name}</span>}
+              user={
+                <div className={style.rowFarm}>
+                  <span>{score}</span>
+
+                  <img width={30} src={meteor} />
+                </div>
+              }
             />
           ))}
         </LeaderboardTable>

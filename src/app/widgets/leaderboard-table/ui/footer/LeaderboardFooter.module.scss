@@ -4,6 +4,8 @@
 
 .leaderboardFooter {
   display: grid;
+
+  font-size: 22px;
 }
 
 .content {
@@ -35,4 +37,11 @@
 
   box-shadow: 0px 0px 10px 0px hsla(268, 55%, 45%, 1),
     0px -6px 17.4px 0px hsla(0, 0%, 0%, 1) inset;
+}
+
+.userName {
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
 }

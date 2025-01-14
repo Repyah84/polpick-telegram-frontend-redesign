@@ -1,5 +1,6 @@
 import { memo, ReactNode } from "react";
 import { BoxComponent } from "../../../../components/box/Box";
+import { LeaderboardPositionColor } from "../leaderboard-position-color/LeaderboardPositionColor";
 
 import style from "./LeaderboardTableRow.module.scss";
 
@@ -25,11 +26,11 @@ export const LeaderboardTableRow = memo(({ rowContent, user, rank }: Props) => {
       boxColor={boxColor}
       boxContent={
         <div has-rink={rank.toString()} className={style.rowContent}>
-          <div className={style.position}>#{rank}</div>
+          <LeaderboardPositionColor rank={rank} />
 
-          <div className={style.content}>{rowContent}</div>
+          {rowContent}
 
-          <div className={style.user}>{user}</div>
+          {user}
         </div>
       }
     />
