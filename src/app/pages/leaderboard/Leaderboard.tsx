@@ -8,7 +8,7 @@ import {
   LeaderboardPageResolve,
   LeaderboardResolve,
 } from "./leaderboard.resolve";
-import { useLeaderBoard } from "../../hooks/Leaderboard";
+import { useLeaderBoard } from "../../hooks/leaderboard";
 
 import style from "./Leaderboard.module.scss";
 

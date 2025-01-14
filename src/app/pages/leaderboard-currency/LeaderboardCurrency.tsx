@@ -6,8 +6,8 @@ import {
 import { LeaderboardTable } from "../../widgets/leaderboard-table/LeaderboardTable";
 import { LeaderboardTableRow } from "../../widgets/leaderboard-table/ui/row/LeaderboardTableRow";
 import { LeaderboardTableFooter } from "../../widgets/leaderboard-table/ui/footer/LeaderboardFooter";
-import { useLeaderBoard } from "../../hooks/Leaderboard";
 import { LeaderboardRewards } from "./ui/rewards/LeaderBoardRewards";
+import { useLeaderBoard } from "../../hooks/leaderboard";
 
 import meteor from "../../../assets/img/svg/meteor.svg";
 
