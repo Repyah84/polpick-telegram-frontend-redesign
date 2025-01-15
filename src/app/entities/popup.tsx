@@ -2,6 +2,7 @@ import { usePopup } from "../hooks/popup";
 import { PopupComponent } from "../components/popup/Popup";
 import { PopupWrapper } from "../components/popup-wrapper/PopupWrapper";
 import { PopupAutopilot } from "../widgets/popup-autopilot/PopupAutopilot";
+import { PopupFriends } from "../widgets/popup-friends/PopupFriends";
 // import { FriendInviteWidget } from "../widgets/friend-invite/FriendInvite";
 // import { HistoryPopup } from "../widgets/history-popup/HistoryPopup";
 // import { RewardsInfoPopup } from "../widgets/rewards-info-popup/RewardsInfoPopup";
@@ -28,6 +29,11 @@ export const PopupEntity = () => {
         <PopupComponent hasPopup={popup.type === "autopilot"}>
           <PopupWrapper wrapperColor="darkBlue" closeFn={close}>
             <PopupAutopilot data={popup.data} />
+          </PopupWrapper>
+        </PopupComponent>
+        <PopupComponent hasPopup={popup.type === "invite-friends"}>
+          <PopupWrapper wrapperColor="blue" closeFn={close}>
+            <PopupFriends data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
 

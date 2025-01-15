@@ -10,6 +10,7 @@ import { StorePage } from "../../pages/store/Store";
 import { LeaderboardPage } from "../../pages/leaderboard/Leaderboard";
 import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/LeaderboardCurrency";
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
+import { FriendsPage } from "../../pages/friends/Friends";
 
 export const routes: RouteObject[] = [
   {
@@ -35,6 +36,10 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.BUILD,
         element: <BuildPage />,
+      },
+      {
+        path: PolPickPages.FRIENDS,
+        element: <FriendsPage />,
       },
       {
         path: PolPickPages.STORE,
