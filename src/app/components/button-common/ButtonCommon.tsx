@@ -21,7 +21,7 @@ export const ButtonCommon = ({
   ...props
 }: Props) => {
   const buttonColorType =
-    buttonColor === "primary" ? "blueWhite" : "blueWhiteX";
+    buttonColor === "secondary" ? "blueWhite" : "blueWhiteX";
 
   return (
     <button
