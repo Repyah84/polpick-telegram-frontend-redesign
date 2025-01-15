@@ -15,7 +15,7 @@
 
 .star {
   position: absolute;
-  top: -30px;
+  top: -160px;
   left: 50%;
   width: 450px;
   translate: -50% 0;
@@ -31,6 +31,7 @@
 
   h2 {
     font-size: 22px;
+    font-weight: 400;
     font-family: "Bangers";
   }
 
@@ -40,4 +41,10 @@
     align-items: center;
     font-family: sans-serif;
   }
+}
+
+.button {
+  width: fit-content;
+  margin: 0 auto;
+  margin-top: 24px;
 }

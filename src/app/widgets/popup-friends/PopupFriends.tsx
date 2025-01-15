@@ -1,7 +1,7 @@
 import alien from "../../../assets/img/svg/robotNcoin.svg";
-import star from "../../../assets/img/svg/star.svg";
+import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
+import { OrionComponent } from "../../components/orion/Orion";
 import styles from "./PopupFriends.module.scss";
-import { Button } from "./ui/button/Button";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
 
@@ -20,7 +20,11 @@ export const PopupFriends = ({ data }: Props) => {
     <div className={styles.container}>
       <div className={styles.imageContainer}>
         <img src={alien} alt="alien" className={styles.alien} />
-        <img src={star} alt="star" className={styles.star} />
+        <OrionComponent
+          orionType="lg"
+          orionColor="blue"
+          className={styles.star}
+        />
         <div className={styles.header}>
           <h2>Earn with friends</h2>
           <p>
@@ -30,7 +34,9 @@ export const PopupFriends = ({ data }: Props) => {
       </div>
       <Grid />
       <Link text="t.me/userinvitelink" url="t.me/userinvitelink" />
-      <Button />
+      <div className={styles.button}>
+        <ButtonBigComponent buttonColor="primary" buttonContent={"send"} />
+      </div>
     </div>
   );
 };
