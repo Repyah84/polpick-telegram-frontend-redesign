@@ -1,0 +1,107 @@
+@use "../../../styles/buttons";
+
+.buttonCommon {
+  --polpick-button-common-bg-color: transparent;
+  --polpick-button-common-height: auto;
+  --polpick-button-common-box-shadow: none;
+
+  @extend %button;
+
+  display: inline-flex;
+
+  border-radius: var(--polpick-button-common-radius);
+
+  cursor: pointer;
+}
+
+.boxComponent {
+  flex: 1;
+
+  border-radius: var(--polpick-button-common-radius);
+}
+
+.buttonContent {
+  position: relative;
+
+  flex: 1;
+
+  border-radius: var(--polpick-button-common-radius);
+
+  min-height: var(--polpick-button-common-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--polpick-button-common-bg-color);
+
+  box-shadow: var(--polpick-button-common-box-shadow);
+
+  &[has-size="sm"] {
+    --polpick-button-common-height: 30px;
+  }
+
+  &[has-size="md"] {
+    --polpick-button-common-height: 42px;
+  }
+
+  &[has-color="primary"] {
+    --polpick-button-common-bg-color: radial-gradient(
+      58.02% 50% at 49.85% 0%,
+      #00ffff 0%,
+      #5032fd 100%
+    );
+
+    --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(244, 90%, 10%, 1) inset,
+      0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
+  }
+
+  &[has-color="secondary"] {
+    --polpick-button-common-bg-color: linear-gradient(
+      265.74deg,
+      #008cff 8.61%,
+      #00bcbf 128.89%
+    );
+
+    --polpick-button-common-box-shadow: 0px -6.44px 5.16px 0px hsla(
+        258,
+        100%,
+        14%,
+        0.8
+      ) inset;
+  }
+
+  &[has-color="accept"] {
+    --polpick-button-common-bg-color: radial-gradient(
+      174.75% 87.56% at 48.86% 29.55%,
+      #ffffff 0%,
+      #72f7f0 100%
+    );
+
+    --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(244, 90%, 10%, 1) inset,
+      0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
+  }
+
+  & > * {
+    z-index: 1;
+  }
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-color: #000000;
+    opacity: 0;
+
+    transition: opacity 300ms;
+
+    display: block;
+    border-radius: var(--polpick-button-common-radius);
+  }
+}
+
+.buttonCommon:active .buttonContent::before {
+  opacity: 0.2;
+}

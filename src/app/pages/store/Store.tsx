@@ -1,4 +1,5 @@
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
+import { ButtonCommon } from "../../components/button-common/ButtonCommon";
 
 export const StorePage = () => {
   return (
@@ -22,6 +23,18 @@ export const StorePage = () => {
           buttonContent={<span>Secondary Button</span>}
           buttonColor="secondary"
         ></ButtonBigComponent>
+
+        <ButtonCommon buttonColor="accept">
+          <span>Small Accept</span>
+        </ButtonCommon>
+
+        <ButtonCommon buttonSize="md" buttonColor="primary">
+          <span>Medium Primary</span>
+        </ButtonCommon>
+
+        <ButtonCommon buttonSize="md" buttonColor="secondary">
+          <span>Medium Secondary</span>
+        </ButtonCommon>
       </div>
     </div>
   );
