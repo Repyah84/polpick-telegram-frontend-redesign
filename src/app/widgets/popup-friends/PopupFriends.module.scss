@@ -1,44 +1,43 @@
 .imageContainer {
-    position: relative;
-    padding: 0 16px;
-    margin-bottom: 20px;
-    height: 180px;
+  position: relative;
+  padding: 0 16px;
+  margin-bottom: 20px;
+  height: 180px;
 }
 
 .alien {
-    position: absolute;
-    left: 50%;
-    translate: -50% 0;
-    z-index: 1;
-    width: 126px;
-
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  width: 126px;
 }
 
 .star {
-    position: absolute;
-    top: -30px;
-    left: 50%;
-    width: 450px;
-    translate: -50% 0;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 450px;
+  translate: -50% 0;
 }
 
 .header {
-    position: absolute;
-    bottom: 0;
-    text-align: center;
-    left: 50%;
-    translate: -50% 0;
-    z-index: 1;
+  position: absolute;
+  bottom: 0;
+  text-align: center;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
 
-    h2 {
-        font-size: 22px;
-        font-family: "Bangers";
-    }
+  h2 {
+    font-size: 22px;
+    font-family: "Bangers";
+  }
 
-    p {
-        font-size: 14px;
-        width: 240px;
-        align-items: center;
-        font-family: sans-serif;
-    }
+  p {
+    font-size: 14px;
+    width: 240px;
+    align-items: center;
+    font-family: sans-serif;
+  }
 }

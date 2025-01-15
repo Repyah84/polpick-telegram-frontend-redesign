@@ -1,32 +1,31 @@
 .listContainer {
-    padding: 16px;
-    margin-bottom: 10px;
+  padding: 16px;
 }
 
 .header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    font-family: "Bangers";
-    font-size: 22px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Bangers";
+  font-size: 22px;
 }
 
 .coins {
-    display: flex;
-    flex-direction: row;
-    gap: 6px;
-    align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
 }
 
 .coins img {
-    width: 24px;
-    height: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .listItems {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
 }

@@ -1,11 +1,13 @@
-import group from "../../../../../assets/img/svg/Vector.svg";
 import { InviteItem } from "../inviteItem/InviteItem";
-import robot from "../../../../../assets/img/svg/robot.svg";
-import coins from "../../../../../assets/img/webp/coin.webp";
-import styles from "./Invite.module.scss";
 import { Button, CopyButton } from "../button/Button";
 import { PopupType } from "../../../../contexts/popup";
 import { usePopup } from "../../../../hooks/popup";
+
+import group from "../../../../../assets/img/svg/Vector.svg";
+import robot from "../../../../../assets/img/svg/robot.svg";
+import coins from "../../../../../assets/img/webp/coin.webp";
+
+import styles from "./Invite.module.scss";
 
 export const Invite = () => {
   const { open } = usePopup([
@@ -34,6 +36,7 @@ export const Invite = () => {
           subTitle="Earn 20% of your friend's in-game earnings, up to a maximum of 10,000 coins per friend."
         />
       </div>
+
       <div className={styles.buttonGroup}>
         <Button
           text="Invite friend"

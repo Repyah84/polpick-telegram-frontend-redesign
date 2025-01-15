@@ -14,7 +14,7 @@ export const AppLayout = () => {
       <PopupContext>
         <SnackbarContext>
           <>
-            <div className={`${style.appLayout}`}>
+            <div className={style.appLayout}>
               <div className={style.headerContainer}>
                 <TopBarWidget className={style.header} />
               </div>
