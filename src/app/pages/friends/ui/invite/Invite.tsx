@@ -13,6 +13,38 @@ export const Invite = () => {
   const { open } = usePopup([
     {
       type: "invite-friends",
+      data: {
+        title: "Earn with friends",
+        descr:
+          "The more friends you invite, the higher the instant payout for them",
+        reward: {
+          coins: "3,873",
+          percentage: "%5-15",
+        },
+        rewardPremium: {
+          coins: "3,873",
+          percentage: "%5-15",
+        },
+        dayly: [
+          {
+            common: "3,873",
+            premium: "3,873",
+          },
+          {
+            common: "3,873",
+            premium: "3,873",
+          },
+          {
+            common: "3,873",
+            premium: "3,873",
+          },
+          {
+            common: "3,873",
+            premium: "3,873",
+          },
+        ],
+        link: "t.me/userinvitelink",
+      },
     },
   ]);
 
