@@ -18,10 +18,19 @@
   &[has-color="green"] {
     --polpick-orion-color: hsla(136, 66%, 68%, 1);
   }
+
+  &[has-color="orangeLight"] {
+    --polpick-orion-color: hsla(30, 100%, 81%, 1);
+  }
+
+  &[has-color="greenDark"] {
+    --polpick-orion-color: hsla(180, 100%, 50%, 1);
+  }
 }
 
 .orion {
   display: inline-flex;
+
   grid-area: 1/1 / 2/2;
 }
 
@@ -34,7 +43,7 @@
 .svgPath {
   fill: var(--polpick-orion-color);
 
-  opacity: 0.5;
+  opacity: var(--polpick-orion-opacity);
 }
 
 .svg {

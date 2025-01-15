@@ -1,0 +1,27 @@
+.leaderboardTable {
+  height: 100%;
+  display: grid;
+
+  grid-template-rows: 1fr auto;
+}
+
+.wrapper {
+  grid-area: 1/1 / 3/2;
+
+  overflow: auto;
+  height: 100%;
+
+  padding-bottom: 18%;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+
+  gap: 8px 10px;
+}
+
+.footer {
+  grid-area: 2/1 / 3/2;
+}

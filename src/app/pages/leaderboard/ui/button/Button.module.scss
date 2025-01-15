@@ -1,0 +1,78 @@
+@use "../../../../../styles/buttons";
+
+.button {
+  @extend %button;
+
+  --polpick-button-bg-color: none;
+  --polpick-button-opacity: 1;
+  --polpick-button-content-opacity: 1;
+
+  overflow: hidden;
+
+  position: relative;
+
+  display: inline-flex;
+
+  font-size: 16px;
+
+  color: var(--polpick-text-color-white);
+
+  font-family: "Bangers", "serif";
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    inset: 1px;
+
+    display: block;
+
+    border-radius: 4px;
+
+    background: var(--polpick-button-bg-color);
+
+    opacity: var(--polpick-button-content-opacity);
+
+    transition: opacity 200ms;
+
+    z-index: 0;
+  }
+
+  &[has-color="primary"] {
+    --polpick-button-bg-color: linear-gradient(
+      270deg,
+      #8c0656 0%,
+      #ff9304 100%
+    );
+  }
+
+  &[has-type="outline"] {
+    --polpick-button-content-opacity: 0;
+    --polpick-button-opacity: 0.5;
+  }
+}
+
+.buttonContent {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  opacity: vaR(--polpick-button-opacity);
+
+  transition: opacity 200ms;
+
+  z-index: 1;
+
+  box-shadow: 0px -4px 4px 0px hsla(244, 91%, 22%, 0.2) inset;
+}
+
+.boxComponent {
+  flex: 1;
+}

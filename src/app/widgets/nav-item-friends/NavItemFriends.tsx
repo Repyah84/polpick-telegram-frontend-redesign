@@ -2,8 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { BoxComponent } from "../../components/box/Box";
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
-import { OrionComponent } from "../../components/orion/Orion";
 import { PolPickPages } from "../../types/pages.enum";
+import { OrionComponent } from "../../components/orion/Orion";
 
 import roboTImage from "../../../assets/img/svg/robot.svg";
 

@@ -8,10 +8,17 @@ interface Props
   readonly boxColor:
     | "blue"
     | "orange"
+    | "orangeDark"
     | "green"
     | "red"
     | "darkBlue"
-    | "darkGreen";
+    | "darkGreen"
+    | "outline"
+    | "dark"
+    | "darkBlueX"
+    | "orangeDarkX"
+    | "white"
+    | "psychotic";
   readonly boxContent: ReactNode;
 }
 
@@ -27,7 +34,7 @@ export const BoxComponent = ({
       has-color={boxColor}
       className={mergeClassNames(style.boxComponent, className)}
     >
-      <div className={style.content}>{boxContent}</div>
+      {boxContent}
     </div>
   );
 };

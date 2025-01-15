@@ -1,0 +1,31 @@
+@use "../../../styles/layout";
+
+.leaderboardPage {
+  padding: 0 16px;
+
+  height: 100%;
+
+  display: grid;
+
+  grid-template-rows: auto 1fr;
+
+  font-family: "Bangers", "serif";
+
+  gap: 16px;
+}
+
+.header {
+  margin-top: 10px;
+}
+
+.content {
+  @extend %container;
+
+  display: grid;
+  gap: 16px;
+}
+
+.timer {
+  margin-left: auto;
+  margin-right: auto;
+}

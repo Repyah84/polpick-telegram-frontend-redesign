@@ -50,6 +50,10 @@ p {
   margin: 0;
 }
 
+svg {
+  width: 100%;
+}
+
 .apexcharts-series {
   path {
     stroke: var(--polpick-chart-color);

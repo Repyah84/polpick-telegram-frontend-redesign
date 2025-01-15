@@ -1,10 +1,10 @@
 import { Chest } from "./ui/chest/Chest";
-
-import styles from "./Chests.module.scss";
 import { useEffect, useState } from "react";
 import { ChestsResolve } from "./Chests.resolve";
 import { ChestType } from "../../types/chest/chest-type";
 import { ChestAndPrice } from "../../types/chest/chest-and-price";
+
+import styles from "./Chests.module.scss";
 
 const getChestParameters = (
   chestsAndPriceArr: ChestAndPrice[],

@@ -1,0 +1,54 @@
+%_grid-element {
+  grid-area: 1/1 / 2/2;
+}
+
+.leaderBoardHeader {
+  position: relative;
+  display: grid;
+  justify-content: center;
+}
+
+.rings {
+  @extend %_grid-element;
+}
+
+.imageContainer {
+  @extend %_grid-element;
+
+  display: flex;
+  justify-content: center;
+
+  z-index: 1;
+
+  opacity: 1;
+  transition: opacity 200ms;
+
+  &[is-visible="false"] {
+    opacity: 0;
+  }
+}
+
+.orion {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  translate: -50% 0;
+
+  width: 177px;
+
+  opacity: 1;
+  transition: opacity 200ms;
+
+  filter: blur(6px);
+
+  &[is-visible="false"] {
+    opacity: 0;
+  }
+}
+
+.title {
+  font-size: 22px;
+  text-align: center;
+
+  color: var(--polpick-text-color-white);
+}

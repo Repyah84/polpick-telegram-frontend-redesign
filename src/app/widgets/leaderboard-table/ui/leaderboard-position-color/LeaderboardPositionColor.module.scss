@@ -1,0 +1,41 @@
+.leaderboardPositionColor {
+  --polpick-leaderboard-position-color: var(--polpick-text-color-white);
+
+  display: inline-flex;
+
+  font-family: "Bangers", serif;
+  font-size: 22px;
+
+  background: var(--polpick-leaderboard-position-color);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  &[has-rank="1"] {
+    --polpick-leaderboard-position-color: radial-gradient(
+      86.52% 100% at 50.14% 0%,
+      #ffe9b4 0%,
+      #a36b01 100%
+    );
+  }
+
+  &[has-rank="2"] {
+    --polpick-leaderboard-position-color: radial-gradient(
+      29299.98% 100% at 50% 0%,
+      #48437c 0%,
+      #e3e0ff 100%
+    );
+  }
+
+  &[has-rank="3"] {
+    --polpick-leaderboard-position-color: linear-gradient(
+      180deg,
+      #ffbb66 0%,
+      #894c00 100%
+    );
+  }
+}
+
+.cost {
+  visibility: hidden;
+}

@@ -1,6 +1,6 @@
-import { getHoursFromMillisecond } from "./get-hours-from-millisecond";
-import { getMinutesFromMillisecond } from "./get-minutes-from-millisecond";
-import { getSecondsFromMilliseconds } from "./get-seconds-from-milliseconds";
+import { getHoursFromMillisecond } from "./get-hours-from-ms";
+import { getMinutesFromMillisecond } from "./get-minutes-from-ms";
+import { getSecondsFromMilliseconds } from "./get-seconds-from-ms";
 
 export const formatTimeFromMilliseconds = (milliseconds: number): string => {
   const hours = getHoursFromMillisecond(milliseconds);
