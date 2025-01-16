@@ -102,6 +102,18 @@
     );
   }
 
+  &[has-color="blueWhite"] {
+    background: radial-gradient(
+      109.62% 1633.88% at 15.01% 50%,
+      #03bcbf 0%,
+      #ffffff 66%
+    );
+  }
+
+  &[has-color="blueWhiteX"] {
+    background: linear-gradient(0deg, #005386 0%, #565aff 48%, #00ffff 100%);
+  }
+
   &[has-color="outline"] {
     background: none;
   }
