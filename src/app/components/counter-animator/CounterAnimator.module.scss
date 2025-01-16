@@ -1,12 +1,12 @@
 .counterAnimator {
   --polpick-counter-animation-delay: 0ms;
-  --polpick-counter-animation-letter-width: 0.792em;
+  --polpick-counter-animation-letter-width: 0.625em;
 
   display: grid;
 
-  // &[is-number="true"] {
-  //   min-width: var(--polpick-counter-animation-letter-width);
-  // }
+  &[is-number="true"] {
+    min-width: var(--polpick-counter-animation-letter-width);
+  }
 }
 
 .currentValue {
