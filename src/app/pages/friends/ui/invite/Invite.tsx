@@ -8,47 +8,29 @@ import coins from "../../../../../assets/img/webp/coin.webp";
 import copy from "../../../../../assets/img/svg/copy.svg";
 
 import styles from "./Invite.module.scss";
-import { useEffect, useState } from "react";
-import { getReferralSystemInfo } from "../../../../api/friends/get";
-import { PolPickReferralsProgram } from "../../../../types/referrals/program";
+import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
+import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
+import { useClipboard } from "../../../../hooks/clipboard";
 
-export const Invite = () => {
-  const [rewardInfo, setRewardInfo] =
-    useState<PolPickReferralsProgram | null>();
+interface InviteProps {
+  rewardInfo: PolPikReferralsStepInfo | null;
+  link: string | null;
+  programInfo: PolPickReferralsPrograms | null;
+}
+
+export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
+  const { onClipboard } = useClipboard();
+
   const { open } = usePopup([
     {
       type: "invite-friends",
       data: {
         title: "Earn with friends",
+        link: link,
+        programInfo,
+        rewardInfo,
         descr:
           "The more friends you invite, the higher the instant payout for them",
-        reward: {
-          coins: "3,873",
-          percentage: "%5-15",
-        },
-        rewardPremium: {
-          coins: "3,873",
-          percentage: "%5-15",
-        },
-        dayly: [
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-        ],
-        link: "t.me/userinvitelink",
       },
     },
   ]);
@@ -56,10 +38,6 @@ export const Invite = () => {
   const onPopupOpen = () => {
     open("invite-friends");
   };
-
-  useEffect(() => {
-    getReferralSystemInfo().then((data) => setRewardInfo(data));
-  }, []);
 
   return (
     <div className={styles.inviteContainer}>
@@ -87,7 +65,11 @@ export const Invite = () => {
           <span>Invite friend</span>
         </ButtonCommon>
 
-        <ButtonCommon buttonSize="md" buttonColor="accept">
+        <ButtonCommon
+          buttonSize="md"
+          buttonColor="accept"
+          onClick={() => onClipboard(link ?? "")}
+        >
           <img width={18} height={18} src={copy} alt="copy" />
         </ButtonCommon>
       </div>

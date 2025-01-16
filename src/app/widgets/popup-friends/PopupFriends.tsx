@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
 import alien from "../../../assets/img/svg/robotNcoin.svg";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { OrionComponent } from "../../components/orion/Orion";
+import { useTelegramSdk } from "../../hooks/telegramSdk";
+import { PolPickReferralsPrograms } from "../../types/referrals/programs";
+import { PolPikReferralsStepInfo } from "../../types/referrals/step";
 import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
-import { getReferralLink } from "../../api/friends/get";
 
 export interface Reward {
   coins: string;
@@ -21,9 +22,11 @@ export interface PopupFriendsData {
   title: string;
   descr: string;
   link: string;
+  rewardInfo: PolPikReferralsStepInfo;
   reward: Reward;
   rewardPremium: Reward;
   dayly: DaylyItem[];
+  programInfo: PolPickReferralsPrograms;
 }
 
 interface Props {
@@ -31,14 +34,21 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  const { title, descr } = data as PopupFriendsData;
-  const [link, setLink] = useState("");
+  const { title, descr, link } = data as PopupFriendsData;
+  const { openTelegramLink } = useTelegramSdk();
 
-  useEffect(() => {
-    getReferralLink().then((data) => {
-      setLink(data?.link ?? "");
-    });
-  }, []);
+  const onSendClick = () => {
+    const message = encodeURIComponent(
+      "🚀 Join the LuckyRocket Adventure! 🚀\n\n" +
+        "I`ve been playing this epic space-themed game where you can predict Bitcoin`s price, spin for awesome rewards, and climb the leaderboard to win chests and $ROCKET tokens! 🌌💰\n\n" +
+        "You`ve got to check it out and join me on this cosmic journey! Plus, you can earn big rewards just for playing and completing fun challenges.\n\n" +
+        "Ready to blast off and win together? 🌠\n\n" +
+        "👉 Click here to join and start earning!"
+    );
+
+    const telegramShareLink = `https://t.me/share/url?text=${message}&url=${link}`;
+    openTelegramLink(telegramShareLink);
+  };
 
   return (
     <div className={styles.container}>
@@ -57,7 +67,11 @@ export const PopupFriends = ({ data }: Props) => {
       <Grid data={data as PopupFriendsData} />
       <Link text={link} url={link} />
       <div className={styles.button}>
-        <ButtonBigComponent buttonColor="primary" buttonContent={"send"} />
+        <ButtonBigComponent
+          buttonColor="primary"
+          buttonContent={"send"}
+          onClick={onSendClick}
+        />
       </div>
     </div>
   );
