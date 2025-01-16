@@ -1,12 +1,29 @@
+import { useEffect, useState } from "react";
 import alien from "../../../assets/img/svg/robotNcoin.svg";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { OrionComponent } from "../../components/orion/Orion";
 import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
+import { getReferralLink } from "../../api/friends/get";
+
+export interface Reward {
+  coins: string;
+  percentage: string;
+}
+
+export interface DaylyItem {
+  common: string;
+  premium: string;
+}
 
 export interface PopupFriendsData {
-  data: unknown;
+  title: string;
+  descr: string;
+  link: string;
+  reward: Reward;
+  rewardPremium: Reward;
+  dayly: DaylyItem[];
 }
 
 interface Props {
@@ -14,7 +31,14 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  console.log(data);
+  const { title, descr } = data as PopupFriendsData;
+  const [link, setLink] = useState("");
+
+  useEffect(() => {
+    getReferralLink().then((data) => {
+      setLink(data?.link ?? "");
+    });
+  }, []);
 
   return (
     <div className={styles.container}>
@@ -26,14 +50,12 @@ export const PopupFriends = ({ data }: Props) => {
           className={styles.star}
         />
         <div className={styles.header}>
-          <h2>Earn with friends</h2>
-          <p>
-            The more friends you invite, the higher the instant payout for them
-          </p>
+          <h2>{title}</h2>
+          <p>{descr}</p>
         </div>
       </div>
-      <Grid />
-      <Link text="t.me/userinvitelink" url="t.me/userinvitelink" />
+      <Grid data={data as PopupFriendsData} />
+      <Link text={link} url={link} />
       <div className={styles.button}>
         <ButtonBigComponent buttonColor="primary" buttonContent={"send"} />
       </div>

@@ -3,5 +3,6 @@ export interface PolPickReferralsProgram {
   readonly rewardAmount: number;
   readonly premiumRewardAmount: number;
   readonly bonus: number;
+  readonly percentageOfIncome?: number;
   readonly isCurrentlyOnThisStep: boolean;
 }
