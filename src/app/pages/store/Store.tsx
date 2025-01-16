@@ -25,7 +25,13 @@ export const StorePage = () => {
         ></ButtonBigComponent>
 
         <ButtonCommon buttonColor="accept">
-          <span>Small Accept</span>
+          <span
+            style={{
+              color: "blue",
+            }}
+          >
+            Small Accept
+          </span>
         </ButtonCommon>
 
         <ButtonCommon buttonSize="md" buttonColor="primary">

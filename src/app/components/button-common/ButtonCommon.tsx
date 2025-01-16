@@ -12,6 +12,7 @@ type Props = DetailedHTMLProps<
   readonly buttonSize?: "sm" | "md";
   readonly buttonBorderRadius?: string;
 };
+
 export const ButtonCommon = ({
   buttonColor,
   children,

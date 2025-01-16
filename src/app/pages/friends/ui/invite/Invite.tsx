@@ -43,7 +43,7 @@ export const Invite = () => {
           buttonSize="md"
           buttonColor="primary"
         >
-          <span className={styles.buttonContent}>Invite friend</span>
+          <span>Invite friend</span>
         </ButtonCommon>
 
         <ButtonCommon buttonSize="md" buttonColor="accept">
