@@ -1,11 +1,11 @@
+@use "../../../../../styles/layout";
+
 .gameController {
+  @extend %container;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  max-width: 373px;
-
-  margin: 0 auto;
 }
 
 .gameInfoWrapper {
@@ -58,8 +58,6 @@
 }
 
 .action {
-  padding: 0 10px;
-
   display: flex;
   column-gap: 10px;
 
