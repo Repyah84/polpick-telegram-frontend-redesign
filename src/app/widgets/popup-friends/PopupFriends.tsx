@@ -1,9 +1,11 @@
+import { useEffect, useState } from "react";
 import alien from "../../../assets/img/svg/robotNcoin.svg";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { OrionComponent } from "../../components/orion/Orion";
 import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
+import { getReferralLink } from "../../api/friends/get";
 
 export interface Reward {
   coins: string;
@@ -29,7 +31,15 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  const { title, descr, link } = data as PopupFriendsData;
+  const { title, descr } = data as PopupFriendsData;
+  const [link, setLink] = useState("");
+
+  useEffect(() => {
+    getReferralLink().then((data) => {
+      setLink(data?.link ?? "");
+    });
+  }, []);
+
   return (
     <div className={styles.container}>
       <div className={styles.imageContainer}>
