@@ -5,7 +5,7 @@ import { OrionComponent } from "../../components/orion/Orion";
 import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
-import { getReferralLink } from "../../api/friends/get";
+import { referralsInvitationLink } from "../../api/referrals/invitation/link";
 
 export interface Reward {
   coins: string;
@@ -35,7 +35,7 @@ export const PopupFriends = ({ data }: Props) => {
   const [link, setLink] = useState("");
 
   useEffect(() => {
-    getReferralLink().then((data) => {
+    referralsInvitationLink().then((data) => {
       setLink(data?.link ?? "");
     });
   }, []);

@@ -8,13 +8,12 @@ import coins from "../../../../../assets/img/webp/coin.webp";
 import copy from "../../../../../assets/img/svg/copy.svg";
 
 import styles from "./Invite.module.scss";
-import { useEffect, useState } from "react";
-import { getReferralSystemInfo } from "../../../../api/friends/get";
-import { PolPickReferralsProgram } from "../../../../types/referrals/program";
+import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
 
-export const Invite = () => {
-  const [rewardInfo, setRewardInfo] =
-    useState<PolPickReferralsProgram | null>();
+interface InviteProps {
+  rewardInfo: PolPikReferralsStepInfo | null;
+}
+export const Invite = ({ rewardInfo }: InviteProps) => {
   const { open } = usePopup([
     {
       type: "invite-friends",
@@ -56,10 +55,6 @@ export const Invite = () => {
   const onPopupOpen = () => {
     open("invite-friends");
   };
-
-  useEffect(() => {
-    getReferralSystemInfo().then((data) => setRewardInfo(data));
-  }, []);
 
   return (
     <div className={styles.inviteContainer}>
