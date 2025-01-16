@@ -10,7 +10,7 @@ import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { PredictPageResolveComplete, PredictResolve } from "./Predict.resolve";
 // import { useSound } from "../../hooks/sounds";
 import { WatchIconComponent } from "../../components/icons/watch/Watch";
-import { SliderComponent } from "../../components/slider/Slider";
+import { Bets } from "./ui/bets/Bets";
 import { ChartComponent } from "./ui/chart/Chart";
 
 import style from "./Predict.module.scss";
@@ -154,14 +154,13 @@ const Predict = ({
             />
           </div>
 
-          <div className={style.sliderContainer}>
-            <h5 className={style.sliderTitle}>Your Bet</h5>
-
-            <SliderComponent
-              disabled={isGameRun !== null || userInfoState.energy < 1}
-              value={bet}
+          <div className={style.betsContainer}>
+            <Bets
+              bet={bet}
+              betsDisabled={isGameRun !== null || userInfoState.energy < 1}
+              className={style.bets}
               pointerData={pointerData}
-              onChange={addBet}
+              onBetChange={addBet}
             />
           </div>
         </>

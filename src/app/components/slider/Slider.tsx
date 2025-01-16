@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, memo } from "react";
 import { findClosestNumber } from "../../utils/find-closes-number";
+import { ImageWrapper } from "../image-wrapper/ImageWrapper";
 
-import coinSvg from "../../../assets/img/svg/coin.svg";
+import coinSvg from "../../../assets/img/webp/coin.webp";
 
 import style from "./Slider.module.scss";
 
@@ -162,7 +163,22 @@ export const SliderComponent = memo(
         <div
           className={style.customSliderThumb}
           style={{ left: `${((sliderValue - min) / (max - min)) * 100}%` }}
-        />
+        >
+          <div className={style.customSliderThumbWidget}>
+            <ImageWrapper
+              width={20}
+              height={20}
+              top={-6}
+              right={-2}
+              bottom={0}
+              left={-6}
+            >
+              <img src={coinSvg} />
+            </ImageWrapper>
+
+            {value}
+          </div>
+        </div>
 
         {pointerData.map(({ position, value }) => (
           <div
@@ -179,12 +195,23 @@ export const SliderComponent = memo(
               className={style.dot}
             />
 
-            <span
+            <div
               is-active={(position === sliderValue).toString()}
               className={style.coins}
             >
-              <img width={9} height={9} src={coinSvg} alt="coin" /> {value}
-            </span>
+              <ImageWrapper
+                width={9}
+                height={9}
+                top={-7}
+                right={-3}
+                bottom={0}
+                left={-7}
+              >
+                <img src={coinSvg} alt="coin" />
+              </ImageWrapper>
+
+              <span>{value}</span>
+            </div>
           </div>
         ))}
       </div>

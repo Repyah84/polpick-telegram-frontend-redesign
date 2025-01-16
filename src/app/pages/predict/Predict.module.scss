@@ -11,35 +11,30 @@
 }
 
 .predictPage {
-  padding: 20px 20px 40px 20px;
-
   display: grid;
-  grid-template-rows: max-content 1fr;
-  gap: 15px;
+  grid-template-rows: max-content max-content;
+  gap: 10px;
   align-items: center;
 
   overflow: auto;
 }
 
 .wrapper {
+  padding: 20px 16px 0;
+
   overflow: hidden;
 }
 
-.sliderContainer {
-  @extend %container;
+.betsContainer {
+  overflow: hidden;
 
-  margin-bottom: 30px;
+  padding: 0 16px;
+
+  display: grid;
 }
 
-.sliderTitle {
-  margin-bottom: 15px;
-
-  font-size: 14px;
-  font-weight: 500;
-
-  text-align: center;
-
-  color: var(--polpick-text-color-bright);
+.bets {
+  @extend %container;
 }
 
 .graphLayout {
@@ -50,6 +45,8 @@
 }
 
 .chartLayout {
+  margin: 0 -3px -8px -3px;
+
   grid-area: 1/1 / 4/2;
 
   display: inline-flex;
