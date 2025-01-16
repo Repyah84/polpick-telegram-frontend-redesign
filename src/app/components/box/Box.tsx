@@ -18,7 +18,9 @@ interface Props
     | "darkBlueX"
     | "orangeDarkX"
     | "white"
-    | "psychotic";
+    | "psychotic"
+    | "blueWhite"
+    | "blueWhiteX";
   readonly boxContent: ReactNode;
 }
 

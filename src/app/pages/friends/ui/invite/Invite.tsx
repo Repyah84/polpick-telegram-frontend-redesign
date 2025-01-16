@@ -1,11 +1,11 @@
 import { InviteItem } from "../inviteItem/InviteItem";
-import { Button, CopyButton } from "../button/Button";
-import { PopupType } from "../../../../contexts/popup";
 import { usePopup } from "../../../../hooks/popup";
+import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
 
 import group from "../../../../../assets/img/svg/Vector.svg";
 import robot from "../../../../../assets/img/svg/robot.svg";
 import coins from "../../../../../assets/img/webp/coin.webp";
+import copy from "../../../../../assets/img/svg/copy.svg";
 
 import styles from "./Invite.module.scss";
 
@@ -16,8 +16,8 @@ export const Invite = () => {
     },
   ]);
 
-  const onPopupOpen = (value: PopupType) => {
-    open(value);
+  const onPopupOpen = () => {
+    open("invite-friends");
   };
 
   return (
@@ -38,13 +38,17 @@ export const Invite = () => {
       </div>
 
       <div className={styles.buttonGroup}>
-        <Button
-          text="Invite friend"
-          handleClick={() => {
-            onPopupOpen("invite-friends");
-          }}
-        />
-        <CopyButton />
+        <ButtonCommon
+          onClick={onPopupOpen}
+          buttonSize="md"
+          buttonColor="primary"
+        >
+          <span>Invite friend</span>
+        </ButtonCommon>
+
+        <ButtonCommon buttonSize="md" buttonColor="accept">
+          <img width={18} height={18} src={copy} alt="copy" />
+        </ButtonCommon>
       </div>
     </div>
   );
