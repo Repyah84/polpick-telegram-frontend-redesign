@@ -10,6 +10,7 @@ import copy from "../../../../../assets/img/svg/copy.svg";
 import styles from "./Invite.module.scss";
 import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
 import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
+import { useClipboard } from "../../../../hooks/clipboard";
 
 interface InviteProps {
   rewardInfo: PolPikReferralsStepInfo | null;
@@ -18,6 +19,8 @@ interface InviteProps {
 }
 
 export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
+  const { onClipboard } = useClipboard();
+
   const { open } = usePopup([
     {
       type: "invite-friends",
@@ -62,7 +65,11 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
           <span>Invite friend</span>
         </ButtonCommon>
 
-        <ButtonCommon buttonSize="md" buttonColor="accept">
+        <ButtonCommon
+          buttonSize="md"
+          buttonColor="accept"
+          onClick={() => onClipboard(link ?? "")}
+        >
           <img width={18} height={18} src={copy} alt="copy" />
         </ButtonCommon>
       </div>
