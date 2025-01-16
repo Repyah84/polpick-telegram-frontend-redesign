@@ -1,47 +1,40 @@
+import { PolPickReferralsProgram } from "../../../../types/referrals/program";
 import { PopupFriendsData } from "../../PopupFriends";
 import { GridBigCard } from "../grid-big-card/GridBigCard";
 import { GridSmallCard } from "../grid-small-card/GridSmallCard";
 import styles from "./Grid.module.scss";
 
 export const Grid = ({ data }: { data: PopupFriendsData }) => {
+  console.log(data);
+
   return (
     <div className={styles.container}>
       <div className={styles.col}>
-        <GridBigCard
-          reward={data.reward.coins}
-          income={data.reward.percentage}
-          isPremium={false}
-        />
         <div className={styles.row}>
-          <GridSmallCard
-            count="0-7"
-            coins={data.dayly[0].common}
-            coinsPremium={data.dayly[0].common}
+          <GridBigCard
+            reward={data.rewardInfo?.rewardAmount?.toString()}
+            income={`${data.rewardInfo?.percentageOfIncome}%`}
+            isPremium={false}
           />
-          <GridSmallCard
-            count="8-14"
-            coins={data.dayly[1].common}
-            coinsPremium={data.dayly[1].common}
+          <GridBigCard
+            reward={data.rewardInfo?.premiumRewardAmount?.toString()}
+            income={`${data.rewardInfo?.premiumPercentageOfIncome}%`}
+            isPremium={true}
           />
         </div>
-      </div>
-      <div className={styles.col}>
-        <GridBigCard
-          reward={data.rewardPremium.coins}
-          income={data.rewardPremium.percentage}
-          isPremium={true}
-        />
         <div className={styles.row}>
-          <GridSmallCard
-            count="15-21"
-            coins={data.dayly[2].common}
-            coinsPremium={data.dayly[2].common}
-          />
-          <GridSmallCard
-            count="22-28"
-            coins={data.dayly[3].common}
-            coinsPremium={data.dayly[3].common}
-          />
+          {data?.programInfo?.items?.map(
+            (item: PolPickReferralsProgram, index) => {
+              return (
+                <GridSmallCard
+                  key={index}
+                  count={item.referralsCountRange}
+                  coins={item.rewardAmount?.toString()}
+                  coinsPremium={item.premiumRewardAmount?.toString()}
+                />
+              );
+            }
+          )}
         </div>
       </div>
     </div>

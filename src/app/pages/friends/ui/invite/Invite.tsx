@@ -9,45 +9,25 @@ import copy from "../../../../../assets/img/svg/copy.svg";
 
 import styles from "./Invite.module.scss";
 import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
+import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
 
 interface InviteProps {
   rewardInfo: PolPikReferralsStepInfo | null;
+  link: string | null;
+  programInfo: PolPickReferralsPrograms | null;
 }
-export const Invite = ({ rewardInfo }: InviteProps) => {
+
+export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
   const { open } = usePopup([
     {
       type: "invite-friends",
       data: {
         title: "Earn with friends",
+        link: link,
+        programInfo,
+        rewardInfo,
         descr:
           "The more friends you invite, the higher the instant payout for them",
-        reward: {
-          coins: "3,873",
-          percentage: "%5-15",
-        },
-        rewardPremium: {
-          coins: "3,873",
-          percentage: "%5-15",
-        },
-        dayly: [
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-          {
-            common: "3,873",
-            premium: "3,873",
-          },
-        ],
-        link: "t.me/userinvitelink",
       },
     },
   ]);

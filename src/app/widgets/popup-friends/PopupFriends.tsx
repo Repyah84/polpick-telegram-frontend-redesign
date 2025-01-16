@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
 import alien from "../../../assets/img/svg/robotNcoin.svg";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { OrionComponent } from "../../components/orion/Orion";
+import { PolPickReferralsPrograms } from "../../types/referrals/programs";
+import { PolPikReferralsStepInfo } from "../../types/referrals/step";
 import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
-import { referralsInvitationLink } from "../../api/referrals/invitation/link";
 
 export interface Reward {
   coins: string;
@@ -21,9 +21,11 @@ export interface PopupFriendsData {
   title: string;
   descr: string;
   link: string;
+  rewardInfo: PolPikReferralsStepInfo;
   reward: Reward;
   rewardPremium: Reward;
   dayly: DaylyItem[];
+  programInfo: PolPickReferralsPrograms;
 }
 
 interface Props {
@@ -31,15 +33,7 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  const { title, descr } = data as PopupFriendsData;
-  const [link, setLink] = useState("");
-
-  useEffect(() => {
-    referralsInvitationLink().then((data) => {
-      setLink(data?.link ?? "");
-    });
-  }, []);
-
+  const { title, descr, link } = data as PopupFriendsData;
   return (
     <div className={styles.container}>
       <div className={styles.imageContainer}>
