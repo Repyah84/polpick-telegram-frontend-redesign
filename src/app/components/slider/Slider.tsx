@@ -139,6 +139,7 @@ export const SliderComponent = memo(
           handleMouseMove as EventListener
         );
       };
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (

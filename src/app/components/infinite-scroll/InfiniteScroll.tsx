@@ -1,10 +1,11 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { DetailedHTMLProps, HTMLAttributes, useEffect, useRef } from "react";
 import { useInteractionObserver } from "../../hooks/intersection-observer";
+import { mergeClassNames } from "../../libs/spinner/utils";
 
 import style from "./InfiniteScroll.module.scss";
 
-interface Props {
-  readonly children: ReactNode;
+interface Props
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly observeOffset?: number;
   readonly repeatWhen?: { value: boolean };
   readonly observerEventFn: () => void;
@@ -12,9 +13,11 @@ interface Props {
 
 export const InfiniteScroll = ({
   children,
-  observerEventFn,
   repeatWhen,
+  className,
   observeOffset = 1,
+  observerEventFn,
+  ...props
 }: Props) => {
   const ref = useRef(null);
 
@@ -27,8 +30,11 @@ export const InfiniteScroll = ({
   }, [entry, repeatWhen]);
 
   return (
-    <div className={style.infiniteScroll}>
-      <div className={style.content}>{children}</div>
+    <div
+      className={mergeClassNames(style.infiniteScroll, className)}
+      {...props}
+    >
+      {children}
 
       <div
         style={{

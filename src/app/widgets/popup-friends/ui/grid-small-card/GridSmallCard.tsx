@@ -17,11 +17,13 @@ export const GridSmallCard = ({
       <div className={styles.cardHeader}>
         <span>{count}</span>
       </div>
+
       <div className={styles.cardContent}>
         <div className={styles.common}>
           <img src={coin} alt="coin" />
           <span>{coins}</span>
         </div>
+
         <div className={styles.common} id={styles.premium}>
           <img src={tgStar} alt="star" className={styles.star} />
           <img src={coin} alt="coin" />

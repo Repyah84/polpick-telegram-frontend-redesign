@@ -30,12 +30,6 @@ export const useLeaderBoard = () => {
     for (const reward of rewardsList) {
       const ranks = reward.rank.split("-");
 
-      console.log(
-        Number(ranks[ranks.length - 1]),
-        rank,
-        Number(ranks[ranks.length - 1]) <= rank
-      );
-
       if (rank <= Number(ranks[ranks.length - 1])) {
         return reward.rewards;
       }

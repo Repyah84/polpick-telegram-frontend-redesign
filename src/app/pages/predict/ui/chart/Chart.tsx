@@ -366,6 +366,8 @@ export const ChartComponent = memo(
         >
           <EndpointComponent />
         </PointContainerComponent>
+
+        <div className={style.masc} />
       </div>
     );
   }
