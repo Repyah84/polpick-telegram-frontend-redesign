@@ -10,25 +10,12 @@ import alien from "../../../assets/img/svg/robotNcoin.svg";
 
 import styles from "./PopupFriends.module.scss";
 
-export interface Reward {
-  coins: string;
-  percentage: string;
-}
-
-export interface DaylyItem {
-  common: string;
-  premium: string;
-}
-
 export interface PopupFriendsData {
   title: string;
   descr: string;
   link: string | null;
   rewardInfo: PolPikReferralsStepInfo;
   programInfo: PolPickReferralsPrograms;
-  // reward: Reward;
-  // rewardPremium: Reward;
-  // dayly: DaylyItem[];
 }
 
 interface Props {
@@ -59,6 +46,7 @@ export const PopupFriends = ({ data }: Props) => {
     <div className={styles.container}>
       <div className={styles.imageContainer}>
         <img src={alien} alt="alien" className={styles.alien} />
+
         <OrionComponent
           orionType="lg"
           orionColor="blue"

@@ -1,1 +1,1 @@
-export const PAGINATION_OFFSET = 25;
+export const PAGINATION_OFFSET = 20;

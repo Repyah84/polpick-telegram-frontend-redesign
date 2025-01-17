@@ -14,16 +14,25 @@ export const FriendsPage = () => {
       referralsProgramInfo,
     ],
     referrals,
-    // updateReferrals,
-    // index,
+    updateReferrals,
   } = useReferrals();
+
+  const observerEventFn = () => {
+    if (referrals.items.length >= referrals.total) {
+      return;
+    }
+
+    updateReferrals();
+  };
 
   return (
     <div className={styles.friendsPage}>
       <Title
         text="Invite friend and earn"
         coins={referralsStepInfo?.rewardAmount ?? 0}
-        descr={`Receive up to ${referralsStepInfo?.percentageOfIncome}% from each invited user from  each of your referrals`}
+        descr={`Receive up to ${
+          referralsStepInfo?.premiumPercentageOfIncome ?? 0
+        }% from each invited user from  each of your referrals`}
       />
 
       <Invite
@@ -32,7 +41,11 @@ export const FriendsPage = () => {
         programInfo={referralsProgramInfo}
       />
 
-      <List referrals={referrals} coins={referralsTotal?.totalEarned ?? 0} />
+      <List
+        observerEventFn={observerEventFn}
+        referrals={referrals}
+        coins={referralsTotal?.totalEarned ?? 0}
+      />
     </div>
   );
 };

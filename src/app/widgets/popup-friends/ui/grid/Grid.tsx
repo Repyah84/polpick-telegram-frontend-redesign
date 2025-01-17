@@ -17,14 +17,14 @@ export const Grid = ({ programInfo, rewardInfo }: Props) => {
       <div className={styles.col}>
         <div className={styles.row}>
           <GridBigCard
-            reward={rewardInfo.rewardAmount.toString()}
-            income={`${rewardInfo.percentageOfIncome}%`}
+            reward={rewardInfo.rewardAmount}
+            income={rewardInfo.percentageOfIncome}
             isPremium={false}
           />
 
           <GridBigCard
-            reward={rewardInfo.premiumRewardAmount?.toString()}
-            income={`${rewardInfo.premiumPercentageOfIncome}%`}
+            reward={rewardInfo.premiumRewardAmount}
+            income={rewardInfo.premiumPercentageOfIncome}
             isPremium={true}
           />
         </div>
@@ -35,8 +35,8 @@ export const Grid = ({ programInfo, rewardInfo }: Props) => {
               <GridSmallCard
                 key={index}
                 count={item.referralsCountRange}
-                coins={item.rewardAmount?.toString()}
-                coinsPremium={item.premiumRewardAmount?.toString()}
+                coins={item.rewardAmount.toString()}
+                coinsPremium={item.premiumRewardAmount.toString()}
               />
             );
           })}

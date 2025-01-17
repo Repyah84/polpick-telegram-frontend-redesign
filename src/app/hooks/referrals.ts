@@ -33,7 +33,7 @@ export const useReferrals = () => {
   const [referrals, setReferrals] =
     useState<PolPickReferrals>(DEFAULT_REFERRALS);
 
-  const [index, setIndex] = useState(1);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     if (!startLoadingData.current) {
@@ -66,14 +66,8 @@ export const useReferrals = () => {
     getReferrals(requestData).then((response) => {
       if (response) {
         setReferrals((state) => {
-          if (state === null) {
-            return state;
-          }
-
-          const mutate = [...(state.items || [])];
-
           return {
-            items: [...mutate, ...response.items],
+            items: [...state.items, ...response.items],
             total: response.total,
           };
         });

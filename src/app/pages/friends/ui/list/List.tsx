@@ -1,5 +1,6 @@
 import { ListItem } from "../listItem/ListItem";
 import { PolPickReferrals } from "../../../../types/referrals/referrals";
+import { InfiniteScroll } from "../../../../components/infinite-scroll/InfiniteScroll";
 
 import coin from "../../../../../assets/img/webp/coin.webp";
 import robot from "../../../../../assets/img/svg/robot.svg";
@@ -9,9 +10,14 @@ import styles from "./List.module.scss";
 interface ListProps {
   readonly referrals: PolPickReferrals;
   readonly coins: number;
+  readonly observerEventFn: () => void;
 }
 
-export const List = ({ referrals: { items, total }, coins }: ListProps) => {
+export const List = ({
+  referrals: { items, total },
+  coins,
+  observerEventFn,
+}: ListProps) => {
   return (
     <div className={styles.listContainer}>
       <div className={styles.header}>
@@ -24,7 +30,11 @@ export const List = ({ referrals: { items, total }, coins }: ListProps) => {
         </div>
       </div>
 
-      <div className={styles.listItems}>
+      <InfiniteScroll
+        observerEventFn={observerEventFn}
+        observeOffset={10}
+        className={styles.listItems}
+      >
         {items.map((item) => (
           <ListItem
             key={item.id}
@@ -33,7 +43,7 @@ export const List = ({ referrals: { items, total }, coins }: ListProps) => {
             profit={item.earned.toString()}
           />
         ))}
-      </div>
+      </InfiniteScroll>
     </div>
   );
 };

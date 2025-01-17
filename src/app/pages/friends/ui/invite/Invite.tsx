@@ -58,15 +58,19 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
         <InviteItem
           image={robot}
           title="Refer your friends"
-          subTitle={`Earn up to ${rewardInfo?.rewardAmount ?? 0} coins each`}
+          subTitle={`Earn up to ${
+            rewardInfo?.premiumRewardAmount ?? 0
+          } coins each`}
         />
 
         <InviteItem
           image={coins}
           title="Bonus points"
           subTitle={`Earn ${
-            rewardInfo?.percentageOfIncome ?? 0
-          }% of your friend's in-game earnings, up to a maximum of 10,000 coins per friend.`}
+            rewardInfo?.premiumPercentageOfIncome ?? 0
+          }% of your friend's in-game earnings, up to a maximum of ${
+            rewardInfo?.premiumRewardAmount ?? 0
+          } coins per friend.`}
         />
       </div>
 
