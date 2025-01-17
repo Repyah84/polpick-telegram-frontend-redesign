@@ -22,8 +22,6 @@ export const StringAnimation = memo(({ value }: { value: string }) => {
     });
 
     setPreviousValue(arr);
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   return (
