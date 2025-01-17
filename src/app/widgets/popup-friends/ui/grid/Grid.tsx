@@ -1,22 +1,45 @@
+import { PolPickReferralsProgram } from "../../../../types/referrals/program";
+import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
+import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
 import { GridBigCard } from "../grid-big-card/GridBigCard";
 import { GridSmallCard } from "../grid-small-card/GridSmallCard";
+
 import styles from "./Grid.module.scss";
 
-export const Grid = () => {
+interface Props {
+  readonly rewardInfo: PolPikReferralsStepInfo;
+  readonly programInfo: PolPickReferralsPrograms;
+}
+
+export const Grid = ({ programInfo, rewardInfo }: Props) => {
   return (
     <div className={styles.container}>
       <div className={styles.col}>
-        <GridBigCard reward="3,873" income="%5-15" isPremium={false} />
         <div className={styles.row}>
-          <GridSmallCard count="0-7" coins="3,873" coinsPremium="3,873" />
-          <GridSmallCard count="8-14" coins="3,873" coinsPremium="3,873" />
+          <GridBigCard
+            reward={rewardInfo.rewardAmount}
+            income={rewardInfo.percentageOfIncome}
+            isPremium={false}
+          />
+
+          <GridBigCard
+            reward={rewardInfo.premiumRewardAmount}
+            income={rewardInfo.premiumPercentageOfIncome}
+            isPremium={true}
+          />
         </div>
-      </div>
-      <div className={styles.col}>
-        <GridBigCard reward="3,873" income="%5-15" isPremium={true} />
+
         <div className={styles.row}>
-          <GridSmallCard count="15-21" coins="3,873" coinsPremium="3,873" />
-          <GridSmallCard count="22-28" coins="3,873" coinsPremium="3,873" />
+          {programInfo.items?.map((item: PolPickReferralsProgram, index) => {
+            return (
+              <GridSmallCard
+                key={index}
+                count={item.referralsCountRange}
+                coins={item.rewardAmount.toString()}
+                coinsPremium={item.premiumRewardAmount.toString()}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

@@ -22,8 +22,6 @@ export const LeaderboardPage = () => {
 
   useEffect(() => {
     LeaderboardResolve().then((response) => {
-      console.log("LeaderboardResolve", response);
-
       const [updateTime, configuration] = response;
 
       setLeaderboardData([updateTime, configuration]);

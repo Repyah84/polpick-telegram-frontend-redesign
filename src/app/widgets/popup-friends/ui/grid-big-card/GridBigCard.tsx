@@ -5,8 +5,8 @@ import goldRobot from "../../../../../assets/img/svg/gold-robot.svg";
 import styles from "./GridBigCard.module.scss";
 
 interface BigCardProps {
-  reward: string;
-  income: string;
+  reward: number;
+  income: number;
   isPremium: boolean;
 }
 
@@ -23,15 +23,18 @@ export const GridBigCard = ({ reward, income, isPremium }: BigCardProps) => {
       <div className={styles.bigCardContent}>
         <div className={styles.bigCardContentItem}>
           <span>Instant reward:</span>
+
           <div className={styles.coins}>
             <span>{reward}</span>
+
             <img src={coin} alt="coin" />
           </div>
         </div>
 
         <div className={styles.bigCardContentItem}>
           <span>Percentage of income: </span>
-          <p className={styles.percent}>{income} </p>
+
+          <p className={styles.percent}>{income}%</p>
         </div>
       </div>
     </div>
