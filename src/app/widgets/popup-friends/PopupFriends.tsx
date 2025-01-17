@@ -1,12 +1,14 @@
-import alien from "../../../assets/img/svg/robotNcoin.svg";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { OrionComponent } from "../../components/orion/Orion";
 import { useTelegramSdk } from "../../hooks/telegramSdk";
 import { PolPickReferralsPrograms } from "../../types/referrals/programs";
 import { PolPikReferralsStepInfo } from "../../types/referrals/step";
-import styles from "./PopupFriends.module.scss";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
+
+import alien from "../../../assets/img/svg/robotNcoin.svg";
+
+import styles from "./PopupFriends.module.scss";
 
 export interface Reward {
   coins: string;
@@ -21,12 +23,12 @@ export interface DaylyItem {
 export interface PopupFriendsData {
   title: string;
   descr: string;
-  link: string;
+  link: string | null;
   rewardInfo: PolPikReferralsStepInfo;
-  reward: Reward;
-  rewardPremium: Reward;
-  dayly: DaylyItem[];
   programInfo: PolPickReferralsPrograms;
+  // reward: Reward;
+  // rewardPremium: Reward;
+  // dayly: DaylyItem[];
 }
 
 interface Props {
@@ -34,7 +36,9 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  const { title, descr, link } = data as PopupFriendsData;
+  const { title, descr, link, programInfo, rewardInfo } =
+    data as PopupFriendsData;
+
   const { openTelegramLink } = useTelegramSdk();
 
   const onSendClick = () => {
@@ -47,6 +51,7 @@ export const PopupFriends = ({ data }: Props) => {
     );
 
     const telegramShareLink = `https://t.me/share/url?text=${message}&url=${link}`;
+
     openTelegramLink(telegramShareLink);
   };
 
@@ -59,13 +64,18 @@ export const PopupFriends = ({ data }: Props) => {
           orionColor="blue"
           className={styles.star}
         />
+
         <div className={styles.header}>
           <h2>{title}</h2>
+
           <p>{descr}</p>
         </div>
       </div>
-      <Grid data={data as PopupFriendsData} />
+
+      <Grid rewardInfo={rewardInfo} programInfo={programInfo} />
+
       <Link text={link} url={link} />
+
       <div className={styles.button}>
         <ButtonBigComponent
           buttonColor="primary"

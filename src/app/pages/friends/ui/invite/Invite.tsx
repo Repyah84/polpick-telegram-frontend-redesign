@@ -1,6 +1,10 @@
 import { InviteItem } from "../inviteItem/InviteItem";
 import { usePopup } from "../../../../hooks/popup";
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
+import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
+import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
+import { useClipboard } from "../../../../hooks/clipboard";
+import { PopupFriendsData } from "../../../../widgets/popup-friends/PopupFriends";
 
 import group from "../../../../../assets/img/svg/Vector.svg";
 import robot from "../../../../../assets/img/svg/robot.svg";
@@ -8,21 +12,24 @@ import coins from "../../../../../assets/img/webp/coin.webp";
 import copy from "../../../../../assets/img/svg/copy.svg";
 
 import styles from "./Invite.module.scss";
-import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
-import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
-import { useClipboard } from "../../../../hooks/clipboard";
 
 interface InviteProps {
-  rewardInfo: PolPikReferralsStepInfo | null;
-  link: string | null;
-  programInfo: PolPickReferralsPrograms | null;
+  readonly rewardInfo: PolPikReferralsStepInfo | null;
+  readonly link: string | null;
+  readonly programInfo: PolPickReferralsPrograms | null;
 }
 
 export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
   const { onClipboard } = useClipboard();
 
-  const { open } = usePopup([
-    {
+  const { openPopup } = usePopup();
+
+  const onPopupOpen = () => {
+    if (rewardInfo === null || programInfo === null) {
+      return;
+    }
+
+    openPopup({
       type: "invite-friends",
       data: {
         title: "Earn with friends",
@@ -31,12 +38,16 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
         rewardInfo,
         descr:
           "The more friends you invite, the higher the instant payout for them",
-      },
-    },
-  ]);
+      } satisfies PopupFriendsData,
+    });
+  };
 
-  const onPopupOpen = () => {
-    open("invite-friends");
+  const onButtonCopyClick = () => {
+    if (link === null) {
+      return;
+    }
+
+    onClipboard(link);
   };
 
   return (
@@ -47,12 +58,15 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
         <InviteItem
           image={robot}
           title="Refer your friends"
-          subTitle={`Earn up to ${rewardInfo?.rewardAmount} coins each`}
+          subTitle={`Earn up to ${rewardInfo?.rewardAmount ?? 0} coins each`}
         />
+
         <InviteItem
           image={coins}
           title="Bonus points"
-          subTitle={`Earn ${rewardInfo?.percentageOfIncome}% of your friend's in-game earnings, up to a maximum of 10,000 coins per friend.`}
+          subTitle={`Earn ${
+            rewardInfo?.percentageOfIncome ?? 0
+          }% of your friend's in-game earnings, up to a maximum of 10,000 coins per friend.`}
         />
       </div>
 
@@ -68,7 +82,7 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
         <ButtonCommon
           buttonSize="md"
           buttonColor="accept"
-          onClick={() => onClipboard(link ?? "")}
+          onClick={onButtonCopyClick}
         >
           <img width={18} height={18} src={copy} alt="copy" />
         </ButtonCommon>
