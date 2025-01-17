@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { GameCoinsComponent } from "./ui/game-coins/GameCoins";
 import { GameControllerComponent } from "./ui/game-controller/GameController";
 import { GameOverComponent } from "./ui/game-over/GameOver";
 import { useGame } from "../../hooks/game";
@@ -8,7 +9,7 @@ import { ChartLayout } from "./ui/layout/Layout";
 import { useEffect, useRef, useState } from "react";
 import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { PredictPageResolveComplete, PredictResolve } from "./Predict.resolve";
-// import { useSound } from "../../hooks/sounds";
+import { useSound } from "../../hooks/sounds";
 import { WatchIconComponent } from "../../components/icons/watch/Watch";
 import { SliderComponent } from "../../components/slider/Slider";
 import { ChartComponent } from "./ui/chart/Chart";
@@ -48,7 +49,7 @@ const Predict = ({
     gameRunUp,
   } = useGame({ config, rates, trading, userInfo });
 
-  // const { startPlaySound, startPlayWithFilter, stopSound } = useSound();
+  const { startPlaySound, startPlayWithFilter, stopSound } = useSound();
 
   useEffect(() => {
     import("../../../assets/lotties/rocketandcoins.json").then((module) => {
@@ -56,28 +57,38 @@ const Predict = ({
     });
   }, []);
 
-  // useEffect(() => {
-  //   if (isGameRun === null) {
-  //     startPlayWithFilter({
-  //       soundKey: "bitcoinRate",
-  //       filterType: "lowpass",
-  //       filterValue: 500,
-  //       loop: true,
-  //     });
-  //   } else {
-  //     startPlaySound("bitcoinRate", true);
-  //   }
+  useEffect(() => {
+    if (isGameRun === null) {
+      startPlayWithFilter({
+        soundKey: "bitcoinRate",
+        filterType: "lowpass",
+        filterValue: 500,
+        loop: true,
+      });
+    } else {
+      startPlaySound("bitcoinRate", true);
+    }
 
-  //   return () => {
-  //     stopSound("bitcoinRate");
-  //   };
-  // }, [isGameRun]);
+    return () => {
+      stopSound("bitcoinRate");
+    };
+  }, [isGameRun]);
 
   return (
     <div className={style.predictPage}>
       {realtimeData.length > 0 && (
         <>
           <div className={style.wrapper}>
+            <div className={style.container}>
+              {userInfoState && (
+                <GameCoinsComponent
+                  historyBets={historyBets}
+                  balance={userInfoState.balance}
+                  gameIsRun={isGameRun !== null}
+                />
+              )}
+            </div>
+
             <div ref={chartRef} className={style.graphLayout}>
               <div className={style.chartLayout}>
                 <ChartLayout />

@@ -11,7 +11,7 @@
 }
 
 .predictPage {
-  padding: 20px 20px 40px 20px;
+  padding: 0 20px 20px 20px;
 
   display: grid;
   grid-template-rows: max-content 1fr;
@@ -23,12 +23,19 @@
 
 .wrapper {
   overflow: hidden;
+  padding-top: 20px;
+}
+
+.container {
+  @extend %container;
 }
 
 .sliderContainer {
   @extend %container;
 
   margin-bottom: 30px;
+
+  font-family: "Electrolize";
 }
 
 .sliderTitle {
@@ -43,10 +50,15 @@
 }
 
 .graphLayout {
-  @extend %container;
-
   display: grid;
   grid-template-rows: auto 1fr auto;
+
+  margin: 0 auto;
+
+  margin-top: 20px;
+
+  max-width: 373px;
+  width: 100%;
 }
 
 .chartLayout {
