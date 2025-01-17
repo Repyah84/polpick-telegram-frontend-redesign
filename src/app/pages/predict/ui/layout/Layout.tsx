@@ -1,4 +1,4 @@
-import style from "./layout.module.scss";
+import style from "./Layout.module.scss";
 
 export const ChartLayout = () => {
   return (
