@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { PredictPageResolveComplete, PredictResolve } from "./Predict.resolve";
 // import { useSound } from "../../hooks/sounds";
-import { WatchIconComponent } from "../../components/icons/watch/Watch";
 import { Bets } from "./ui/bets/Bets";
 import { ChartComponent } from "./ui/chart/Chart";
 
@@ -83,15 +82,12 @@ const Predict = ({
                 <ChartLayout />
               </div>
 
-              <div className={style.timerContainer}>
-                {isGameRun !== null && (
-                  <EarnPageTimerUi
-                    children={<WatchIconComponent />}
-                    time={gameTime}
-                    run={true}
-                  />
-                )}
-              </div>
+              {isGameRun !== null && (
+                <EarnPageTimerUi
+                  className={style.timerContainer}
+                  time={gameTime}
+                />
+              )}
 
               <div className={style.chartContainer}>
                 <ChartComponent

@@ -20,7 +20,7 @@
 }
 
 .wrapper {
-  padding: 20px 16px 0;
+  padding: 25px 16px 0;
 
   overflow: hidden;
 }
@@ -81,10 +81,7 @@
 
   grid-area: 1/1 / 2/2;
 
-  font-size: 12px;
-  font-weight: 600;
-
-  transform: translateY(-25%);
+  translate: 0 -45%;
 }
 
 .gameHistoryContainer {

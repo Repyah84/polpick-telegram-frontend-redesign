@@ -1,15 +1,37 @@
 .timer {
-  display: inline-block;
+  --polpick-game-timer-color: hsla(180, 100%, 50%, 1);
 
-  font-size: 14px;
+  display: inline-flex;
 
-  color: var(--polpick-color-primary);
+  color: var(--polpick-game-timer-color);
 
   &[data-step="secondPart"] {
-    color: var(--polpick-color-orange);
+    --polpick-game-timer-color: hsla(9, 100%, 43%, 1);
   }
+}
 
-  &[data-step="thirdPart"] {
-    color: var(--polpick-chart-color-primary);
-  }
+.container {
+  display: grid;
+}
+
+.currentTime {
+  grid-area: 1/1 / 2/2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1;
+
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.timeIcon {
+  grid-area: 1/1 / 2/2;
+
+  width: 32px;
+  height: 30px;
+
+  margin-right: -2px;
 }
