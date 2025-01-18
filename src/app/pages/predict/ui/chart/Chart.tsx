@@ -228,7 +228,7 @@ export const ChartComponent = memo(
         },
         animations: {
           enabled: true,
-
+          easing: "linear",
           dynamicAnimation: {
             speed: DELAY,
           },
