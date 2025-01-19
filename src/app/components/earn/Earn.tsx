@@ -1,5 +1,6 @@
 import { DetailedHTMLProps, HTMLAttributes, memo } from "react";
 import { coin } from "../../layout/app-layout/AppImages";
+import { mergeClassNames } from "../../libs/spinner/utils";
 
 import style from "./Earn.module.scss";
 
@@ -8,9 +9,9 @@ interface Props
   readonly value: number;
 }
 
-export const EarnComponent = memo(({ value }: Props) => {
+export const EarnComponent = memo(({ value, className, ...props }: Props) => {
   return (
-    <div className={style.earn}>
+    <div className={mergeClassNames(style.earn, className)} {...props}>
       <div className={style.imageWrapper}>
         <img className={style.image} src={coin} alt="coin" />
       </div>
