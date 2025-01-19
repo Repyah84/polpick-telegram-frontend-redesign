@@ -10,8 +10,6 @@
   margin-top: var(--polpick-popup-mt);
   margin-bottom: var(--polpick-popup-mb);
 
-  padding-bottom: 50px;
-
   max-height: calc(
     var(--polpick-app-height) - var(--polpick-popup-mb) -
       var(--polpick-popup-mt)
@@ -82,5 +80,10 @@
 }
 
 .content {
-  grid-area: 3/1 / 4/2;
+  overflow: hidden;
+
+  padding-top: 35px;
+  padding-bottom: 50px;
+
+  grid-area: 1/1 / 4/2;
 }

@@ -17,14 +17,15 @@ export const useWs = (
     params.append("subscriptions", JSON.stringify(subscriptions));
   }
 
-  const { getWebSocket, lastMessage, readyState, sendMessage } = useWebSocket(
-    `${ws}?${params.toString()}`,
-    {
-      shouldReconnect() {
-        return true;
-      },
-    }
-  );
+  const {
+    getWebSocket,
+    lastMessage,
+    readyState,
+    sendMessage,
+    sendJsonMessage,
+  } = useWebSocket(`${ws}?${params.toString()}`, {
+    shouldReconnect: () => true,
+  });
 
   const wsStateConnection = useMemo(() => {
     return {
@@ -40,5 +41,15 @@ export const useWs = (
     console.log("wsStateConnection", wsStateConnection);
   }, [wsStateConnection]);
 
-  return { getWebSocket, lastMessage, wsStateConnection, sendMessage };
+  const closeConnection = () => {
+    getWebSocket()?.close();
+  };
+
+  return {
+    lastMessage,
+    wsStateConnection,
+    sendMessage,
+    sendJsonMessage,
+    closeConnection,
+  };
 };

@@ -143,13 +143,13 @@ export const ChartComponent = memo(
 
       const elements = document.querySelectorAll(pointSelector);
 
-      if (!elements) {
-        console.error("pointSelector is undefine");
+      const index = elements.length - 1;
 
+      if (index === -1) {
         return;
       }
 
-      dataPointStartReIndex.current = elements.length - 1;
+      dataPointStartReIndex.current = index;
     };
 
     const setStartPointPosition = () => {
@@ -187,16 +187,15 @@ export const ChartComponent = memo(
 
       const hostXY = host.getBoundingClientRect();
 
-      const elements =
-        document.querySelectorAll<SVGGraphicsElement>(pointSelector);
+      const elements = document.querySelectorAll(pointSelector);
 
-      if (!elements) {
+      const element = elements[elements.length - 1];
+
+      if (element === undefined) {
         console.error("pointSelector is undefine");
 
         return;
       }
-
-      const element = elements[elements.length - 1];
 
       const { x, y } = element.getBoundingClientRect();
 

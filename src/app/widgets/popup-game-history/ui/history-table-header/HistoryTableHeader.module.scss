@@ -1,0 +1,10 @@
+.historyTableHeader {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/5;
+
+  font-family: "Inria Sans", serif;
+  font-size: 12px;
+
+  color: var(--polpick-text-color-white);
+}

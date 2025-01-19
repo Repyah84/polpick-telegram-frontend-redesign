@@ -153,6 +153,7 @@ const Predict = ({
           <div className={style.betsContainer}>
             <Bets
               bet={bet}
+              betsHistory={historyBets}
               betsDisabled={isGameRun !== null || userInfoState.energy < 1}
               className={style.bets}
               pointerData={pointerData}

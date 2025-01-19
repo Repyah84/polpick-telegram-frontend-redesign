@@ -1,0 +1,54 @@
+@use "../.././../.././../styles/buttons";
+
+%_item {
+  display: grid;
+  align-items: center;
+
+  cursor: pointer;
+
+  & > * {
+    grid-area: 1/1 / 2/2;
+  }
+}
+
+%_title {
+  font-family: "Bangers", serif;
+  font-size: 20px;
+
+  color: var(--polpick-text-color-white);
+
+  translate: calc(var(--polpick-popup-action-btn-offset) * -6%) 0;
+
+  z-index: 1;
+}
+
+.popupNotEnoughEnergyAction {
+  --polpick-popup-action-btn-offset: 1;
+
+  display: grid;
+  grid-template-columns: 1fr 4% 1fr;
+}
+
+.buttonPrimary {
+  @extend %button;
+  @extend %_item;
+
+  grid-area: 1/1 / 2/3;
+}
+
+.buttonSecondary {
+  @extend %button;
+  @extend %_item;
+
+  grid-area: 1/2 / 2/4;
+}
+
+.buttonPrimaryTitle {
+  @extend %_title;
+}
+
+.buttonSecondaryTitle {
+  --polpick-popup-action-btn-offset: -1;
+
+  @extend %_title;
+}

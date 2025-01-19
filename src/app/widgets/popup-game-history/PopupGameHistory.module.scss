@@ -1,0 +1,25 @@
+.popupGameHistory {
+  overflow: hidden;
+
+  height: 100%;
+
+  padding: 0 10px 0 16px;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+
+  font-family: "Bangers", serif;
+}
+
+.tableWrapper {
+  overflow: auto;
+  height: 100%;
+}
+
+.title {
+  text-align: center;
+
+  margin-top: 15px;
+  margin-bottom: 20px;
+}

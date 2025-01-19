@@ -40,17 +40,13 @@ export const GameControllerComponent = ({
 }: Props) => {
   const { startPlaySound } = useSound();
 
-  const { open } = usePopup([
-    {
-      type: "out-of-energy",
-    },
-  ]);
+  const { openPopup } = usePopup();
 
   const handleButtonClick = (playSound: () => void, gameStart: () => void) => {
     playSound();
 
     if (gameState === null && isHasNotEnergy) {
-      open("out-of-energy");
+      openPopup({ type: "out-of-energy" });
 
       return;
     }

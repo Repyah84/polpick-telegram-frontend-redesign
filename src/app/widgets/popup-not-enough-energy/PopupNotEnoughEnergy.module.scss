@@ -1,0 +1,92 @@
+@use "../../../styles/layout";
+
+.popupNotEnoughEnergy {
+  display: grid;
+
+  padding: 16px;
+
+  text-align: center;
+}
+
+.container {
+  @extend %container;
+}
+
+.imageContainer {
+  position: relative;
+
+  margin: 0 auto 15px auto;
+
+  display: grid;
+
+  max-width: 221px;
+
+  &::after {
+    $offsetWidth: 150px;
+
+    content: "";
+
+    position: absolute;
+    bottom: -70px;
+    left: calc(-50% - $offsetWidth);
+
+    height: 96px;
+    width: calc(100% + $offsetWidth);
+
+    display: block;
+    translate: 50% 0;
+
+    background: hsla(250, 74%, 11%, 1);
+
+    filter: blur(30px);
+    z-index: 1;
+  }
+}
+
+.image {
+  grid-area: 1/1 / 2/2;
+
+  display: block;
+  margin: 0 auto;
+
+  z-index: 1;
+}
+
+.bg {
+  margin-top: 15px;
+  grid-area: 1/1 / 2/2;
+
+  background: linear-gradient(180deg, #00ffff 0%, #331c99 100%);
+
+  filter: blur(50px);
+}
+
+.title {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-family: "Bangers", serif;
+  font-size: 22px;
+
+  color: vaR(--polpick-text-color-white);
+
+  z-index: 1;
+}
+
+.description {
+  position: relative;
+  padding: 0 3px;
+
+  font-family: "Barlow Semi Condensed", serif;
+  font-size: 14px;
+
+  color: var(--polpick-text-color-bright);
+
+  z-index: 1;
+}
+
+.action {
+  margin-top: 16px;
+}
