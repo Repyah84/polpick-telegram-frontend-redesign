@@ -2,4 +2,8 @@
   overflow: hidden;
   display: inline-flex;
   border-radius: 50px;
+
+  & > svg {
+    width: 100%;
+  }
 }

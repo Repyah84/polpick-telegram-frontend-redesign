@@ -1,6 +1,13 @@
+import style from "./Layout.module.scss";
+
 export const ChartLayout = () => {
   return (
-    <svg viewBox="0 0 351 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      className={style.svg}
+      viewBox="0 0 351 248"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <g filter="url(#filter0_bdii_6248_204619)">
         <mask id="a" fill="#fff">
           <path
