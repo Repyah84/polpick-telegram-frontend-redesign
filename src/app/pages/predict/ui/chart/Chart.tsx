@@ -119,11 +119,6 @@ export const ChartComponent = memo(
       return "--polpick-chart-color-def";
     }, [data, price, game]);
 
-    const difference = useMemo(
-      () => calculatePercentageDifference(price, data[data.length - 1].y),
-      [price, data]
-    );
-
     const getOffset = () => {
       if (hostPositionRef.current === null) {
         return;
@@ -363,7 +358,7 @@ export const ChartComponent = memo(
 
         <TabletComponent
           gameIsRun={gameIsRun}
-          value={difference}
+          value={calculatePercentageDifference(price, data[data.length - 1].y)}
           x={labelPosition.x}
           y={labelPosition.y}
         />
