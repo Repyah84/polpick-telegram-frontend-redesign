@@ -11,12 +11,13 @@
 }
 
 .predictPage {
+  overflow: auto;
+  height: 100%;
+
   display: grid;
   grid-template-rows: max-content max-content;
   gap: 10px;
   align-items: center;
-
-  overflow: auto;
 }
 
 .wrapper {

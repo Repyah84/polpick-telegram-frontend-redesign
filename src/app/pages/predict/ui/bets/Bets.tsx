@@ -66,12 +66,16 @@ export const Bets = ({
         </ButtonCommon>
       </div>
 
-      <SliderComponent
-        disabled={betsDisabled}
-        value={bet}
-        pointerData={pointerData}
-        onChange={onBetChange}
-      />
+      {pointerData.length > 0 && (
+        <div className={style.sliderContainer}>
+          <SliderComponent
+            disabled={betsDisabled}
+            value={bet}
+            pointerData={pointerData}
+            onChange={onBetChange}
+          />
+        </div>
+      )}
     </div>
   );
 };

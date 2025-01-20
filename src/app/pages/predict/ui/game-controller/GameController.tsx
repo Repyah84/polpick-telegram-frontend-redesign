@@ -6,20 +6,17 @@ import { SvgGame } from "../game/Game";
 import { GameInfoContainer } from "../game-info/GameInfo";
 import { useSound } from "../../../../hooks/sounds";
 import { usePopup } from "../../../../hooks/popup";
+import { PolPickUserInfo } from "../../../../types/user/user-info";
 
 import style from "./GameController.module.scss";
 
 interface Props {
+  readonly userInfo: PolPickUserInfo | null;
   readonly win: boolean | null;
   readonly price: number;
   readonly betPrice: number;
   readonly lastPrise: number;
-  readonly energy: number;
-  readonly isHasNotEnergy: boolean;
   readonly gameState: GameActionTime;
-  readonly refile: number;
-  readonly hasRefile: boolean;
-  readonly maxEnergy: number;
   readonly gameStartUp: () => void;
   readonly gameStartDown: () => void;
 }
@@ -27,17 +24,15 @@ interface Props {
 export const GameControllerComponent = ({
   win,
   price,
-  energy,
-  isHasNotEnergy,
   gameState,
-  hasRefile,
-  refile,
   lastPrise,
   betPrice,
-  maxEnergy,
+  userInfo,
   gameStartDown,
   gameStartUp,
 }: Props) => {
+  const isHasNotEnergy = userInfo !== null && userInfo.energy < 1;
+
   const { startPlaySound } = useSound();
 
   const { openPopup } = usePopup();
@@ -66,17 +61,16 @@ export const GameControllerComponent = ({
     <div className={style.gameController}>
       <div className={style.gameInfoWrapper}>
         <div className={style.game}>
-          <GameInfoContainer
-            win={win}
-            price={price}
-            betPrice={betPrice}
-            gameIsRun={gameState !== null}
-            energy={energy}
-            lastPrise={lastPrise}
-            hasRefile={hasRefile}
-            refile={refile}
-            maxEnergy={maxEnergy}
-          />
+          {userInfo !== null && (
+            <GameInfoContainer
+              win={win}
+              price={price}
+              betPrice={betPrice}
+              gameIsRun={gameState !== null}
+              userInfo={userInfo}
+              lastPrise={lastPrise}
+            />
+          )}
         </div>
 
         <div className={style.gameInfo}>

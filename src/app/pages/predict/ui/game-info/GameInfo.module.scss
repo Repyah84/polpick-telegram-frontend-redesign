@@ -1,9 +1,12 @@
 @use "../../../../../styles/mixins";
+@use "../../../../../styles/animations";
 
 .gameInfo {
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  animation: polpick-fade-in 200ms forwards;
 }
 
 .title {

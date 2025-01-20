@@ -1,3 +1,10 @@
+%_item {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  justify-content: center;
+}
+
 .counterAnimator {
   --polpick-counter-animation-delay: 0ms;
   --polpick-counter-animation-letter-width: 0.625em;
@@ -10,7 +17,7 @@
 }
 
 .currentValue {
-  grid-area: 1/1 / 2/2;
+  @extend %_item;
 
   &[is-animation="true"] {
     opacity: 0;
@@ -21,7 +28,7 @@
 }
 
 .previousValue {
-  grid-area: 1/1 / 2/2;
+  @extend %_item;
 
   &[is-animation="true"] {
     animation: polpick-counter-animator-previousValue 250ms forwards ease-in-out;
