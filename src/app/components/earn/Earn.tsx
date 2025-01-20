@@ -1,18 +1,20 @@
-import { memo } from "react";
-
-import iconCoin from "../../../assets/img/svg/coin.svg";
+import { DetailedHTMLProps, HTMLAttributes, memo } from "react";
+import { coin } from "../../layout/app-layout/AppImages";
+import { mergeClassNames } from "../../libs/spinner/utils";
 
 import style from "./Earn.module.scss";
 
-interface Props {
+interface Props
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly value: number;
-  readonly size?: "sm" | "md";
 }
 
-export const EarnComponent = memo(({ value, size = "sm" }: Props) => {
+export const EarnComponent = memo(({ value, className, ...props }: Props) => {
   return (
-    <div has-size={size} className={style.earn}>
-      <img className={style.image} src={iconCoin} alt="coin" />
+    <div className={mergeClassNames(style.earn, className)} {...props}>
+      <div className={style.imageWrapper}>
+        <img className={style.image} src={coin} alt="coin" />
+      </div>
 
       <span>{value ? Math.round(value) : 0}</span>
     </div>

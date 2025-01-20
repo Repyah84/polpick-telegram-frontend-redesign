@@ -18,7 +18,7 @@ export const SlotsTopItem = ({
     <div className={style.slotsHeader}>
       <div className={style.reward}>
         {showResult &&
-          ((totalCoins && <EarnComponent value={totalCoins} size="sm" />) ||
+          ((totalCoins && <EarnComponent value={totalCoins} />) ||
             rewardValue ||
             "Better luck next time!")}
       </div>

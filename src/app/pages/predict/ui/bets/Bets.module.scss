@@ -1,0 +1,59 @@
+@use "../../../../../styles/animations";
+
+.bets {
+  min-height: 183px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 30px;
+
+  background: linear-gradient(
+    214.01deg,
+    rgba(28, 18, 165, 0.6) -89.08%,
+    #0f0117 66.94%
+  );
+
+  border: solid 1px hsl(248, 31%, 32%);
+  border-radius: 12px;
+}
+
+.betsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.betsTitle {
+  min-width: 35px;
+
+  font-family: "Bangers", serif;
+
+  font-size: 22px;
+
+  background: -webkit-linear-gradient(#60c2ff 10%, #ffffff 69%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.button {
+  border-radius: 8px;
+}
+
+.buttonContent {
+  padding: 0 20px;
+
+  display: flex;
+
+  font-size: 16px;
+}
+
+.buttonTitle {
+  z-index: 1;
+}
+
+.sliderContainer {
+  animation: polpick-fade-in 200ms forwards;
+}

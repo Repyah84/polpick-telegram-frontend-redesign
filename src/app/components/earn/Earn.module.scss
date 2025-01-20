@@ -1,25 +1,22 @@
 .earn {
-  --polpick-earn-font-size: 14px;
-  --polpick-earn-size: 12px;
-
   display: inline-flex;
   align-items: center;
   justify-content: start;
   column-gap: 5px;
 
-  font-size: var(--polpick-earn-font-size);
-
   color: var(--polpick-text-color-cold);
+}
 
-  &[has-size="md"] {
-    --polpick-earn-font-size: 20px;
-    --polpick-earn-size: 15px;
-  }
+.imageWrapper {
+  position: relative;
+
+  width: 1em;
+  height: 1em;
 }
 
 .image {
-  width: var(--polpick-earn-size);
-  height: var(--polpick-earn-size);
-  min-height: var(--polpick-earn-size);
-  min-width: var(--polpick-earn-size);
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 160%;
 }

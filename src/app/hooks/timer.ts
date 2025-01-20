@@ -25,6 +25,7 @@ export const useCountdownTimer = (value: number, format?: TimeData) => {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [time, setTime] = useState<TimeData>(format || TIMER_DEFAULT_VALUE);
+  const [timeByMs, setTimeByMs] = useState<number>(0);
 
   useEffect(() => {
     const rest = value % TIMER_COUNTDOWN_VALUE;
@@ -34,6 +35,8 @@ export const useCountdownTimer = (value: number, format?: TimeData) => {
     timerValue.current = clearTime;
 
     timeUpdate(clearTime);
+
+    setTimeByMs(timerValue.current);
 
     startTimer(timerAction);
 
@@ -51,6 +54,8 @@ export const useCountdownTimer = (value: number, format?: TimeData) => {
     timerValue.current = time;
 
     timeUpdate(time);
+
+    setTimeByMs(timerValue.current);
 
     startTimer(timerAction);
   };
@@ -80,5 +85,5 @@ export const useCountdownTimer = (value: number, format?: TimeData) => {
     timer.current = null;
   };
 
-  return { time, startTimer, clearTimer };
+  return { time, timeByMs, startTimer, clearTimer };
 };

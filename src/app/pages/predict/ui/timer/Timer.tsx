@@ -1,44 +1,55 @@
-import { ReactNode, useState } from "react";
-import { TimerComponent } from "../../../../components/timer/Timer";
+import { DetailedHTMLProps, HTMLAttributes, useEffect, useState } from "react";
+import { useSound } from "../../../../hooks/sounds";
+import { useCountdownTimer } from "../../../../hooks/timer";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { TimerIcon } from "./ui/TimerIcon";
 
 import style from "./Timer.module.scss";
-import { useSound } from "../../../../hooks/sounds";
 
-type TimeZone = "firstPart" | "secondPart" | "thirdPart" | "";
+type TimeZone = "firstPart" | "secondPart";
 
-interface Props {
-  readonly run: boolean;
+interface Props
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly time: number;
-  readonly children?: ReactNode;
-  readonly timOver?: () => void;
 }
 
-export const EarnPageTimerUi = (props: Props) => {
+export const EarnPageTimerUi = ({ time, className, ...props }: Props) => {
+  const {
+    time: { m, s },
+    timeByMs,
+  } = useCountdownTimer(time);
+
   const { startPlaySound } = useSound();
 
-  const [timeZone, setTimeZone] = useState<TimeZone>("");
+  const [timeZone, setTimeZone] = useState<TimeZone>("firstPart");
 
-  const updateTimeZone = (currentTime: number) => {
+  useEffect(() => {
     setTimeZone(() => {
-      const percentage = (currentTime / props.time) * 100;
-
-      if (percentage > 50) {
-        return "firstPart";
-      }
+      const percentage = (timeByMs / time) * 100;
 
       if (percentage > 20) {
-        return "secondPart";
+        return "firstPart";
       }
 
       startPlaySound("countDown");
 
-      return "thirdPart";
+      return "secondPart";
     });
-  };
+  }, [timeByMs]);
 
   return (
-    <div data-step={timeZone} className={style.timer}>
-      <TimerComponent timerStart={updateTimeZone} {...props} />
+    <div
+      data-step={timeZone}
+      className={mergeClassNames(style.timer, className)}
+      {...props}
+    >
+      <div className={style.container}>
+        <span className={style.currentTime}>
+          {m}:{s}
+        </span>
+
+        <TimerIcon className={style.timeIcon} />
+      </div>
     </div>
   );
 };

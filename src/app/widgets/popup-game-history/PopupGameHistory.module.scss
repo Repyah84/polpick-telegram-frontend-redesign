@@ -1,0 +1,64 @@
+.popupGameHistory {
+  height: 100%;
+
+  padding: 0 10px 0 16px;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+
+  font-family: "Bangers", serif;
+}
+
+.imageContainer {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: -30px;
+  margin-top: -10px;
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    inset: 0 25%;
+
+    display: block;
+
+    background: linear-gradient(180.53deg, #5c53ff 0.46%, #00ffff 73.93%);
+    filter: blur(100px);
+  }
+}
+
+.image {
+  z-index: 1;
+}
+
+.orion {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+
+  width: 300px;
+
+  translate: -50% 0;
+
+  filter: blur(6px);
+}
+
+.title {
+  text-align: center;
+
+  margin-bottom: 15px;
+
+  z-index: 1;
+}
+
+.tableWrapper {
+  overflow: auto;
+
+  height: 100%;
+
+  z-index: 1;
+}

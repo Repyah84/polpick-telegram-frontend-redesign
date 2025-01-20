@@ -1,5 +1,6 @@
-import style from "./GameHistory.module.scss";
 import { GameResultComponent } from "../../../../components/game-result/GameResult";
+
+import style from "./GameHistory.module.scss";
 
 interface Props {
   readonly data: boolean[];
@@ -12,7 +13,7 @@ export const GameHistoryComponent = ({ data }: Props) => {
 
       <div className={style.container}>
         {data.map((item, index) => (
-          <GameResultComponent key={index} is={item} />
+          <GameResultComponent key={index} isUp={item} />
         ))}
       </div>
     </div>

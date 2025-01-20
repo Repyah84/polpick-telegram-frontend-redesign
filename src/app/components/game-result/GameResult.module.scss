@@ -1,6 +1,9 @@
 .gameResult {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+}
 
-  column-gap: 6px;
+.icon {
+  height: 0.603em;
+  width: calc(0.603em * 1.66);
 }

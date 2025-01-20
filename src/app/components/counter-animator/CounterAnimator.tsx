@@ -52,7 +52,6 @@ export const CounterAnimatorComponent = memo(
         style={
           {
             "--polpick-counter-animation-delay": `${delay}ms`,
-            // "--polpick-counter-animation-letter-width": `${letterWidth}px`,
           } as CSSProperties
         }
         is-number={isNumber.toString()}

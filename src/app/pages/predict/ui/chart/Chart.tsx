@@ -1,8 +1,13 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-import ReactApexChart from "react-apexcharts";
-
-import { CSSProperties, memo, useEffect, useRef, useState } from "react";
-
+import {
+  CSSProperties,
+  DetailedHTMLProps,
+  HTMLAttributes,
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { StartPointComponent } from "./ui/start-point/StartPoint";
 import { EndpointComponent } from "./ui/end-point/EndPoint";
 import { PolPickChartDataPoint } from "./types/data";
@@ -12,6 +17,8 @@ import { BidLabelComponent } from "./ui/bid-label/BidLabel";
 import { GameActionTime } from "../../../../types/game-type";
 import { calculatePercentageDifference } from "../../../../utils/calculate-percentage-difference";
 
+import ApexCharts from "apexcharts";
+
 import style from "./Chart.module.scss";
 
 interface Position {
@@ -19,7 +26,8 @@ interface Position {
   y: number;
 }
 
-interface ChartData {
+interface ChartData
+  extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   options: ApexCharts.ApexOptions;
   data: PolPickChartDataPoint[];
 }
@@ -36,15 +44,37 @@ interface Props {
 const DELAY = 1000;
 const HOST_MAX_WIDTH = 369;
 
-const Chart = memo(({ options, data }: ChartData) => {
-  return (
-    <ReactApexChart
-      type="line"
-      options={options}
-      series={[{ data }]}
-      height="100%"
-    />
-  );
+const Chart = memo(({ options, data, className, ...props }: ChartData) => {
+  const chartContainer = useRef<HTMLDivElement | null>(null);
+  const chart = useRef<ApexCharts | null>(null);
+
+  useEffect(() => {
+    if (chartContainer.current === null) {
+      return;
+    }
+
+    if (chart.current === null) {
+      chart.current = new ApexCharts(chartContainer.current, options);
+
+      chart.current.render();
+    }
+
+    return () => {
+      if (chart.current !== null) {
+        chart.current.destroy();
+
+        chart.current = null;
+      }
+    };
+  }, [options]);
+
+  useEffect(() => {
+    if (chart.current !== null) {
+      chart.current.updateSeries([{ data }]);
+    }
+  }, [data]);
+
+  return <div ref={chartContainer} className={className} {...props}></div>;
 });
 
 export const ChartComponent = memo(
@@ -52,7 +82,7 @@ export const ChartComponent = memo(
     const pointSelector = ".apexcharts-series-markers";
     const itemOffset = 6;
 
-    const hostPositionRef = useRef(null);
+    const hostPositionRef = useRef<HTMLDivElement | null>(null);
     const dataPointStartReIndex = useRef<null | number>(null);
     const gameStateRef = useRef<GameActionTime>(game);
     const animationTimeRef = useRef<number>(0);
@@ -61,7 +91,6 @@ export const ChartComponent = memo(
 
     const [pending, setPending] = useState(true);
     const [showFinish, setShowFinish] = useState(false);
-    const [color, setColor] = useState("--polpick-chart-color-def");
     const [gameIsRun, setGameIsRun] = useState(false);
     const [labelPosition, setLabelPosition] = useState<Position>({
       x: 0,
@@ -72,20 +101,30 @@ export const ChartComponent = memo(
       y: 0,
     });
 
-    const difference = calculatePercentageDifference(
-      price,
-      data[data.length - 1].y
-    );
+    const color = useMemo(() => {
+      const lastStep = data[data.length - 1];
+
+      if (game === "up") {
+        return price < lastStep.y
+          ? "--polpick-chart-color-accept"
+          : "--polpick-chart-color-primary";
+      }
+
+      if (game === "down") {
+        return price > lastStep.y
+          ? "--polpick-chart-color-primary"
+          : "--polpick-chart-color-accept";
+      }
+
+      return "--polpick-chart-color-def";
+    }, [data, price, game]);
 
     const getOffset = () => {
-      if (
-        hostPositionRef.current === null ||
-        hostPositionRef.current === undefined
-      ) {
+      if (hostPositionRef.current === null) {
         return;
       }
 
-      const host = hostPositionRef.current as Element;
+      const host = hostPositionRef.current;
 
       const { width } = host.getBoundingClientRect();
 
@@ -99,14 +138,19 @@ export const ChartComponent = memo(
 
       const elements = document.querySelectorAll(pointSelector);
 
-      dataPointStartReIndex.current = elements.length - 1;
+      const index = elements.length - 1;
+
+      if (index === -1) {
+        return;
+      }
+
+      dataPointStartReIndex.current = index;
     };
 
     const setStartPointPosition = () => {
       if (
         dataPointStartReIndex.current === null ||
-        hostPositionRef.current === null ||
-        hostPositionRef.current === undefined
+        hostPositionRef.current === null
       ) {
         return;
       }
@@ -115,10 +159,12 @@ export const ChartComponent = memo(
         document.querySelectorAll(pointSelector)[dataPointStartReIndex.current];
 
       if (element === undefined) {
+        console.error("element is undefine");
+
         return;
       }
 
-      const host = hostPositionRef.current as Element;
+      const host = hostPositionRef.current;
 
       const hostXY = host.getBoundingClientRect();
 
@@ -128,20 +174,23 @@ export const ChartComponent = memo(
     };
 
     const setLabelDataPosition = () => {
-      if (
-        hostPositionRef.current === null ||
-        hostPositionRef.current === undefined
-      ) {
+      if (hostPositionRef.current === null) {
         return;
       }
 
-      const host = hostPositionRef.current as Element;
+      const host = hostPositionRef.current;
 
       const hostXY = host.getBoundingClientRect();
 
       const elements = document.querySelectorAll(pointSelector);
 
-      const element = elements[elements.length - 1] as SVGGraphicsElement;
+      const element = elements[elements.length - 1];
+
+      if (element === undefined) {
+        console.error("pointSelector is undefine");
+
+        return;
+      }
 
       const { x, y } = element.getBoundingClientRect();
 
@@ -159,14 +208,21 @@ export const ChartComponent = memo(
     };
 
     const options = useRef<ApexCharts.ApexOptions>({
+      series: [
+        {
+          data,
+        },
+      ],
       chart: {
         id: "realtime",
         type: "line",
+        height: "100%",
         events: {
           updated: computeLabelInset,
         },
         animations: {
           enabled: true,
+          easing: "linear",
           dynamicAnimation: {
             speed: DELAY,
           },
@@ -231,34 +287,6 @@ export const ChartComponent = memo(
     });
 
     useEffect(() => {
-      if (game === null) {
-        setColor("--polpick-chart-color-def");
-
-        return;
-      }
-
-      const lastStep = data[data.length - 1];
-
-      if (game === "up") {
-        const value =
-          price < lastStep.y
-            ? "--polpick-chart-color-accept"
-            : "--polpick-chart-color-primary";
-
-        setColor(value);
-      }
-
-      if (game === "down") {
-        const value =
-          price > lastStep.y
-            ? "--polpick-chart-color-primary"
-            : "--polpick-chart-color-accept";
-
-        setColor(value);
-      }
-    }, [data, price, game]);
-
-    useEffect(() => {
       gameStateRef.current = game;
 
       if (game === null) {
@@ -278,6 +306,7 @@ export const ChartComponent = memo(
 
     useEffect(() => {
       getOffset();
+
       setLabelDataPosition();
 
       const timer = setTimeout(() => {
@@ -303,14 +332,13 @@ export const ChartComponent = memo(
       }, time - 5000);
 
       return () => {
-        if (showFinishTimer.current === null) {
-          return;
+        if (showFinishTimer.current !== null) {
+          setShowFinish(false);
+
+          clearTimeout(showFinishTimer.current);
+
+          showFinishTimer.current = null;
         }
-
-        setShowFinish(false);
-
-        clearTimeout(showFinishTimer.current);
-        showFinishTimer.current === null;
       };
     }, [gameIsRun, time]);
 
@@ -330,7 +358,7 @@ export const ChartComponent = memo(
 
         <TabletComponent
           gameIsRun={gameIsRun}
-          value={difference}
+          value={calculatePercentageDifference(price, data[data.length - 1].y)}
           x={labelPosition.x}
           y={labelPosition.y}
         />
@@ -366,8 +394,6 @@ export const ChartComponent = memo(
         >
           <EndpointComponent />
         </PointContainerComponent>
-
-        <div className={style.masc} />
       </div>
     );
   }

@@ -1,0 +1,5 @@
+.historyTable {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 14px;
+}

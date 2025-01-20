@@ -14,12 +14,5 @@ export type PredictPageResolve = [
   TradingGraph | null
 ];
 
-export interface PredictPageResolveComplete {
-  readonly userInfo: PolPickUserInfo;
-  readonly rates: PolPickRate[];
-  readonly config: PolPickConfig;
-  readonly trading: TradingGraph;
-}
-
 export const PredictResolve = (): Promise<PredictPageResolve> =>
   Promise.all([getUserInfo(), ratesHistory(), configuration(), tradingGraph()]);

@@ -9,15 +9,13 @@ import { PolPickWsUserEvent } from "../types/ws/user.message";
 import { PolPickWsGameEvent } from "../types/ws/game.message";
 import { PolPickGame } from "../types/game";
 import { useMetrics } from "./metrics";
-import { PredictPageResolveComplete } from "../pages/predict/Predict.resolve";
 import { PolPickChartDataPoint } from "../pages/predict/ui/chart/types/data";
+import { PredictResolve } from "../pages/predict/Predict.resolve";
+import { PolPickUserInfo } from "../types/user/user-info";
+import { PolPickRate } from "../types/rates/rate";
+import { PolPickConfig } from "../types/config";
 
-export const useGame = ({
-  userInfo,
-  config,
-  rates,
-  trading,
-}: PredictPageResolveComplete) => {
+export const useGame = () => {
   const { trackEvent } = useMetrics({
     header: "Graph",
     data: {
@@ -25,14 +23,32 @@ export const useGame = ({
     },
   });
 
-  const { wsStateConnection, lastMessage, sendMessage } = useWs(
-    userInfo.id,
-    "game_state",
-    "user_state",
-    "rate"
+  const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  //TODO refactor make one object state
+  const [config, setConfig] = useState<PolPickConfig | null>(null);
+  const [rates, setRates] = useState<PolPickRate[] | null>(null);
+  const [win, setWin] = useState<boolean | null>(null);
+  const [isGameRun, setIsGameRun] = useState<GameActionTime>(null);
+  const [realtimeData, setRealtimeData] = useState<PolPickChartDataPoint[]>([]);
+  const [price, setPrice] = useState<number>(0);
+  const [lastPrice, setLatsPrice] = useState(0);
+  const [bet, setBet] = useState(0);
+  const [userInfoState, setUserIfoState] = useState<PolPickUserInfo | null>(
+    null
   );
+  const [gameHistory, setGameHistory] = useState<boolean[]>([]);
+  const [historyBets, setHistoryBets] = useState<PolPickGame[]>([]);
+  const [isStreak, setIsStreak] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [gameRun, setGameRun] = useState(0);
 
   const pointerData: Pointer[] = useMemo(() => {
+    if (config === null) {
+      return [];
+    }
+
     const { betAmounts } = config;
 
     return [
@@ -44,31 +60,59 @@ export const useGame = ({
     ];
   }, [config]);
 
-  const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const gameTime = useMemo(() => {
+    if (config === null) {
+      return 0;
+    }
 
-  //TODO refactor make one object state
-  const [win, setWin] = useState<boolean | null>(null);
-  const [isGameRun, setIsGameRun] = useState<GameActionTime>(null);
-  const [realtimeData, setRealtimeData] = useState<PolPickChartDataPoint[]>([]);
-  const [price, setPrice] = useState<number>(0);
-  const [lastPrice, setLatsPrice] = useState(0);
-  const [bet, setBet] = useState(pointerData[0].value);
-  const [userInfoState, setUserIfoState] = useState(userInfo);
-  const [gameHistory, setGameHistory] = useState(
-    trading.items
-      .map(({ finishPrice, startPrice }) => finishPrice - startPrice > 0)
-      .slice(-5)
-      .reverse()
+    return config.gameDuration * 1000;
+  }, [config]);
+
+  const lastDataElement = useMemo(() => {
+    const index = realtimeData.length - 1;
+
+    if (index === -1) {
+      return null;
+    }
+
+    return realtimeData[index];
+  }, [realtimeData]);
+
+  const { wsStateConnection, lastMessage, sendMessage } = useWs(
+    userInfoState?.id,
+    "game_state",
+    "user_state",
+    "rate"
   );
-  const [historyBets, setHistoryBets] = useState<PolPickGame[]>(trading.items);
-  const [isStreak, setIsStreak] = useState(false);
-  const [streak, setStreak] = useState(0);
-  const [gameRun, setGameRun] = useState(0);
 
-  const lastDataElement = realtimeData[realtimeData.length - 1];
-  const gameTime = config.gameDuration * 1000;
-  const maxEnergyRefile = userInfo.maxEnergy;
+  useEffect(() => {
+    void PredictResolve().then((response) => {
+      const [userInfo, rates, config, tradingGraph] = response;
+
+      setUserIfoState(userInfo);
+
+      setRates(rates);
+
+      setConfig(config);
+
+      if (tradingGraph !== null) {
+        setHistoryBets(() => tradingGraph.items);
+
+        setGameHistory(() => {
+          console.log(
+            "setGameHistory",
+            tradingGraph.items,
+            tradingGraph.items.slice(-5)
+          );
+
+          return tradingGraph.items
+            .slice(0, 5)
+            .map(({ finishPrice, startPrice }) => finishPrice - startPrice > 0)
+            .reverse();
+        });
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (rates === null) {
@@ -189,7 +233,12 @@ export const useGame = ({
   }, [win]);
 
   const sendWsMessage = (betType: GameActionTime) => {
-    if (userInfoState.energy < 1 || isGameRun !== null) {
+    if (
+      userInfoState === null ||
+      userInfoState.energy < 1 ||
+      isGameRun !== null ||
+      lastDataElement === null
+    ) {
       return;
     }
 
@@ -204,7 +253,7 @@ export const useGame = ({
         betType,
         price,
         startTime: new Date(lastDataElement.x).toISOString(),
-        userId: userInfo.id,
+        userId: userInfoState.id,
       },
     } satisfies PolPickWsStartEvent;
 
@@ -241,7 +290,7 @@ export const useGame = ({
     gameHistory,
     realtimeData,
     userInfoState,
-    maxEnergyRefile,
+    lastDataElement,
     wsStateConnection,
     addBet,
     gameRunUp,
