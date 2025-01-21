@@ -8,4 +8,5 @@ export enum PolPickPages {
   FRIENDS = "friends",
   LEADERBOARD = "leaderboard",
   LEADERBOARD_REFERRALS = "leaderboard-referrals",
+  CHEST_OPEN = "chest-open",
 }

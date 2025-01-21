@@ -1,7 +1,7 @@
 .chest {
   flex: 0 0 168px;
 
-  background: linear-gradient(90deg, #D3D3D3 -0.52%, #3E00DE 100.52%);
+  background: linear-gradient(90deg, #d3d3d3 -0.52%, #3e00de 100.52%);
   box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
   width: 168px;
   height: 200px;
@@ -12,15 +12,15 @@
 }
 
 .LegendaryChest {
-  background: linear-gradient(90deg, #459CFF -0.52%, #3E00DE 100.52%);
+  background: linear-gradient(90deg, #459cff -0.52%, #3e00de 100.52%);
 }
 
 .GalaxyChest {
-  background: linear-gradient(90deg, #AE24FF -0.52%, #3E00DE 100.52%);
+  background: linear-gradient(90deg, #ae24ff -0.52%, #3e00de 100.52%);
 }
 
 .EternalChest {
-  background: linear-gradient(90deg, #FFE016 -0.52%, #FF7C04 100.52%);
+  background: linear-gradient(90deg, #ffe016 -0.52%, #ff7c04 100.52%);
 }
 
 .chestContent::before {
@@ -31,20 +31,20 @@
   width: calc(100% - 4px);
   height: calc(100% - 4px);
   border-radius: 4px;
-  background: linear-gradient(218.31deg, #CCCCCC 3.18%, #000000 64.43%);
+  background: linear-gradient(218.31deg, #cccccc 3.18%, #000000 64.43%);
   z-index: 1;
 }
 
 .LegendaryChest .chestContent::before {
-  background: linear-gradient(38.31deg, #1300C2 1.12%, #0A0A0A 96.82%);
+  background: linear-gradient(38.31deg, #1300c2 1.12%, #0a0a0a 96.82%);
 }
 
 .GalaxyChest .chestContent::before {
-  background: linear-gradient(38.31deg, #580579 1.12%, #0A0A0A 96.82%);
+  background: linear-gradient(38.31deg, #580579 1.12%, #0a0a0a 96.82%);
 }
 
 .EternalChest .chestContent::before {
-  background: linear-gradient(218.31deg, #FFE016 3.18%, #8C0656 98.88%);
+  background: linear-gradient(218.31deg, #ffe016 3.18%, #8c0656 98.88%);
 }
 
 .chestTitle {
@@ -109,7 +109,7 @@
   position: absolute;
   height: 9px;
   width: 9px;
-  background: linear-gradient(90deg, #00FFFF -2.39%, #3E00DE 102.39%);
+  background: linear-gradient(90deg, #00ffff -2.39%, #3e00de 102.39%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -120,11 +120,11 @@
 
 .pointsStarlight,
 .pointsGalactic {
-  background: linear-gradient(90deg, #AE24FF -2.39%, #3E00DE 102.39%);
+  background: linear-gradient(90deg, #ae24ff -2.39%, #3e00de 102.39%);
 }
 
 .pointsEternal {
-  background: linear-gradient(90deg, #FFE016 -2.39%, #FF7C04 102.39%);
+  background: linear-gradient(90deg, #ffe016 -2.39%, #ff7c04 102.39%);
 }
 
 .pointContent {
@@ -213,13 +213,13 @@
 }
 
 .chestAmount {
-  font-family: 'Bangers';
+  font-family: "Bangers";
   font-size: 18px;
   line-height: 19px;
   letter-spacing: 1px;
   margin-right: 4px;
 
-  background-image: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+  background-image: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -249,11 +249,11 @@
 }
 
 .chestPrice {
-  background-image: linear-gradient(184.2deg, #FFC300 -53.86%, #FFFFFF 71.01%);
+  background-image: linear-gradient(184.2deg, #ffc300 -53.86%, #ffffff 71.01%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  font-family: 'Bangers';
+  font-family: "Bangers";
   font-size: 18px;
   line-height: 19px;
   letter-spacing: 1px;

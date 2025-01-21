@@ -1,10 +1,5 @@
-import { FC } from "react";
-
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-
 import { ChestType } from "../../../../types/chest/chest-type";
-
-import styles from "./Chest.module.scss";
 
 // Chests
 import MeteorChest from "../../../../../assets/img/webp/chests/meteor.webp";
@@ -24,6 +19,8 @@ import StarlightAndGalacticBorder from "../../../../../assets/img/svg/chest-bord
 import EternalBorder from "../../../../../assets/img/svg/chest-borders/eternal.svg";
 
 import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
+
+import styles from "./Chest.module.scss";
 
 interface ChestProps {
   type: ChestType;
@@ -75,7 +72,9 @@ const chestParameters: Record<ChestType, ChestParameters> = {
   },
 };
 
-export const Chest: FC<ChestProps> = ({ amount, price, type }) => {
+type Props = ChestProps;
+
+export const Chest = ({ amount, price, type }: Props) => {
   const { img, border, bottomCirclesClassName, pointsClassName, title } =
     chestParameters[type];
 

@@ -1,0 +1,90 @@
+.chestOpenLayout {
+  padding: 0 16px 50px;
+  height: 100%;
+
+  overflow: auto;
+
+  font-family: "Bangers";
+}
+
+.title {
+  position: relative;
+
+  margin-top: 25px;
+
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+
+  z-index: 1;
+}
+
+.subTitle {
+  text-align: center;
+  font-family: "Bangers";
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 auto;
+}
+
+.chestContainer {
+  position: relative;
+
+  margin: 0 auto;
+
+  max-width: 276px;
+
+  &::after {
+    position: absolute;
+    inset: -5%;
+
+    content: url("../../../assets/img/svg/chest-backgrounds/starlight.svg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+}
+
+.chest {
+  position: relative;
+  width: 100%;
+
+  z-index: 1;
+}
+
+.rewardContainer {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 40px;
+}
+
+.rewardList {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 10px;
+}
+
+.reward {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.rewardTitle {
+  font-size: 16px;
+  font-family: "Bangers";
+  text-align: center;
+}
+
+.action {
+  margin-top: 30px;
+
+  display: flex;
+  justify-content: center;
+}

@@ -11,6 +11,7 @@ import { LeaderboardPage } from "../../pages/leaderboard/Leaderboard";
 import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/LeaderboardCurrency";
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 import { FriendsPage } from "../../pages/friends/Friends";
+import { ChestOpen } from "../../pages/chest-open/ChestOpen";
 
 export const routes: RouteObject[] = [
   {
@@ -58,6 +59,10 @@ export const routes: RouteObject[] = [
             element: <LeaderboardReferralsPage />,
           },
         ],
+      },
+      {
+        path: `${PolPickPages.CHEST_OPEN}/:name`,
+        element: <ChestOpen />,
       },
     ],
   },
