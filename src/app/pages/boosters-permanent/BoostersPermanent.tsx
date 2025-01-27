@@ -1,22 +1,19 @@
-import { Card } from "../boosters/ui/card/Card";
 import styles from "./BoostersPermanent.module.scss";
+import { CardPermanent } from "./ui/cardPermanent/CardPermanent";
 export const BoostersPermanentPage = () => {
   return (
     <div className={styles.permanentContainer}>
-      <Card
-        type="buy"
-        title="Lucky Spins"
-        descr="For the next 10 minutes get extra chance to win rare rewards from slot machine"
+      <CardPermanent
+        title="dwadawd"
+        descr="uuihhefui fesiufhesuifhs feshfhesuifhes feuisfhsi"
       />
-      <Card
-        type="buy"
-        title="Lucky Spins"
-        descr="For the next 10 minutes get extra chance to win rare rewards from slot machine"
+      <CardPermanent
+        title="dwadawd"
+        descr="uuihhefui fesiufhesuifhs feshfhesuifhes feuisfhsi"
       />
-      <Card
-        type="buy"
-        title="Lucky Spins"
-        descr="For the next 10 minutes get extra chance to win rare rewards from slot machine"
+      <CardPermanent
+        title="dwadawd"
+        descr="esiuuihhefui fesiufhesuifhs feshfhesuifhes feuisfhsi"
       />
     </div>
   );
