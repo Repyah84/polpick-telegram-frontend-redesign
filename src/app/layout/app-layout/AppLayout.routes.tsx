@@ -12,6 +12,8 @@ import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/Leader
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 import { FriendsPage } from "../../pages/friends/Friends";
 import { ChestOpen } from "../../pages/chest-open/ChestOpen";
+import { StoreItemsPage } from "../../pages/store-items/StoreItems";
+import { PolpickPageParams } from "../../types/pages-params.enum";
 
 export const routes: RouteObject[] = [
   {
@@ -45,6 +47,16 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.STORE,
         element: <StorePage />,
+        children: [
+          {
+            index: true,
+            element: <StoreItemsPage />,
+          },
+          {
+            path: `${PolPickPages.STORE_ITEMS}/:${PolpickPageParams.STORE_CATEGORY}`,
+            element: <StoreItemsPage />,
+          },
+        ],
       },
       {
         path: PolPickPages.LEADERBOARD,

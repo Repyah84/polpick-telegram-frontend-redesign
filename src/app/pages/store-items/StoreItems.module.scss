@@ -1,0 +1,29 @@
+@use "../../../styles/layout";
+
+.storeItemsPage {
+  padding-top: 16px;
+
+  height: 100%;
+
+  display: grid;
+}
+
+.container {
+  overflow: auto;
+
+  height: 100%;
+}
+
+.storeItems {
+  @extend %container;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+
+  gap: 8px;
+}
+
+.item {
+  display: flex;
+  justify-content: center;
+}

@@ -1,47 +1,41 @@
-import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
-import { ButtonCommon } from "../../components/button-common/ButtonCommon";
+import { useEffect } from "react";
+import { useStorPurchase } from "../../hooks/store-purchase";
+import { PolpickLinkToggle } from "../../types/link-toggle";
+import { PolPickPages } from "../../types/pages.enum";
+import { ToggleNavBar } from "../../widgets/toggle-bar/ToggleBar";
+import { VewTransition } from "../../widgets/view-transition/ViewTransition";
+import { STORE_MOCK_DATA } from "./moc.data";
+import { Hero } from "./ui/Hero";
+
+import style from "./Store.module.scss";
+
+const NAV_ITEMS: PolpickLinkToggle[] = [
+  {
+    link: PolPickPages.STORE,
+    title: "all",
+  },
+  {
+    link: `${PolPickPages.STORE}/${PolPickPages.STORE_ITEMS}/packages`,
+    title: "packages",
+  },
+];
 
 export const StorePage = () => {
+  const { setStoreData } = useStorPurchase();
+
+  useEffect(() => {
+    setStoreData(STORE_MOCK_DATA);
+  }, []);
+
   return (
-    <div className="__polpick-page__">
-      <h2>Store Page</h2>
+    <div className={style.storePage}>
+      <div className={style.container}>
+        <Hero />
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          flexDirection: "column",
-          gap: 20,
-        }}
-      >
-        <ButtonBigComponent
-          buttonContent={<span>Primary Button</span>}
-          buttonColor="primary"
-        ></ButtonBigComponent>
-
-        <ButtonBigComponent
-          buttonContent={<span>Secondary Button</span>}
-          buttonColor="secondary"
-        ></ButtonBigComponent>
-
-        <ButtonCommon buttonColor="accept">
-          <span
-            style={{
-              color: "blue",
-            }}
-          >
-            Small Accept
-          </span>
-        </ButtonCommon>
-
-        <ButtonCommon buttonSize="md" buttonColor="primary">
-          <span>Medium Primary</span>
-        </ButtonCommon>
-
-        <ButtonCommon buttonSize="md" buttonColor="secondary">
-          <span>Medium Secondary</span>
-        </ButtonCommon>
+        <ToggleNavBar navItems={NAV_ITEMS} className={style.toggle} />
       </div>
+
+      <VewTransition matchesLevel={3} />
     </div>
   );
 };

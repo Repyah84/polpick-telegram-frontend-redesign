@@ -114,6 +114,22 @@
     background: linear-gradient(0deg, #005386 0%, #565aff 48%, #00ffff 100%);
   }
 
+  &[has-color="greyDark"] {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 62.45%
+    );
+  }
+
+  &[has-color="blueLight"] {
+    background: linear-gradient(
+      0deg,
+      rgba(17, 234, 223, 0.4),
+      rgba(17, 234, 223, 0.4)
+    );
+  }
+
   &[has-color="outline"] {
     background: none;
   }

@@ -6,6 +6,7 @@ import { TopBarWidget } from "../../widgets/top-bar/TopBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { PopupEntity } from "../../entities/popup";
 import { LeaderboardContext } from "../../contexts/leaderboard";
+import { StoreContext } from "../../contexts/store";
 
 import style from "./AppLayout.module.scss";
 
@@ -14,21 +15,23 @@ export const AppLayout = () => {
     <SoundContext>
       <PopupContext>
         <SnackbarContext>
-          <>
-            <div className={style.appLayout}>
-              <div className={style.headerContainer}>
-                <TopBarWidget className={style.header} />
+          <StoreContext>
+            <>
+              <div className={style.appLayout}>
+                <div className={style.headerContainer}>
+                  <TopBarWidget className={style.header} />
+                </div>
+
+                <LeaderboardContext>
+                  <VewTransition matchesLevel={2} className={style.main} />
+                </LeaderboardContext>
+
+                <NavbarWidget className={style.footer} />
               </div>
 
-              <LeaderboardContext>
-                <VewTransition matchesLevel={2} className={style.main} />
-              </LeaderboardContext>
-
-              <NavbarWidget className={style.footer} />
-            </div>
-
-            <PopupEntity />
-          </>
+              <PopupEntity />
+            </>
+          </StoreContext>
         </SnackbarContext>
       </PopupContext>
     </SoundContext>

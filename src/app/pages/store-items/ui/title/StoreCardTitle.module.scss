@@ -1,0 +1,12 @@
+.storeCardTitle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Bangers", serif;
+  font-size: 16px;
+
+  &[has-many="true"] {
+    justify-content: space-between;
+  }
+}
