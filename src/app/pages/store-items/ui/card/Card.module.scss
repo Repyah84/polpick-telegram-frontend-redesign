@@ -18,6 +18,10 @@
   color: var(--polpick-text-color-white);
 
   background: var(--polpick-store-card-bg);
+
+  &[has-type="vip"] {
+    --polpick-store-card-bg: linear-gradient(180deg, #ffa602 0%, #110476 82%);
+  }
 }
 
 .badgeContainer {
