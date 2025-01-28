@@ -6,6 +6,7 @@ import violet from "../../../../assets/img/svg/popup/violet-header.svg";
 import gold from "../../../../assets/img/svg/popup/gold-header.svg";
 import grey from "../../../../assets/img/svg/popup/grey-header.svg";
 import cherry from "../../../../assets/img/svg/popup/cherry-header.svg";
+import starlight from "../../../../assets/img/svg/popup/starlight-header.svg";
 
 const HEADER_META = new Map<HeaderColor, string>([
   ["blue", blue],
@@ -14,6 +15,7 @@ const HEADER_META = new Map<HeaderColor, string>([
   ["gold", gold],
   ["grey", grey],
   ["cherry", cherry],
+  ["starlight", starlight],
 ]);
 
 export const getPopUpWrapperHeader = (value: HeaderColor) => {

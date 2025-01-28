@@ -1,0 +1,49 @@
+.popupOpenChest {
+  display: grid;
+}
+
+.container {
+  padding: 0 16px;
+}
+
+.chestContainsContainer {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+
+    inset: 10% 20% 0;
+
+    display: block;
+
+    background: hsla(251, 100%, 59%, 1);
+
+    filter: blur(70px);
+  }
+}
+
+.chestContains {
+  padding: 0;
+  max-width: 314px;
+  width: 100%;
+
+  margin: 0 auto;
+}
+
+.description {
+  max-width: 343px;
+
+  margin: 20px auto 0;
+
+  font-family: "Barlow Semi Condensed", serif;
+  font-size: 14px;
+
+  text-align: center;
+
+  color: var(--polpick-text-color-bright);
+}
+
+.horizontalRoulette {
+  margin-bottom: -50px;
+}
