@@ -1,5 +1,38 @@
+import { useState } from "react";
+import { PolPickRewardDaily } from "../../types/rewards/reward-daily";
+import { PopupDailyRewardsHeader } from "./ui/header/PopupDailyRewardsHeader";
+import { PopupDailyRewardsCard } from "./ui/card/PopupDailyRewardsCard";
+
 import style from "./PopupDailyReward.module.scss";
 
-export const PopupDailyReward = () => {
-  return <div className={style.popupDailyReward}></div>;
+export interface PopupDailyRewardsData {
+  readonly rewards: PolPickRewardDaily[];
+}
+
+type Props = {
+  readonly data: unknown;
+};
+
+export const PopupDailyReward = ({ data }: Props) => {
+  const [{ rewards }] = useState(data as PopupDailyRewardsData);
+
+  console.log(rewards);
+
+  return (
+    <div className={style.popupDailyReward}>
+      <PopupDailyRewardsHeader />
+
+      <h2 className={style.title}>Daily Reward</h2>
+
+      <div className={style.rewards}>
+        {rewards.map((reward, index) => (
+          <PopupDailyRewardsCard
+            reward={reward}
+            key={index}
+            className={style.reward}
+          />
+        ))}
+      </div>
+    </div>
+  );
 };

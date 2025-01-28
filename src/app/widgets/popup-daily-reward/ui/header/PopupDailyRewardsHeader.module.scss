@@ -1,0 +1,19 @@
+.popupDailyRewardsHeader {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+}
+
+.image {
+  z-index: 1;
+}
+
+.orion {
+  position: absolute;
+  top: -165px;
+  left: 50%;
+  translate: -50% 0;
+
+  width: 100%;
+}

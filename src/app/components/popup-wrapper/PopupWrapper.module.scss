@@ -58,6 +58,10 @@
     background: linear-gradient(180deg, #000100 0%, #520c7b 100%);
   }
 
+  &[has-color="darkBlueX"] {
+    background: linear-gradient(360deg, #0b4aaa 9.5%, #00013d 54.5%);
+  }
+
   &[is-fill="true"] {
     height: 100%;
   }

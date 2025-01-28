@@ -5,6 +5,7 @@ import { PopupAutopilot } from "../widgets/popup-autopilot/PopupAutopilot";
 import { PopupFriends } from "../widgets/popup-friends/PopupFriends";
 import { PopupNotEnoughEnergy } from "../widgets/popup-not-enough-energy/PopupNotEnoughEnergy";
 import { PopupGameHistory } from "../widgets/popup-game-history/PopupGameHistory";
+import { PopupDailyReward } from "../widgets/popup-daily-reward/PopupDailyReward";
 
 export const PopupEntity = () => {
   const { popup, close } = usePopup();
@@ -33,6 +34,12 @@ export const PopupEntity = () => {
         <PopupComponent hasPopup={popup.type === "bets-history"}>
           <PopupWrapper top={150} wrapperColor="violet" closeFn={close}>
             <PopupGameHistory data={popup.data} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "daily-rewards"}>
+          <PopupWrapper wrapperColor="darkBlueX" closeFn={close}>
+            <PopupDailyReward data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
       </>

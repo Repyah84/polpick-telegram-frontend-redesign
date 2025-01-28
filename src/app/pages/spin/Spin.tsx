@@ -18,6 +18,8 @@ import { ANIMATION_POSITION } from "./AnimationPosition";
 import { SpinHeader } from "./ui/header/SpinHeader";
 
 import style from "./Spin.module.scss";
+import { useRewards } from "../../hooks/rewards";
+import { PopupDailyRewardsData } from "../../widgets/popup-daily-reward/PopupDailyReward";
 
 export const Spin = ({
   data: [userInfo, autopilotStatus],
@@ -56,6 +58,21 @@ export const Spin = ({
   const { handlers, isLongPress, setIsLongPress } = useLongPress(300);
 
   const { startPlaySound } = useSound();
+
+  const { rewards } = useRewards();
+
+  useEffect(() => {
+    if (rewards === null) {
+      return;
+    }
+
+    openPopup({
+      type: "daily-rewards",
+      data: {
+        rewards: rewards.dailyRewards,
+      } satisfies PopupDailyRewardsData,
+    });
+  }, [rewards]);
 
   useEffect(() => {
     setShowAnimation(showResult);

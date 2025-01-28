@@ -1,0 +1,103 @@
+%_items {
+  position: absolute;
+}
+
+.popupDailyRewardsCard {
+  --polpick-popup-daily-reward-card-bg: linear-gradient(
+    180deg,
+    #76157b 0%,
+    rgba(76, 0, 87, 0.4) 71.5%
+  );
+
+  overflow: hidden;
+
+  position: relative;
+
+  min-height: 124px;
+
+  padding: 8px 11px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: var(--polpick-popup-daily-reward-card-bg);
+  border-radius: 4px;
+
+  font-family: "Bangers", serif;
+
+  color: var(--polpick-text-color-white);
+
+  &[is-claimed="true"] {
+    --polpick-popup-daily-reward-card-bg: linear-gradient(
+      180deg,
+      rgba(17, 234, 223, 0.8) 0%,
+      rgba(40, 44, 182, 0.8) 76.51%
+    );
+  }
+}
+
+.title {
+  font-size: 24px;
+
+  text-align: center;
+}
+
+.suTitle {
+  font-size: 16px;
+
+  text-align: center;
+}
+
+.collectImage {
+  position: absolute;
+  width: 120%;
+
+  left: 50%;
+  translate: -50% 0;
+
+  bottom: -40%;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.content {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  z-index: 1;
+}
+
+.rewards {
+  display: flex;
+  justify-content: space-between;
+}
+
+.coins {
+  @extend %_items;
+
+  top: -5px;
+  left: 0;
+  width: 130%;
+}
+
+.chest {
+  @extend %_items;
+
+  top: 0px;
+  left: -2px;
+  width: 130%;
+}
+
+.energy {
+  @extend %_items;
+
+  top: -3px;
+  left: 0;
+  width: 130%;
+}

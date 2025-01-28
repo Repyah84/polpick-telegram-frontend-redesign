@@ -1,2 +1,38 @@
+@use "../../../styles/layout";
+
 .popupDailyReward {
+  padding: 0 16px;
+
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-family: "Bangers", serif;
+  font-size: 22px;
+
+  text-align: center;
+
+  z-index: 1;
+}
+
+.rewards {
+  @extend %container;
+
+  overflow: auto;
+
+  display: grid;
+  grid-template-columns: repeat((3, 1fr));
+  justify-content: center;
+  gap: 8px;
+
+  z-index: 1;
+}
+
+.reward {
+  &:last-child {
+    grid-area: 3/2 / 4/3;
+  }
 }
