@@ -28,10 +28,11 @@ const POPUP_BG_OPTIONS: Record<ChestType, HeaderColor> = {
 
 export const ChestPage = () => {
   const params = useParams() as { type: ChestType }; // this parameter can't be undefined
+  const navigate = useNavigate();
 
   const [chestTypeParam] = useState(params.type);
 
-  const navigate = useNavigate();
+  const [isRoll, setIsRoll] = useState<boolean>(false);
 
   const { openInvoiceLink } = useTelegramSdk();
   const { openPopup } = usePopup();
@@ -69,6 +70,12 @@ export const ChestPage = () => {
   };
 
   const onButtonOpenClick = () => {
+    if (isRoll) {
+      return;
+    }
+
+    setIsRoll(true);
+
     if (chestAmountAndPrice.amount > 0) {
       onRoll();
 
@@ -79,6 +86,8 @@ export const ChestPage = () => {
   };
 
   const rouletteStop = () => {
+    setIsRoll(false);
+
     if (chestReward === null) {
       return;
     }
