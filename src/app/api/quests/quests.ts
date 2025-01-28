@@ -1,9 +1,9 @@
 import { API_URL } from "../../const/api-url";
-import { PolPickQuests } from "../../types/quest/quests";
+import { PolPickQuestReset, PolPickQuests } from "../../types/quest/quests";
 import { request } from "../utils/request";
 import { userIdHeaderRequest } from "../utils/user-id-header-request";
 
-const quests = (): Promise<PolPickQuests | null> =>
+const questsData = (): Promise<PolPickQuests | null> =>
   request(() =>
     fetch(
       `${API_URL}/quests?skip=0&take=50`,
@@ -13,7 +13,7 @@ const quests = (): Promise<PolPickQuests | null> =>
     )
   );
 
-const reset = (questId: number): Promise<unknown> =>
+const reset = (questId: number): Promise<PolPickQuestReset | null> =>
   request(() =>
     fetch(
       `${API_URL}/quests/${questId}/reset`,
@@ -21,4 +21,4 @@ const reset = (questId: number): Promise<unknown> =>
     )
   );
 
-export { quests, reset };
+export { questsData, reset };

@@ -1,2 +1,19 @@
+@use "../../../styles/layout";
+
 .earnPage {
+  height: 100%;
+
+  padding: 0 16px 30px;
+
+  display: grid;
+
+  grid-template-rows: auto 1fr;
+}
+
+.container {
+  @extend %container;
+}
+
+.toggle {
+  margin-top: 16px;
 }

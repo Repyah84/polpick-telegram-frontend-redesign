@@ -1,0 +1,35 @@
+.badge {
+  --polpik-badge-bg: none;
+  --polpik-badge-color: none;
+
+  min-height: 32px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+
+  font-family: "Bangers";
+  font-size: 16px;
+
+  border-radius: 8px;
+
+  color: var(--polpik-badge-color);
+
+  box-shadow: 0px 4px 4px 0px hsla(244, 91%, 22%, 0.2) inset,
+    0px 4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
+
+  &[has-type="error"] {
+    --polpik-badge-bg: hsla(0, 80%, 30%, 1);
+    --polpik-badge-color: hsla(359, 100%, 76%, 1);
+  }
+
+  &[has-type="completed"] {
+    --polpik-badge-bg: hsla(144, 96%, 26%, 1);
+    --polpik-badge-color: hsla(144, 75%, 49%, 1);
+  }
+}
+
+.box {
+  border-radius: 8px;
+}

@@ -2,7 +2,7 @@ import { QuestStatus } from "./quest-status.enum";
 
 export interface PolPickQuest {
   readonly id: number;
-  readonly text: number;
+  readonly text: string;
   readonly reward: number;
   readonly progressRequired: number;
   readonly currentProgress: number;

@@ -12,6 +12,8 @@ import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/Leader
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 import { FriendsPage } from "../../pages/friends/Friends";
 import { ChestOpen } from "../../pages/chest-open/ChestOpen";
+import { EarnLuckyPage } from "../../pages/earn-lucky/EarnLucky";
+import { EarnDaily } from "../../pages/earn-daily/EarnDaily";
 import { ChestPage } from "../../pages/chest/Chest";
 
 export const routes: RouteObject[] = [
@@ -26,6 +28,16 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.EARN,
         element: <EarnPage />,
+        children: [
+          {
+            path: PolPickPages.EARN_DAILY,
+            element: <EarnDaily />,
+          },
+          {
+            index: true,
+            element: <EarnLuckyPage />,
+          },
+        ],
       },
       {
         path: PolPickPages.PREDICT,

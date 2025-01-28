@@ -1,0 +1,15 @@
+@use "../../../styles/layout";
+
+.earnLucky {
+  overflow: auto;
+
+  padding-top: 20px;
+
+  height: 100%;
+}
+
+.container {
+  @extend %container;
+  display: grid;
+  gap: 8px;
+}

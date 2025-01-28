@@ -1,13 +1,7 @@
-@use "../../..//styles/layout";
-
 .card {
-  @extend %card;
-
-  padding: 14px 20px;
-
   display: grid;
   grid-template-columns: auto auto 1fr;
-  gap: 0 16px;
+  gap: 0 8px;
   align-items: center;
 }
 
