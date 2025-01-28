@@ -1,7 +1,6 @@
 import { PolPickRewardType } from "./reward-type";
 
 export interface RewardItem {
-  name: string;
-  count: number;
-  value: PolPickRewardType;
+  readonly amount: number;
+  readonly type: PolPickRewardType;
 }
