@@ -1,3 +1,4 @@
+import { Fragment } from "react/jsx-runtime";
 import { PolpickPurchaseItem } from "../../../../types/store/purchase-item";
 
 import style from "./StoreCardTitle.module.scss";
@@ -13,13 +14,13 @@ export const StoreCardTitle = ({ items }: Props) => {
       className={style.storeCardTitle}
     >
       {items.map((item, index) => (
-        <>
-          <span key={index}>
+        <Fragment key={index}>
+          <span>
             {item.value} {item.type}
           </span>
 
           {index !== items.length - 1 && <span> + </span>}
-        </>
+        </Fragment>
       ))}
     </h3>
   );
