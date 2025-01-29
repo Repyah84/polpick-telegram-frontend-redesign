@@ -3,9 +3,9 @@ import { PolPickRewardType } from "../../../../types/rewards/reward-type";
 import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { PopupDailyReward } from "../reward/PopupDailyReward";
+import { commonChest } from "../../../../layout/app-layout/AppImages";
 
 import coin from "../../../../../assets/img/webp/coin.webp";
-import chest from "../../../../../assets/img/webp/chests/meteor.webp";
 import energy from "../../../../../assets/img/webp/battery.webp";
 
 import style from "./PopupDailyRewardsCard.module.scss";
@@ -26,7 +26,7 @@ export const PopupDailyRewardsCard = ({
     [key in PolPickRewardType]: ReactNode;
   } = {
     coins: <img src={coin} className={style.coins} />,
-    commonChest: <img src={chest} className={style.chest} />,
+    commonChest: <img src={commonChest} className={style.chest} />,
     energy: <img src={energy} className={style.energy} />,
   };
 
