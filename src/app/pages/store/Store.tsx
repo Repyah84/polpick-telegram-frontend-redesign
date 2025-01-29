@@ -24,7 +24,7 @@ export const StorePage = () => {
   const { setStoreData } = useStorPurchase();
 
   useEffect(() => {
-    storeGetItems("all").then((response) => {
+    void storeGetItems("all").then((response) => {
       if (response === null) {
         return;
       }
