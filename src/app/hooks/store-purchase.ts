@@ -1,11 +1,10 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { StoreStateContext } from "../contexts/store";
 import { useTelegramSdk } from "./telegramSdk";
 import { storeBuyItem } from "../api/store/store-buy-item";
 
 export const useStorPurchase = () => {
   const context = useContext(StoreStateContext);
-  const { openInvoiceLink } = useTelegramSdk();
 
   if (context === null) {
     throw new Error("Store purchase context is not provide");
@@ -13,8 +12,20 @@ export const useStorPurchase = () => {
 
   const { storeData, setStoreData } = context;
 
+  const [purchasePending, setPurchasePending] = useState(false);
+
+  const { openInvoiceLink } = useTelegramSdk();
+
   const buyPurchase = async (id: string) => {
+    if (purchasePending) {
+      return;
+    }
+
+    setPurchasePending(true);
+
     const invoiceLink = await storeBuyItem(id);
+
+    setPurchasePending(false);
 
     if (invoiceLink === null) {
       return;
@@ -23,5 +34,5 @@ export const useStorPurchase = () => {
     openInvoiceLink(invoiceLink.link, () => {});
   };
 
-  return { storeData, setStoreData, buyPurchase };
+  return { storeData, purchasePending, setStoreData, buyPurchase };
 };

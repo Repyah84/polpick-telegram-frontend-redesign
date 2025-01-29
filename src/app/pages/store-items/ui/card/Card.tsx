@@ -4,13 +4,13 @@ import { BoxComponent } from "../../../../components/box/Box";
 import { StoreCardTitle } from "../title/StoreCardTitle";
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
 
-import style from "./Card.module.scss";
-
 import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
+
+import style from "./Card.module.scss";
 
 type Props = {
   readonly purchase: PolpickStorePurchase;
-  readonly buy: (cardId: string) => void;
+  readonly buy: (cardId: string) => Promise<void>;
 };
 
 export const StoreCard = ({

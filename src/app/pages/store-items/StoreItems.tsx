@@ -9,7 +9,7 @@ import style from "./StoreItems.module.scss";
 
 export const StoreItemsPage = () => {
   const routerParams = useParams() as {
-    [key in PolpickPageParams.STORE_CATEGORY]: PolpickPurchaseCategory;
+    [key: string]: PolpickPurchaseCategory | undefined;
   };
 
   const [category] = useState<PolpickPurchaseCategory>(
@@ -18,17 +18,13 @@ export const StoreItemsPage = () => {
 
   const { storeData, buyPurchase } = useStorPurchase();
 
-  const items = useMemo(() => {
-    if (storeData === null) {
-      return [];
-    }
-
-    if (category === "all") {
-      return storeData;
-    }
-
-    return storeData.filter((item) => item.category === category);
-  }, [storeData]);
+  const items = useMemo(
+    () =>
+      category === "all"
+        ? storeData
+        : storeData.filter((item) => item.category === category),
+    [storeData]
+  );
 
   return (
     <div className={style.storeItemsPage}>
