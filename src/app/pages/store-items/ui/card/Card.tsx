@@ -6,13 +6,15 @@ import { ButtonCommon } from "../../../../components/button-common/ButtonCommon"
 
 import style from "./Card.module.scss";
 
+import TelegramStar from "../../../../../assets/img/svg/telegram-star.svg";
+
 type Props = {
   readonly purchase: PolpickStorePurchase;
   readonly buy: (cardId: string) => void;
 };
 
 export const StoreCard = ({
-  purchase: { purchaseItems, discount, imageUrl, price, type, currency, id },
+  purchase: { purchaseItems, discount, imageUrl, price, type, id },
   buy,
 }: Props) => {
   const onBuyClick = () => {
@@ -41,9 +43,9 @@ export const StoreCard = ({
               className={style.button}
               buttonColor="primary"
             >
-              <span className={style.btnContent}>
-                {price} {currency}
-              </span>
+              <img src={TelegramStar} alt="telegram-star" height={18} />
+
+              <span className={style.btnContent}>{price}</span>
             </ButtonCommon>
           </div>
         </div>

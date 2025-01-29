@@ -4,10 +4,10 @@ import { PolpickLinkToggle } from "../../types/link-toggle";
 import { PolPickPages } from "../../types/pages.enum";
 import { ToggleNavBar } from "../../widgets/toggle-bar/ToggleBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
-import { STORE_MOCK_DATA } from "./moc.data";
 import { Hero } from "./ui/Hero";
 
 import style from "./Store.module.scss";
+import { storeGetItems } from "../../api/store/store-get-items";
 
 const NAV_ITEMS: PolpickLinkToggle[] = [
   {
@@ -22,9 +22,17 @@ const NAV_ITEMS: PolpickLinkToggle[] = [
 
 export const StorePage = () => {
   const { setStoreData } = useStorPurchase();
-
   useEffect(() => {
-    setStoreData(STORE_MOCK_DATA);
+    (async () => {
+      const items = await storeGetItems("all");
+
+      if (items === null) {
+        setStoreData([]);
+        return;
+      }
+
+      setStoreData(items);
+    })();
   }, []);
 
   return (
