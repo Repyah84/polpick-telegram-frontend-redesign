@@ -26,11 +26,6 @@ export const StorePage = () => {
     (async () => {
       const items = await storeGetItems("all");
 
-      if (items === null) {
-        setStoreData([]);
-        return;
-      }
-
       setStoreData(items);
     })();
   }, []);
