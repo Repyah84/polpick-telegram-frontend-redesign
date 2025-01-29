@@ -1,0 +1,262 @@
+.container {
+  position: relative;
+  padding: 0 24px;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 174px;
+  flex: 0 0 174px;
+}
+
+.chestWrapper {
+  position: absolute;
+  width: 157px;
+  height: 153px;
+  bottom: -10%;
+  left: 10px;
+}
+
+.chest {
+  width: 93px;
+  height: 73px;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.chestBg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 157px;
+  height: 153px;
+}
+
+.rectangle {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(90deg, rgba(16, 19, 58, 0.6) -0.52%, rgba(62, 0, 222, 0.6) 91.43%);
+  z-index: 1;
+  border-radius: 4px;
+  box-shadow: 0px -6px 17.4px 0px rgba(0, 0, 0, 1) inset;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rectangle::before {
+  content: "";
+  position: absolute;
+  height: calc(100% - 3px);
+  width: calc(100% - 3px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(0deg, #4C0086 0%, #160543 56.5%);
+  border-radius: 4px;
+  box-shadow: 0px 0px 10px 0px rgba(6, 10, 194, 1);
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.leftPart,
+.rightPart {
+  position: relative;
+  background: linear-gradient(180deg, #07C9FF -0.2%, #0459F7 100.2%);
+  width: 25%;
+  z-index: 4;
+}
+
+.leftPart::before,
+.rightPart::before,
+.centerPart::before {
+  position: absolute;
+  content: "";
+  background: linear-gradient(180deg, #000000 0%, #13033D 75.5%);
+  z-index: 2;
+  border-radius: 4px;
+}
+
+.leftPart::before {
+  width: calc(100% - 1px);
+  height: calc(100% - 2px);
+  top: 1px;
+  left: 1px;
+}
+
+.rightPart::before {
+  width: calc(100% - 1px);
+  height: calc(100% - 2px);
+  top: 1px;
+  right: 1px;
+}
+
+.leftPart {
+  border-radius: 4px 3px 3px 4px;
+  min-height: 63px;
+}
+
+.rightPart {
+  border-radius: 3px 4px 4px 3px;
+  min-height: 63px;
+}
+
+.centerPart {
+  width: 50%;
+  height: 53px;
+  background: linear-gradient(180deg, #000000 0%, #13033D 75.5%);
+  z-index: 4;
+  position: relative;
+}
+
+.pinkAstronaut {
+  position: absolute;
+  right: 20px;
+  top: 8px;
+  z-index: 0;
+}
+
+.pinkAstronaut img {
+  width: 88px;
+  height: 138px;
+}
+
+.buttonWrapper {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 8px);
+  width: 135px;
+  height: 32px;
+  z-index: 3;
+}
+
+.chestContains {
+  font-family: "Bangers";
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+// center part
+.topSection,
+.bottomSection {
+  position: relative;
+}
+
+.bottomSection {
+  height: 100%;
+  width: 100%;
+}
+
+.topLine,
+.bottomLine {
+  width: 100%;
+  height: 1px;
+  background: #000000;
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottomLine {
+  bottom: 0;
+}
+
+.line {
+  height: 1.5px;
+  width: 8px;
+  border-radius: 4px;
+  z-index: 6;
+  border-radius: 4px;
+}
+
+.topCenterLine,
+.bottomCenterLine {
+  width: calc(100% - 6px);
+  height: 1px;
+  border-radius: 40px;
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translate(-50%);
+  background: #07C9FF;
+}
+
+.bottomCenterLine {
+  background: #0459F7;
+  top: 0px;
+  bottom: 0;
+}
+
+.topLeftLine {
+  background: #07C9FF;
+  transform: translate(-3px, -2px) rotate(45deg);
+}
+
+.topRightLine {
+  background: #07C9FF;
+  transform: translate(3px, -2px) rotate(-45deg);
+}
+
+.bottomLeftLine {
+  background: #0459F7;
+  transform: translate(-3px, 2px) rotate(-45deg);
+}
+
+.bottomCenterLine {
+  background: #0459F7;
+}
+
+.bottomRightLine {
+  background: #0459F7;
+  transform: translate(3px, 2px) rotate(45deg);
+}
+
+// chest type and amount
+
+.chestTypeAndAmount {
+  display: flex;
+  align-items: center;
+
+  position: absolute;
+  top: 50%;
+  right: 41px;
+  transform: translate(0, -50%);
+  z-index: 5;
+}
+
+.chestType {
+  font-family: "Bangers";
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 19px;
+}
+
+.chestAmount {
+  margin-left: 12px;
+  font-family: "Bangers";
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 27px;
+
+
+  background-image: linear-gradient(180deg, #60C2FF 10%, #FFFFFF 69%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

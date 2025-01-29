@@ -58,6 +58,10 @@
     background: linear-gradient(180deg, #000100 0%, #520c7b 100%);
   }
 
+  &[has-color="starlight"] {
+    background: linear-gradient(180deg, #000100 0%, #140742 100%);
+  }
+
   &[has-color="darkBlueX"] {
     background: linear-gradient(360deg, #0b4aaa 9.5%, #00013d 54.5%);
   }
@@ -85,7 +89,6 @@
 
 .content {
   overflow: hidden;
-
   padding-top: 35px;
   padding-bottom: 50px;
 

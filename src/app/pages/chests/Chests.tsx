@@ -6,17 +6,25 @@ import { ChestAndPrice } from "../../types/chest/chest-and-price";
 
 import styles from "./Chests.module.scss";
 
+interface ChestImage {
+  type: ChestType;
+  url: string;
+}
+
 const getChestParameters = (
+  chestsImages: ChestImage[],
   chestsAndPriceArr: ChestAndPrice[],
   chestType: ChestType
 ) => {
   const chestsAndPrice = chestsAndPriceArr.find(
     (chest) => chest.chestType === chestType
   );
+  const chestImage = chestsImages.find((image) => image.type === chestType);
 
   return {
     price: chestsAndPrice?.price || 0,
     amount: chestsAndPrice?.amount || 0,
+    imageUrl: chestImage?.url || "",
   };
 };
 
@@ -30,6 +38,7 @@ const CHESTS_TYPE_SEQUENCE: ChestType[] = [
 export const ChestsPage = () => {
   const [chestsAndPrices, setChestsAndPrices] = useState<ChestAndPrice[]>([]);
   const [error, setError] = useState<null | string>(null);
+  const [chestsImages, setChestsImages] = useState<ChestImage[]>([]);
 
   useEffect(() => {
     ChestsResolve()
@@ -43,6 +52,13 @@ export const ChestsPage = () => {
         }
 
         setChestsAndPrices(info.chestsAndPrices || []);
+
+        setChestsImages(
+          info.chestsConfig.map((chest) => ({
+            type: chest.type,
+            url: chest.imageUrl,
+          }))
+        );
       })
       .catch((error) => {
         setError(error);
@@ -63,7 +79,11 @@ export const ChestsPage = () => {
                 <Chest
                   key={chestType}
                   type={chestType}
-                  {...getChestParameters(chestsAndPrices, chestType)}
+                  {...getChestParameters(
+                    chestsImages,
+                    chestsAndPrices,
+                    chestType
+                  )}
                 />
               ))}
             </div>

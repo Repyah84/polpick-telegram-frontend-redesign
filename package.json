@@ -9,6 +9,7 @@
     "build:production": "tsc -b && vite build --mode production",
     "build:staging": "tsc -b && vite build --mode staging",
     "build:development": "tsc -b && vite build --mode development",
+    "dev:test": "vite --mode test",
     "lint": "eslint .",
     "preview": "vite preview"
   },

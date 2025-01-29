@@ -1,14 +1,15 @@
 .chest {
   flex: 0 0 168px;
-
-  background: linear-gradient(90deg, #d3d3d3 -0.52%, #3e00de 100.52%);
+  background: linear-gradient(90deg, #D3D3D3 -0.52%, #3E00DE 100.52%);
   box-shadow: 0px 0px 10px 0px rgba(155, 0, 255, 0.8);
   width: 168px;
   height: 200px;
   border-radius: 4px;
   position: relative;
-
-  padding: 0 2px 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .LegendaryChest {
@@ -82,6 +83,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
+  background: transparent;
 }
 
 .chestImage img {
@@ -92,16 +94,33 @@
 
 .chestBackground {
   position: absolute;
-  top: calc(50% + 10px);
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 174px;
+  width: 158px;
+  overflow: hidden;
+  background: transparent;
 }
 
 .chestBackground img {
   display: block;
-  width: 158px;
-  height: 163px;
+  width: 211px;
+  height: 205px;
+}
+
+.chestBackground.GalaxyChest img {
+  width: 185px;
+  height: 180px;
+}
+
+.chestBackground.EternalChest {
+  transform: translate(-50%, calc(-50% + 5px));
+
 }
 
 // points
@@ -227,8 +246,8 @@
 
 .chestAmountImageWrapper img {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 14px;
 }
 
 .chestPriceWrapper {

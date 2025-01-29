@@ -18,6 +18,9 @@ export type PopupType =
   | "leader-board-win-reward"
   | "leader-board-reward"
   | "autopilot"
+  | "chest-contains"
+  | "chest-open"
+  | "chest-open-result"
   | "daily-rewards";
 
 export interface Popup {

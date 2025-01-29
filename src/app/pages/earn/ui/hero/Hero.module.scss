@@ -1,0 +1,46 @@
+.wrapper {
+  margin-top: 10px;
+}
+
+.heroContainer {
+  position: relative;
+
+  display: grid;
+
+  align-items: center;
+  justify-content: center;
+
+  height: 117px;
+  width: 100%;
+}
+
+.frame {
+  grid-area: 1/1 / 2/2;
+}
+
+.tablet {
+  grid-area: 1/1 / 2/2;
+
+  margin: 0 auto;
+
+  translate: 0 10px;
+}
+
+.orion {
+  position: absolute;
+  top: -49px;
+  left: 50%;
+
+  width: 60%;
+
+  translate: -50% 0;
+
+  filter: blur(7px);
+}
+
+.title {
+  font-family: "Bangers";
+  font-size: 22px;
+
+  text-align: center;
+}

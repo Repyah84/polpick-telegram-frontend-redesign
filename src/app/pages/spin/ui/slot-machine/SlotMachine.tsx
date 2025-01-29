@@ -17,8 +17,6 @@ import {
   ANIMATION_LIST_LONG,
   ANIMATION_LIST_SHORT,
 } from "../../SlotsAnimations";
-import { useSound } from "../../../../hooks/sounds";
-import { ProvideUserEvent } from "../../../../hooks/long-press";
 import {
   slotImage,
   coin,
@@ -30,6 +28,9 @@ import {
   multiplier3x,
   multiplier5x,
 } from "../../../../layout/app-layout/AppImages";
+import { useLongPress } from "../../../../hooks/long-press";
+import { useSpinSounds } from "../../SpinSounds";
+import { useSpinResult } from "../../SpinResult";
 
 import style from "./SlotMachine.module.scss";
 
@@ -41,10 +42,7 @@ interface Props {
   readonly slotsResult: PolPickSlotMachineSpin | null;
   readonly showResult: boolean;
   readonly animationTime: number;
-  readonly isLongPress: boolean;
-  readonly handlers: ProvideUserEvent;
-  readonly spin: () => void;
-  readonly handleRef: (ref: SlotCounterRef | null) => void;
+  readonly spin: () => Promise<PolPickSlotMachineSpin | null>;
 }
 
 export const SlotMachine = ({
@@ -54,11 +52,8 @@ export const SlotMachine = ({
   previousState,
   showResult,
   animationTime,
-  handlers,
   gameStarted,
-  isLongPress,
   spin,
-  handleRef,
 }: Props) => {
   const images = useRef<Map<PolPickSlotValue, string>>(
     new Map([
@@ -73,16 +68,23 @@ export const SlotMachine = ({
       ["energy_fixed", energyRefill],
     ])
   );
+
   const counterRef = useRef<SlotCounterRef>(null);
   const wrapperRef = useRef(null);
-
-  const getImageByValue = (value: PolPickSlotValue) => {
-    return images.current.get(value);
-  };
-
   const getImages = useRef(Array.from(images.current.values()));
 
-  const { startPlaySound, stopSound } = useSound();
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+
+  const { handlers, isLongPress, setIsLongPress } = useLongPress(300);
+  const { setSlotSpinStep, startPlaySound } = useSpinSounds(gameStarted);
+
+  useSpinResult(
+    isLongPress,
+    slotsResult,
+    animationTime,
+    spinStart,
+    stopAutoSpin
+  );
 
   const animations = useMemo(
     () =>
@@ -106,7 +108,7 @@ export const SlotMachine = ({
 
   const currentValue = useMemo(() => {
     const newList = currentState.map(
-      ({ value }) => getImageByValue(value) || ""
+      ({ value }) => images.current.get(value) || ""
     );
 
     currentList.forEach((list, index) => {
@@ -118,31 +120,10 @@ export const SlotMachine = ({
 
   const previousValue = useMemo(() => currentValue, [previousState]);
 
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [slotSpinStep, setSlotSpinStep] = useState(0);
-
   useEffect(() => {
-    if (gameStarted) {
-      startPlaySound("slotsReelSpinLoop", true);
-    } else {
-      stopSound("slotsReelSpinLoop");
-
-      setSlotSpinStep(0);
-    }
-
-    return () => {
-      stopSound("slotsReelSpinLoop");
-
-      setSlotSpinStep(0);
-    };
-  }, [gameStarted]);
-
-  useEffect(() => {
-    handleRef(counterRef.current);
-
     const element = wrapperRef.current;
 
-    if (!element) {
+    if (element === null) {
       return;
     }
 
@@ -161,33 +142,35 @@ export const SlotMachine = ({
     };
   }, []);
 
-  useEffect(() => {
-    if (slotSpinStep === 1) {
-      startPlaySound("slotReelStop1");
+  async function spinStart() {
+    const result = await spin();
+
+    if (result === null) {
+      return;
     }
 
-    if (slotSpinStep === 2) {
-      startPlaySound("slotReelStop2");
-    }
+    startPlaySound("slotReelStart");
 
-    if (slotSpinStep === 3) {
-      startPlaySound("slotReelStop3");
-    }
-  }, [slotSpinStep]);
+    counterRef.current?.startAnimation();
+  }
 
-  const onSpin = () => {
+  function stopAutoSpin() {
+    setIsLongPress(false);
+  }
+
+  function onSpin() {
     startPlaySound("slotSpinButton");
 
     if (gameStarted) {
       return;
     }
 
-    spin();
-  };
+    spinStart();
+  }
 
-  const slotAnimationEnd = () => {
+  function slotAnimationEnd() {
     setSlotSpinStep((value) => value + 1);
-  };
+  }
 
   return (
     <div className={style.slots}>
