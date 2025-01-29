@@ -12,6 +12,9 @@ import { LeaderboardCurrencyPage } from "../../pages/leaderboard-currency/Leader
 import { LeaderboardReferralsPage } from "../../pages/leaderboard-referrals/LeaderboardReferrals";
 import { FriendsPage } from "../../pages/friends/Friends";
 import { ChestOpen } from "../../pages/chest-open/ChestOpen";
+import { EarnLuckyPage } from "../../pages/earn-lucky/EarnLucky";
+import { EarnDaily } from "../../pages/earn-daily/EarnDaily";
+import { ChestPage } from "../../pages/chest/Chest";
 import { StoreItemsPage } from "../../pages/store-items/StoreItems";
 import { PolpickPageParams } from "../../types/pages-params.enum";
 
@@ -27,6 +30,16 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.EARN,
         element: <EarnPage />,
+        children: [
+          {
+            path: PolPickPages.EARN_DAILY,
+            element: <EarnDaily />,
+          },
+          {
+            index: true,
+            element: <EarnLuckyPage />,
+          },
+        ],
       },
       {
         path: PolPickPages.PREDICT,
@@ -73,7 +86,11 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        path: `${PolPickPages.CHEST_OPEN}/:name`,
+        path: `${PolPickPages.CHEST}/:type`,
+        element: <ChestPage />,
+      },
+      {
+        path: `${PolPickPages.CHEST_OPEN}`,
         element: <ChestOpen />,
       },
     ],

@@ -114,6 +114,14 @@
     background: linear-gradient(0deg, #005386 0%, #565aff 48%, #00ffff 100%);
   }
 
+  &[has-color="greenLight"] {
+    background: linear-gradient(90deg, #4cb453 0%, #2a9b13 100%);
+  }
+
+  &[has-color="redLight"] {
+    background: linear-gradient(90deg, #ed230f 0%, #963535 100%);
+  }
+
   &[has-color="greyDark"] {
     background: linear-gradient(
       180deg,

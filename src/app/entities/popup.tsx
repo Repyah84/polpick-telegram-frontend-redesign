@@ -5,9 +5,13 @@ import { PopupAutopilot } from "../widgets/popup-autopilot/PopupAutopilot";
 import { PopupFriends } from "../widgets/popup-friends/PopupFriends";
 import { PopupNotEnoughEnergy } from "../widgets/popup-not-enough-energy/PopupNotEnoughEnergy";
 import { PopupGameHistory } from "../widgets/popup-game-history/PopupGameHistory";
+import { PopupChestContains } from "../widgets/popup-chest-contains/PopupChestContains";
+import { HeaderColor } from "../components/popup-wrapper/types/header-color";
+import { PopupOpenChest } from "../widgets/popup-open-chest/PopupOpenChest";
+import { PopupChestOpenResult } from "../widgets/popup-chest-open-result/PopupChestOpenResult";
 
 export const PopupEntity = () => {
-  const { popup, close } = usePopup();
+  const { popup, close, action } = usePopup();
 
   return (
     popup && (
@@ -30,9 +34,30 @@ export const PopupEntity = () => {
           </PopupWrapper>
         </PopupComponent>
 
+        <PopupComponent hasPopup={popup.type === "chest-contains"}>
+          <PopupWrapper
+            wrapperColor={(popup.data as { popupBg: HeaderColor })?.popupBg}
+            closeFn={close}
+          >
+            <PopupChestContains data={popup.data} />
+          </PopupWrapper>
+        </PopupComponent>
+
         <PopupComponent hasPopup={popup.type === "bets-history"}>
           <PopupWrapper top={150} wrapperColor="violet" closeFn={close}>
             <PopupGameHistory data={popup.data} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "chest-open"}>
+          <PopupWrapper wrapperColor="violet" closeFn={close}>
+            <PopupOpenChest data={popup.data} action={action} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "chest-open-result"}>
+          <PopupWrapper wrapperColor="violet" closeFn={close}>
+            <PopupChestOpenResult close={close} />
           </PopupWrapper>
         </PopupComponent>
       </>

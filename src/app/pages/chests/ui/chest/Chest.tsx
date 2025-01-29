@@ -1,17 +1,15 @@
-import { mergeClassNames } from "../../../../libs/spinner/utils";
-import { ChestType } from "../../../../types/chest/chest-type";
+import { useNavigate } from "react-router-dom";
 
-// Chests
-import MeteorChest from "../../../../../assets/img/webp/chests/meteor.webp";
-import StarlightChest from "../../../../../assets/img/webp/chests/starlight.webp";
-import GalacticChest from "../../../../../assets/img/webp/chests/galactic.webp";
-import EternalChest from "../../../../../assets/img/webp/chests/eternal.webp";
-import SmallChest from "../../../../../assets/img/webp/chests/small-chest.webp";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
+
+import { PolPickPages } from "../../../../types/pages.enum";
+import { ChestType } from "../../../../types/chest/chest-type";
 
 // Chests backgrounds
 import StarlightBackground from "../../../../../assets/img/svg/chest-backgrounds/starlight.svg";
 import GalacticBackground from "../../../../../assets/img/svg/chest-backgrounds/galactic.svg";
 import EternalBackground from "../../../../../assets/img/svg/chest-backgrounds/eternal.svg";
+import MeteorBackground from "../../../../../assets/img/svg/chest-backgrounds/meteor.svg";
 
 // Chests borders
 import MeteorBorder from "../../../../../assets/img/svg/chest-borders/meteor-border.svg";
@@ -26,10 +24,10 @@ interface ChestProps {
   type: ChestType;
   amount: number;
   price: number;
+  imageUrl: string;
 }
 
 interface ChestParameters {
-  img: string;
   border: string;
   bottomCirclesClassName: string;
   pointsClassName: string;
@@ -40,7 +38,6 @@ interface ChestParameters {
 const chestParameters: Record<ChestType, ChestParameters> = {
   EternalChest: {
     border: EternalBorder,
-    img: EternalChest,
     bottomCirclesClassName: "bottomCirclesEternal",
     pointsClassName: "pointsEternal",
     title: "Eternal",
@@ -48,7 +45,6 @@ const chestParameters: Record<ChestType, ChestParameters> = {
   },
   GalaxyChest: {
     border: StarlightAndGalacticBorder,
-    img: GalacticChest,
     bottomCirclesClassName: "bottomCirclesGalactic",
     pointsClassName: "pointsGalactic",
     title: "Galactic",
@@ -56,15 +52,13 @@ const chestParameters: Record<ChestType, ChestParameters> = {
   },
   CommonChest: {
     border: MeteorBorder,
-    img: MeteorChest,
     bottomCirclesClassName: "bottomCirclesMeteor",
     pointsClassName: "pointsMeteor",
     title: "Meteor",
-    chestBackground: StarlightBackground,
+    chestBackground: MeteorBackground,
   },
   LegendaryChest: {
     border: StarlightAndGalacticBorder,
-    img: StarlightChest,
     bottomCirclesClassName: "bottomCirclesStarlight",
     pointsClassName: "pointsStarlight",
     title: "Starlight",
@@ -74,12 +68,16 @@ const chestParameters: Record<ChestType, ChestParameters> = {
 
 type Props = ChestProps;
 
-export const Chest = ({ amount, price, type }: Props) => {
-  const { img, border, bottomCirclesClassName, pointsClassName, title } =
+export const Chest = ({ amount, price, type, imageUrl }: Props) => {
+  const { border, bottomCirclesClassName, pointsClassName, title } =
     chestParameters[type];
+  const navigate = useNavigate();
 
   return (
-    <div className={mergeClassNames(styles.chest, styles[type])}>
+    <div
+      className={mergeClassNames(styles.chest, styles[type])}
+      onClick={() => navigate(`/${PolPickPages.CHEST}/${type}`)}
+    >
       <div className={styles.chestContent}>
         <div className={styles.chestTitle}>{title}</div>
 
@@ -128,25 +126,25 @@ export const Chest = ({ amount, price, type }: Props) => {
           <img src={border} alt={`${type}-border`} />
         </div>
 
-        <div className={styles.chestImage}>
-          <img src={img} alt={`${type}-border`} />
+        <div className={mergeClassNames(styles.chestImage, styles[type])}>
+          <img src={imageUrl} alt={`${type}-border`} />
         </div>
 
         <div className={styles.chestAmountWrapper}>
           <div className={styles.chestAmount}>{amount}</div>
 
           <div className={styles.chestAmountImageWrapper}>
-            <img src={SmallChest} alt="small-chest" />
+            <img src={imageUrl} alt="small-chest" />
           </div>
         </div>
 
         <div className={styles.chestPriceWrapper}>
           <img src={TelegramStar} alt="telegram-star" />
 
-          <div className={styles.chestPrice}>{price}k</div>
+          <div className={styles.chestPrice}>{price}</div>
         </div>
 
-        <div className={styles.chestBackground}>
+        <div className={mergeClassNames(styles.chestBackground, styles[type])}>
           <img
             src={chestParameters[type].chestBackground}
             alt="chest-background"

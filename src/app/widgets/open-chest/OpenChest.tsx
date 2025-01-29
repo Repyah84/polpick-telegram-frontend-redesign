@@ -1,0 +1,94 @@
+import { ChestType } from "../../types/chest/chest-type";
+import { SingleChestReward } from "../../types/chest/chest-rewards";
+import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
+
+import style from "./OpenChest.module.scss";
+
+// Single reward asset
+import SmallEnergyImage from "../../../assets/img/webp/roulette/small-energy.webp";
+import SmallRocketImage from "../../../assets/img/webp/coin.webp";
+import SmallMeteorIcon from "../../../assets/img/svg/meteor.svg";
+import SmallUsdtIcon from "../../../assets/img/webp/roulette/five-corner-usdt.webp";
+
+// Chests backgrounds
+import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.svg";
+import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
+import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
+import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
+
+interface ChestParameters {
+  chestBackground: string;
+  title: string;
+}
+
+const chestParameters: Record<ChestType, ChestParameters> = {
+  EternalChest: {
+    chestBackground: EternalBackground,
+    title: "Eternal Chest",
+  },
+  GalaxyChest: {
+    chestBackground: GalacticBackground,
+    title: "Galaxy Chest",
+  },
+  CommonChest: {
+    chestBackground: MeteorBackground,
+    title: "Meteor Chest",
+  },
+  LegendaryChest: {
+    chestBackground: StarlightBackground,
+    title: "Starlight Chest",
+  },
+};
+
+const CHEST_REWARDS_IMAGES: Record<SingleChestReward, string> = {
+  energy: SmallEnergyImage,
+  meteor: SmallMeteorIcon,
+  usdt: SmallUsdtIcon,
+  coins: SmallRocketImage,
+};
+
+interface Props {
+  readonly stateData: ChestRewardInfo;
+}
+
+export const OpenChest = ({ stateData }: Props) => {
+  const { chestBackground, title } = chestParameters[stateData.chestType];
+
+  return (
+    <div className={style.chestOpenLayout}>
+      <h2 className={style.title}>
+        You opened a <br /> {title}
+      </h2>
+
+      <div className={style.imageWrapper}>
+        <div className={style.chestContainer}>
+          <img src={stateData?.openUrl} alt="chest" className={style.chest} />
+        </div>
+
+        <div className={style.chestBgContainer}>
+          <img src={chestBackground} alt="background" />
+        </div>
+      </div>
+
+      <div className={style.rewardContainer}>
+        <h3 className={style.subTitle}>your reward is</h3>
+
+        <div className={style.rewardList}>
+          {stateData?.rewards?.map((reward) => (
+            <div key={reward.type} className={style.reward}>
+              <img
+                width={44}
+                height={44}
+                src={CHEST_REWARDS_IMAGES[reward.type]}
+                alt={reward.type}
+                className={style[reward.type]}
+              />
+
+              <span className={style.rewardTitle}>{reward.amount}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

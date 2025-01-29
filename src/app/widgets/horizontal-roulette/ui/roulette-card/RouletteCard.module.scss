@@ -1,0 +1,72 @@
+.cardWrapper {
+  width: 150px;
+  height: 158px;
+  background: linear-gradient(180deg, #FF9304 2.5%, #DE5954 45%, rgba(77, 0, 136, 0.1) 95.85%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.coinEnergy {
+  background: linear-gradient(180deg, #0D04C5 0%, rgba(0, 153, 153, 0) 100%),
+    linear-gradient(90deg, #000000 16.99%, rgba(0, 0, 0, 0) 36.67%, rgba(0, 0, 0, 0) 58%, #000000 81.81%);
+}
+
+.cardImageWrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -60%);
+}
+
+
+.cardImageWrapper img {
+  height: 80px;
+  display: block;
+}
+
+
+
+.cardRewards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 10px;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  margin: 0 4px;
+}
+
+.reward img {
+  width: 16px;
+  height: 16px;
+  display: block;
+  margin-right: 4px;
+}
+
+.reward .energy {
+  height: 14px;
+  width: 10px;
+  transform: rotate(7deg);
+}
+
+.reward .rocket {
+  height: 18px;
+  width: 18px;
+  transform: rotate(7deg);
+}
+
+.rewardAmount {
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Bangers";
+  line-height: 15px;
+  letter-spacing: 1px;
+}

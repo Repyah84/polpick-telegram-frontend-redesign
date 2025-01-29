@@ -5,5 +5,5 @@ import { PolPickQuestSocialMediaType } from "./social-media-type";
 export interface PolPickQuestFollow extends PolPickQuest {
   readonly type: PolPickQuestType.FOLLOW;
   readonly externalLink: string;
-  readonly socialMediaType?: PolPickQuestSocialMediaType;
+  readonly socialMediaType?: PolPickQuestSocialMediaType | null;
 }

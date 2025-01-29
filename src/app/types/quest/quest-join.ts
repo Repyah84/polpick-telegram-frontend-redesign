@@ -5,5 +5,5 @@ import { PolPickQuestSocialMediaType } from "./social-media-type";
 export interface PolPickQuestJoin extends PolPickQuest {
   readonly type: PolPickQuestType.JOIN;
   readonly externalLink: string;
-  readonly socialMediaType?: PolPickQuestSocialMediaType;
+  readonly socialMediaType?: PolPickQuestSocialMediaType | null;
 }

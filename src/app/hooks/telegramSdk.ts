@@ -15,6 +15,13 @@ export const useTelegramSdk = () => {
 
   const getInitialData = () => WebApp.initData;
 
+  const openInvoiceLink = (link: string, successCb: () => void) =>
+    WebApp.openInvoice(link, (status) => {
+      if (status === "paid") {
+        successCb();
+      }
+    });
+
   return {
     getPlatform,
     getUser,
@@ -22,5 +29,6 @@ export const useTelegramSdk = () => {
     openLink,
     getStartParam,
     openTelegramLink,
+    openInvoiceLink,
   };
 };

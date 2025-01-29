@@ -1,16 +1,25 @@
 import { DetailedHTMLProps, ButtonHTMLAttributes, CSSProperties } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
-import { BoxComponent } from "../box/Box";
+import { BoxComponent, BoxComponentColor } from "../box/Box";
 
 import style from "./ButtonCommon.module.scss";
+
+type ButtonCommonColor = "primary" | "secondary" | "accept" | "pending";
 
 type Props = DetailedHTMLProps<
   ButtonHTMLAttributes<HTMLButtonElement>,
   HTMLButtonElement
 > & {
-  readonly buttonColor: "primary" | "secondary" | "accept";
+  readonly buttonColor: ButtonCommonColor;
   readonly buttonSize?: "sm" | "md";
   readonly buttonBorderRadius?: string;
+};
+
+const BOX_COLOR: { [key in ButtonCommonColor]: BoxComponentColor } = {
+  primary: "blueWhiteX",
+  accept: "blueWhiteX",
+  secondary: "blueWhite",
+  pending: "white",
 };
 
 export const ButtonCommon = ({
@@ -21,11 +30,6 @@ export const ButtonCommon = ({
   buttonBorderRadius = "12px",
   ...props
 }: Props) => {
-  const buttonColorType =
-    buttonColor === "primary" || buttonColor === "accept"
-      ? "blueWhiteX"
-      : "blueWhite";
-
   return (
     <button
       style={
@@ -38,7 +42,7 @@ export const ButtonCommon = ({
     >
       <BoxComponent
         className={style.boxComponent}
-        boxColor={buttonColorType}
+        boxColor={BOX_COLOR[buttonColor]}
         boxContent={
           <div
             has-size={buttonSize}

@@ -3,26 +3,30 @@ import { mergeClassNames } from "../../libs/spinner/utils";
 
 import style from "./Box.module.scss";
 
+export type BoxComponentColor =
+  | "blue"
+  | "orange"
+  | "orangeDark"
+  | "green"
+  | "red"
+  | "darkBlue"
+  | "darkGreen"
+  | "outline"
+  | "dark"
+  | "darkBlueX"
+  | "orangeDarkX"
+  | "white"
+  | "psychotic"
+  | "blueWhite"
+  | "blueWhiteX"
+  | "redLight"
+  | "greenLight"
+  | "greyDark"
+  | "blueLight";
+
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
-  readonly boxColor:
-    | "blue"
-    | "orange"
-    | "orangeDark"
-    | "green"
-    | "red"
-    | "darkBlue"
-    | "darkGreen"
-    | "outline"
-    | "dark"
-    | "darkBlueX"
-    | "orangeDarkX"
-    | "white"
-    | "psychotic"
-    | "blueWhite"
-    | "blueWhiteX"
-    | "greyDark"
-    | "blueLight";
+  readonly boxColor: BoxComponentColor;
   readonly boxContent: ReactNode;
 }
 

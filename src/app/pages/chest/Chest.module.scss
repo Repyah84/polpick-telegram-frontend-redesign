@@ -1,0 +1,51 @@
+.container {
+  overflow: auto;
+
+  position: relative;
+
+  margin-top: 16px;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  background-color: var(--chest-type);
+}
+
+.openPopupNtn {
+  width: 100%;
+}
+
+.openButtonWrapper {
+  margin-bottom: 44px;
+}
+
+.openChestText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Bangers";
+  font-size: 24px;
+  line-height: 26px;
+  letter-spacing: 1px;
+}
+
+.openChestWithStart {
+  display: flex;
+  align-items: center;
+}
+
+.telegramStar {
+  display: block;
+  width: 21px;
+  height: 21px;
+  margin: 0 4px 0px 8px;
+}
+
+.wrapper {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+}

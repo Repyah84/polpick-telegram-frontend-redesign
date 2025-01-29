@@ -98,18 +98,12 @@ export const useGame = () => {
       if (tradingGraph !== null) {
         setHistoryBets(() => tradingGraph.items);
 
-        setGameHistory(() => {
-          console.log(
-            "setGameHistory",
-            tradingGraph.items,
-            tradingGraph.items.slice(-5)
-          );
-
-          return tradingGraph.items
+        setGameHistory(() =>
+          tradingGraph.items
             .slice(0, 5)
             .map(({ finishPrice, startPrice }) => finishPrice - startPrice > 0)
-            .reverse();
-        });
+            .reverse()
+        );
       }
     });
   }, []);
