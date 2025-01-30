@@ -21,6 +21,8 @@ export type BoxComponentColor =
   | "blueWhiteX"
   | "redLight"
   | "greenLight"
+  | "greyDark"
+  | "blueLight"
   | "blueBlueDark";
 
 interface Props

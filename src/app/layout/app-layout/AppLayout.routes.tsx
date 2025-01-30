@@ -15,6 +15,8 @@ import { ChestOpen } from "../../pages/chest-open/ChestOpen";
 import { EarnLuckyPage } from "../../pages/earn-lucky/EarnLucky";
 import { EarnDaily } from "../../pages/earn-daily/EarnDaily";
 import { ChestPage } from "../../pages/chest/Chest";
+import { StoreItemsPage } from "../../pages/store-items/StoreItems";
+import { PolpickPageParams } from "../../types/pages-params.enum";
 
 export const routes: RouteObject[] = [
   {
@@ -58,6 +60,16 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.STORE,
         element: <StorePage />,
+        children: [
+          {
+            index: true,
+            element: <StoreItemsPage />,
+          },
+          {
+            path: `${PolPickPages.STORE_ITEMS}/:${PolpickPageParams.STORE_CATEGORY}`,
+            element: <StoreItemsPage />,
+          },
+        ],
       },
       {
         path: PolPickPages.LEADERBOARD,

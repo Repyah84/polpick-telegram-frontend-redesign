@@ -1,6 +1,18 @@
-.storePage {
-  display: flex;
-  align-items: center;
+@use "../../../styles/layout";
 
-  justify-content: center;
+.storePage {
+  height: 100%;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  padding: 0 16px 30px;
+}
+
+.container {
+  @extend %container;
+}
+
+.toggle {
+  margin-top: 16px;
 }

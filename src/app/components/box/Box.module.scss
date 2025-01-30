@@ -122,6 +122,22 @@
     background: linear-gradient(90deg, #ed230f 0%, #963535 100%);
   }
 
+  &[has-color="greyDark"] {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 62.45%
+    );
+  }
+
+  &[has-color="blueLight"] {
+    background: linear-gradient(
+      0deg,
+      rgba(17, 234, 223, 0.4),
+      rgba(17, 234, 223, 0.4)
+    );
+  }
+
   &[has-color="blueBlueDark"] {
     background: radial-gradient(
       55.84% 427.73% at 50.36% 43.94%,

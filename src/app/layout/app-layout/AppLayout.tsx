@@ -6,6 +6,7 @@ import { TopBarWidget } from "../../widgets/top-bar/TopBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { PopupEntity } from "../../entities/popup";
 import { LeaderboardContext } from "../../contexts/leaderboard";
+import { StoreContext } from "../../contexts/store";
 import { QuestContext } from "../../contexts/quest";
 import { MeteorWidget } from "../../widgets/top-bar/ui/meteor/Meteor";
 // import { RocketWidget } from "../../widgets/top-bar/ui/rocket/Rocket";
@@ -20,34 +21,36 @@ export const AppLayout = () => {
         <SnackbarContext>
           <LeaderboardContext>
             <QuestContext>
-              <>
-                <div className={style.appLayout}>
-                  <div className={style.headerContainer}>
-                    <TopBarWidget
-                      className={style.header}
-                      topBarPrefix={
-                        <MeteorWidget
-                          currencyAmount={1000}
-                          currencyPerHour={0.004}
-                        />
-                      }
-                      topBarPostFix={
-                        <Energy
-                          time={6000000}
-                          currentEnergy={10}
-                          maxEnergy={20}
-                        />
-                      }
-                    />
+              <StoreContext>
+                <>
+                  <div className={style.appLayout}>
+                    <div className={style.headerContainer}>
+                      <TopBarWidget
+                        topBarPrefix={
+                          <MeteorWidget
+                            currencyAmount={1000}
+                            currencyPerHour={0.004}
+                          />
+                        }
+                        topBarPostFix={
+                          <Energy
+                            time={6000000}
+                            currentEnergy={10}
+                            maxEnergy={20}
+                          />
+                        }
+                        className={style.header}
+                      />
+                    </div>
+
+                    <VewTransition matchesLevel={2} className={style.main} />
+
+                    <NavbarWidget className={style.footer} />
                   </div>
 
-                  <VewTransition matchesLevel={2} className={style.main} />
-
-                  <NavbarWidget className={style.footer} />
-                </div>
-
-                <PopupEntity />
-              </>
+                  <PopupEntity />
+                </>
+              </StoreContext>
             </QuestContext>
           </LeaderboardContext>
         </SnackbarContext>

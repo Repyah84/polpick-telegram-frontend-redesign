@@ -1,0 +1,27 @@
+.storeCardBadge {
+  min-height: 15px;
+
+  padding: 0 5px;
+
+  display: inline-flex;
+  align-items: center;
+  column-gap: 4px;
+
+  border-radius: 2px;
+
+  background: linear-gradient(87.1deg, #d8961c -29.04%, #6000b5 100.64%);
+}
+
+.box {
+  border-radius: 2px;
+}
+
+.value {
+  font-family: "Bangers", serif;
+  font-size: 12px;
+}
+
+.title {
+  font-family: "Inria Sans", serif;
+  font-size: 10px;
+}
