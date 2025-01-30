@@ -11,9 +11,9 @@ import { PolPickGame } from "../types/game";
 import { useMetrics } from "./metrics";
 import { PolPickChartDataPoint } from "../pages/predict/ui/chart/types/data";
 import { PredictResolve } from "../pages/predict/Predict.resolve";
-import { PolPickUserInfo } from "../types/user/user-info";
 import { PolPickRate } from "../types/rates/rate";
 import { PolPickConfig } from "../types/config";
+import { useUserInfo } from "./user-info";
 
 export const useGame = () => {
   const { trackEvent } = useMetrics({
@@ -22,6 +22,8 @@ export const useGame = () => {
       ["Graph"]: "View",
     },
   });
+
+  const { userData: userInfoState, updateUserData } = useUserInfo();
 
   const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,9 +37,7 @@ export const useGame = () => {
   const [price, setPrice] = useState<number>(0);
   const [lastPrice, setLatsPrice] = useState(0);
   const [bet, setBet] = useState(0);
-  const [userInfoState, setUserIfoState] = useState<PolPickUserInfo | null>(
-    null
-  );
+
   const [gameHistory, setGameHistory] = useState<boolean[]>([]);
   const [historyBets, setHistoryBets] = useState<PolPickGame[]>([]);
   const [isStreak, setIsStreak] = useState(false);
@@ -87,9 +87,7 @@ export const useGame = () => {
 
   useEffect(() => {
     void PredictResolve().then((response) => {
-      const [userInfo, rates, config, tradingGraph] = response;
-
-      setUserIfoState(userInfo);
+      const [rates, config, tradingGraph] = response;
 
       setRates(rates);
 
@@ -143,7 +141,7 @@ export const useGame = () => {
     if (message.event === PolPickWsEvenType.USER_STATE) {
       const useState = message.data as PolPickWsUserEvent["data"];
 
-      setUserIfoState((state) => ({ ...state, ...useState }));
+      updateUserData(useState);
     }
 
     if (message.event === PolPickWsEvenType.GAME_STATE) {

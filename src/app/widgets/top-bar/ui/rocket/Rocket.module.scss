@@ -8,7 +8,7 @@
   padding: 0 10px;
 
   height: 28px;
-  width: 82px;
+  min-width: 82px;
 
   display: flex;
   align-items: center;
@@ -22,12 +22,15 @@
 
 .imageContainer {
   position: relative;
-  height: 10px;
+
+  width: 18px;
 }
 
 .image {
   position: absolute;
-  inset: -22px 0px 0px -54px;
+
+  top: -28px;
+  left: -35px;
 }
 
 .rocketCardContent {

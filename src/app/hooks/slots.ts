@@ -4,10 +4,9 @@ import { slotMachineSpin } from "../api/slot-machine/spin";
 import { PolPickSlot } from "../types/slot-machine/slot";
 import { PolPickSlotMachineSpin } from "../types/slot-machine/spin";
 import { useWs } from "./ws";
-import { useAtomicState } from "./atomic-state";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsUserEvent } from "../types/ws/user.message";
-import { PolPickUserInfo } from "../types/user/user-info";
+import { useUserInfo } from "./user-info";
 
 const INITIAL_VALUE: PolPickSlot[] = [
   { name: "Coin Bag", value: "coin_bag" },
@@ -23,19 +22,19 @@ const setAnimationTime = ({ reward }: PolPickSlotMachineSpin): number => {
     : 3000;
 };
 
-export const useSlots = (userIno: PolPickUserInfo | null) => {
+export const useSlots = () => {
   const animationTime = useRef(3000);
 
-  const { lastMessage } = useWs(userIno?.id, "user_state");
+  const { userData: userState, updateUserData } = useUserInfo();
+
+  const { lastMessage } = useWs(userState?.id, "user_state");
 
   const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const { state: userState, stateUpdate } = useAtomicState(userIno);
 
   const [gameStarted, setGameStarted] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [userBalanceBuffer, setUserBalanceBuffer] = useState(
-    userIno?.balance ?? 0
+    userState?.balance ?? 0
   );
   const [slotsResult, setSlotsResult] = useState<PolPickSlotMachineSpin | null>(
     null
@@ -43,12 +42,6 @@ export const useSlots = (userIno: PolPickUserInfo | null) => {
   const [currentState, setCurrentState] =
     useState<PolPickSlot[]>(INITIAL_VALUE);
   const [previousState, setPreviousState] = useState(INITIAL_VALUE);
-
-  useEffect(() => {
-    if (userIno !== null) {
-      stateUpdate({ ...userIno });
-    }
-  }, [userIno]);
 
   useEffect(() => {
     if (lastMessage === null) {
@@ -60,7 +53,7 @@ export const useSlots = (userIno: PolPickUserInfo | null) => {
     if (message.event === PolPickWsEvenType.USER_STATE) {
       const useState = message.data as PolPickWsUserEvent["data"];
 
-      stateUpdate({
+      updateUserData({
         energy: useState.energy,
         energyRefillTime: useState.energyRefillTime,
       });
@@ -74,7 +67,7 @@ export const useSlots = (userIno: PolPickUserInfo | null) => {
       return;
     }
 
-    stateUpdate({ balance: userBalanceBuffer });
+    updateUserData({ balance: userBalanceBuffer });
   }, [showResult]);
 
   useEffect(() => {

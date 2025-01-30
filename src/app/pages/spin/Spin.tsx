@@ -4,9 +4,7 @@ import { SlotMachine } from "./ui/slot-machine/SlotMachine";
 // import { PolPickPages } from "../../types/pages.enum";
 import { useSlots } from "../../hooks/slots";
 // import { SlotsAnimation } from "./ui/slot-machine/ui/animations/Animations";
-import { useEffect, useState } from "react";
 // import { PolPickSlotValue } from "../../types/slot-machine/slot-value";
-import { SpinPageResolve, SpinResolve } from "./Spin.resolve";
 // import { PopupChestOpenData } from "../../widgets/popup-open-chest/PopupOpenChest";
 // import { LOTTIE } from "./Lottie";
 // import { useSound } from "../../hooks/sounds";
@@ -17,12 +15,9 @@ import { usePopup } from "../../hooks/popup";
 import { SpinHeader } from "./ui/header/SpinHeader";
 
 import style from "./Spin.module.scss";
+import { useAutopilot } from "../../hooks/autopilot";
 
-export const Spin = ({
-  data: [userInfo, autopilotStatus],
-}: {
-  data: SpinPageResolve;
-}) => {
+export const SpinPage = () => {
   // const animationsData = useRef<Record<PolPickSlotValue, unknown>>(
   //   {} as Record<PolPickSlotValue, unknown>
   // );
@@ -46,9 +41,10 @@ export const Spin = ({
     gameStarted,
     animationTime,
     spin,
-  } = useSlots(userInfo);
+  } = useSlots();
 
   const { openPopup } = usePopup();
+  const { autopilotStatus } = useAutopilot();
 
   // async function popupAction() {
   //   setTimeout(() => {
@@ -183,33 +179,33 @@ export const Spin = ({
   );
 };
 
-export const SpinPage = () => {
-  const [loaderData, setLoaderData] = useState<SpinPageResolve>([null, null]);
-  const [error, setError] = useState<null | string>(null);
+// export const SpinPage = () => {
+//   const [loaderData, setLoaderData] = useState<SpinPageResolve>([null]);
+//   const [error, setError] = useState<null | string>(null);
 
-  useEffect(() => {
-    SpinResolve()
-      .then((response) => {
-        const [userInfo, autopilotStatus] = response;
+//   useEffect(() => {
+//     SpinResolve()
+//       .then((response) => {
+//         const [autopilotStatus] = response;
 
-        if (userInfo === null || autopilotStatus === null) {
-          setError(
-            "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]"
-          );
-        }
+//         if (autopilotStatus === null) {
+//           setError(
+//             "Earn page data ic not valid [SpinPage][userInfo, autopilotStatus]"
+//           );
+//         }
 
-        setLoaderData(response);
-      })
-      .catch((error) => {
-        setError(error);
-      });
-  }, []);
+//         setLoaderData(response);
+//       })
+//       .catch((error) => {
+//         setError(error);
+//       });
+//   }, []);
 
-  return (
-    <div className="__polpick-page__">
-      <Spin data={loaderData} />
+//   return (
+//     <div className="__polpick-page__">
+//       <Spin data={loaderData} />
 
-      {error && <div className={style.error}>{error}</div>}
-    </div>
-  );
-};
+//       {error && <div className={style.error}>{error}</div>}
+//     </div>
+//   );
+// };

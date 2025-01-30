@@ -1,0 +1,13 @@
+@use "../../../styles/animations";
+
+.topBarDynamic {
+  display: block;
+}
+
+.rocket {
+  padding-left: 12px;
+}
+
+.topBarItem {
+  animation: polpick-fade-in 200ms forwards;
+}

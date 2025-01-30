@@ -146,6 +146,14 @@
     );
   }
 
+  &[has-color="greenWhite"] {
+    background: radial-gradient(
+      71.21% 457.09% at 43.61% 45.45%,
+      #006863 0%,
+      #ffffff 100%
+    );
+  }
+
   &[has-color="outline"] {
     background: none;
   }
