@@ -11,6 +11,7 @@ import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 
 import style from "./AppLayout.module.scss";
+import { MeteorCounter } from "../../entities/meteor-counter";
 
 export const AppLayout = () => {
   return (
@@ -21,7 +22,7 @@ export const AppLayout = () => {
             <LeaderboardContext>
               <QuestContext>
                 <StoreContext>
-                  <>
+                  <MeteorCounter>
                     <div className={style.appLayout}>
                       <div className={style.headerContainer}>
                         <TopBarDynamic className={style.header} />
@@ -33,7 +34,7 @@ export const AppLayout = () => {
                     </div>
 
                     <PopupEntity />
-                  </>
+                  </MeteorCounter>
                 </StoreContext>
               </QuestContext>
             </LeaderboardContext>
