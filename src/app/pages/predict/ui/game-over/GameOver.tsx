@@ -3,11 +3,11 @@ import { calculatePercentageDifference } from "../../../../utils/calculate-perce
 import { LottieOptions } from "lottie-react";
 import { useSound } from "../../../../hooks/sounds";
 import { useEffect } from "react";
+import { LottieAnimation } from "../../../../components/lottie-animation/LottieAnimation";
 
 import lostImage from "../../../../../assets/img/webp/emoji-lose.webp";
 import fireImage from "../../../../../assets/img/webp/3d-fire.webp";
 import AnimatedText from "../../../../components/animated-text/AnimatedText";
-import LottieAnimation from "../../../../components/lottie-animation/LottieAnimation";
 
 import style from "./GameOver.module.scss";
 

@@ -1,7 +1,7 @@
-import LottieAnimation from "../../../../../../components/lottie-animation/LottieAnimation";
+import { LottieAnimation } from "../../../../../../components/lottie-animation/LottieAnimation";
 import { useMemo } from "react";
 
-import { LottieOptions } from "lottie-react";
+import type { LottieOptions } from "lottie-react";
 
 interface Props {
   readonly animationData: unknown;
