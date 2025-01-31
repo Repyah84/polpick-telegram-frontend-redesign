@@ -5,10 +5,12 @@ interface CounterProps extends React.HTMLAttributes<HTMLDivElement> {
   avaible: number;
 }
 
-export const Counter = ({ avaible, total, className }: CounterProps) => {
+export const Counter = ({ avaible, total, className, id }: CounterProps) => {
   return (
-    <div className={`${styles.counter} ${className}`}>
-      <span className={styles.available}>{avaible}</span>/{total}
+    <div className={`${styles.counter} ${className}`} id={id}>
+      <span>
+        <span className={styles.available}>{avaible}</span>/{total}{" "}
+      </span>
     </div>
   );
 };

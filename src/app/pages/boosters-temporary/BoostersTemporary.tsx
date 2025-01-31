@@ -1,7 +1,16 @@
 import { CardTemporary } from "./ui/cardTemporary/CardTemporary";
 import styles from "./BoostersTemporary.module.scss";
+import { BoostersTemporaryResolve } from "./BostersTemporary.resolver";
+import { useEffect, useState } from "react";
+import { PolPickBoostersResponse } from "../../types/boosters/response";
 
 export const BoostersTemporaryPage = () => {
+  const [booserList, setBooserList] =
+    useState<PolPickBoostersResponse | null>();
+  useEffect(() => {
+    BoostersTemporaryResolve().then((list) => setBooserList(list));
+  }, []);
+
   return (
     <div className={styles.temporaryContainer}>
       <CardTemporary

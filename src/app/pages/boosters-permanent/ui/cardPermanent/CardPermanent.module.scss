@@ -13,6 +13,7 @@
 
 .avatar {
     position: absolute;
+    z-index: 1;
     bottom: -10px;
     left: -30px;
     height: 150px;
@@ -21,6 +22,8 @@
 .header {
     font-size: 18px;
     text-align: center;
+    font-family: "Bangers";
+    font-weight: 400;
 }
 
 .headerContainer {
@@ -54,16 +57,49 @@
 .button {
     width: 100%;
     max-height: 30px;
+
 }
 
 .buttonContainer {
     width: 100%;
+    z-index: 2;
 }
 
 .buttonContent {
     padding: 8px 19px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    width: 117px;
 }
 
 .coins {
     color: #fff;
+}
+
+.unactive {
+    background: linear-gradient(180deg, #B5B5B5 0%, #18171B 82%);
+}
+
+.warning {
+    font-size: 10px;
+    font-family: sans-serif;
+    padding-bottom: 6px;
+    z-index: 2;
+    text-align: center;
+}
+
+.earn {
+    color: #fff;
+}
+
+#countGray {
+    background: linear-gradient(180deg, #B5B5B5 0%, rgba(24, 23, 27, 0.4) 82%);
+
+    span {
+        background: linear-gradient(180deg, #FFFFFF 62.85%, rgba(255, 255, 255, 0) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
 }
