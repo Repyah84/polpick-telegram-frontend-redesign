@@ -1,0 +1,66 @@
+import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { BoxComponent } from "../../../../components/box/Box";
+import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { useCountdownTimer } from "../../../../hooks/timer";
+import { ProgressBarComponent } from "../../../../components/progress-bar/ProgressBar";
+
+import energy from "../../../../../assets/img/webp/energy-container.webp";
+
+import style from "./Energy.module.scss";
+
+type Props = DetailedHTMLProps<
+  HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly time: number;
+  readonly currentEnergy: number;
+  readonly maxEnergy: number;
+};
+
+export const Energy = ({
+  currentEnergy,
+  maxEnergy,
+  time,
+  className,
+  ...props
+}: Props) => {
+  const {
+    time: { m, s },
+  } = useCountdownTimer(time);
+
+  const progress =
+    currentEnergy > maxEnergy ? 100 : (currentEnergy / maxEnergy) * 100;
+
+  return (
+    <div className={mergeClassNames(style.energy, className)} {...props}>
+      <BoxComponent
+        boxColor="blueBlueDark"
+        boxContent={
+          <div className={style.energyContent}>
+            <div className={style.imageWrapper}>
+              <img src={energy} className={style.image} />
+            </div>
+
+            <div className={style.energyContainer}>
+              <div className={style.top}>
+                <div className={style.time}>
+                  {m}:{s}
+                </div>
+
+                <span className={style.progressValue}>
+                  {currentEnergy}/{maxEnergy}
+                </span>
+              </div>
+
+              <ProgressBarComponent
+                progressColor="primary"
+                className={style.progress}
+                progress={progress}
+              />
+            </div>
+          </div>
+        }
+      ></BoxComponent>
+    </div>
+  );
+};

@@ -1,7 +1,5 @@
 import { mergeClassNames } from "../../libs/spinner/utils";
-import { DetailedHTMLProps } from "react";
-import { MeteorWidget } from "./ui/meteor/Meteor";
-import { RocketWidget } from "./ui/rocket/Rocket";
+import { DetailedHTMLProps, ReactNode } from "react";
 
 import styles from "./TopBar.module.scss";
 
@@ -10,10 +8,20 @@ import styles from "./TopBar.module.scss";
 // .toString()
 // .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
+type Props = DetailedHTMLProps<
+  React.HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly topBarPrefix: ReactNode;
+  readonly topBarPostFix: ReactNode;
+};
+
 export const TopBarWidget = ({
+  topBarPrefix,
+  topBarPostFix,
   className,
   ...props
-}: DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
+}: Props) => (
   <div {...props} className={mergeClassNames(styles.container, className)}>
     <div className={styles.topBarWrapper}>
       <div className={styles.hotYellowLineContainer}>
@@ -21,13 +29,9 @@ export const TopBarWidget = ({
       </div>
 
       <div className={styles.cardWrapper}>
-        <MeteorWidget
-          className={styles.card}
-          currencyAmount={1000}
-          currencyPerHour={0.004}
-        />
+        {topBarPrefix}
 
-        <RocketWidget currencyAmount={500} className={styles.card} />
+        {topBarPostFix}
       </div>
 
       <div className={styles.topBarContent}>

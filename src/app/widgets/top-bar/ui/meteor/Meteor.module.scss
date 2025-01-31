@@ -2,6 +2,8 @@
   padding-left: 16px;
 
   display: inline-flex;
+
+  z-index: 2;
 }
 
 .meteorContent {
@@ -14,6 +16,7 @@
   align-items: center;
 
   border-radius: 4px;
+
   background: linear-gradient(
     261.46deg,
     #3e0c84 30.63%,

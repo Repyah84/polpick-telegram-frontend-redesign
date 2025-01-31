@@ -18,7 +18,6 @@ const valueIsNotNull = (value: unknown): value is NonNullable<unknown> => {
 
 export const PredictPage = () => {
   const rocketandcoins = useRef<unknown>(null);
-  const chartRef = useRef(null);
 
   const {
     win,
@@ -68,7 +67,7 @@ export const PredictPage = () => {
   return (
     <div className={style.predictPage}>
       <div className={style.wrapper}>
-        <div ref={chartRef} className={style.graphLayout}>
+        <div className={style.graphLayout}>
           <div className={style.chartLayout}>
             <ChartLayout />
           </div>
