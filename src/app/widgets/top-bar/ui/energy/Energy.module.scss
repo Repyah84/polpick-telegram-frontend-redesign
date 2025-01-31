@@ -1,0 +1,83 @@
+.energy {
+  display: inline-flex;
+
+  z-index: 2;
+}
+
+.energyContent {
+  padding: 0 8px;
+
+  min-height: 28px;
+
+  display: flex;
+  justify-content: end;
+
+  border-radius: 4px;
+
+  background: linear-gradient(270deg, #0089ce 0%, #130341 100%);
+
+  box-shadow: 0px 2px 9.6px 0px hsla(251, 86%, 12%, 0.6) inset;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 10px;
+}
+
+.image {
+  position: absolute;
+  top: -17px;
+  left: -32px;
+
+  width: 60px;
+}
+
+.energyContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Barlow Semi Condensed", serif;
+  font-size: 10px;
+
+  border-radius: 5px;
+
+  min-width: 30px;
+  min-height: 12px;
+
+  background: hsl(211, 53%, 38%);
+}
+
+.progressValue {
+  padding-right: 1px;
+
+  font-family: "Bangers", serif;
+  font-size: 14px;
+
+  background: -webkit-linear-gradient(#ffffff 0%, #6fc3ff 100%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.progress {
+  height: 6px;
+
+  background: none;
+
+  border-radius: 6px;
+
+  box-shadow: 0 0 0 1px hsla(209, 100%, 58%, 1);
+}

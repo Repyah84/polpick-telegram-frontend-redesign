@@ -24,7 +24,6 @@ export const RocketWidget = ({
           <div className={style.rocketContent}>
             <div className={style.imageContainer}>
               <img
-                // width={70}
                 height={77}
                 className={style.image}
                 src={rocketCoinImage}
