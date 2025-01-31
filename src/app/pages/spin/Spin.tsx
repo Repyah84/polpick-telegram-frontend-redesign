@@ -129,7 +129,7 @@ export const SpinPage = () => {
 
     const data = await spin();
 
-    if (data !== null) {
+    if (data !== null && data.reward !== null) {
       trackEvent({
         header: "Slot",
         data: {

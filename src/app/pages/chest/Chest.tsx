@@ -112,21 +112,23 @@ export const ChestPage = () => {
       {error !== null ? (
         <h3>{error}</h3>
       ) : (
-        <div className={styles.container}>
-          <ChestContains
-            amount={chestAmountAndPrice.amount}
-            type={chestTypeParam}
-            imageUrl={imageUrl}
-            chestContainsContent={
-              <ButtonCommon
-                className={styles.openPopupNtn}
-                buttonColor="primary"
-                onClick={openChestContainsPopup}
-              >
-                <div className={styles.chestContains}>chest contains</div>
-              </ButtonCommon>
-            }
-          />
+        <div className={styles.chestPage}>
+          <div className={styles.chestContainsContainer}>
+            <ChestContains
+              amount={chestAmountAndPrice.amount}
+              type={chestTypeParam}
+              imageUrl={imageUrl}
+              chestContainsContent={
+                <ButtonCommon
+                  className={styles.openPopupNtn}
+                  buttonColor="primary"
+                  onClick={openChestContainsPopup}
+                >
+                  <div className={styles.chestContains}>chest contains</div>
+                </ButtonCommon>
+              }
+            />
+          </div>
 
           <div className={styles.wrapper}>
             <HorizontalRoulette

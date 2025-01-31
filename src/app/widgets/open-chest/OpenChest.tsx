@@ -61,9 +61,7 @@ export const OpenChest = ({ stateData }: Props) => {
       </h2>
 
       <div className={style.imageWrapper}>
-        <div className={style.chestContainer}>
-          <img src={stateData?.openUrl} alt="chest" className={style.chest} />
-        </div>
+        <img src={stateData?.openUrl} alt="chest" className={style.chest} />
 
         <div className={style.chestBgContainer}>
           <img src={chestBackground} alt="background" />

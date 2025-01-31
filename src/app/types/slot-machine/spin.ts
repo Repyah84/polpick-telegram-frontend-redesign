@@ -4,5 +4,5 @@ import { PolPickSlot } from "./slot";
 export interface PolPickSlotMachineSpin {
   readonly slots: PolPickSlot[];
   readonly totalCoins: number;
-  readonly reward: PolPickSlotsReward;
+  readonly reward: PolPickSlotsReward | null;
 }
