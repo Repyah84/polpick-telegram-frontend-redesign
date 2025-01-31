@@ -4,10 +4,10 @@ import { ChestType } from "../../types/chest/chest-type";
 import { ChestContains } from "../chest-contains/ChestContains";
 import { HorizontalRoulette } from "../horizontal-roulette/HorizontalRoulette";
 import { useChestInfo } from "../../hooks/chestInfo";
-
-import style from "./PopupOpenChest.module.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
+
+import style from "./PopupOpenChest.module.scss";
 
 export interface PopupChestOpenData {
   readonly chestType: ChestType;
@@ -19,10 +19,11 @@ type Props = {
 };
 
 export const PopupOpenChest = ({ data, action }: Props) => {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [popupData] = useState(data as PopupChestOpenData);
 
+  const navigate = useNavigate();
+
+  const { pathname } = useLocation();
   const { chestRewards, chestReward, onRoll } = useRoulette(
     popupData.chestType
   );

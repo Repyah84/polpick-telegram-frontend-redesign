@@ -78,14 +78,6 @@ export const SlotMachine = ({
   const { handlers, isLongPress, setIsLongPress } = useLongPress(300);
   const { setSlotSpinStep, startPlaySound } = useSpinSounds(gameStarted);
 
-  useSpinResult(
-    isLongPress,
-    slotsResult,
-    animationTime,
-    spinStart,
-    stopAutoSpin
-  );
-
   const animations = useMemo(
     () =>
       animationTime === 3000
@@ -142,7 +134,7 @@ export const SlotMachine = ({
     };
   }, []);
 
-  async function spinStart() {
+  const spinStart = async () => {
     const result = await spin();
 
     if (result === null) {
@@ -152,13 +144,13 @@ export const SlotMachine = ({
     startPlaySound("slotReelStart");
 
     counterRef.current?.startAnimation();
-  }
+  };
 
-  function stopAutoSpin() {
+  const stopAutoSpin = () => {
     setIsLongPress(false);
-  }
+  };
 
-  function onSpin() {
+  const onSpin = () => {
     startPlaySound("slotSpinButton");
 
     if (gameStarted) {
@@ -166,11 +158,19 @@ export const SlotMachine = ({
     }
 
     spinStart();
-  }
+  };
 
-  function slotAnimationEnd() {
+  const slotAnimationEnd = () => {
     setSlotSpinStep((value) => value + 1);
-  }
+  };
+
+  useSpinResult(
+    isLongPress,
+    slotsResult,
+    animationTime,
+    spinStart,
+    stopAutoSpin
+  );
 
   return (
     <div className={style.slots}>

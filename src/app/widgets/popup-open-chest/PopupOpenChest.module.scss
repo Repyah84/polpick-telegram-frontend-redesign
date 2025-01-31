@@ -26,7 +26,6 @@
 .chestContains {
   padding: 0;
   max-width: 314px;
-  width: 100%;
 
   margin: 0 auto;
 }
@@ -45,5 +44,8 @@
 }
 
 .horizontalRoulette {
+  overflow: hidden;
+
   margin-bottom: -50px;
+  min-height: 310px;
 }

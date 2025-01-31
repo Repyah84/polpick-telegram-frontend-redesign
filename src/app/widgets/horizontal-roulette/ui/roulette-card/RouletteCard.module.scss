@@ -1,7 +1,6 @@
 .cardWrapper {
   width: 150px;
   height: 158px;
-  background: linear-gradient(180deg, #FF9304 2.5%, #DE5954 45%, rgba(77, 0, 136, 0.1) 95.85%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,9 +8,8 @@
   position: relative;
 }
 
-.coinEnergy {
-  background: linear-gradient(180deg, #0D04C5 0%, rgba(0, 153, 153, 0) 100%),
-    linear-gradient(90deg, #000000 16.99%, rgba(0, 0, 0, 0) 36.67%, rgba(0, 0, 0, 0) 58%, #000000 81.81%);
+.orangeBg {
+  background: linear-gradient(180deg, #FF9304 2.5%, #DE5954 45%, rgba(77, 0, 136, 0.1) 95.85%);
 }
 
 .cardImageWrapper {
@@ -27,8 +25,6 @@
   height: 80px;
   display: block;
 }
-
-
 
 .cardRewards {
   display: flex;

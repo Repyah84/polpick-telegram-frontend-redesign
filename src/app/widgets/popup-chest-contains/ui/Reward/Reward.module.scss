@@ -51,54 +51,25 @@ _rewardBg {
   letter-spacing: 1px;
 }
 
-.rewardImgWrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
 
-_rewardImg {
+.rewardImg {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
-}
 
-.rewardImgWrapper .usdt {
-  @extend _rewardImg;
-  width: 118px;
-  height: 90px;
-}
-
-.rewardImg .usdt {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-}
-
-.meteor .rewardImg {
-  @extend _rewardImg;
-  width: 90px;
-  height: 99px;
-}
-
-.coins-energy .rewardImg {
-  @extend _rewardImg;
-  width: 123px;
-  height: 64px;
-}
-
-.meteor-usdt .rewardImg {
-  position: absolute;
-  top: 0;
-  right: 0;
-
-  width: 128px;
-  height: 126px;
   display: block;
+  max-height: 100px;
+
+}
+
+.rewardImg.twoRewards {
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -25%);
+
+  max-height: 74px;
 }
 
 .rewardBg {
@@ -124,6 +95,10 @@ _rewardImg {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.rewardItem.twoRewards {
+  flex-direction: column;
 }
 
 .rewardItem img {
