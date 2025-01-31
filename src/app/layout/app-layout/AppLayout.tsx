@@ -9,9 +9,9 @@ import { StoreContext } from "../../contexts/store";
 import { QuestContext } from "../../contexts/quest";
 import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
+import { MeteorCounter } from "../../entities/meteor-counter";
 
 import style from "./AppLayout.module.scss";
-import { MeteorCounter } from "../../entities/meteor-counter";
 
 export const AppLayout = () => {
   return (

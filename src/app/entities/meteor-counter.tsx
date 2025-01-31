@@ -1,6 +1,5 @@
 import { memo, ReactNode, useEffect, useRef } from "react";
 import { useUserInfo } from "../hooks/user-info";
-import { PolpickMeteorInfo } from "../types/meteor-info";
 
 export const MeteorCounter = memo(({ children }: { children: ReactNode }) => {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,18 +25,11 @@ export const MeteorCounter = memo(({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const meteorInfo: PolpickMeteorInfo = userData?.meteorInfo ?? {
-        lastMinedDate: 1,
-        miningSpeedPerHour: 0.004,
-        miningSpeedPerSecond: 0.004 / 60 / 60,
-        totalMeteors: 0,
-      };
-
-      const { totalMeteors, miningSpeedPerSecond } = meteorInfo;
+      const { totalMeteors, miningSpeedPerSecond } = userData.meteorInfo;
 
       updateUserData({
         meteorInfo: {
-          ...meteorInfo,
+          ...userData.meteorInfo,
           totalMeteors: totalMeteors + miningSpeedPerSecond,
         },
       });
