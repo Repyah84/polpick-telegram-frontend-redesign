@@ -1,16 +1,11 @@
 .container {
-  overflow-y: auto;
-  overflow-x: hidden;
-
+  overflow: auto;
   position: relative;
-
   margin-top: 16px;
   height: 100%;
-
   display: flex;
   align-items: center;
   flex-direction: column;
-
   background-color: var(--chest-type);
 }
 
@@ -46,7 +41,9 @@
 }
 
 .wrapper {
-  flex: 1 1 300px;
   display: flex;
   align-items: center;
+  width: 100%;
+
+  overflow: hidden;
 }

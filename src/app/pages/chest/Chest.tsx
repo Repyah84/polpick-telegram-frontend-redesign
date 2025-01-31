@@ -112,60 +112,55 @@ export const ChestPage = () => {
       {error !== null ? (
         <h3>{error}</h3>
       ) : (
-        <>
-          <div className={styles.container}>
-            <ChestContains
-              amount={chestAmountAndPrice.amount}
-              type={chestTypeParam}
-              imageUrl={imageUrl}
-              chestContainsContent={
-                <ButtonCommon
-                  className={styles.openPopupNtn}
-                  buttonColor="primary"
-                  onClick={openChestContainsPopup}
-                >
-                  <div className={styles.chestContains}>chest contains</div>
-                </ButtonCommon>
+        <div className={styles.container}>
+          <ChestContains
+            amount={chestAmountAndPrice.amount}
+            type={chestTypeParam}
+            imageUrl={imageUrl}
+            chestContainsContent={
+              <ButtonCommon
+                className={styles.openPopupNtn}
+                buttonColor="primary"
+                onClick={openChestContainsPopup}
+              >
+                <div className={styles.chestContains}>chest contains</div>
+              </ButtonCommon>
+            }
+          />
+
+          <div className={styles.wrapper}>
+            <HorizontalRoulette
+              chestRewardIndex={chestReward?.index}
+              chestRewards={chestRewards}
+              rouletteStop={rouletteStop}
+            />
+          </div>
+
+          <div className={styles.openButtonWrapper} onClick={onButtonOpenClick}>
+            <ButtonBigComponent
+              buttonColor="primary"
+              buttonContent={
+                <div className={styles.openChestText}>
+                  {chestAmountAndPrice.amount > 0 ? (
+                    "Open"
+                  ) : (
+                    <div className={styles.openChestWithStart}>
+                      Open for
+                      <img
+                        className={styles.telegramStar}
+                        src={TelegramStar}
+                        alt="telegram-star"
+                      />
+                      {chestAmountAndPrice.price % 1000 === 0
+                        ? `${chestAmountAndPrice.price / 1000}K`
+                        : chestAmountAndPrice.price}
+                    </div>
+                  )}
+                </div>
               }
             />
-
-            <div className={styles.wrapper}>
-              <HorizontalRoulette
-                chestRewardIndex={chestReward?.index}
-                chestRewards={chestRewards}
-                rouletteStop={rouletteStop}
-              />
-            </div>
-
-            <div
-              className={styles.openButtonWrapper}
-              onClick={onButtonOpenClick}
-            >
-              <ButtonBigComponent
-                buttonColor="primary"
-                buttonContent={
-                  <div className={styles.openChestText}>
-                    {chestAmountAndPrice.amount > 0 ? (
-                      "Open"
-                    ) : (
-                      <div className={styles.openChestWithStart}>
-                        Open for
-                        <img
-                          className={styles.telegramStar}
-                          src={TelegramStar}
-                          alt="telegram-star"
-                        />
-                        {chestAmountAndPrice.price % 1000 === 0
-                          ? `${chestAmountAndPrice.price / 1000}K`
-                          : chestAmountAndPrice.price}
-                      </div>
-                    )}
-                  </div>
-                }
-              />
-            </div>
           </div>
-        </>
+        </div>
       )}
     </>
   );

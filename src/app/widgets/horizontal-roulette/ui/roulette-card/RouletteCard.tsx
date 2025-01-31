@@ -34,7 +34,7 @@ export const RouletteCard: FC<Props> = ({ rewards, background, imageUrl }) => {
     <div
       className={mergeClassNames(
         styles.cardWrapper,
-        background === "blue" ? styles.coinEnergy : ""
+        background !== "blue" ? styles.orangeBg : ""
       )}
     >
       <div className={styles.cardImageWrapper}>
