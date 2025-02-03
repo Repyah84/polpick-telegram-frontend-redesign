@@ -1,1 +1,1 @@
-export type PolPickRewardType = "coins" | "commonChest" | "energy";
+export type PolPickRewardType = "coins" | "common" | "energy" | "legendary";

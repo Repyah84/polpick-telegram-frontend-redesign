@@ -13,12 +13,12 @@ import { usePopup } from "../../hooks/popup";
 // import { SOUND_RESULT } from "./SoundsResult";
 // import { ANIMATION_POSITION } from "./AnimationPosition";
 import { SpinHeader } from "./ui/header/SpinHeader";
-
-import style from "./Spin.module.scss";
 import { useAutopilot } from "../../hooks/autopilot";
 import { useRewards } from "../../hooks/rewards";
 import { useEffect } from "react";
 import { PopupDailyRewardsData } from "../../widgets/popup-daily-reward/PopupDailyReward";
+
+import style from "./Spin.module.scss";
 
 export const SpinPage = () => {
   // const animationsData = useRef<Record<PolPickSlotValue, unknown>>(
@@ -48,6 +48,7 @@ export const SpinPage = () => {
 
   const { openPopup } = usePopup();
   const { autopilotStatus } = useAutopilot();
+  const { rewards } = useRewards();
 
   // async function popupAction() {
   //   setTimeout(() => {
@@ -61,8 +62,6 @@ export const SpinPage = () => {
 
   // const { startPlaySound } = useSound();
 
-  const { rewards } = useRewards();
-
   useEffect(() => {
     if (rewards === null) {
       return;
@@ -71,7 +70,7 @@ export const SpinPage = () => {
     openPopup({
       type: "daily-rewards",
       data: {
-        rewards: rewards.dailyRewards,
+        rewards: rewards.rewards,
       } satisfies PopupDailyRewardsData,
     });
   }, [rewards]);

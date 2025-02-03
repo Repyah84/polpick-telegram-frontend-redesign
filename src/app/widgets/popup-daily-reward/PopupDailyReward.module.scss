@@ -32,7 +32,7 @@
 }
 
 .reward {
-  &:last-child {
-    grid-area: 3/2 / 4/3;
+  &[is-last="true"] {
+    grid-column: 2/3;
   }
 }

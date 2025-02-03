@@ -9,6 +9,8 @@
     rgba(76, 0, 87, 0.4) 71.5%
   );
 
+  flex: 1;
+
   overflow: hidden;
 
   position: relative;
@@ -76,6 +78,7 @@
 .rewards {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 .coins {

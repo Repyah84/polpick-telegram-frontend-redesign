@@ -26,8 +26,9 @@ export const PopupDailyRewardsCard = ({
     [key in PolPickRewardType]: ReactNode;
   } = {
     coins: <img src={coin} className={style.coins} />,
-    commonChest: <img src={commonChest} className={style.chest} />,
+    common: <img src={commonChest} className={style.chest} />,
     energy: <img src={energy} className={style.energy} />,
+    legendary: <img src={commonChest} className={style.chest} />,
   };
 
   return (
@@ -53,8 +54,8 @@ export const PopupDailyRewardsCard = ({
               {rewards.map((reward, index) => (
                 <PopupDailyReward
                   key={index}
-                  value={reward.amount}
-                  image={images[reward.type]}
+                  value={reward.count}
+                  image={images[reward.value]}
                 />
               ))}
             </div>

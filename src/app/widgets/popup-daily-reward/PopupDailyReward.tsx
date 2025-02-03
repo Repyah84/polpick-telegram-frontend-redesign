@@ -16,8 +16,6 @@ type Props = {
 export const PopupDailyReward = ({ data }: Props) => {
   const [{ rewards }] = useState(data as PopupDailyRewardsData);
 
-  console.log(rewards);
-
   return (
     <div className={style.popupDailyReward}>
       <PopupDailyRewardsHeader />
@@ -27,6 +25,9 @@ export const PopupDailyReward = ({ data }: Props) => {
       <div className={style.rewards}>
         {rewards.map((reward, index) => (
           <PopupDailyRewardsCard
+            is-last={(
+              rewards.length - 1 === index && rewards.length % 3 !== 0
+            ).toString()}
             reward={reward}
             key={index}
             className={style.reward}
