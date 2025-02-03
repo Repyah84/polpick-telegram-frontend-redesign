@@ -34,7 +34,7 @@ export const RouletteCard: FC<Props> = ({ rewards, background, imageUrl }) => {
     <div
       className={mergeClassNames(
         styles.cardWrapper,
-        background === "blue" ? styles.coinEnergy : ""
+        background !== "blue" ? styles.orangeBg : ""
       )}
     >
       <div className={styles.cardImageWrapper}>
@@ -45,7 +45,7 @@ export const RouletteCard: FC<Props> = ({ rewards, background, imageUrl }) => {
         {rewards?.map((reward) => (
           <div key={reward.type} className={styles.reward}>
             <img
-              className={mergeClassNames(styles.rewardImg, styles[reward.type])}
+              className={styles[reward.type]}
               src={CHEST_REWARDS_IMAGES[reward.type]}
               alt={reward.type}
             />

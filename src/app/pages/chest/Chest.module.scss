@@ -1,16 +1,20 @@
-.container {
+.chestPage {
   overflow: auto;
 
-  position: relative;
-
-  margin-top: 16px;
+  padding-top: 16px;
   height: 100%;
 
-  display: flex;
-  align-items: center;
-  flex-direction: column;
+  display: grid;
+}
 
-  background-color: var(--chest-type);
+.chestContainsContainer {
+  margin: 0 auto;
+
+  padding: 0 16px;
+
+  max-width: calc(334px + 16px * 2);
+
+  width: 100%;
 }
 
 .openPopupNtn {
@@ -18,7 +22,12 @@
 }
 
 .openButtonWrapper {
-  margin-bottom: 44px;
+  padding: 0 16px;
+
+  max-width: 375px;
+  width: 100%;
+
+  margin: 0 auto 44px;
 }
 
 .openChestText {
@@ -45,7 +54,11 @@
 }
 
 .wrapper {
-  flex: 1 1 300px;
-  display: flex;
-  align-items: center;
+  margin-top: 15px;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  min-height: 310px;
 }

@@ -46,7 +46,7 @@ export const useSpinResult = (
   }, [isLongPress, slotsResult]);
 
   useEffect(() => {
-    if (slotsResult === null) {
+    if (slotsResult === null || slotsResult.reward === null) {
       return;
     }
 

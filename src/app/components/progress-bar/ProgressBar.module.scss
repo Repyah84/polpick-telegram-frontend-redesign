@@ -1,26 +1,70 @@
 .progressBar {
-  --polpick-progress-bar-height: 3px;
+  --polpick-progress-bar-color: white;
   --polpick-progress-bar-value: 0%;
 
   overflow: hidden;
 
-  display: inline-flex;
+  display: grid;
 
-  border-radius: 6px;
+  border-radius: var(--polpick-progress-bar-br);
 
-  height: var(--polpick-progress-bar-height);
+  height: 3px;
 
-  background-color: hsl(46, 22%, 20%);
+  background: hsl(237, 24%, 36%);
+
+  &[has-color="default"] {
+    --polpick-progress-bar-color: var(--polpick-text-color-cold);
+  }
+
+  &[has-color="primary"] {
+    --polpick-progress-bar-color: radial-gradient(
+      94.04% 104.84% at 50.14% 0%,
+      #ffd289 0%,
+      #e29511 100%
+    );
+  }
+
+  &[has-color="secondary"] {
+    --polpick-progress-bar-color: radial-gradient(
+      94.04% 104.84% at 50.14% 0%,
+      #6fa5ff 0%,
+      #2158ff 100%
+    );
+  }
+
+  &[has-color="accept"] {
+    --polpick-progress-bar-color: var(--polpick-text-color-cold);
+  }
+
+  &[has-color="grey"] {
+    --polpick-progress-bar-color: radial-gradient(
+      94.04% 104.84% at 50.14% 0%,
+      #c3d4fc 0%,
+      #688eb0 100%
+    );
+  }
+
+  &[has-color="green"] {
+    --polpick-progress-bar-color: var(--polpick-color-test-accept);
+  }
 }
 
 .progress {
-  flex: 1;
+  grid-area: 1/1 / 2/2;
 
-  transform: translateX(calc(var(--polpick-progress-bar-value) - 100%));
+  width: var(--polpick-progress-bar-value);
 
-  transition: transform 200ms;
+  transition: width 200ms;
 
-  border-radius: 6px;
+  border-radius: var(--polpick-progress-bar-br);
 
-  background-color: var(--polpick-text-color-cold);
+  background: var(--polpick-progress-bar-color);
+}
+
+.content {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

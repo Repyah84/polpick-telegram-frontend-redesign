@@ -35,7 +35,7 @@ export const MeteorWidget = ({
             </div>
 
             <div className={style.meteorCardContent}>
-              <div className={style.cardText}>{currencyAmount}</div>
+              <div className={style.cardText}>{currencyAmount.toFixed(6)}</div>
 
               <div className={style.cardSubtextWrapper}>
                 <div className={style.cardSubtext}>{currencyPerHour}</div>

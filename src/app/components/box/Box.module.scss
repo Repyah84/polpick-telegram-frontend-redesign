@@ -122,6 +122,38 @@
     background: linear-gradient(90deg, #ed230f 0%, #963535 100%);
   }
 
+  &[has-color="greyDark"] {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 62.45%
+    );
+  }
+
+  &[has-color="blueLight"] {
+    background: linear-gradient(
+      0deg,
+      rgba(17, 234, 223, 0.4),
+      rgba(17, 234, 223, 0.4)
+    );
+  }
+
+  &[has-color="blueBlueDark"] {
+    background: radial-gradient(
+      55.84% 427.73% at 50.36% 43.94%,
+      #67c4fe 33.5%,
+      #1b005b 100%
+    );
+  }
+
+  &[has-color="greenWhite"] {
+    background: radial-gradient(
+      71.21% 457.09% at 43.61% 45.45%,
+      #006863 0%,
+      #ffffff 100%
+    );
+  }
+
   &[has-color="outline"] {
     background: none;
   }

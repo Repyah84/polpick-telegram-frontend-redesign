@@ -54,31 +54,19 @@ export const Reward: FC<Props> = ({
   rewards,
   rewardImage,
 }) => {
-  const rewardsTypes = rewards
-    .map((reward) => reward.rewardType)
-    .sort((r1, r2) => r1.localeCompare(r2));
-  const rewardMixedType =
-    rewardsTypes.length > 1 ? rewardsTypes.join("-") : rewardsTypes[0];
-  const isSingleReward = rewards.length === 1;
+  const isSingleReward = rewards.length === 1 ? "" : styles.twoRewards;
+  const className = rewardNumberInClasses[index];
 
   return (
     <div className={styles.reward}>
-      <div
-        className={mergeClassNames(
-          styles[rewardNumberInClasses[index]],
-          styles[rewardMixedType]
-        )}
-      >
+      <div className={styles[className]}>
         <div className={styles.chance}>chance {probability}%</div>
 
-        <div className={styles.rewardImgWrapper}>
+        <div>
           <img
-            className={mergeClassNames(
-              styles.rewardImg,
-              styles[rewardMixedType]
-            )}
+            className={mergeClassNames(styles.rewardImg, isSingleReward)}
             src={rewardImage}
-            alt="first-reward"
+            alt={className}
           />
 
           {REWARDS_INDEXES_WITH_BG.includes(index) && (
@@ -90,14 +78,12 @@ export const Reward: FC<Props> = ({
           )}
         </div>
 
-        <div
-          className={mergeClassNames(
-            styles.rewards,
-            !isSingleReward ? styles.twoRewards : ""
-          )}
-        >
+        <div className={mergeClassNames(styles.rewards, isSingleReward)}>
           {rewards.map((reward) => (
-            <div key={reward.rewardType} className={styles.rewardItem}>
+            <div
+              key={reward.rewardType}
+              className={mergeClassNames(styles.rewardItem, isSingleReward)}
+            >
               <img
                 className={styles[reward.rewardType]}
                 src={rewardIcons[reward.rewardType]}

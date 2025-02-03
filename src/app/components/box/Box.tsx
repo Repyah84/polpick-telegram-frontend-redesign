@@ -20,7 +20,11 @@ export type BoxComponentColor =
   | "blueWhite"
   | "blueWhiteX"
   | "redLight"
-  | "greenLight";
+  | "greenLight"
+  | "greyDark"
+  | "blueLight"
+  | "blueBlueDark"
+  | "greenWhite";
 
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
