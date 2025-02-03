@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PolPickRewardDaily } from "../../types/rewards/reward-daily";
 import { PopupDailyRewardsHeader } from "./ui/header/PopupDailyRewardsHeader";
 import { PopupDailyRewardsCard } from "./ui/card/PopupDailyRewardsCard";
+import { rewardsDailyClaim } from "../../api/rewards/daily/claim";
 
 import style from "./PopupDailyReward.module.scss";
 
@@ -15,6 +16,10 @@ type Props = {
 
 export const PopupDailyReward = ({ data }: Props) => {
   const [{ rewards }] = useState(data as PopupDailyRewardsData);
+
+  useEffect(() => {
+    void rewardsDailyClaim();
+  }, []);
 
   return (
     <div className={style.popupDailyReward}>
