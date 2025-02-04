@@ -20,7 +20,8 @@ export type PopupType =
   | "autopilot"
   | "chest-contains"
   | "chest-open"
-  | "chest-open-result";
+  | "chest-open-result"
+  | "daily-rewards";
 
 export interface Popup {
   readonly type: PopupType | null;

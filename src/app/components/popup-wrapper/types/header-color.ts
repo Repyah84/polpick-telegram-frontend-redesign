@@ -5,4 +5,5 @@ export type HeaderColor =
   | "gold"
   | "grey"
   | "cherry"
-  | "starlight";
+  | "starlight"
+  | "darkBlueX";

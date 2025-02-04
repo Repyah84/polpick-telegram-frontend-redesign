@@ -9,6 +9,7 @@ import { PopupChestContains } from "../widgets/popup-chest-contains/PopupChestCo
 import { HeaderColor } from "../components/popup-wrapper/types/header-color";
 import { PopupOpenChest } from "../widgets/popup-open-chest/PopupOpenChest";
 import { PopupChestOpenResult } from "../widgets/popup-chest-open-result/PopupChestOpenResult";
+import { PopupDailyReward } from "../widgets/popup-daily-reward/PopupDailyReward";
 
 export const PopupEntity = () => {
   const { popup, close, action } = usePopup();
@@ -58,6 +59,12 @@ export const PopupEntity = () => {
         <PopupComponent hasPopup={popup.type === "chest-open-result"}>
           <PopupWrapper wrapperColor="violet" closeFn={close}>
             <PopupChestOpenResult close={close} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "daily-rewards"}>
+          <PopupWrapper wrapperColor="darkBlueX" closeFn={close}>
+            <PopupDailyReward data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
       </>

@@ -1,5 +1,5 @@
 import { PolPickLeaderBoardRewardsType } from "../../types/leader-boards/rewards-type";
-import { ReactNode } from "react";
+import { memo, ReactNode } from "react";
 
 import style from "./Reward.module.scss";
 
@@ -9,38 +9,36 @@ interface Props {
   readonly coins: ReactNode;
   readonly commonChest: ReactNode;
   readonly amount: ReactNode;
+  readonly currentColor?: boolean;
 }
 
-export const RewardWidget = ({
-  type,
-  legendaryChest,
-  commonChest,
-  coins,
-  amount,
-}: Props) => {
-  if (type === "legendary_chest") {
+export const RewardWidget = memo(
+  ({
+    type,
+    legendaryChest,
+    commonChest,
+    coins,
+    amount,
+    currentColor = false,
+  }: Props) => {
+    const typesView: { [key in PolPickLeaderBoardRewardsType]: ReactNode } = {
+      coins: coins,
+      common_chest: commonChest,
+      legendary_chest: legendaryChest,
+    };
+
     return (
       <div className={style.container}>
-        {legendaryChest} <span className={style.primary}>{amount}</span>
+        {typesView[type]}
+
+        <span
+          is-current-color={currentColor.toString()}
+          has-type={type}
+          className={style.title}
+        >
+          {amount}
+        </span>
       </div>
     );
   }
-
-  if (type === "common_chest") {
-    return (
-      <div className={style.container}>
-        {commonChest} <span className={style.secondary}>{amount}</span>
-      </div>
-    );
-  }
-
-  if (type === "coins") {
-    return (
-      <div className={style.container}>
-        {coins} <span className={style.accept}>{amount}</span>
-      </div>
-    );
-  }
-
-  return <></>;
-};
+);

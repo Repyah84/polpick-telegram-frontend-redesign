@@ -39,11 +39,14 @@
 
 .error {
   position: fixed;
-  bottom: 0;
+  top: 0;
   left: 0;
   right: 0;
 
-  background: dark;
+  color: white;
 
-  color: wheat;
+  font-size: 22px;
+  text-align: center;
+
+  z-index: 10;
 }

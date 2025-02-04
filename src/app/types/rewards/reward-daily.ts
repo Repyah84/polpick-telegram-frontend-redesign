@@ -1,8 +1,8 @@
 import { RewardItem } from "./reward-item";
 
 export interface PolPickRewardDaily {
-  readonly amount: number;
   readonly isClaimed: boolean;
-  readonly nextDay: number;
+  readonly day: number;
   readonly rewards: RewardItem[];
+  readonly imageUrl: string;
 }

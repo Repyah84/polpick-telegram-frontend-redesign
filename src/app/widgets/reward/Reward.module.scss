@@ -1,22 +1,31 @@
 .container {
+  --polpick-reward-color: var(--polpick-text-color-white);
+
   display: flex;
   align-items: center;
 }
 
-.primary {
-  background: -webkit-linear-gradient(#e189ff 0%, #b011e2 100%);
+.title {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
 
-.secondary {
-  background: -webkit-linear-gradient(#6fa5ff 0%, #2158ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+  background: var(--polpick-reward-color);
 
-.accept {
-  background: -webkit-linear-gradient(#ffd289 0%, #e29511 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  &[has-type="legendary_chest"] {
+    --polpick-reward-color: linear-gradient(180deg, #e189ff 0%, #b011e2 100%);
+  }
+
+  &[has-type="common_chest"] {
+    --polpick-reward-color: linear-gradient(180deg, #6fa5ff 0%, #2158ff 100%);
+  }
+
+  &[has-type="coins"] {
+    --polpick-reward-color: linear-gradient(180deg, #ffd289 0%, #e29511 100%);
+  }
+
+  &[is-current-color="true"] {
+    --polpick-reward-color: currentColor;
+  }
 }
