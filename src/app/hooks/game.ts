@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { GameActionTime } from "../types/game-type";
-import { useWs } from "./ws";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsRateEvent } from "../types/ws/rate";
 import { PolPickWsStartEvent } from "../types/ws/start";
@@ -14,6 +20,10 @@ import { PredictResolve } from "../pages/predict/Predict.resolve";
 import { PolPickRate } from "../types/rates/rate";
 import { PolPickConfig } from "../types/config";
 import { useUserInfo } from "./user-info";
+import {
+  WebsocketsContextProvider,
+  WebsocketContextProperties,
+} from "../contexts/websockets";
 
 export const useGame = () => {
   const { trackEvent } = useMetrics({
@@ -24,6 +34,8 @@ export const useGame = () => {
   });
 
   const { userData: userInfoState, updateUserData } = useUserInfo();
+  const { sendMessage, changeSubscriptions, lastMessage, wsStateConnection } =
+    useContext(WebsocketsContextProvider) as WebsocketContextProperties;
 
   const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,14 +90,9 @@ export const useGame = () => {
     return realtimeData[index];
   }, [realtimeData]);
 
-  const { wsStateConnection, lastMessage, sendMessage } = useWs(
-    userInfoState?.id,
-    "game_state",
-    "user_state",
-    "rate"
-  );
-
   useEffect(() => {
+    changeSubscriptions(PolPickWsEvenType.SUBSCRIBE, ["game_state", "rate"]);
+
     void PredictResolve().then((response) => {
       const [rates, config, tradingGraph] = response;
 
@@ -104,6 +111,13 @@ export const useGame = () => {
         );
       }
     });
+
+    return () => {
+      changeSubscriptions(PolPickWsEvenType.UNSUBSCRIBE, [
+        "game_state",
+        "rate",
+      ]);
+    };
   }, []);
 
   useEffect(() => {
