@@ -28,10 +28,6 @@ export const useWs = (subscriptions: WsSubscriptions[]) => {
     subscribe(subscriptions);
 
     return () => {
-      if (readyState !== ReadyState.OPEN) {
-        return;
-      }
-
       unsubscribe(subscriptions);
     };
   }, [readyState]);
