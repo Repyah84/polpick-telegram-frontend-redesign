@@ -57,11 +57,11 @@ export const WebsocketsContext = memo(
     };
 
     const subscribe = (subscriptions: Array<WsSubscriptions>) => {
-      const buffer: WsSubscriptions[] = [];
+      const subscriptionsBuffer: WsSubscriptions[] = [];
 
       for (const subscription of subscriptions) {
         if (!handleSubscriptions.current.includes(subscription)) {
-          buffer.push(subscription);
+          subscriptionsBuffer.push(subscription);
         }
       }
 
@@ -70,43 +70,41 @@ export const WebsocketsContext = memo(
         ...subscriptions,
       ];
 
-      if (buffer.length === 0) {
+      if (subscriptionsBuffer.length === 0) {
         return;
       }
 
-      changeSubscriptions(PolPickWsEvenType.SUBSCRIBE, buffer);
+      changeSubscriptions(PolPickWsEvenType.SUBSCRIBE, subscriptionsBuffer);
     };
 
     const unsubscribe = (subscriptions: Array<WsSubscriptions>) => {
-      const buffer: WsSubscriptions[] = [];
+      const subscriptionsBuffer: WsSubscriptions[] = [];
 
-      const subscriptionsСache = handleSubscriptions.current;
+      const subscriptionsCache = handleSubscriptions.current;
 
       for (const subscription of subscriptions) {
-        const index = subscriptionsСache.findIndex(
+        const index = subscriptionsCache.findIndex(
           (readySubscription) => readySubscription === subscription
         );
 
-        if (index === -1) {
-          return;
+        if (index !== -1) {
+          subscriptionsCache.splice(index, 1);
         }
-
-        subscriptionsСache.splice(index, 1);
       }
 
       for (const subscription of subscriptions) {
-        if (!subscriptionsСache.includes(subscription)) {
-          buffer.push(subscription);
+        if (!subscriptionsCache.includes(subscription)) {
+          subscriptionsBuffer.push(subscription);
         }
       }
 
-      handleSubscriptions.current = subscriptionsСache;
+      handleSubscriptions.current = subscriptionsCache;
 
-      if (buffer.length === 0) {
+      if (subscriptionsBuffer.length === 0) {
         return;
       }
 
-      changeSubscriptions(PolPickWsEvenType.UNSUBSCRIBE, buffer);
+      changeSubscriptions(PolPickWsEvenType.UNSUBSCRIBE, subscriptionsBuffer);
     };
 
     return (

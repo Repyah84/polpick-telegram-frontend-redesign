@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, HTMLAttributes, useEffect } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFriends";
 import { NavItemLeaderboard } from "../../../../widgets/nav-item-leaderboard/NavItemLeaderboard";
@@ -44,9 +44,7 @@ const BOOSTERS: Booster[] = [
 ];
 
 export const SpinHeader = ({ autopilotStatus, className, ...props }: Props) => {
-  useEffect(() => {
-    console.log(autopilotStatus);
-  }, [autopilotStatus]);
+  console.log(autopilotStatus);
 
   const { open } = usePopup([
     {
