@@ -10,10 +10,7 @@ import { QuestContext } from "../../contexts/quest";
 import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 import { MeteorCounter } from "../../entities/meteor-counter";
-<<<<<<< HEAD
 import { BgAnimation } from "../../widgets/bg-animation/BgAnimation";
-=======
->>>>>>> ff0d3bab4ed62df1f99f2388b91b90fe85d17618
 import { WebsocketsContext } from "../../contexts/websockets";
 
 import style from "./AppLayout.module.scss";
