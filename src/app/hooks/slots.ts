@@ -1,12 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { slotMachineSpin } from "../api/slot-machine/spin";
 import { PolPickSlot } from "../types/slot-machine/slot";
 import { PolPickSlotMachineSpin } from "../types/slot-machine/spin";
-import { useWs } from "./ws";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsUserEvent } from "../types/ws/user.message";
 import { useUserInfo } from "./user-info";
+import {
+  WebsocketContextProperties,
+  WebsocketsContextProvider,
+} from "../contexts/websockets";
 
 const INITIAL_VALUE: PolPickSlot[] = [
   { name: "Coin Bag", value: "coin_bag" },
@@ -26,8 +29,9 @@ export const useSlots = () => {
   const animationTime = useRef(3000);
 
   const { userData: userState, updateUserData } = useUserInfo();
-
-  const { lastMessage } = useWs(userState?.id, "user_state");
+  const { lastMessage } = useContext(
+    WebsocketsContextProvider
+  ) as WebsocketContextProperties;
 
   const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
 

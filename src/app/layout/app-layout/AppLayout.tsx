@@ -10,6 +10,7 @@ import { QuestContext } from "../../contexts/quest";
 import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 import { MeteorCounter } from "../../entities/meteor-counter";
+import { WebsocketsContext } from "../../contexts/websockets";
 
 import style from "./AppLayout.module.scss";
 
@@ -22,19 +23,24 @@ export const AppLayout = () => {
             <LeaderboardContext>
               <QuestContext>
                 <StoreContext>
-                  <MeteorCounter>
-                    <div className={style.appLayout}>
-                      <div className={style.headerContainer}>
-                        <TopBarDynamic className={style.header} />
+                  <WebsocketsContext>
+                    <MeteorCounter>
+                      <div className={style.appLayout}>
+                        <div className={style.headerContainer}>
+                          <TopBarDynamic className={style.header} />
+                        </div>
+
+                        <VewTransition
+                          matchesLevel={2}
+                          className={style.main}
+                        />
+
+                        <NavbarWidget className={style.footer} />
                       </div>
 
-                      <VewTransition matchesLevel={2} className={style.main} />
-
-                      <NavbarWidget className={style.footer} />
-                    </div>
-
-                    <PopupEntity />
-                  </MeteorCounter>
+                      <PopupEntity />
+                    </MeteorCounter>
+                  </WebsocketsContext>
                 </StoreContext>
               </QuestContext>
             </LeaderboardContext>
