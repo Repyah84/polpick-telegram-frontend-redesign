@@ -13,7 +13,6 @@ import { PredictResolve } from "../pages/predict/Predict.resolve";
 import { PolPickRate } from "../types/rates/rate";
 import { PolPickConfig } from "../types/config";
 import { useUserInfo } from "./user-info";
-
 import { useWs } from "./ws";
 
 export const useGame = () => {
@@ -25,7 +24,11 @@ export const useGame = () => {
   });
 
   const { userData: userInfoState, updateUserData } = useUserInfo();
-  const { changeSubscriptions, lastMessage, sendMessage, websocket } = useWs();
+  const { lastMessage, inSendMessage } = useWs([
+    "user_state",
+    "game_state",
+    "rate",
+  ]);
 
   const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,21 +103,6 @@ export const useGame = () => {
       }
     });
   }, []);
-
-  useEffect(() => {
-    changeSubscriptions(PolPickWsEvenType.SUBSCRIBE, [
-      "game_state",
-      "rate",
-      "user_state",
-    ]);
-
-    return () => {
-      changeSubscriptions(PolPickWsEvenType.UNSUBSCRIBE, [
-        "game_state",
-        "rate",
-      ]);
-    };
-  }, [websocket]);
 
   useEffect(() => {
     if (rates === null) {
@@ -261,7 +249,7 @@ export const useGame = () => {
 
     setPrice(price);
 
-    sendMessage(data);
+    inSendMessage(data);
   };
 
   const gameRunUp = () => {

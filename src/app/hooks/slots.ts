@@ -6,7 +6,6 @@ import { PolPickSlotMachineSpin } from "../types/slot-machine/spin";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsUserEvent } from "../types/ws/user.message";
 import { useUserInfo } from "./user-info";
-
 import { useWs } from "./ws";
 
 const INITIAL_VALUE: PolPickSlot[] = [
@@ -27,7 +26,7 @@ export const useSlots = () => {
   const animationTime = useRef(3000);
 
   const { userData: userState, updateUserData } = useUserInfo();
-  const { lastMessage } = useWs();
+  const { lastMessage } = useWs(["user_state"]);
   const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [gameStarted, setGameStarted] = useState(false);

@@ -1,65 +1,48 @@
 import { WsSubscriptions } from "../types/ws/subscriptions";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { WebsocketsContextProvider } from "../contexts/websockets";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
+import { ReadyState } from "react-use-websocket";
 
 interface WsMessageSendData {
   event: PolPickWsEvenType;
   data: Record<string, unknown>;
 }
 
-export const useWs = () => {
+export const useWs = (subscriptions: WsSubscriptions[]) => {
   const websocketsContext = useContext(WebsocketsContextProvider);
 
   if (websocketsContext === null) {
     throw new Error("Websockets context not defined");
   }
 
-  const [lastMessage, setLastMessage] = useState<MessageEvent<unknown> | null>(
-    null
-  );
-  const { websocket } = websocketsContext;
+  const {
+    websocket: { lastMessage, readyState, sendMessage, subscribe, unsubscribe },
+  } = websocketsContext;
 
   useEffect(() => {
-    console.log({ websocket });
-    if (websocket === null) {
+    if (readyState !== ReadyState.OPEN) {
       return;
     }
 
-    setLastMessage(websocket.lastMessage);
-  }, [websocket?.lastMessage]);
+    subscribe(subscriptions);
 
-  const changeSubscriptions = (
-    eventType: PolPickWsEvenType.SUBSCRIBE | PolPickWsEvenType.UNSUBSCRIBE,
-    subscriptions: Array<WsSubscriptions>
-  ) => {
-    if (websocket === null) {
-      return;
-    }
+    return () => {
+      if (readyState !== ReadyState.OPEN) {
+        return;
+      }
 
-    websocket.sendMessage(
-      JSON.stringify({
-        event: eventType,
-        data: {
-          userId: "391751017",
-          subscriptions,
-        },
-      })
-    );
-  };
+      unsubscribe(subscriptions);
+    };
+  }, [readyState]);
 
-  const sendMessage = (data: WsMessageSendData) => {
-    if (websocket === null) {
-      return;
-    }
-
-    websocket.sendMessage(JSON.stringify(data));
+  const inSendMessage = (data: WsMessageSendData) => {
+    sendMessage(JSON.stringify(data));
   };
 
   return {
-    changeSubscriptions,
+    readyState,
     lastMessage,
-    sendMessage,
-    websocket,
+    inSendMessage,
   };
 };

@@ -1,20 +1,21 @@
 import WebApp from "@twa-dev/sdk";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 import { SendMessage } from "react-use-websocket/dist/lib/types";
-import { createContext, memo, ReactNode, useEffect, useState } from "react";
-
+import { createContext, memo, ReactNode, useRef } from "react";
 import { ws } from "../const/ws-url";
+import { PolPickWsEvenType } from "../types/ws/event.enum";
+import { WsSubscriptions } from "../types/ws/subscriptions";
 
 interface WebsocketActions {
-  readonly sendMessage: SendMessage;
   readonly lastMessage: MessageEvent<unknown> | null;
   readonly readyState: ReadyState;
-  readonly userId: number;
+  readonly sendMessage: SendMessage;
+  readonly subscribe: (subscriptions: Array<WsSubscriptions>) => void;
+  readonly unsubscribe: (subscriptions: Array<WsSubscriptions>) => void;
 }
 
 export interface WebsocketContextProperties {
-  websocket: WebsocketActions | null;
-  setWebsocket: React.Dispatch<WebsocketActions | null>;
+  websocket: WebsocketActions;
 }
 
 export const WebsocketsContextProvider =
@@ -22,6 +23,8 @@ export const WebsocketsContextProvider =
 
 export const WebsocketsContext = memo(
   ({ children }: { children: ReactNode }) => {
+    const handleSubscriptions = useRef<WsSubscriptions[]>([]);
+
     const user = WebApp.initDataUnsafe.user;
 
     if (user === undefined) {
@@ -38,25 +41,84 @@ export const WebsocketsContext = memo(
       }
     );
 
-    const [websocket, setWebsocket] = useState<WebsocketActions | null>(null);
+    const changeSubscriptions = (
+      eventType: PolPickWsEvenType.SUBSCRIBE | PolPickWsEvenType.UNSUBSCRIBE,
+      subscriptions: Array<WsSubscriptions>
+    ) => {
+      sendMessage(
+        JSON.stringify({
+          event: eventType,
+          data: {
+            userId: user.id,
+            subscriptions,
+          },
+        })
+      );
+    };
 
-    useEffect(() => {
-      if (readyState === ReadyState.OPEN) {
-        setWebsocket({ lastMessage, readyState, sendMessage, userId: user.id });
+    const subscribe = (subscriptions: Array<WsSubscriptions>) => {
+      const buffer: WsSubscriptions[] = [];
+
+      for (const subscription of subscriptions) {
+        if (!handleSubscriptions.current.includes(subscription)) {
+          buffer.push(subscription);
+        }
       }
 
-      console.log("Websockets state: ", readyState);
-    }, [readyState]);
+      handleSubscriptions.current = [
+        ...handleSubscriptions.current,
+        ...subscriptions,
+      ];
 
-    useEffect(() => {
-      console.log({ lastMessage });
-    }, [lastMessage]);
+      if (buffer.length === 0) {
+        return;
+      }
+
+      changeSubscriptions(PolPickWsEvenType.SUBSCRIBE, buffer);
+    };
+
+    const unsubscribe = (subscriptions: Array<WsSubscriptions>) => {
+      const buffer: WsSubscriptions[] = [];
+
+      const subscriptionsСache = handleSubscriptions.current;
+
+      for (const subscription of subscriptions) {
+        const index = subscriptionsСache.findIndex(
+          (readySubscription) => readySubscription === subscription
+        );
+
+        if (index === -1) {
+          return;
+        }
+
+        subscriptionsСache.splice(index, 1);
+      }
+
+      for (const subscription of subscriptions) {
+        if (!subscriptionsСache.includes(subscription)) {
+          buffer.push(subscription);
+        }
+      }
+
+      handleSubscriptions.current = subscriptionsСache;
+
+      if (buffer.length === 0) {
+        return;
+      }
+
+      changeSubscriptions(PolPickWsEvenType.UNSUBSCRIBE, buffer);
+    };
 
     return (
       <WebsocketsContextProvider.Provider
         value={{
-          websocket,
-          setWebsocket,
+          websocket: {
+            lastMessage,
+            readyState,
+            subscribe,
+            unsubscribe,
+            sendMessage,
+          },
         }}
       >
         {children}
