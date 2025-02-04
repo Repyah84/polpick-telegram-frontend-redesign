@@ -1,15 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { slotMachineSpin } from "../api/slot-machine/spin";
 import { PolPickSlot } from "../types/slot-machine/slot";
 import { PolPickSlotMachineSpin } from "../types/slot-machine/spin";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsUserEvent } from "../types/ws/user.message";
 import { useUserInfo } from "./user-info";
-import {
-  WebsocketContextProperties,
-  WebsocketsContextProvider,
-} from "../contexts/websockets";
+
+import { useWs } from "./ws";
 
 const INITIAL_VALUE: PolPickSlot[] = [
   { name: "Coin Bag", value: "coin_bag" },
@@ -29,10 +27,7 @@ export const useSlots = () => {
   const animationTime = useRef(3000);
 
   const { userData: userState, updateUserData } = useUserInfo();
-  const { lastMessage } = useContext(
-    WebsocketsContextProvider
-  ) as WebsocketContextProperties;
-
+  const { lastMessage } = useWs();
   const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [gameStarted, setGameStarted] = useState(false);
@@ -52,7 +47,7 @@ export const useSlots = () => {
       return;
     }
 
-    const message = JSON.parse(lastMessage.data);
+    const message = JSON.parse(lastMessage.data as string);
 
     if (message.event === PolPickWsEvenType.USER_STATE) {
       const useState = message.data as PolPickWsUserEvent["data"];

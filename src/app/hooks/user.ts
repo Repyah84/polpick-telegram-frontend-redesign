@@ -4,6 +4,7 @@ import { serializedUser } from "../utils/user-serialized";
 import { useEffect } from "react";
 import { userTutorialComplete } from "../api/users/tutorial";
 import { userTutorialMultiplayerComplete } from "../api/users/tutorial-multiplayer";
+import { refreshData } from "../api/users/refresh-data";
 
 export const useUser = () => {
   const { getUser, getStartParam } = useTelegramSdk();
@@ -36,10 +37,13 @@ export const useUser = () => {
     return getPolPickUser(serializedUser(userTelegram, getStartParam()));
   };
 
+  const getRefreshUserData = () => refreshData();
+
   return {
     user,
     tutorialComplete,
     tutorialMultiplayerComplete,
     userRevalidate,
+    getRefreshUserData,
   };
 };
