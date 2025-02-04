@@ -10,6 +10,7 @@ import { QuestContext } from "../../contexts/quest";
 import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 import { MeteorCounter } from "../../entities/meteor-counter";
+import { BgAnimation } from "../../widgets/bg-animation/BgAnimation";
 
 import style from "./AppLayout.module.scss";
 
@@ -24,6 +25,8 @@ export const AppLayout = () => {
                 <StoreContext>
                   <MeteorCounter>
                     <div className={style.appLayout}>
+                      <BgAnimation className={style.bgAnimation} />
+
                       <div className={style.headerContainer}>
                         <TopBarDynamic className={style.header} />
                       </div>
