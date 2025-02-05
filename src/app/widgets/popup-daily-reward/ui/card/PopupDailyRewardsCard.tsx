@@ -44,7 +44,9 @@ export const PopupDailyRewardsCard = ({
           <>
             <h4 className={style.suTitle}>Collected</h4>
 
-            <img className={style.collectImage} src={imageUrl} />
+            <div className={style.imageContainer}>
+              <img className={style.collectImage} src={imageUrl} />
+            </div>
           </>
         ) : (
           <>
