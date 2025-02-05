@@ -63,7 +63,7 @@ export const SpinPage = () => {
   // const { startPlaySound } = useSound();
 
   useEffect(() => {
-    if (rewards === null) {
+    if (rewards === null || rewards.isClaimed) {
       return;
     }
 
