@@ -38,6 +38,11 @@ export const WebsocketsContext = memo(
       `${ws}?${params.toString()}`,
       {
         shouldReconnect: () => true,
+        heartbeat: {
+          interval: 30000,
+          message: JSON.stringify({ event: PolPickWsEvenType.PING }),
+          timeout: 60000,
+        },
       }
     );
 
@@ -49,7 +54,7 @@ export const WebsocketsContext = memo(
         JSON.stringify({
           event: eventType,
           data: {
-            userId: user.id,
+            userId: `${user.id}`,
             subscriptions,
           },
         })
