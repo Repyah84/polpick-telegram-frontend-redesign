@@ -1,0 +1,40 @@
+%_title-font {
+  font-family: "Bangers", serif;
+  text-align: center;
+}
+
+.walletPage {
+  //   height: 100%;
+  padding: 0 16px;
+
+  display: grid;
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+
+.titleContainer {
+  position: relative;
+
+  margin-top: 35px;
+
+  z-index: 2;
+}
+
+.title {
+  @extend %_title-font;
+
+  font-size: 30px;
+}
+
+.subtitle {
+  @extend %_title-font;
+
+  font-size: 22px;
+}
+
+.heroContainer {
+  max-width: 324px;
+  width: 100%;
+
+  margin: 0 auto;
+}

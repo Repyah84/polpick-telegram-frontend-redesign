@@ -1,0 +1,65 @@
+%_item-position {
+  position: absolute;
+}
+
+.heroWallet {
+  position: relative;
+
+  width: 100%;
+
+  display: grid;
+
+  box-shadow: 0px 0px 10px 0px hsla(239, 94%, 39%, 1);
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    top: 50%;
+
+    display: block;
+
+    translate: -50% -50%;
+
+    width: 200px;
+    height: 200px;
+
+    background: hsla(324, 100%, 65%, 1);
+
+    filter: blur(60px);
+  }
+}
+
+.box {
+  z-index: 2;
+}
+
+.heroWrapper {
+  width: 100%;
+
+  padding: 9px;
+
+  border-radius: 4px;
+
+  background: linear-gradient(180deg, #4c0086 0%, #160543 46.5%);
+
+  box-shadow: 0px -6px 17.4px 0px hsla(0, 0%, 0%, 0.4) inset;
+}
+
+.meteor {
+  @extend %_item-position;
+
+  width: 30px;
+}
+
+.astronaut {
+  @extend %_item-position;
+
+  width: 30px;
+}
+
+.heroBg {
+  width: 100%;
+}
