@@ -162,6 +162,10 @@
     );
   }
 
+  &[has-color="brownBlueDark"] {
+    background: linear-gradient(90deg, #4c0057 -0.52%, #3e00de 100.52%);
+  }
+
   &[has-color="outline"] {
     background: none;
   }

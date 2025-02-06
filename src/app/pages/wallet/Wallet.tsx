@@ -1,3 +1,4 @@
+import { WalletAction } from "./ui/action/WalletAction";
 import { HeroWallet } from "./ui/hero/Hero";
 
 import style from "./Wallet.module.scss";
@@ -11,9 +12,9 @@ export const WalletPage = () => {
         <h3 className={style.subtitle}>balance</h3>
       </div>
 
-      <div className={style.heroContainer}>
-        <HeroWallet />
-      </div>
+      <HeroWallet className={style.heroContainer} />
+
+      <WalletAction className={style.walletAction} />
     </div>
   );
 };

@@ -1,0 +1,65 @@
+.walletConnect {
+  display: grid;
+
+  width: 100%;
+}
+
+.box {
+  grid-area: 1/1 / 2/2;
+
+  box-shadow: 0px 0px 10px 0px hsla(239, 94%, 39%, 1);
+}
+
+.connectContent {
+  display: grid;
+
+  width: 100%;
+
+  padding: 9px;
+
+  border-radius: 4px;
+
+  background: linear-gradient(180deg, #4c0086 0%, #160543 46.5%);
+
+  box-shadow: 0px -6px 17.4px 0px hsla(0, 0%, 0%, 0.4) inset;
+}
+
+.content {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  z-index: 2;
+}
+
+.contentTitle {
+  font-family: "Bangers", serif;
+  font-size: 22px;
+}
+
+.walletId {
+  font-family: "Inria Sans", serif;
+  font-size: 10px;
+
+  color: hsla(227, 92%, 85%, 1);
+}
+
+.bg {
+  grid-area: 1/1 / 2/2;
+}
+
+.action {
+  grid-area: 1/1 / 2/2;
+
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 20px;
+
+  translate: 0 16%;
+}
