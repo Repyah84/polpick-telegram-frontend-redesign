@@ -34,20 +34,32 @@ export const PopupWithdraw = ({ data }: { data: unknown }) => {
     setValue(value);
   };
 
-  const validator = (value: number | undefined | number) =>
-    value !== undefined && value !== null && value >= minCurrencyValue;
+  const validatorRequired = (value: number | undefined) =>
+    value !== undefined && value !== null;
+
+  const validatorMin = (value: number) => value >= minCurrencyValue;
+
+  const validatorMax = (value: number) => value <= currencyBalance;
 
   const onWithdrawClick = () => {
-    if (!isUserLevelEnough || !validator(value)) {
+    if (
+      !isUserLevelEnough ||
+      !validatorRequired(value) ||
+      !validatorMin(value) ||
+      !validatorMax(value)
+    ) {
       return;
     }
 
     console.log("Withdraw");
   };
 
-  const isUserLevelEnough = userLevel >= userLevelAllowance;
+  const error =
+    !validatorRequired(value) ||
+    (!validatorMax(value) && "Not enough USDT") ||
+    (!validatorMin(value) && "Not enough USDT");
 
-  const error = !validator(value) && "Not enough USDT error";
+  const isUserLevelEnough = userLevel >= userLevelAllowance;
 
   return (
     <div className={style.popupWithdraw}>
