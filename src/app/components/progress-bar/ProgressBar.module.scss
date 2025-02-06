@@ -1,5 +1,5 @@
 .progressBar {
-  --polpick-progress-bar-color: white;
+  --polpick-progress-bar-color: currentColor;
   --polpick-progress-bar-value: 0%;
 
   overflow: hidden;
@@ -46,6 +46,10 @@
 
   &[has-color="green"] {
     --polpick-progress-bar-color: var(--polpick-color-test-accept);
+  }
+
+  &[has-color="red"] {
+    --polpick-progress-bar-color: var(--polpick-color-wrong-xl);
   }
 }
 
