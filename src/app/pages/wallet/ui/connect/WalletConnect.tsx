@@ -10,6 +10,10 @@ import { getShortExpression } from "../../../../utils/get-short-string-esxpresio
 import { useClipboard } from "../../../../hooks/clipboard";
 
 import style from "./WalletConnect.module.scss";
+import {
+  getRandomStatus,
+  PopupWithdrawResultData,
+} from "../../../../widgets/popup-withdraw-result/PopupWithdrawResult";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
@@ -22,6 +26,20 @@ export const WalletConnect = ({ className, ...props }: Props) => {
 
   const { openPopup } = usePopup();
 
+  const withdrawResult = async () => {
+    setTimeout(() => {
+      const result = getRandomStatus();
+
+      openPopup({
+        type: "withdraw-result",
+        data: {
+          popupBg: result === "error" ? "red" : "blue",
+          resultType: result,
+        } satisfies PopupWithdrawResultData,
+      });
+    }, 300);
+  };
+
   const onPopupOpen = () => {
     openPopup({
       type: "withdraw",
@@ -32,6 +50,8 @@ export const WalletConnect = ({ className, ...props }: Props) => {
         userLevelAllowance: 5,
         userLevelProgress: 70,
       } satisfies PopupWithdrawData,
+
+      action: withdrawResult,
     });
   };
 

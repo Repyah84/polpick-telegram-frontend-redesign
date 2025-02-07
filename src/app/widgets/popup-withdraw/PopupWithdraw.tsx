@@ -15,7 +15,15 @@ export interface PopupWithdrawData {
   readonly userLevelProgress: number;
 }
 
-export const PopupWithdraw = ({ data }: { data: unknown }) => {
+export const PopupWithdraw = ({
+  data,
+  action,
+  close,
+}: {
+  data: unknown;
+  action: () => Promise<void>;
+  close: () => void;
+}) => {
   const [
     {
       userLevel,
@@ -51,7 +59,9 @@ export const PopupWithdraw = ({ data }: { data: unknown }) => {
       return;
     }
 
-    console.log("Withdraw");
+    action();
+
+    close();
   };
 
   const error =

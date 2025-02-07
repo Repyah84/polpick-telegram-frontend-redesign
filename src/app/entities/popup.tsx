@@ -11,6 +11,7 @@ import { PopupOpenChest } from "../widgets/popup-open-chest/PopupOpenChest";
 import { PopupChestOpenResult } from "../widgets/popup-chest-open-result/PopupChestOpenResult";
 import { PopupDailyReward } from "../widgets/popup-daily-reward/PopupDailyReward";
 import { PopupWithdraw } from "../widgets/popup-withdraw/PopupWithdraw";
+import { PopupWithdrawResult } from "../widgets/popup-withdraw-result/PopupWithdrawResult";
 
 export const PopupEntity = () => {
   const { popup, close, action } = usePopup();
@@ -53,7 +54,7 @@ export const PopupEntity = () => {
 
         <PopupComponent hasPopup={popup.type === "chest-open"}>
           <PopupWrapper wrapperColor="violet" closeFn={close}>
-            <PopupOpenChest data={popup.data} action={action} />
+            <PopupOpenChest data={popup.data} action={action} close={close} />
           </PopupWrapper>
         </PopupComponent>
 
@@ -71,7 +72,16 @@ export const PopupEntity = () => {
 
         <PopupComponent hasPopup={popup.type === "withdraw"}>
           <PopupWrapper wrapperColor="blue" closeFn={close}>
-            <PopupWithdraw data={popup.data} />
+            <PopupWithdraw data={popup.data} close={close} action={action} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "withdraw-result"}>
+          <PopupWrapper
+            wrapperColor={(popup.data as { popupBg: HeaderColor })?.popupBg}
+            closeFn={close}
+          >
+            <PopupWithdrawResult data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
       </>

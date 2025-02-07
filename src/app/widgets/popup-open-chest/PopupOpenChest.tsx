@@ -16,6 +16,7 @@ export interface PopupChestOpenData {
 type Props = {
   readonly data: unknown;
   readonly action: () => Promise<void>;
+  readonly close: () => void;
 };
 
 export const PopupOpenChest = ({ data, action }: Props) => {
@@ -35,7 +36,7 @@ export const PopupOpenChest = ({ data, action }: Props) => {
     }
   }, [chestRewards]);
 
-  const rouletteStop = async () => {
+  const rouletteStop = () => {
     if (chestReward !== null) {
       const chestRewardInfo: ChestRewardInfo = {
         rewards: chestReward.reward.data,
@@ -46,7 +47,9 @@ export const PopupOpenChest = ({ data, action }: Props) => {
       navigate(pathname, { state: chestRewardInfo });
     }
 
-    await action();
+    action();
+
+    close();
   };
 
   return (

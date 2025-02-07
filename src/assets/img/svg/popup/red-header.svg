@@ -1,0 +1,22 @@
+<svg viewBox="0 0 375 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.7115H81.5724H293.428H375V4.4375C375 2.22836 373.209 0.4375 371 0.4375H301.301C300.259 0.4375 299.257 0.84465 298.51 1.57221L288.24 11.5768C287.493 12.3044 286.491 12.7115 285.448 12.7115H89.5515C88.5088 12.7115 87.5073 12.3044 86.7604 11.5768L76.4897 1.5722C75.7428 0.844649 74.7414 0.4375 73.6987 0.4375H4C1.79086 0.4375 0 2.22836 0 4.4375V12.7115Z" fill="url(#paint0_radial_7283_209166)" stroke="url(#paint1_linear_7283_209166)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M293.64 0.9375H81.3087L87.5556 6.52681C88.7094 7.5592 89.1958 7.98412 89.7791 8.207C90.3624 8.42987 91.0082 8.4375 92.5565 8.4375H282.059C283.55 8.4375 284.172 8.4304 284.737 8.2226C285.303 8.0148 285.781 7.61745 286.917 6.65205L293.64 0.9375Z" fill="url(#paint2_radial_7283_209166)" stroke="url(#paint3_radial_7283_209166)"/>
+<defs>
+<radialGradient id="paint0_radial_7283_209166" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(183.396 -4.97752) rotate(-180) scale(146.255 33.8097)">
+<stop offset="0.25" stop-color="#01E2CE"/>
+<stop offset="0.944173" stop-color="#F10A12"/>
+</radialGradient>
+<linearGradient id="paint1_linear_7283_209166" x1="187" y1="-10.0625" x2="187.51" y2="70.5739" gradientUnits="userSpaceOnUse">
+<stop offset="0.106302" stop-color="#FFFAFA"/>
+<stop offset="0.226344" stop-color="#0F53AC" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="paint2_radial_7283_209166" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(185.147 12.6875) rotate(180) scale(83.8532 23.4139)">
+<stop offset="0.25" stop-color="#01E2CE"/>
+<stop offset="0.944173" stop-color="#F10A12"/>
+</radialGradient>
+<radialGradient id="paint3_radial_7283_209166" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(184.5 4.4375) rotate(-88.2285) scale(48.5232 226.658)">
+<stop stop-color="white"/>
+<stop offset="0.57" stop-color="#003B65" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

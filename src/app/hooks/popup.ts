@@ -48,8 +48,6 @@ export const usePopup = (popupListData?: Popup[] | undefined) => {
 
       setLoading(false);
     }
-
-    close();
   };
 
   return { popup, loading, open, close, action, setLoading, openPopup };
