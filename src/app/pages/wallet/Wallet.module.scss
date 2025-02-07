@@ -1,0 +1,45 @@
+%_title-font {
+  font-family: "Bangers", serif;
+  text-align: center;
+}
+
+.walletPage {
+  --polpick-wallet-page-padding: 16px;
+
+  height: 100%;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.titleContainer {
+  position: relative;
+
+  margin-top: 35px;
+
+  z-index: 3;
+}
+
+.title {
+  @extend %_title-font;
+
+  font-size: 30px;
+}
+
+.subtitle {
+  @extend %_title-font;
+
+  font-size: 22px;
+}
+
+.heroContainer {
+  padding: 0 var(--polpick-wallet-page-padding);
+
+  max-width: calc(324px + var(--polpick-wallet-page-padding) * 2);
+
+  margin: 60px auto 0;
+}
+
+.walletAction {
+  padding: 0 var(--polpick-wallet-page-padding);
+}

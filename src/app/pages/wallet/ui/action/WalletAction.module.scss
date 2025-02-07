@@ -1,0 +1,19 @@
+.walletAction {
+  display: grid;
+  align-items: center;
+
+  background-image: url("../../../../../assets/img/svg/wallet/wallet-bg.svg");
+  background-repeat: no-repeat;
+  background-position: right 50% bottom 30%;
+  background-size: cover;
+}
+
+.connect {
+  max-width: 290px;
+
+  margin: 0 auto;
+}
+
+.button {
+  margin: 0 auto;
+}

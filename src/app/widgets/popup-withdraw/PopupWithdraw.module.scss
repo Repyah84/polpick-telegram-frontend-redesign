@@ -1,0 +1,61 @@
+.popupWithdraw {
+  display: grid;
+}
+
+.content {
+  font-family: "Bangers", serif;
+
+  z-index: 2;
+}
+
+.hero {
+  padding: 0 16px;
+
+  margin: 0 auto 24px;
+
+  max-width: calc(345px + 16px * 2);
+}
+
+.titleContainer {
+  margin-bottom: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressUserLevel {
+  max-width: max-content;
+
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 32px;
+}
+
+.subtitle {
+  font-size: 18px;
+}
+
+.input {
+  margin: 0 auto 34px;
+
+  padding: 0 16px;
+
+  max-width: calc(345px + 16px * 2);
+}
+
+.action {
+  padding: 0 16px;
+
+  display: flex;
+  justify-content: center;
+
+  opacity: 0.5;
+
+  &[has-level="true"] {
+    opacity: 1;
+  }
+}

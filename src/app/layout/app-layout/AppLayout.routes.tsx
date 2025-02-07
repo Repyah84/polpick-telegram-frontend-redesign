@@ -4,7 +4,6 @@ import { PolPickPages } from "../../types/pages.enum";
 import { ChestsPage } from "../../pages/chests/Chests";
 import { PredictPage } from "../../pages/predict/Predict";
 import { SpinPage } from "../../pages/spin/Spin";
-import { BuildPage } from "../../pages/build/Build";
 import { EarnPage } from "../../pages/earn/Earn";
 import { StorePage } from "../../pages/store/Store";
 import { LeaderboardPage } from "../../pages/leaderboard/Leaderboard";
@@ -17,6 +16,8 @@ import { EarnDaily } from "../../pages/earn-daily/EarnDaily";
 import { ChestPage } from "../../pages/chest/Chest";
 import { StoreItemsPage } from "../../pages/store-items/StoreItems";
 import { PolpickPageParams } from "../../types/pages-params.enum";
+import { WalletPage } from "../../pages/wallet/Wallet";
+import { BuildPage } from "../../pages/build/Build";
 
 export const routes: RouteObject[] = [
   {
@@ -90,8 +91,12 @@ export const routes: RouteObject[] = [
         element: <ChestPage />,
       },
       {
-        path: `${PolPickPages.CHEST_OPEN}`,
+        path: PolPickPages.CHEST_OPEN,
         element: <ChestOpen />,
+      },
+      {
+        path: PolPickPages.WALLET,
+        element: <WalletPage />,
       },
     ],
   },

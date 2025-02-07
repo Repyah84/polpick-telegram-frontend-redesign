@@ -9,7 +9,8 @@ export type ProgressBarColor =
   | "secondary"
   | "accept"
   | "grey"
-  | "green";
+  | "green"
+  | "red";
 
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
@@ -30,17 +31,15 @@ export const ProgressBarComponent = ({
     <div
       has-color={progressColor}
       className={mergeClassNames(style.progressBar, className)}
+      style={
+        {
+          "--polpick-progress-bar-value": `${progress}%`,
+          "--polpick-progress-bar-br": progressRadius,
+        } as React.CSSProperties
+      }
       {...props}
     >
-      <div
-        style={
-          {
-            "--polpick-progress-bar-value": `${progress}%`,
-            "--polpick-progress-bar-br": progressRadius,
-          } as React.CSSProperties
-        }
-        className={style.progress}
-      />
+      <div className={style.progress} />
 
       {children && <div className={style.content}>{children}</div>}
     </div>

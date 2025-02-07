@@ -1,0 +1,30 @@
+.heroWidget {
+  width: 100%;
+
+  display: grid;
+  align-items: center;
+
+  text-align: center;
+}
+
+.image {
+  grid-area: 1/1 / 2/2;
+
+  width: 100%;
+}
+
+.balance {
+  grid-area: 1/1 / 2/2;
+
+  font-family: "Bangers", serif;
+  font-size: 12px;
+
+  color: hsla(204, 100%, 87%, 1);
+}
+
+.balanceTitle {
+  font-family: "Inria Sans", serif;
+  font-size: 10px;
+
+  color: hsla(227, 92%, 85%, 1);
+}

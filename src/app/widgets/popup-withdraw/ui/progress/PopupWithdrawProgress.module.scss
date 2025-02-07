@@ -1,0 +1,35 @@
+.popupWithdrawProgress {
+  width: 100%;
+
+  display: grid;
+  gap: 5px;
+}
+
+.levels {
+  display: flex;
+  justify-content: space-between;
+
+  font-family: "Bangers", serif;
+  font-size: 12px;
+}
+
+.progress {
+  height: 18px;
+
+  padding: 2px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(42, 153, 255, 0.4) 0%,
+    rgba(18, 18, 20, 0.4) 100%
+  );
+
+  box-shadow: 0 0 0 1px hsl(209, 34%, 46%);
+}
+
+.title {
+  font-family: "Inria Sans", serif;
+  font-size: 12px;
+
+  color: var(--polpick-color-wrong-l);
+}

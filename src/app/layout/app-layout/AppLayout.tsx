@@ -11,6 +11,7 @@ import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 import { MeteorCounter } from "../../entities/meteor-counter";
 import { BgAnimation } from "../../widgets/bg-animation/BgAnimation";
+import { TonConnect } from "../../entities/ton";
 
 import style from "./AppLayout.module.scss";
 
@@ -23,21 +24,26 @@ export const AppLayout = () => {
             <LeaderboardContext>
               <QuestContext>
                 <StoreContext>
-                  <MeteorCounter>
-                    <div className={style.appLayout}>
-                      <BgAnimation className={style.bgAnimation} />
+                  <TonConnect>
+                    <MeteorCounter>
+                      <div className={style.appLayout}>
+                        <BgAnimation className={style.bgAnimation} />
 
-                      <div className={style.headerContainer}>
-                        <TopBarDynamic className={style.header} />
+                        <div className={style.headerContainer}>
+                          <TopBarDynamic className={style.header} />
+                        </div>
+
+                        <VewTransition
+                          matchesLevel={2}
+                          className={style.main}
+                        />
+
+                        <NavbarWidget className={style.footer} />
                       </div>
 
-                      <VewTransition matchesLevel={2} className={style.main} />
-
-                      <NavbarWidget className={style.footer} />
-                    </div>
-
-                    <PopupEntity />
-                  </MeteorCounter>
+                      <PopupEntity />
+                    </MeteorCounter>
+                  </TonConnect>
                 </StoreContext>
               </QuestContext>
             </LeaderboardContext>
