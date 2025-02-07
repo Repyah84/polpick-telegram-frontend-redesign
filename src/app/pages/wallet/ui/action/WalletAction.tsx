@@ -13,6 +13,8 @@ export const WalletAction = ({ className, ...props }: Props) => {
 
   const [tonConnectUI] = useTonConnectUI();
 
+  console.log("wallet", wallet, "tonConnectUI", tonConnectUI);
+
   const onButtonConnectClick = () => {
     tonConnectUI.openModal();
   };
