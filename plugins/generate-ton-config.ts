@@ -17,7 +17,7 @@ export default function generateTonConfigPlugin(): Plugin {
     }
 
     if (mode === "staging") {
-      url = "https://web-stage.luckyrocket.app";
+      url = "https://redsgnstg.luckyrocket.app";
     }
 
     const config = {
