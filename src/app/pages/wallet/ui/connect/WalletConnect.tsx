@@ -70,7 +70,7 @@ export const WalletConnect = ({ className, ...props }: Props) => {
               <span className={style.contentTitle}>Wallet connected</span>
 
               <span className={style.walletId}>
-                {getShortExpression(rawAddress, 10)}
+                {getShortExpression(rawAddress, 16)}
               </span>
             </div>
 
@@ -80,11 +80,19 @@ export const WalletConnect = ({ className, ...props }: Props) => {
       />
 
       <div className={style.action}>
-        <ButtonCommon onClick={onPopupOpen} buttonColor="primary">
+        <ButtonCommon
+          className={style.btnCommon}
+          onClick={onPopupOpen}
+          buttonColor="primary"
+        >
           <span>edit</span>
         </ButtonCommon>
 
-        <ButtonCommon onClick={onCopyClick} buttonColor="primary">
+        <ButtonCommon
+          className={style.btnCommon}
+          onClick={onCopyClick}
+          buttonColor="primary"
+        >
           <span>copy</span>
         </ButtonCommon>
       </div>
