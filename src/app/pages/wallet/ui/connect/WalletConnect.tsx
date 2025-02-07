@@ -5,25 +5,38 @@ import { WalletConnectBg } from "../connect-bg/WalletConnectBg";
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
 import { usePopup } from "../../../../hooks/popup";
 import { PopupWithdrawData } from "../../../../widgets/popup-withdraw/PopupWithdraw";
+import { useTonAddress } from "@tonconnect/ui-react";
+import { getShortExpression } from "../../../../utils/get-short-string-esxpresion";
+import { useClipboard } from "../../../../hooks/clipboard";
 
 import style from "./WalletConnect.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const WalletConnect = ({ className, ...props }: Props) => {
+  const rawAddress = useTonAddress();
+
+  const { onClipboard } = useClipboard();
+
+  console.log("rawAddress", rawAddress);
+
   const { openPopup } = usePopup();
 
   const onPopupOpen = () => {
     openPopup({
       type: "withdraw",
       data: {
+        userLevel: 6,
         currencyBalance: 30,
         minCurrencyValue: 10,
-        userLevel: 7,
         userLevelAllowance: 5,
         userLevelProgress: 70,
       } satisfies PopupWithdrawData,
     });
+  };
+
+  const onCopyClick = () => {
+    onClipboard(rawAddress);
   };
 
   return (
@@ -36,7 +49,9 @@ export const WalletConnect = ({ className, ...props }: Props) => {
             <div className={style.content}>
               <span className={style.contentTitle}>Wallet connected</span>
 
-              <span className={style.walletId}>hh23298sdfi95msf9e3i4o9ipa</span>
+              <span className={style.walletId}>
+                {getShortExpression(rawAddress, 10)}
+              </span>
             </div>
 
             <WalletConnectBg className={style.bg} />
@@ -49,7 +64,7 @@ export const WalletConnect = ({ className, ...props }: Props) => {
           <span>edit</span>
         </ButtonCommon>
 
-        <ButtonCommon buttonColor="primary">
+        <ButtonCommon onClick={onCopyClick} buttonColor="primary">
           <span>copy</span>
         </ButtonCommon>
       </div>

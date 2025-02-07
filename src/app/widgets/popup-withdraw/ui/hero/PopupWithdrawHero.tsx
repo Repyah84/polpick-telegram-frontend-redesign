@@ -39,7 +39,6 @@ export const PopupWithdrawHero = ({
         </div>
 
         <div className={style.balanceContainer}>
-          <div className={style.imageWrapper}></div>
           <img className={style.image} src={image} />
 
           <span className={style.balance}>{currentBalance}</span>

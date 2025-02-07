@@ -1,22 +1,25 @@
-import { DetailedHTMLProps, HTMLAttributes, useState } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { WalletConnect } from "../connect/WalletConnect";
 import { ButtonBigComponent } from "../../../../components/button-big/ButtonBig";
+import { useTonConnectUI, useTonWallet } from "@tonconnect/ui-react";
 
 import style from "./WalletAction.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const WalletAction = ({ className, ...props }: Props) => {
-  const [connect, setConnect] = useState(false);
+  const wallet = useTonWallet();
+
+  const [tonConnectUI] = useTonConnectUI();
 
   const onButtonConnectClick = () => {
-    setConnect(true);
+    tonConnectUI.openModal();
   };
 
   return (
     <div className={mergeClassNames(style.walletAction, className)} {...props}>
-      {connect ? (
+      {wallet !== null ? (
         <WalletConnect className={style.connect} />
       ) : (
         <ButtonBigComponent
