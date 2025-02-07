@@ -3,8 +3,11 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { BoxComponent } from "../../../../components/box/Box";
 
 import image from "../../../../../assets/img/webp/USDT.webp";
+import walletImage from "../../../../../assets/img/svg/wallet.svg";
 
 import style from "./USDT.module.scss";
+import { useNavigate } from "react-router-dom";
+import { PolPickPages } from "../../../../types/pages.enum";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -13,17 +16,30 @@ type Props = DetailedHTMLProps<
   readonly value: number;
 };
 export const USDT = ({ value, className, ...props }: Props) => {
+  const navigate = useNavigate();
+
+  const onOpenWalletClick = () => {
+    navigate(PolPickPages.WALLET);
+  };
+
   return (
     <div className={mergeClassNames(style.usdt, className)} {...props}>
       <BoxComponent
         boxColor="greenWhite"
         boxContent={
-          <div className={style.usdtContent}>
+          <div onClick={onOpenWalletClick} className={style.usdtContent}>
             <div className={style.imageContainer}>
               <img className={style.image} src={image} />
             </div>
 
             <span className={style.value}>{value}</span>
+
+            <img
+              width={16}
+              height={21}
+              className={style.walletImage}
+              src={walletImage}
+            />
           </div>
         }
       />
