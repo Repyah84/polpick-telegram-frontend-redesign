@@ -11,12 +11,14 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly image: ReactNode;
+  readonly hasBgImage?: boolean;
 };
 
 export const PopupWithdrawLayout = ({
   className,
   children,
   image,
+  hasBgImage = false,
   ...props
 }: Props) => {
   return (
@@ -27,7 +29,9 @@ export const PopupWithdrawLayout = ({
       <div className={style.imageContainer}>
         {image}
 
-        <img className={style.image} src={imageBg} width={249} />
+        {hasBgImage && (
+          <img className={style.image} src={imageBg} width={249} />
+        )}
 
         <OrionComponent
           orionOpacity={0.2}

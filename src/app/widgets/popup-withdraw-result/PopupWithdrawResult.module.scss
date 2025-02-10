@@ -4,6 +4,10 @@
   display: grid;
 }
 
+.image {
+  z-index: 3;
+}
+
 .content {
   padding: 16px;
 

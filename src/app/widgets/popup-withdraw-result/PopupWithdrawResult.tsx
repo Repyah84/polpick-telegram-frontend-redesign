@@ -2,6 +2,8 @@ import { useState } from "react";
 import { PopupWithdrawLayout } from "../../components/popup-withdraw-layout/PopupWithdrawLayout";
 import { HeaderColor } from "../../components/popup-wrapper/types/header-color";
 
+import image from "../../../assets/img/webp/two-usdt.webp";
+
 import style from "./PopupWithdrawResult.module.scss";
 
 export const getRandomStatus = (): PopupWithdrawResultType => {
@@ -49,7 +51,10 @@ export const PopupWithdrawResult = ({ data }: { data: unknown }) => {
 
   return (
     <div className={style.popupWithdrawResult}>
-      <PopupWithdrawLayout>
+      <PopupWithdrawLayout
+        hasBgImage={resultType !== "error"}
+        image={<img className={style.image} src={image} width={100} />}
+      >
         <div className={style.content}>
           <h2 className={style.title}>{RESULT_TITLES[resultType].title}</h2>
 
