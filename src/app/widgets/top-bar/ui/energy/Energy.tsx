@@ -3,6 +3,7 @@ import { BoxComponent } from "../../../../components/box/Box";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { useCountdownTimer } from "../../../../hooks/timer";
 import { ProgressBarComponent } from "../../../../components/progress-bar/ProgressBar";
+import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
 
 import energy from "../../../../../assets/img/webp/energy-container.webp";
 
@@ -48,7 +49,8 @@ export const Energy = ({
                 </div>
 
                 <span className={style.progressValue}>
-                  {currentEnergy}/{maxEnergy}
+                  <CountAnimation duration={2000} value={currentEnergy} />/
+                  {maxEnergy}
                 </span>
               </div>
 
