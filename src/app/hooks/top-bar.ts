@@ -7,9 +7,7 @@ import { PolPickWsUserEvent } from "../types/ws/user.message";
 
 export const useTopBar = () => {
   const { pathname } = useLocation();
-
-  const { userData, updateUserData } = useUserInfo();
-
+  const { userData, updateUserData } = useUserInfo()
   const { lastMessage } = useWs(["user_state"]);
 
   useEffect(() => {
