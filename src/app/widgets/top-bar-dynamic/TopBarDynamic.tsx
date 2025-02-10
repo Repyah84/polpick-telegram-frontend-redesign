@@ -5,9 +5,9 @@ import { MeteorWidget } from "../top-bar/ui/meteor/Meteor";
 import { USDT } from "../top-bar/ui/usdt/USDT";
 import { RocketWidget } from "../top-bar/ui/rocket/Rocket";
 import { Energy } from "../top-bar/ui/energy/Energy";
+import { useTopBar } from "../../hooks/top-bar";
 
 import style from "./TopBarDynamic.module.scss";
-import { useTopBar } from "../../hooks/top-bar";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
