@@ -4,6 +4,10 @@ import { WalletPageState } from "../types/wallet/wallet-page-state";
 import { PopupWithdrawData } from "../widgets/popup-withdraw/PopupWithdraw";
 import { usePopup } from "./popup";
 import { useTonWallet } from "@tonconnect/ui-react";
+import {
+  getRandomStatus,
+  PopupWithdrawResultData,
+} from "../widgets/popup-withdraw-result/PopupWithdrawResult";
 
 export const useWallet = () => {
   const { state } = useLocation();
@@ -12,6 +16,20 @@ export const useWallet = () => {
   const wallet = useTonWallet();
 
   const [stateData] = useState<WalletPageState | null>(state);
+
+  const withdrawResult = async () => {
+    setTimeout(() => {
+      const result = getRandomStatus();
+
+      openPopup({
+        type: "withdraw-result",
+        data: {
+          popupBg: result === "error" ? "red" : "blue",
+          resultType: result,
+        } satisfies PopupWithdrawResultData,
+      });
+    }, 300);
+  };
 
   useEffect(() => {
     if (stateData === null || wallet === null) {
@@ -28,6 +46,7 @@ export const useWallet = () => {
           userLevelAllowance: 5,
           userLevelProgress: 70,
         } satisfies PopupWithdrawData,
+        action: withdrawResult,
       });
     }, 300);
 
