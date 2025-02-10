@@ -5,6 +5,7 @@
   --polpick-text-color-dark-disabled: hsla(0, 0%, 100%, 0.3);
   --polpick-text-color-primary: hsl(223, 100%, 65%);
   --polpick-text-color-primary-l: hsla(223, 100%, 65%, 1);
+  --polpick-text-color-primary-ls: hsla(227, 92%, 85%, 1);
   --polpick-text-color-grey: hsl(237, 9%, 59%);
   --polpick-text-color-grey-xxl: hsla(173, 7%, 46%, 1);
   --polpick-text-color-bright: hsla(0, 0%, 100%, 0.5);
@@ -33,7 +34,10 @@
   --polpick-color-brown-dark-xxs: hsla(31, 18%, 35%, 1);
 
   --polpick-color-accept: hsl(163, 62%, 46%);
+
   --polpick-color-wrong: hsl(358, 57%, 55%);
+  --polpick-color-wrong-l: hsla(346, 66%, 51%, 1);
+  --polpick-color-wrong-xl: hsla(338, 65%, 40%, 1);
 
   --polpick-chart-color: var(--polpick-chart-color-def);
 

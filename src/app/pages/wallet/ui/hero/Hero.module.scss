@@ -1,0 +1,182 @@
+%_item-position {
+  position: absolute;
+}
+
+.heroWallet {
+  position: relative;
+
+  width: 100%;
+
+  display: grid;
+  align-items: start;
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    top: 15%;
+
+    display: block;
+
+    translate: -50% -50%;
+
+    width: 150px;
+    height: 150px;
+
+    background: hsla(324, 100%, 65%, 1);
+
+    filter: blur(50px);
+
+    z-index: 2;
+  }
+}
+
+.box {
+  grid-area: 1/1 / 2/2;
+
+  box-shadow: 0px 0px 10px 0px hsla(239, 94%, 39%, 1);
+}
+
+.heroWrapper {
+  position: relative;
+
+  display: grid;
+
+  width: 100%;
+
+  padding: 9px;
+
+  border-radius: 4px;
+
+  background: linear-gradient(180deg, #4c0086 0%, #160543 46.5%);
+
+  box-shadow: 0px -6px 17.4px 0px hsla(0, 0%, 0%, 0.4) inset;
+
+  z-index: 3;
+}
+
+.meteor {
+  @extend %_item-position;
+
+  width: 46%;
+  top: -82%;
+  left: 0;
+}
+
+.astronaut {
+  @extend %_item-position;
+
+  width: 26%;
+  right: 3px;
+  top: -65%;
+}
+
+.heroBg {
+  grid-area: 1/1 / 2/2;
+}
+
+.meteorBalanceContainer {
+  grid-area: 1/1 / 2/2;
+
+  width: 56%;
+
+  margin-left: 32%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 2;
+}
+
+.meteorBalance {
+  font-family: "Bangers", serif;
+
+  font-size: 32px;
+}
+
+.meteorBalanceTitle {
+  font-family: "Inria Sans", serif;
+
+  font-size: 10px;
+
+  color: hsla(36, 99%, 49%, 1);
+}
+
+.heroBoxDescription {
+  grid-area: 1/1 / 2/2;
+
+  padding: 2px;
+
+  margin: 10px 3% 0;
+
+  box-shadow: 0px 0px 10px 0px hsla(276, 100%, 50%, 0.8);
+}
+
+.heroDescription {
+  padding: 6px 8px;
+
+  display: grid;
+
+  border-radius: 4px;
+
+  background: linear-gradient(38.31deg, #4c0057 1.12%, #0a0a0a 96.82%);
+}
+
+.miningSpeedPerHour {
+  position: absolute;
+  bottom: -15%;
+  left: 50%;
+
+  max-width: 50%;
+
+  translate: -50% 0;
+}
+
+.heroDescriptionBg {
+  grid-area: 1/1 / 2/2;
+}
+
+.heroDescriptionContent {
+  grid-area: 1/1 / 2/2;
+
+  display: flex;
+  align-items: end;
+}
+
+.heroDescriptions {
+  flex: 1;
+
+  display: grid;
+  justify-content: center;
+  gap: 6px;
+
+  margin-bottom: 12%;
+
+  z-index: 3;
+}
+
+.description {
+  display: flex;
+  align-items: center;
+
+  font-family: "Inria Sans", serif;
+  font-size: 14px;
+
+  color: hsla(226, 89%, 96%, 1);
+}
+
+.circle {
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    #ffa900 6%,
+    rgba(255, 150, 0, 0.6) 28%,
+    rgba(222, 89, 84, 0.2) 58%,
+    rgba(209, 76, 84, 0) 100%
+  );
+}

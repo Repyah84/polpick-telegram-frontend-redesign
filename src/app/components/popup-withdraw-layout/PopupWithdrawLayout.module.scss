@@ -1,0 +1,27 @@
+.popupWithdrawLayout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.imageContainer {
+  position: relative;
+
+  margin-bottom: -10px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.image {
+  z-index: 2;
+}
+
+.orion {
+  position: absolute;
+  width: 150%;
+
+  left: 50%;
+  top: 50%;
+
+  translate: -50% -50%;
+}

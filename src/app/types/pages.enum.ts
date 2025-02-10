@@ -13,4 +13,5 @@ export enum PolPickPages {
   CHEST_OPEN = "chest-open",
   CHEST = "chest",
   STORE_ITEMS = "store-items",
+  WALLET = "wallet",
 }

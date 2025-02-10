@@ -1,0 +1,63 @@
+.popupWithdrawHero {
+  position: relative;
+
+  width: 100%;
+
+  display: grid;
+}
+
+.bg {
+  grid-area: 1/1 / 2/2;
+}
+
+.content {
+  grid-area: 1/1 / 2/2;
+
+  padding-left: 16px;
+  padding-right: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.balanceContainer {
+  position: relative;
+
+  margin-top: auto;
+  margin-bottom: 5px;
+
+  display: grid;
+}
+
+.image {
+  position: absolute;
+  width: 120px;
+  top: -86px;
+  left: -54px;
+}
+
+.title {
+  font-family: "Bangers", serif;
+  font-size: 18px;
+}
+
+.subTitle {
+  font-family: "Inria Sans", serif;
+  font-size: 12px;
+
+  color: var(--polpick-text-color-primary-ls);
+}
+
+.balance {
+  font-family: "Bangers", serif;
+  font-size: 20px;
+
+  z-index: 2;
+}

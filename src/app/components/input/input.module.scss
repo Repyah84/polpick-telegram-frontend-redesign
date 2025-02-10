@@ -1,50 +1,53 @@
 .inputComponent {
-  --input-color-state: hsla(237, 36%, 22%, 1);
+  --input-colo: hsla(180, 100%, 50%, 1);
+  --input-color-border: hsla(193, 100%, 51%, 1);
+  --input-color-bg: transparent;
+
+  position: relative;
+
+  padding: 1px;
+
+  min-height: 40px;
+
+  padding: 0 10px;
 
   display: inline-flex;
   align-items: center;
-  justify-content: start;
+  justify-content: center;
 
-  background: radial-gradient(
-    112.47% 100% at 50% 0%,
-    #14152e 0%,
-    #0d0e1f 92.42%
-  );
+  background: var(--input-color-bg);
 
-  column-gap: 10px;
+  border-radius: 4px;
 
-  border-radius: 16px;
+  transition: opacity 200ms;
 
-  box-shadow: 0 0 0 2px var(--input-color-state);
+  box-shadow: 0 0 0 1px var(--input-color-border);
 
-  transition-property: box-shadow;
-  transition-duration: 150ms;
+  color: var(--input-colo);
 
-  &[input-size="medium"] .input {
-    padding: 12px 19px;
+  font-family: "Inria Sans", serif;
+  font-size: 16px;
 
-    font-size: 14px;
-    font-weight: 400;
+  &:focus-within {
+    --input-color-bg: linear-gradient(
+      23.99deg,
+      hsla(260, 93%, 52%, 0.3) -19.16%,
+      hsla(180, 100%, 50%, 0.3) 67.01%
+    );
   }
 
-  &[input-size="large"] .input {
-    padding: 20px 24px;
-
-    font-size: 20px;
-    font-weight: 600;
+  &[is-error="true"]:not(:focus-within) {
+    --input-colo: hsla(14, 96%, 51%, 1);
+    --input-color-bg: linear-gradient(
+      23.99deg,
+      rgba(94, 17, 247, 0.3) -19.16%,
+      rgba(212, 47, 85, 0.3) 67.01%
+    );
   }
 
-  //   &:focus-within {
-  //     --input-color-state: var(--extension-field-active);
-  //   }
-
-  //   &[is-error="true"] {
-  //     --input-color-state: var(--extension-error);
-  //   }
-}
-
-.postfix {
-  margin-right: 10px;
+  &[is-error="true"]:not(:focus-within) .error {
+    display: block;
+  }
 }
 
 .input {
@@ -54,15 +57,38 @@
   outline: none;
   background: none;
 
-  width: 100%;
-
-  color: var(--polpick-text-color-primary-l);
+  color: currentColor;
 
   &::placeholder {
-    color: rgb(179, 179, 179);
+    font-size: 16px;
+    color: hsla(207, 62%, 46%, 1);
   }
 
   &:read-only {
     cursor: default;
   }
+}
+
+.error {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  translate: 0 120%;
+
+  font-family: "Inria Sans", serif;
+  font-size: 12px;
+
+  display: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
 }
