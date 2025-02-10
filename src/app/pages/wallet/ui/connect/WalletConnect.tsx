@@ -8,10 +8,6 @@ import { useClipboard } from "../../../../hooks/clipboard";
 import { getShortExpression } from "../../../../utils/get-short-string-expression";
 
 import style from "./WalletConnect.module.scss";
-import {
-  getRandomStatus,
-  PopupWithdrawResultData,
-} from "../../../../widgets/popup-withdraw-result/PopupWithdrawResult";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
