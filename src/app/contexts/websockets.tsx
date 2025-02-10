@@ -37,7 +37,6 @@ export const WebsocketsContext = memo(
     const { lastMessage, readyState, sendMessage } = useWebSocket(
       `${ws}?${params.toString()}`,
       {
-        shouldReconnect: () => true,
         heartbeat: {
           interval: 30000,
           message: JSON.stringify({ event: PolPickWsEvenType.PING }),
