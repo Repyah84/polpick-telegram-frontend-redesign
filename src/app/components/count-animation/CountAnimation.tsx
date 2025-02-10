@@ -35,6 +35,7 @@ export const CountAnimation = memo(
     return (
       <div className={style.countAnimation}>
         <span>{displayValue.toLocaleString()}</span>
+        <span className={style.cast}>{value.toLocaleString()}</span>
       </div>
     );
   }
