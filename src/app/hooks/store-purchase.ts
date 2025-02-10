@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { StoreStateContext } from "../contexts/store";
 import { useTelegramSdk } from "./telegramSdk";
 import { storeBuyItem } from "../api/store/store-buy-item";
+import { useUserInfo } from "./user-info";
 
 export const useStorPurchase = () => {
   const context = useContext(StoreStateContext);
@@ -15,6 +16,7 @@ export const useStorPurchase = () => {
   const [purchasePending, setPurchasePending] = useState(false);
 
   const { openInvoiceLink } = useTelegramSdk();
+  const { userStateRevalidate } = useUserInfo();
 
   const buyPurchase = async (id: string) => {
     if (purchasePending) {
@@ -31,7 +33,7 @@ export const useStorPurchase = () => {
       return;
     }
 
-    openInvoiceLink(invoiceLink.link, () => {});
+    openInvoiceLink(invoiceLink.link, userStateRevalidate);
   };
 
   return { storeData, purchasePending, setStoreData, buyPurchase };

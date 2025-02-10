@@ -7,4 +7,5 @@ export enum PolPickWsEvenType {
   GAME_STATE = "game_state",
   SUBSCRIBE = "subscribe",
   UNSUBSCRIBE = "unsubscribe",
+  PING = "ping",
 }
