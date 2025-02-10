@@ -2,15 +2,22 @@ import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { WalletConnect } from "../connect/WalletConnect";
 import { ButtonBigComponent } from "../../../../components/button-big/ButtonBig";
-import { useTonConnectUI, useTonWallet } from "@tonconnect/ui-react";
+import {
+  useTonConnectUI,
+  Wallet,
+  WalletInfoWithOpenMethod,
+} from "@tonconnect/ui-react";
 
 import style from "./WalletAction.module.scss";
 
-type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+type Props = DetailedHTMLProps<
+  HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly wallet: Wallet | (Wallet & WalletInfoWithOpenMethod) | null;
+};
 
-export const WalletAction = ({ className, ...props }: Props) => {
-  const wallet = useTonWallet();
-
+export const WalletAction = ({ wallet, className, ...props }: Props) => {
   const [tonConnectUI] = useTonConnectUI();
 
   console.log("wallet", wallet, "tonConnectUI", tonConnectUI);

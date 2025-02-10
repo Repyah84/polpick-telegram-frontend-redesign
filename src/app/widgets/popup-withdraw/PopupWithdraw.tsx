@@ -5,6 +5,8 @@ import { PopupWithdrawProgress } from "./ui/progress/PopupWithdrawProgress";
 import { PopupWithdrawInput } from "./ui/input/PopupWithdrawInput";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 
+import tonImage from "../../../assets/img/webp/USDT.webp";
+
 import style from "./PopupWithdraw.module.scss";
 
 export interface PopupWithdrawData {
@@ -73,7 +75,11 @@ export const PopupWithdraw = ({
 
   return (
     <div className={style.popupWithdraw}>
-      <PopupWithdrawLayout>
+      <PopupWithdrawLayout
+        image={
+          <img width={100} className={style.image} src={tonImage} alt="USDT" />
+        }
+      >
         <div className={style.content}>
           <div className={style.titleContainer}>
             <span className={style.title}>USDT</span>
