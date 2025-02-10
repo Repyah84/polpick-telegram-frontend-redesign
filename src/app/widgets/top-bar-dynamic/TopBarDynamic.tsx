@@ -1,21 +1,18 @@
 import { DetailedHTMLProps, HTMLAttributes, memo, useMemo } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
-import { useLocation } from "react-router-dom";
 import { TopBarWidget } from "../top-bar/TopBar";
 import { MeteorWidget } from "../top-bar/ui/meteor/Meteor";
 import { USDT } from "../top-bar/ui/usdt/USDT";
-import { useUserInfo } from "../../hooks/user-info";
 import { RocketWidget } from "../top-bar/ui/rocket/Rocket";
 import { Energy } from "../top-bar/ui/energy/Energy";
+import { useTopBar } from "../../hooks/top-bar";
 
 import style from "./TopBarDynamic.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const TopBarDynamic = memo(({ className, ...props }: Props) => {
-  const { pathname } = useLocation();
-
-  const { userData } = useUserInfo();
+  const { pathname, userData } = useTopBar();
 
   const prefix = useMemo(() => {
     if (

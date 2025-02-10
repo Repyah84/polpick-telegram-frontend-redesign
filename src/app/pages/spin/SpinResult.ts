@@ -4,6 +4,7 @@ import { usePopup } from "../../hooks/popup";
 import { PopupChestOpenData } from "../../widgets/popup-open-chest/PopupOpenChest";
 import { PolPickSlotValue } from "../../types/slot-machine/slot-value";
 import { ChestType } from "../../types/chest/chest-type";
+import { useUserInfo } from "../../hooks/user-info";
 
 const SPIN_REWARD_ADAPTER: Partial<{ [key in PolPickSlotValue]: ChestType }> = {
   common_chest: "CommonChest",
@@ -22,6 +23,7 @@ export const useSpinResult = (
   );
 
   const { openPopup } = usePopup();
+  const { userStateRevalidate } = useUserInfo();
 
   useEffect(() => {
     if (slotsResult === null) {
@@ -83,6 +85,7 @@ export const useSpinResult = (
     chestOpenResultTimer.current = setTimeout(() => {
       openPopup({
         type: "chest-open-result",
+        action: async () => userStateRevalidate(),
       });
     }, 300);
   };

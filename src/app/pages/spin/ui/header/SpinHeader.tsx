@@ -44,7 +44,7 @@ const BOOSTERS: Booster[] = [
 ];
 
 export const SpinHeader = ({ autopilotStatus, className, ...props }: Props) => {
-  console.log("autopilotStatus", autopilotStatus);
+  console.log(autopilotStatus);
 
   const { open } = usePopup([
     {

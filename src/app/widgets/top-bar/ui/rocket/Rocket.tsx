@@ -1,6 +1,7 @@
 import { BoxComponent } from "../../../../components/box/Box";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
 
 import rocketCoinImage from "../../../../../assets/img/webp/rocket-coin.webp";
 
@@ -32,7 +33,7 @@ export const RocketWidget = ({
             </div>
 
             <div className={style.rocketCardContent}>
-              <span className={style.cardText}>{currencyAmount}</span>
+              <CountAnimation duration={2000} value={currencyAmount} />
             </div>
           </div>
         }

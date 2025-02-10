@@ -1,55 +1,44 @@
-import useWebSocket, { ReadyState } from "react-use-websocket";
-import { ws } from "../const/ws-url";
 import { WsSubscriptions } from "../types/ws/subscriptions";
-import { useEffect, useMemo } from "react";
+import { useContext, useEffect } from "react";
+import { WebsocketsContextProvider } from "../contexts/websockets";
+import { PolPickWsEvenType } from "../types/ws/event.enum";
+import { ReadyState } from "react-use-websocket";
 
-export const useWs = (
-  userId: number | undefined,
-  ...subscriptions: Array<WsSubscriptions>
-) => {
-  const params = new URLSearchParams();
+interface WsMessageSendData {
+  event: PolPickWsEvenType;
+  data: Record<string, unknown>;
+}
 
-  if (userId) {
-    params.append("userId", userId.toString());
-  }
+export const useWs = (subscriptions: WsSubscriptions[]) => {
+  const websocketsContext = useContext(WebsocketsContextProvider);
 
-  if (subscriptions && subscriptions.length > 0) {
-    params.append("subscriptions", JSON.stringify(subscriptions));
+  if (websocketsContext === null) {
+    throw new Error("Websockets context not defined");
   }
 
   const {
-    getWebSocket,
-    lastMessage,
-    readyState,
-    sendMessage,
-    sendJsonMessage,
-  } = useWebSocket(`${ws}?${params.toString()}`, {
-    shouldReconnect: () => true,
-  });
-
-  const wsStateConnection = useMemo(() => {
-    return {
-      [ReadyState.CONNECTING]: "Connecting",
-      [ReadyState.OPEN]: "Open",
-      [ReadyState.CLOSING]: "Closing",
-      [ReadyState.CLOSED]: "Closed",
-      [ReadyState.UNINSTANTIATED]: "Uninstantiated",
-    }[readyState];
-  }, [readyState]);
+    websocket: { lastMessage, readyState, sendMessage, subscribe, unsubscribe },
+  } = websocketsContext;
 
   useEffect(() => {
-    console.log("wsStateConnection", wsStateConnection);
-  }, [wsStateConnection]);
+    if (readyState !== ReadyState.OPEN) {
+      return;
+    }
 
-  const closeConnection = () => {
-    getWebSocket()?.close();
+    subscribe(subscriptions);
+
+    return () => {
+      unsubscribe(subscriptions);
+    };
+  }, [readyState]);
+
+  const inSendMessage = (data: WsMessageSendData) => {
+    sendMessage(JSON.stringify(data));
   };
 
   return {
+    readyState,
     lastMessage,
-    wsStateConnection,
-    sendMessage,
-    sendJsonMessage,
-    closeConnection,
+    inSendMessage,
   };
 };

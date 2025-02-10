@@ -3,6 +3,7 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { BoxComponent } from "../../../../components/box/Box";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../../../types/pages.enum";
+import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
 import { WalletPageState } from "../../../../types/wallet/wallet-page-state";
 
 import image from "../../../../../assets/img/webp/USDT.webp";
@@ -35,7 +36,7 @@ export const USDT = ({ value, className, ...props }: Props) => {
               <img className={style.image} src={image} />
             </div>
 
-            <span className={style.value}>{value}</span>
+            <CountAnimation duration={2000} value={value} />
 
             <img
               width={16}

@@ -60,7 +60,7 @@ export const PopupEntity = () => {
 
         <PopupComponent hasPopup={popup.type === "chest-open-result"}>
           <PopupWrapper wrapperColor="violet" closeFn={close}>
-            <PopupChestOpenResult close={close} />
+            <PopupChestOpenResult action={action} close={close} />
           </PopupWrapper>
         </PopupComponent>
 

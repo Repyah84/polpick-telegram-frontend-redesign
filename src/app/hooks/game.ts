@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GameActionTime } from "../types/game-type";
-import { useWs } from "./ws";
 import { PolPickWsEvenType } from "../types/ws/event.enum";
 import { PolPickWsRateEvent } from "../types/ws/rate";
 import { PolPickWsStartEvent } from "../types/ws/start";
@@ -14,6 +13,7 @@ import { PredictResolve } from "../pages/predict/Predict.resolve";
 import { PolPickRate } from "../types/rates/rate";
 import { PolPickConfig } from "../types/config";
 import { useUserInfo } from "./user-info";
+import { useWs } from "./ws";
 
 export const useGame = () => {
   const { trackEvent } = useMetrics({
@@ -24,6 +24,11 @@ export const useGame = () => {
   });
 
   const { userData: userInfoState, updateUserData } = useUserInfo();
+  const { lastMessage, inSendMessage } = useWs([
+    "user_state",
+    "game_state",
+    "rate",
+  ]);
 
   const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,13 +83,6 @@ export const useGame = () => {
     return realtimeData[index];
   }, [realtimeData]);
 
-  const { wsStateConnection, lastMessage, sendMessage } = useWs(
-    userInfoState?.id,
-    "game_state",
-    "user_state",
-    "rate"
-  );
-
   useEffect(() => {
     void PredictResolve().then((response) => {
       const [rates, config, tradingGraph] = response;
@@ -124,7 +122,7 @@ export const useGame = () => {
       return;
     }
 
-    const message = JSON.parse(lastMessage.data);
+    const message = JSON.parse(lastMessage.data as string);
 
     if (message.event === PolPickWsEvenType.RATES) {
       const { rate, timestamp } = message.data as PolPickWsRateEvent["data"];
@@ -251,7 +249,7 @@ export const useGame = () => {
 
     setPrice(price);
 
-    sendMessage(JSON.stringify(data));
+    inSendMessage(data);
   };
 
   const gameRunUp = () => {
@@ -277,13 +275,11 @@ export const useGame = () => {
     isGameRun,
     lastPrice,
     historyBets,
-    lastMessage,
     pointerData,
     gameHistory,
     realtimeData,
     userInfoState,
     lastDataElement,
-    wsStateConnection,
     addBet,
     gameRunUp,
     gameRunDown,
