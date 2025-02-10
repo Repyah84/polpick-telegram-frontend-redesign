@@ -16,6 +16,15 @@ export const useUser = () => {
 
   const tutorialMultiplayerComplete = () => userTutorialMultiplayerComplete();
 
+  const startParam = getStartParam();
+
+  const params = new URLSearchParams(
+    startParam ? startParam.replace("__", "&") : ""
+  );
+
+  const inviteCode = params.get("inviteCode") || undefined;
+  const source = params.get("source") || undefined;
+
   useEffect(() => {
     const userTelegram = getUser();
 
@@ -23,7 +32,7 @@ export const useUser = () => {
       return;
     }
 
-    void getPolPickUser(serializedUser(userTelegram, getStartParam()));
+    void getPolPickUser(serializedUser(userTelegram, inviteCode, source));
   }, []);
 
   const userRevalidate = async () => {
@@ -33,7 +42,7 @@ export const useUser = () => {
       return;
     }
 
-    return getPolPickUser(serializedUser(userTelegram, getStartParam()));
+    return getPolPickUser(serializedUser(userTelegram, inviteCode, source));
   };
 
   return {

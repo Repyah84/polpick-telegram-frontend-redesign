@@ -10,7 +10,8 @@ export const serializedUser = (
     username,
     is_premium,
   }: PolPickUserTelegram,
-  start_param?: string
+  inviteCode?: string,
+  source?: string
 ): PolPickUser => ({
   id,
   firstName: first_name,
@@ -18,5 +19,6 @@ export const serializedUser = (
   lastName: last_name ?? "",
   username: username ?? "",
   isPremium: is_premium ?? false,
-  inviteCode: start_param,
+  inviteCode: inviteCode,
+  source,
 });
