@@ -1,6 +1,8 @@
 import { BoxComponent } from "../../../../components/box/Box";
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { useNavigate } from "react-router-dom";
+import { PolPickPages } from "../../../../types/pages.enum";
 
 import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
@@ -18,8 +20,18 @@ export const MeteorWidget = ({
   className,
   ...props
 }: Props) => {
+  const navigate = useNavigate();
+
+  const onOpenWalletClick = () => {
+    navigate(PolPickPages.WALLET);
+  };
+
   return (
-    <div {...props} className={mergeClassNames(style.meteorWidget, className)}>
+    <div
+      onClick={onOpenWalletClick}
+      className={mergeClassNames(style.meteorWidget, className)}
+      {...props}
+    >
       <BoxComponent
         boxColor="blue"
         boxContent={
