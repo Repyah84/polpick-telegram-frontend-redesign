@@ -18,7 +18,8 @@ export const TopBarDynamic = memo(({ className, ...props }: Props) => {
     if (
       pathname.includes("chest") ||
       pathname.includes("leaderboard") ||
-      pathname === "/predict"
+      pathname === "/predict" ||
+      pathname === "/wallet"
     ) {
       return (
         <MeteorWidget
@@ -38,7 +39,7 @@ export const TopBarDynamic = memo(({ className, ...props }: Props) => {
   }, [pathname, userData]);
 
   const postFix = useMemo(() => {
-    if (pathname.includes("chest")) {
+    if (pathname.includes("chest") || pathname === "/wallet") {
       return <USDT className={style.topBarItem} value={0} />;
     }
 

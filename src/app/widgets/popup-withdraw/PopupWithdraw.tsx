@@ -5,6 +5,8 @@ import { PopupWithdrawProgress } from "./ui/progress/PopupWithdrawProgress";
 import { PopupWithdrawInput } from "./ui/input/PopupWithdrawInput";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 
+import tonImage from "../../../assets/img/webp/USDT.webp";
+
 import style from "./PopupWithdraw.module.scss";
 
 export interface PopupWithdrawData {
@@ -15,7 +17,15 @@ export interface PopupWithdrawData {
   readonly userLevelProgress: number;
 }
 
-export const PopupWithdraw = ({ data }: { data: unknown }) => {
+export const PopupWithdraw = ({
+  data,
+  action,
+  close,
+}: {
+  data: unknown;
+  action: () => Promise<void>;
+  close: () => void;
+}) => {
   const [
     {
       userLevel,
@@ -51,7 +61,9 @@ export const PopupWithdraw = ({ data }: { data: unknown }) => {
       return;
     }
 
-    console.log("Withdraw");
+    action();
+
+    close();
   };
 
   const error =
@@ -63,7 +75,11 @@ export const PopupWithdraw = ({ data }: { data: unknown }) => {
 
   return (
     <div className={style.popupWithdraw}>
-      <PopupWithdrawLayout>
+      <PopupWithdrawLayout
+        image={
+          <img width={100} className={style.image} src={tonImage} alt="USDT" />
+        }
+      >
         <div className={style.content}>
           <div className={style.titleContainer}>
             <span className={style.title}>USDT</span>

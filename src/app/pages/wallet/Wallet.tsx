@@ -1,9 +1,12 @@
+import { useWallet } from "../../hooks/wallet";
 import { WalletAction } from "./ui/action/WalletAction";
 import { HeroWallet } from "./ui/hero/Hero";
 
 import style from "./Wallet.module.scss";
 
 export const WalletPage = () => {
+  const { wallet } = useWallet();
+
   return (
     <div className={style.walletPage}>
       <div className={style.titleContainer}>
@@ -14,7 +17,7 @@ export const WalletPage = () => {
 
       <HeroWallet className={style.heroContainer} />
 
-      <WalletAction className={style.walletAction} />
+      <WalletAction wallet={wallet} className={style.walletAction} />
     </div>
   );
 };

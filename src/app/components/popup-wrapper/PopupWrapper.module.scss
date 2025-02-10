@@ -66,6 +66,15 @@
     background: linear-gradient(360deg, #0b4aaa 9.5%, #00013d 54.5%);
   }
 
+  &[has-color="red"] {
+    background: linear-gradient(
+      179.92deg,
+      #ff0b0b 0.07%,
+      #670a69 44.11%,
+      #00183d 106.74%
+    );
+  }
+
   &[is-fill="true"] {
     height: 100%;
   }

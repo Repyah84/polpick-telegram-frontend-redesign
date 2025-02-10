@@ -4,6 +4,7 @@ import { BoxComponent } from "../../../../components/box/Box";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../../../types/pages.enum";
 import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
+import { WalletPageState } from "../../../../types/wallet/wallet-page-state";
 
 import image from "../../../../../assets/img/webp/USDT.webp";
 import walletImage from "../../../../../assets/img/svg/wallet.svg";
@@ -20,7 +21,9 @@ export const USDT = ({ value, className, ...props }: Props) => {
   const navigate = useNavigate();
 
   const onOpenWalletClick = () => {
-    navigate(PolPickPages.WALLET);
+    navigate(PolPickPages.WALLET, {
+      state: { openPopup: true } satisfies WalletPageState,
+    });
   };
 
   return (

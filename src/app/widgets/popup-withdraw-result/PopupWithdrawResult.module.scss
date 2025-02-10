@@ -1,0 +1,34 @@
+@use "../../../styles/layout";
+
+.popupWithdrawResult {
+  display: grid;
+}
+
+.image {
+  z-index: 3;
+}
+
+.content {
+  padding: 16px;
+
+  display: grid;
+  gap: 10px;
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+.title {
+  font-family: "Bangers", serif;
+  font-size: 22px;
+}
+
+.description {
+  @extend %container;
+
+  font-family: "Inria Sans", serif;
+  font-size: 10px;
+
+  color: hsla(0, 0%, 85%, 1);
+}

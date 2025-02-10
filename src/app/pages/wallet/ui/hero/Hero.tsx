@@ -8,6 +8,7 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import astronaut from "../../../../../assets/img/svg/chill-astronaut.svg";
 import meteor from "../../../../../assets/img/svg/meteor.svg";
+import outline from "../../../../../assets/img/svg/wallet/outline.svg";
 
 import style from "./Hero.module.scss";
 
@@ -68,6 +69,10 @@ export const HeroWallet = ({ className, ...props }: Props) => {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className={style.outlineContainer}>
+              <img className={style.outline} src={outline} />
             </div>
           </div>
         }

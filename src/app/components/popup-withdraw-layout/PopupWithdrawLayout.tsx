@@ -1,16 +1,24 @@
-import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { OrionComponent } from "../orion/Orion";
 
-import tonImage from "../../../assets/img/webp/USDT.webp";
+import imageBg from "../../../assets/img/webp/wallet-bg-image.webp";
 
 import style from "./PopupWithdrawLayout.module.scss";
 
-type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+type Props = DetailedHTMLProps<
+  HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly image: ReactNode;
+  readonly hasBgImage?: boolean;
+};
 
 export const PopupWithdrawLayout = ({
   className,
   children,
+  image,
+  hasBgImage = false,
   ...props
 }: Props) => {
   return (
@@ -19,7 +27,11 @@ export const PopupWithdrawLayout = ({
       {...props}
     >
       <div className={style.imageContainer}>
-        <img width={100} className={style.image} src={tonImage} alt="USDT" />
+        {image}
+
+        {hasBgImage && (
+          <img className={style.image} src={imageBg} width={249} />
+        )}
 
         <OrionComponent
           orionOpacity={0.2}
