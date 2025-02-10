@@ -8,4 +8,5 @@ export interface PolPickUser {
   readonly inviteCode?: string;
   readonly isTutorialCompleted?: boolean;
   readonly isMultiplierTutorialCompleted?: boolean;
+  readonly source?: string;
 }
