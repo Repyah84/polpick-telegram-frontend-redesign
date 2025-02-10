@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { UserStateContext } from "../contexts/user";
 import { PolPickUserInfo } from "../types/user/user-info";
+import { getUserInfo } from "../api/users/info";
 
 export const useUserInfo = () => {
   const context = useContext(UserStateContext);
@@ -19,5 +20,15 @@ export const useUserInfo = () => {
     });
   };
 
-  return { userData, updateUserData };
+  const userStateRevalidate = () => {
+    void getUserInfo().then((response) => {
+      if (response === null) {
+        return;
+      }
+
+      updateUserData(response);
+    });
+  };
+
+  return { userData, updateUserData, userStateRevalidate };
 };

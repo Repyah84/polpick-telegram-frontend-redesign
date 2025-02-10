@@ -5,4 +5,7 @@ export enum PolPickWsEvenType {
   ERROR = "error",
   START = "start",
   GAME_STATE = "game_state",
+  SUBSCRIBE = "subscribe",
+  UNSUBSCRIBE = "unsubscribe",
+  PING = "ping",
 }

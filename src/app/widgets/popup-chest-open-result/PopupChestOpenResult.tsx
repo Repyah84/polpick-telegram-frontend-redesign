@@ -7,14 +7,16 @@ import { OpenChest } from "../open-chest/OpenChest";
 import style from "./PopupChestOpenResult.module.scss";
 
 type Props = {
+  readonly action: () => Promise<void>;
   readonly close: () => void;
 };
 
-export const PopupChestOpenResult = ({ close }: Props) => {
+export const PopupChestOpenResult = ({ action, close }: Props) => {
   const { state } = useLocation();
   const [stateData] = useState(state as ChestRewardInfo);
 
   const onCollectClick = () => {
+    action();
     close();
   };
 

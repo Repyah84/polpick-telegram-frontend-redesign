@@ -2,7 +2,7 @@ import { GameActionTime } from "../game-type";
 import { PolPickWsEvenType } from "./event.enum";
 
 export interface PolPickWsGameEvent {
-  readonly event: PolPickWsEvenType.GAME_FINISHED;
+  readonly event: PolPickWsEvenType.GAME_STATE;
   readonly data: {
     readonly bet: number;
     readonly betType: GameActionTime;
