@@ -6,7 +6,7 @@ import { usePopup } from "../../hooks/popup";
 import { useSlots } from "../../hooks/slots";
 import { useMetrics } from "../../hooks/metrics";
 
-export const useSpin = () => {
+export const useSpinRoot = () => {
   const { trackEvent } = useMetrics({
     header: "Slot",
     data: {

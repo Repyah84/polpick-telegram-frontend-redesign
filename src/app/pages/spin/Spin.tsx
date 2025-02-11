@@ -1,6 +1,6 @@
 import { SlotMachine } from "./ui/slot-machine/SlotMachine";
 import { SpinHeader } from "./ui/header/SpinHeader";
-import { useSpin } from "./SpinContext";
+import { useSpinRoot } from "./SpinRoot";
 
 import style from "./Spin.module.scss";
 
@@ -15,7 +15,7 @@ export const SpinPage = () => {
     slotsResult,
     userState,
     onSpin,
-  } = useSpin();
+  } = useSpinRoot();
 
   return (
     <div className={style.spinPage}>

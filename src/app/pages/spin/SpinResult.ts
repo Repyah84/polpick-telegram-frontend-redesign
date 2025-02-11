@@ -37,8 +37,6 @@ export const useSpinResult = (
     }
 
     if (animationSlotResult === null) {
-      console.log("animationSlotResult", animationSlotResult);
-
       spinStart();
     }
   }, [animationSlotResult]);
