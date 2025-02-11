@@ -13,6 +13,8 @@ import { MeteorCounter } from "../../entities/meteor-counter";
 import { BgAnimation } from "../../widgets/bg-animation/BgAnimation";
 import { TonConnect } from "../../entities/ton";
 import { WebsocketsContext } from "../../contexts/websockets";
+import { Animation } from "../../widgets/animation/Animation";
+import { GameContext } from "../../contexts/games";
 
 import style from "./AppLayout.module.scss";
 
@@ -27,24 +29,28 @@ export const AppLayout = () => {
                 <StoreContext>
                   <TonConnect>
                     <WebsocketsContext>
-                      <MeteorCounter>
-                        <div className={style.appLayout}>
-                          <BgAnimation className={style.bgAnimation} />
+                      <GameContext>
+                        <MeteorCounter>
+                          <div className={style.appLayout}>
+                            <BgAnimation className={style.bgAnimation} />
 
-                          <div className={style.headerContainer}>
-                            <TopBarDynamic className={style.header} />
+                            <div className={style.headerContainer}>
+                              <TopBarDynamic className={style.header} />
+                            </div>
+
+                            <VewTransition
+                              matchesLevel={2}
+                              className={style.main}
+                            />
+
+                            <NavbarWidget className={style.footer} />
+
+                            <Animation className={style.animationContainer} />
                           </div>
 
-                          <VewTransition
-                            matchesLevel={2}
-                            className={style.main}
-                          />
-
-                          <NavbarWidget className={style.footer} />
-                        </div>
-
-                        <PopupEntity />
-                      </MeteorCounter>
+                          <PopupEntity />
+                        </MeteorCounter>
+                      </GameContext>
                     </WebsocketsContext>
                   </TonConnect>
                 </StoreContext>

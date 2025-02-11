@@ -77,29 +77,29 @@ export const useSlots = () => {
   const spin = async () => {
     setShowResult(false);
 
-    return slotMachineSpin().then((slotsData) => {
-      if (slotsData === null) {
-        setShowResult(true);
-        setGameStarted(false);
+    const slotsData = await slotMachineSpin();
 
-        return null;
-      }
+    if (slotsData === null) {
+      setShowResult(true);
+      setGameStarted(false);
 
-      setGameStarted(true);
+      return null;
+    }
 
-      animationTime.current = setAnimationTime(slotsData);
+    setGameStarted(true);
 
-      timerResult.current = setTimeout(() => {
-        setShowResult(true);
-        setGameStarted(false);
-        setPreviousState(slotsData.slots);
-      }, animationTime.current + 500);
+    animationTime.current = setAnimationTime(slotsData);
 
-      setSlotsResult(slotsData);
-      setCurrentState(slotsData.slots);
+    timerResult.current = setTimeout(() => {
+      setShowResult(true);
+      setGameStarted(false);
+      setPreviousState(slotsData.slots);
+    }, animationTime.current + 500);
 
-      return slotsData;
-    });
+    setSlotsResult(slotsData);
+    setCurrentState(slotsData.slots);
+
+    return slotsData;
   };
 
   const clearTimer = () => {
