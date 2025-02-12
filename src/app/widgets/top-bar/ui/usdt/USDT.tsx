@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../../../types/pages.enum";
 import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
 import { WalletPageState } from "../../../../types/wallet/wallet-page-state";
+import { useGames } from "../../../../hooks/games";
 
 import image from "../../../../../assets/img/webp/USDT.webp";
 import walletImage from "../../../../../assets/img/svg/wallet.svg";
@@ -20,7 +21,13 @@ type Props = DetailedHTMLProps<
 export const USDT = ({ value, className, ...props }: Props) => {
   const navigate = useNavigate();
 
+  const { gameIsRun } = useGames();
+
   const onOpenWalletClick = () => {
+    if (gameIsRun !== null) {
+      return;
+    }
+
     navigate(PolPickPages.WALLET, {
       state: { openPopup: true } satisfies WalletPageState,
     });

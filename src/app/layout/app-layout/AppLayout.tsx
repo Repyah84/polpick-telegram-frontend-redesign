@@ -15,50 +15,53 @@ import { TonConnect } from "../../entities/ton";
 import { WebsocketsContext } from "../../contexts/websockets";
 import { Animation } from "../../widgets/animation/Animation";
 import { GameContext } from "../../contexts/games";
+import { LottieContext } from "../../contexts/lottie";
 
 import style from "./AppLayout.module.scss";
 
 export const AppLayout = () => {
   return (
-    <SoundContext>
-      <UserContext>
-        <PopupContext>
-          <SnackbarContext>
-            <LeaderboardContext>
-              <QuestContext>
-                <StoreContext>
-                  <TonConnect>
-                    <WebsocketsContext>
-                      <GameContext>
-                        <div className={style.appLayout}>
-                          <BgAnimation className={style.bgAnimation} />
+    <LottieContext>
+      <SoundContext>
+        <UserContext>
+          <PopupContext>
+            <SnackbarContext>
+              <LeaderboardContext>
+                <QuestContext>
+                  <StoreContext>
+                    <TonConnect>
+                      <WebsocketsContext>
+                        <GameContext>
+                          <div className={style.appLayout}>
+                            <BgAnimation className={style.bgAnimation} />
 
-                          <MeteorCounter>
-                            <div className={style.headerContainer}>
-                              <TopBarDynamic className={style.header} />
-                            </div>
-                          </MeteorCounter>
+                            <MeteorCounter>
+                              <div className={style.headerContainer}>
+                                <TopBarDynamic className={style.header} />
+                              </div>
+                            </MeteorCounter>
 
-                          <VewTransition
-                            matchesLevel={2}
-                            className={style.main}
-                          />
+                            <VewTransition
+                              matchesLevel={2}
+                              className={style.main}
+                            />
 
-                          <NavbarWidget className={style.footer} />
+                            <NavbarWidget className={style.footer} />
 
-                          <Animation className={style.animationContainer} />
-                        </div>
+                            <Animation className={style.animationContainer} />
+                          </div>
 
-                        <PopupEntity />
-                      </GameContext>
-                    </WebsocketsContext>
-                  </TonConnect>
-                </StoreContext>
-              </QuestContext>
-            </LeaderboardContext>
-          </SnackbarContext>
-        </PopupContext>
-      </UserContext>
-    </SoundContext>
+                          <PopupEntity />
+                        </GameContext>
+                      </WebsocketsContext>
+                    </TonConnect>
+                  </StoreContext>
+                </QuestContext>
+              </LeaderboardContext>
+            </SnackbarContext>
+          </PopupContext>
+        </UserContext>
+      </SoundContext>
+    </LottieContext>
   );
 };

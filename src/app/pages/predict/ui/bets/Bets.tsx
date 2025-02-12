@@ -4,11 +4,11 @@ import { Pointer, SliderComponent } from "../../../../components/slider/Slider";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { ImageWrapper } from "../../../../components/image-wrapper/ImageWrapper";
 import { PolPickGame } from "../../../../types/game";
+import { usePopup } from "../../../../hooks/popup";
 
 import archive from "../../../../../assets/img/webp/archive.webp";
 
 import style from "./Bets.module.scss";
-import { usePopup } from "../../../../hooks/popup";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,

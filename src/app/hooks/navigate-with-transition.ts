@@ -1,21 +1,28 @@
-// import { flushSync } from "react-dom";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useGames } from "./games";
 
-export const useNavigateWithTransition = () => {
-  const navigate = useNavigate();
+export const useMainNavigation = () => {
   const location = useLocation();
 
-  const navigationWithTransition =
+  const navigate = useNavigate();
+
+  const { gameIsRun } = useGames();
+
+  const navigation =
     (link: string | undefined) =>
     (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
       e.preventDefault();
 
-      if (link === undefined || location.pathname === link) {
+      if (
+        link === undefined ||
+        location.pathname === link ||
+        gameIsRun !== null
+      ) {
         return;
       }
 
       navigate(link);
     };
 
-  return { navigationWithTransition, location, navigate };
+  return { location, navigation, navigate };
 };

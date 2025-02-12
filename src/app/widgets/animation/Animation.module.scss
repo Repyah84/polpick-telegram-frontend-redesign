@@ -14,5 +14,17 @@
 .animationsContainer {
   position: absolute;
 
-  z-index: 9;
+  z-index: 5;
+}
+
+.gameAnimationContainer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: inline-flex;
+  justify-content: center;
+
+  z-index: 5;
 }

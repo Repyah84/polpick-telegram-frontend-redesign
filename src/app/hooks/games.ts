@@ -9,7 +9,7 @@ export const useGames = () => {
   }
 
   const {
-    game: { gameIsRun, slotIsRun, slotsResult },
+    game: { gameIsRun, slotIsRun, slotsResult, predictResult },
     setGame,
   } = context;
 
@@ -17,5 +17,5 @@ export const useGames = () => {
     setGame((state) => ({ ...state, ...value }));
   };
 
-  return { gameIsRun, slotIsRun, slotsResult, updateGames };
+  return { gameIsRun, slotIsRun, slotsResult, predictResult, updateGames };
 };
