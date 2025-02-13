@@ -1,7 +1,7 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { PolPickLink } from "../../../../types/link";
 import { PolPickPages } from "../../../../types/pages.enum";
-import { useNavigateWithTransition } from "../../../../hooks/navigate-with-transition";
+import { useMainNavigation } from "../../../../hooks/navigate-with-transition";
 import { NavItem } from "../nav-item/NavItem";
 import { NavBarCenterElement } from "../center-element/NavBarCenterElement";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
@@ -80,7 +80,7 @@ export const NavItems = ({
   className,
   ...props
 }: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
-  const { navigationWithTransition } = useNavigateWithTransition();
+  const { navigation } = useMainNavigation();
 
   return (
     <div {...props} className={mergeClassNames(style.navItems, className)}>
@@ -91,7 +91,7 @@ export const NavItems = ({
           linkTitle={title}
           linkImage={image}
           className={style.link}
-          onClick={navigationWithTransition(link)}
+          onClick={navigation(link)}
         />
       ))}
 

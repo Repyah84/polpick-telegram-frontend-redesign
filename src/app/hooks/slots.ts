@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useRef, useState } from "react";
 import { slotMachineSpin } from "../api/slot-machine/spin";
 import { PolPickSlot } from "../types/slot-machine/slot";
@@ -23,11 +22,11 @@ const setAnimationTime = ({ reward }: PolPickSlotMachineSpin): number => {
 };
 
 export const useSlots = () => {
+  const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
   const animationTime = useRef(3000);
 
   const { userData: userState, updateUserData } = useUserInfo();
   const { lastMessage } = useWs(["user_state"]);
-  const timerResult = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [gameStarted, setGameStarted] = useState(false);
   const [showResult, setShowResult] = useState(false);
@@ -40,6 +39,8 @@ export const useSlots = () => {
   const [currentState, setCurrentState] =
     useState<PolPickSlot[]>(INITIAL_VALUE);
   const [previousState, setPreviousState] = useState(INITIAL_VALUE);
+
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     if (lastMessage === null) {
@@ -75,31 +76,38 @@ export const useSlots = () => {
   }, []);
 
   const spin = async () => {
+    if (pending) {
+      return null;
+    }
+
     setShowResult(false);
+    setPending(true);
 
-    return slotMachineSpin().then((slotsData) => {
-      if (slotsData === null) {
-        setShowResult(true);
-        setGameStarted(false);
+    const slotsData = await slotMachineSpin();
 
-        return null;
-      }
+    setPending(false);
 
-      setGameStarted(true);
+    if (slotsData === null) {
+      setShowResult(true);
+      setGameStarted(false);
 
-      animationTime.current = setAnimationTime(slotsData);
+      return null;
+    }
 
-      timerResult.current = setTimeout(() => {
-        setShowResult(true);
-        setGameStarted(false);
-        setPreviousState(slotsData.slots);
-      }, animationTime.current + 500);
+    setGameStarted(true);
 
-      setSlotsResult(slotsData);
-      setCurrentState(slotsData.slots);
+    animationTime.current = setAnimationTime(slotsData);
 
-      return slotsData;
-    });
+    timerResult.current = setTimeout(() => {
+      setShowResult(true);
+      setGameStarted(false);
+      setPreviousState(slotsData.slots);
+    }, animationTime.current + 500);
+
+    setSlotsResult(slotsData);
+    setCurrentState(slotsData.slots);
+
+    return slotsData;
   };
 
   const clearTimer = () => {
@@ -114,6 +122,7 @@ export const useSlots = () => {
     currentState,
     previousState,
     slotsResult,
+    pending,
     userState,
     showResult,
     gameStarted,

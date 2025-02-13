@@ -1,0 +1,72 @@
+.lottieLoop {
+  width: 140px;
+
+  animation: polpick-game-start 700ms forwards ease-out;
+}
+
+.lottieWin {
+  --polpick-game-anchor-position: 0;
+
+  --animation-position: calc(
+    (var(--polpick-app-height) - 130px - var(--polpick-game-anchor-position)) *
+      -1
+  );
+
+  width: 140px;
+
+  animation: polpick-game-win 2000ms forwards;
+
+  will-change: scale, translate, rotate;
+}
+
+.lottieLose {
+  width: 140px;
+}
+
+@keyframes polpick-game-start {
+  0% {
+    scale: 2.5;
+    translate: 0 -300px;
+  }
+  40% {
+    scale: 2.5;
+    translate: 0 -300px;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes polpick-game-win {
+  0% {
+    scale: 1;
+    translate: 0;
+    rotate: 0;
+  }
+  50% {
+    scale: 1;
+    rotate: 30deg;
+    translate: 60px var(--animation-position);
+  }
+  60% {
+    scale: 1;
+    rotate: 30deg;
+    translate: 60px calc(var(--animation-position) + 10px);
+  }
+  70% {
+    scale: 1;
+    rotate: 30deg;
+    translate: 60px calc(var(--animation-position) - 10px);
+  }
+  80% {
+    scale: 1;
+    rotate: 30deg;
+    translate: 60px var(--animation-position);
+  }
+  100% {
+    scale: 0;
+    rotate: 90deg;
+    translate: 120px calc(var(--animation-position) - 40px);
+  }
+}

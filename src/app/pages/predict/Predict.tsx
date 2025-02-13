@@ -4,11 +4,10 @@ import { useGame } from "../../hooks/game";
 import { GameHistoryComponent } from "./ui/game-history/GameHistory";
 import { EnergyEmptyUi } from "./ui/energy-empty/EnergyEmpty";
 import { ChartLayout } from "./ui/layout/Layout";
-import { useEffect, useRef } from "react";
 import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { Bets } from "./ui/bets/Bets";
 import { ChartComponent } from "./ui/chart/Chart";
-import { useSound } from "../../hooks/sounds";
+import { useLottie } from "../../hooks/lottie";
 
 import style from "./Predict.module.scss";
 
@@ -17,7 +16,7 @@ const valueIsNotNull = (value: unknown): value is NonNullable<unknown> => {
 };
 
 export const PredictPage = () => {
-  const rocketandcoins = useRef<unknown>(null);
+  const { lottie } = useLottie();
 
   const {
     win,
@@ -39,31 +38,6 @@ export const PredictPage = () => {
     gameRunUp,
   } = useGame();
 
-  const { startPlaySound, startPlayWithFilter, stopSound } = useSound();
-
-  useEffect(() => {
-    import("../../../assets/lotties/rocketandcoins.json").then((module) => {
-      rocketandcoins.current = module.default;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (isGameRun === null) {
-      startPlayWithFilter({
-        soundKey: "bitcoinRate",
-        filterType: "lowpass",
-        filterValue: 500,
-        loop: true,
-      });
-    } else {
-      startPlaySound("bitcoinRate", true);
-    }
-
-    return () => {
-      stopSound("bitcoinRate");
-    };
-  }, [isGameRun]);
-
   return (
     <div className={style.predictPage}>
       <div className={style.wrapper}>
@@ -76,7 +50,10 @@ export const PredictPage = () => {
             <EarnPageTimerUi className={style.timerContainer} time={gameTime} />
           )}
 
-          <div className={style.chartContainer}>
+          <div
+            chart-container="result-animation"
+            className={style.chartContainer}
+          >
             {realtimeData.length > 0 && userInfoState && (
               <ChartComponent
                 gameEndDelay={500}
@@ -93,7 +70,7 @@ export const PredictPage = () => {
           </div>
 
           <div className={style.gameResultContainer}>
-            {win !== null && valueIsNotNull(rocketandcoins.current) && (
+            {win !== null && valueIsNotNull(lottie.rocketandcoins) && (
               <GameOverComponent
                 hasMultiplayer={false}
                 coinsWon={historyBets[0]?.winAmount + bet}
@@ -102,7 +79,7 @@ export const PredictPage = () => {
                 price={price}
                 lastPrise={lastPrice}
                 win={win}
-                rocketandcoins={rocketandcoins.current}
+                rocketandcoins={lottie.rocketandcoins}
               />
             )}
           </div>

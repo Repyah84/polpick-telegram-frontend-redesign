@@ -3,6 +3,7 @@ import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../../../types/pages.enum";
+import { useGames } from "../../../../hooks/games";
 
 import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
@@ -22,7 +23,13 @@ export const MeteorWidget = ({
 }: Props) => {
   const navigate = useNavigate();
 
+  const { gameIsRun } = useGames();
+
   const onOpenWalletClick = () => {
+    if (gameIsRun !== null) {
+      return;
+    }
+
     navigate(PolPickPages.WALLET);
   };
 

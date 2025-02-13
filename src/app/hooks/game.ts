@@ -14,8 +14,13 @@ import { PolPickRate } from "../types/rates/rate";
 import { PolPickConfig } from "../types/config";
 import { useUserInfo } from "./user-info";
 import { useWs } from "./ws";
+import { useGames } from "./games";
+import { useSound } from "./sounds";
 
 export const useGame = () => {
+  const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const { trackEvent } = useMetrics({
     header: "Graph",
     data: {
@@ -23,15 +28,15 @@ export const useGame = () => {
     },
   });
 
+  const { updateGames } = useGames();
+  const { startPlaySound, startPlayWithFilter, stopSound } = useSound();
+
   const { userData: userInfoState, updateUserData } = useUserInfo();
   const { lastMessage, inSendMessage } = useWs([
     "user_state",
     "game_state",
     "rate",
   ]);
-
-  const closeGameResultRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const gameEndDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   //TODO refactor make one object state
   const [config, setConfig] = useState<PolPickConfig | null>(null);
@@ -102,6 +107,10 @@ export const useGame = () => {
         );
       }
     });
+
+    return () => {
+      setIsGameRun(null);
+    };
   }, []);
 
   useEffect(() => {
@@ -208,6 +217,8 @@ export const useGame = () => {
   }, [lastMessage]);
 
   useEffect(() => {
+    updateGames({ predictResult: win });
+
     closeGameResultRef.current = setTimeout(() => {
       setWin(null);
 
@@ -221,6 +232,25 @@ export const useGame = () => {
       };
     }, 5000);
   }, [win]);
+
+  useEffect(() => {
+    updateGames({ gameIsRun: isGameRun });
+
+    if (isGameRun === null) {
+      startPlayWithFilter({
+        soundKey: "bitcoinRate",
+        filterType: "lowpass",
+        filterValue: 500,
+        loop: true,
+      });
+    } else {
+      startPlaySound("bitcoinRate", true);
+    }
+
+    return () => {
+      stopSound("bitcoinRate");
+    };
+  }, [isGameRun]);
 
   const sendWsMessage = (betType: GameActionTime) => {
     if (

@@ -1,14 +1,12 @@
 import { createContext, memo, ReactNode, useState } from "react";
-import { PolPickSlotValue } from "../types/slot-machine/slot-value";
+import { PolPickSlotMachineSpin } from "../types/slot-machine/spin";
+import { GameActionTime } from "../types/game-type";
 
-export type GameMultiplayer = Extract<
-  PolPickSlotValue,
-  "multiplier_2x" | "multiplier_3x" | "multiplier_5x"
->;
 export interface Game {
-  readonly gameIsRun: boolean;
+  readonly gameIsRun: GameActionTime;
   readonly slotIsRun: boolean;
-  readonly hasMultiplayer: GameMultiplayer | null;
+  readonly predictResult: boolean | null;
+  readonly slotsResult: PolPickSlotMachineSpin | null;
 }
 
 export interface GameState {
@@ -20,9 +18,10 @@ export const GameStateContext = createContext<GameState | null>(null);
 
 export const GameContext = memo(({ children }: { children: ReactNode }) => {
   const [game, setGame] = useState<Game>({
-    gameIsRun: false,
     slotIsRun: false,
-    hasMultiplayer: null,
+    gameIsRun: null,
+    slotsResult: null,
+    predictResult: null,
   });
 
   return (

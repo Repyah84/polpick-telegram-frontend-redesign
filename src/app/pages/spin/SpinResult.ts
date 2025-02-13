@@ -5,6 +5,8 @@ import { PopupChestOpenData } from "../../widgets/popup-open-chest/PopupOpenChes
 import { PolPickSlotValue } from "../../types/slot-machine/slot-value";
 import { ChestType } from "../../types/chest/chest-type";
 import { useUserInfo } from "../../hooks/user-info";
+import { PolPickUserInfo } from "../../types/user/user-info";
+import { useGames } from "../../hooks/games";
 
 const SPIN_REWARD_ADAPTER: Partial<{ [key in PolPickSlotValue]: ChestType }> = {
   common_chest: "CommonChest",
@@ -13,8 +15,9 @@ const SPIN_REWARD_ADAPTER: Partial<{ [key in PolPickSlotValue]: ChestType }> = {
 
 export const useSpinResult = (
   isLongPress: boolean,
+  showResult: boolean,
+  userInfo: PolPickUserInfo | null,
   slotsResult: PolPickSlotMachineSpin | null,
-  animationTime: number,
   spinStart: () => void,
   stopAutoSpin: () => void
 ) => {
@@ -24,51 +27,44 @@ export const useSpinResult = (
 
   const { openPopup } = usePopup();
   const { userStateRevalidate } = useUserInfo();
+  const { updateGames, slotsResult: animationSlotResult } = useGames();
 
   useEffect(() => {
-    if (slotsResult === null) {
+    if (!isLongPress || userInfo === null || userInfo.energy === 0) {
       stopAutoSpin();
 
       return;
     }
 
-    let timer: ReturnType<typeof setTimeout> | null = null;
-
-    if (isLongPress) {
-      timer = setTimeout(spinStart, animationTime + 2000);
+    if (animationSlotResult === null) {
+      spinStart();
     }
-
-    return () => {
-      if (timer !== null) {
-        clearTimeout(timer);
-
-        timer = null;
-      }
-    };
-  }, [isLongPress, slotsResult]);
+  }, [animationSlotResult]);
 
   useEffect(() => {
-    if (slotsResult === null || slotsResult.reward === null) {
+    if (slotsResult === null || slotsResult.reward === null || !showResult) {
       return;
     }
+
+    updateGames({ slotsResult });
 
     const reward = SPIN_REWARD_ADAPTER[slotsResult.reward.value];
 
-    if (reward === undefined) {
-      return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    if (reward !== undefined) {
+      stopAutoSpin();
+
+      timer = setTimeout(() => {
+        openPopup({
+          type: "chest-open",
+          data: {
+            chestType: reward,
+          } satisfies PopupChestOpenData,
+          action: popupAction,
+        });
+      }, 2500);
     }
-
-    stopAutoSpin();
-
-    const timer = setTimeout(() => {
-      openPopup({
-        type: "chest-open",
-        data: {
-          chestType: reward,
-        } satisfies PopupChestOpenData,
-        action: popupAction,
-      });
-    }, animationTime + 1000);
 
     return () => {
       if (chestOpenResultTimer.current !== null) {
@@ -77,9 +73,13 @@ export const useSpinResult = (
         chestOpenResultTimer.current = null;
       }
 
-      clearTimeout(timer);
+      if (timer !== null) {
+        clearTimeout(timer);
+
+        timer = null;
+      }
     };
-  }, [slotsResult]);
+  }, [showResult]);
 
   const popupAction = async () => {
     chestOpenResultTimer.current = setTimeout(() => {

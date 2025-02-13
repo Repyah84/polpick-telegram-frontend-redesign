@@ -21,6 +21,16 @@ export const useWs = (subscriptions: WsSubscriptions[]) => {
   } = websocketsContext;
 
   useEffect(() => {
+    const connectionStatus = {
+      [ReadyState.CONNECTING]: "Connecting",
+      [ReadyState.OPEN]: "Open",
+      [ReadyState.CLOSING]: "Closing",
+      [ReadyState.CLOSED]: "Closed",
+      [ReadyState.UNINSTANTIATED]: "Uninstantiated",
+    }[readyState];
+
+    console.log(connectionStatus);
+
     if (readyState !== ReadyState.OPEN) {
       return;
     }

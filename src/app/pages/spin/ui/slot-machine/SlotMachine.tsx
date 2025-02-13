@@ -76,7 +76,11 @@ export const SlotMachine = ({
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
 
   const { handlers, isLongPress, setIsLongPress } = useLongPress(300);
-  const { setSlotSpinStep, startPlaySound } = useSpinSounds(gameStarted);
+  const { setSlotSpinStep, startPlaySound } = useSpinSounds(
+    gameStarted,
+    showResult,
+    slotsResult
+  );
 
   const animations = useMemo(
     () =>
@@ -166,8 +170,9 @@ export const SlotMachine = ({
 
   useSpinResult(
     isLongPress,
+    showResult,
+    userInfo,
     slotsResult,
-    animationTime,
     spinStart,
     stopAutoSpin
   );
