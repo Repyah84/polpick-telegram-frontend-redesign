@@ -16,7 +16,7 @@ export const BuildPage = () => {
       preserveDrawingBuffer: true,
       skeleton: "/LuckyRocket_Character_Astronaut.json",
       atlas: "/LuckyRocket_Character_Astronaut.atlas.txt",
-      animation: "fly",
+      animation: "idle",
       showControls: false,
       showLoading: false,
       success: (player) => {
