@@ -16,19 +16,21 @@ export const BuildPage = () => {
       preserveDrawingBuffer: true,
       skeleton: "/LuckyRocket_Character_Astronaut.json",
       atlas: "/LuckyRocket_Character_Astronaut.atlas.txt",
+      animation: "fly",
       showControls: false,
       showLoading: false,
       success: (player) => {
-        console.log(
-          "@@@@@@",
-          player.animationState?.data.skeletonData.animations
-        );
+        console.log("@@@@@@", player.animationState?.data.skeletonData);
 
         const skeleton = player.skeleton;
 
         if (skeleton === null) {
           return;
         }
+
+        setTimeout(() => {
+          skeleton.setSkinByName("2.Helmet_Upgrade");
+        }, 3000);
       },
     });
 
