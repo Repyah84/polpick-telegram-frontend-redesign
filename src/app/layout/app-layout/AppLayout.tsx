@@ -32,26 +32,26 @@ export const AppLayout = () => {
                     <TonConnect>
                       <WebsocketsContext>
                         <GameContext>
-                          <div className={style.appLayout}>
-                            <BgAnimation className={style.bgAnimation} />
+                          <MeteorCounter>
+                            <div className={style.appLayout}>
+                              <BgAnimation className={style.bgAnimation} />
 
-                            <MeteorCounter>
                               <div className={style.headerContainer}>
                                 <TopBarDynamic className={style.header} />
                               </div>
-                            </MeteorCounter>
 
-                            <VewTransition
-                              matchesLevel={2}
-                              className={style.main}
-                            />
+                              <VewTransition
+                                matchesLevel={2}
+                                className={style.main}
+                              />
 
-                            <NavbarWidget className={style.footer} />
+                              <NavbarWidget className={style.footer} />
 
-                            <Animation className={style.animationContainer} />
-                          </div>
+                              <Animation className={style.animationContainer} />
+                            </div>
 
-                          <PopupEntity />
+                            <PopupEntity />
+                          </MeteorCounter>
                         </GameContext>
                       </WebsocketsContext>
                     </TonConnect>
