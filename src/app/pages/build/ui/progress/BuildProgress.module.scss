@@ -1,0 +1,31 @@
+.buildProgress {
+  display: grid;
+
+  font-family: "Bangers", serif;
+  font-size: 14px;
+
+  color: var(--polpick-text-color-white);
+}
+
+.progress {
+  height: 12px;
+
+  border: 1px solid hsla(177, 100%, 63%, 1);
+
+  background: none;
+}
+
+.rewardWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 12px;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+
+  column-gap: 4px;
+}

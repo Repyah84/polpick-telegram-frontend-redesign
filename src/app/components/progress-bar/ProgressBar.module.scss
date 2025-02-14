@@ -1,5 +1,6 @@
 .progressBar {
   --polpick-progress-bar-color: currentColor;
+  --polpick-progress-box-shadow: none;
   --polpick-progress-bar-value: 0%;
 
   overflow: hidden;
@@ -51,6 +52,17 @@
   &[has-color="red"] {
     --polpick-progress-bar-color: var(--polpick-color-wrong-xl);
   }
+
+  &[has-color="levelUp"] {
+    --polpick-progress-bar-color: linear-gradient(
+      269.51deg,
+      #fd7e00 8.28%,
+      #93004c 49.89%,
+      #300e44 90.67%
+    );
+
+    --polpick-progress-box-shadow: 0px -2px 2px 0px hsla(258, 100%, 14%, 0.6) inset;
+  }
 }
 
 .progress {
@@ -63,6 +75,8 @@
   border-radius: var(--polpick-progress-bar-br);
 
   background: var(--polpick-progress-bar-color);
+
+  box-shadow: var(--polpick-progress-box-shadow);
 }
 
 .content {

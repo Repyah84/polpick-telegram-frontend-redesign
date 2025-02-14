@@ -10,7 +10,8 @@ export type ProgressBarColor =
   | "accept"
   | "grey"
   | "green"
-  | "red";
+  | "red"
+  | "levelUp";
 
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
