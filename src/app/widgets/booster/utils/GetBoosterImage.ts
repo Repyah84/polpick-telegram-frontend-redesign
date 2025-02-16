@@ -5,6 +5,8 @@ import { PopupType } from "../../../contexts/popup";
 import alien from "../../../../assets/img/webp/alien.webp";
 import energy from "../../../../assets/img/webp/battery-up.webp";
 
+import SlotIcon from "../../../../assets/img/svg/slot-icon.svg";
+
 export interface BoosterMeta {
   readonly src: string;
   readonly style: CSSProperties;
@@ -44,6 +46,18 @@ const BOOSTER_META_DATA = new Map<PopupType, BoosterMeta>([
         width: "90%",
         left: 3,
         top: -10,
+      },
+    },
+  ],
+  [
+    "lucky-spin",
+    {
+      src: SlotIcon,
+      style: {
+        position: "absolute",
+        width: "90%",
+        left: 3,
+        top: -5,
       },
     },
   ],

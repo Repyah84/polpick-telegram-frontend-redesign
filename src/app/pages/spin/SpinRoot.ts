@@ -15,7 +15,7 @@ export const useSpinRoot = () => {
   });
 
   const { openPopup } = usePopup();
-  const { autopilotStatus } = useAutopilot();
+  const { autopilotStatus, getAutopilotStatus } = useAutopilot();
   const { rewards } = useRewards();
 
   const {
@@ -76,5 +76,6 @@ export const useSpinRoot = () => {
     autopilotStatus,
     openPopup,
     onSpin,
+    getAutopilotStatus,
   };
 };

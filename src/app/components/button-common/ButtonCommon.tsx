@@ -4,7 +4,13 @@ import { BoxComponent, BoxComponentColor } from "../box/Box";
 
 import style from "./ButtonCommon.module.scss";
 
-type ButtonCommonColor = "primary" | "secondary" | "accept" | "pending";
+type ButtonCommonColor =
+  | "primary"
+  | "secondary"
+  | "accept"
+  | "pending"
+  | "disabled"
+  | "active";
 
 type Props = DetailedHTMLProps<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -20,6 +26,8 @@ const BOX_COLOR: { [key in ButtonCommonColor]: BoxComponentColor } = {
   accept: "blueWhiteX",
   secondary: "blueWhite",
   pending: "white",
+  disabled: "greyDark",
+  active: "greyLight",
 };
 
 export const ButtonCommon = ({

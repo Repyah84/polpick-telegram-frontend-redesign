@@ -1,0 +1,122 @@
+.cardWrapper {
+  position: relative;
+}
+
+.card {
+  background: linear-gradient(360deg, #01000A 0%, #110476 82%);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 16px 16px;
+  border: 0.5px solid #11EADF66;
+  border-radius: 8px;
+}
+
+.inactive {
+  opacity: 60%;
+}
+
+.avatar {
+  position: absolute;
+  z-index: 1;
+  bottom: -12px;
+  left: -40px;
+  height: 170px;
+}
+
+.header {
+  font-size: 18px;
+  text-align: center;
+  font-family: "Bangers";
+  font-weight: 400;
+}
+
+.headerContainer {
+  min-height: 62px;
+}
+
+.description {
+  color: #D9D9D9;
+  font-size: 10px;
+  text-align: center;
+  font-family: sans-serif;
+  padding-top: 5px;
+}
+
+.reward {
+  height: 72px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.rewardItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button {
+  width: 100%;
+  z-index: 1;
+  height: 30px;
+}
+
+.buttonContainer {
+  z-index: 2;
+  position: absolute;
+  bottom: 16px;
+  width: calc(100% - 32px);
+  left: 50%;
+  transform: translate(-50%);
+  height: 30px;
+}
+
+.buttonContent {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.unactive {
+  background: linear-gradient(180deg, #B5B5B5 0%, #18171B 82%);
+}
+
+.whiteColor {
+  color: #fff;
+}
+
+#countGray {
+  background: linear-gradient(180deg, #B5B5B5 0%, rgba(24, 23, 27, 0.4) 82%);
+
+  span {
+    background: linear-gradient(180deg, #FFFFFF 62.85%, rgba(255, 255, 255, 0) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.buttonLimit {
+  font-size: 16px;
+  color: #2d7dbe;
+}
+
+.rewardCount {
+  font-weight: 400;
+  font-size: 11px;
+  font-family: "Bangers";
+  background-image: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+.rewardCount img {
+  height: 13px;
+  width: 10px;
+  margin-right: 4px;
+}

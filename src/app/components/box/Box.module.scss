@@ -6,37 +6,29 @@
   border-radius: 4px;
 
   &[has-color="white"] {
-    background: linear-gradient(
-      0deg,
-      rgba(29, 20, 88, 0.8) 0%,
-      rgba(174, 173, 171, 0.8) 48%,
-      rgba(255, 255, 254, 0.8) 100%
-    );
+    background: linear-gradient(0deg,
+        rgba(29, 20, 88, 0.8) 0%,
+        rgba(174, 173, 171, 0.8) 48%,
+        rgba(255, 255, 254, 0.8) 100%);
   }
 
   &[has-color="psychotic"] {
-    background: linear-gradient(
-      0deg,
-      rgba(51, 91, 176, 0.8) 0%,
-      rgba(163, 149, 64, 0.8) 48%,
-      rgba(209, 170, 102, 0.8) 100%
-    );
+    background: linear-gradient(0deg,
+        rgba(51, 91, 176, 0.8) 0%,
+        rgba(163, 149, 64, 0.8) 48%,
+        rgba(209, 170, 102, 0.8) 100%);
   }
 
   &[has-color="blue"] {
-    background: radial-gradient(
-      55.84% 427.73% at 50.36% 43.94%,
-      #67c4fe 33.5%,
-      #1b005b 100%
-    );
+    background: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
+        #67c4fe 33.5%,
+        #1b005b 100%);
   }
 
   &[has-color="orange"] {
-    background: radial-gradient(
-      52.4% 401.34% at 53.8% 42.51%,
-      #faff73 0%,
-      #ff7c04 71.5%
-    );
+    background: radial-gradient(52.4% 401.34% at 53.8% 42.51%,
+        #faff73 0%,
+        #ff7c04 71.5%);
   }
 
   &[has-color="orangeDark"] {
@@ -44,70 +36,54 @@
   }
 
   &[has-color="orangeDarkX"] {
-    background: linear-gradient(
-      0deg,
-      rgba(29, 20, 88, 0.8) 0%,
-      rgba(255, 174, 0, 0.8) 48%,
-      rgba(255, 224, 22, 0.8) 100%
-    );
+    background: linear-gradient(0deg,
+        rgba(29, 20, 88, 0.8) 0%,
+        rgba(255, 174, 0, 0.8) 48%,
+        rgba(255, 224, 22, 0.8) 100%);
   }
 
   &[has-color="green"] {
-    background: radial-gradient(
-      71.21% 457.09% at 43.61% 45.45%,
-      #006863 0%,
-      #ffffff 100%
-    );
+    background: radial-gradient(71.21% 457.09% at 43.61% 45.45%,
+        #006863 0%,
+        #ffffff 100%);
   }
 
   &[has-color="red"] {
-    background: radial-gradient(
-      55.84% 427.73% at 50.36% 43.94%,
-      #c03b54 33.5%,
-      #4c0057 53%
-    );
+    background: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
+        #c03b54 33.5%,
+        #4c0057 53%);
   }
 
   &[has-color="darkBlue"] {
-    background: radial-gradient(
-      55.84% 427.73% at 50.36% 43.94%,
-      #04d9ff 33.5%,
-      #1d16e4 87%
-    );
+    background: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
+        #04d9ff 33.5%,
+        #1d16e4 87%);
   }
 
   &[has-color="darkGreen"] {
-    background: linear-gradient(
-      0deg,
-      rgba(0, 83, 134, 0.2) 0%,
-      rgba(86, 90, 255, 0.2) 48%,
-      rgba(0, 255, 255, 0.2) 100%
-    );
+    background: linear-gradient(0deg,
+        rgba(0, 83, 134, 0.2) 0%,
+        rgba(86, 90, 255, 0.2) 48%,
+        rgba(0, 255, 255, 0.2) 100%);
   }
 
   &[has-color="darkBlueX"] {
-    background: linear-gradient(
-      0deg,
-      rgba(0, 83, 134, 0.2) 0%,
-      rgba(86, 90, 255, 0.2) 48%,
-      rgba(0, 255, 255, 0.2) 100%
-    );
+    background: linear-gradient(0deg,
+        rgba(0, 83, 134, 0.2) 0%,
+        rgba(86, 90, 255, 0.2) 48%,
+        rgba(0, 255, 255, 0.2) 100%);
   }
 
   &[has-color="dark"] {
-    background: linear-gradient(
-      90deg,
-      rgba(16, 19, 58, 0.6) -0.52%,
-      rgba(62, 0, 222, 0.6) 91.43%
-    );
+    background: linear-gradient(90deg,
+        rgba(16, 19, 58, 0.6) -0.52%,
+        rgba(62, 0, 222, 0.6) 91.43%);
   }
 
   &[has-color="blueWhite"] {
-    background: radial-gradient(
-      109.62% 1633.88% at 15.01% 50%,
-      #03bcbf 0%,
-      #ffffff 66%
-    );
+    background: radial-gradient(109.62% 1633.88% at 15.01% 50%,
+        #03bcbf 0%,
+        #ffffff 66%);
   }
 
   &[has-color="blueWhiteX"] {
@@ -123,35 +99,27 @@
   }
 
   &[has-color="greyDark"] {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.04) 62.45%
-    );
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.04) 62.45%);
   }
 
   &[has-color="blueLight"] {
-    background: linear-gradient(
-      0deg,
-      rgba(17, 234, 223, 0.4),
-      rgba(17, 234, 223, 0.4)
-    );
+    background: linear-gradient(0deg,
+        rgba(17, 234, 223, 0.4),
+        rgba(17, 234, 223, 0.4));
   }
 
   &[has-color="blueBlueDark"] {
-    background: radial-gradient(
-      55.84% 427.73% at 50.36% 43.94%,
-      #67c4fe 33.5%,
-      #1b005b 100%
-    );
+    background: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
+        #67c4fe 33.5%,
+        #1b005b 100%);
   }
 
   &[has-color="greenWhite"] {
-    background: radial-gradient(
-      71.21% 457.09% at 43.61% 45.45%,
-      #006863 0%,
-      #ffffff 100%
-    );
+    background: radial-gradient(71.21% 457.09% at 43.61% 45.45%,
+        #006863 0%,
+        #ffffff 100%);
   }
 
   &[has-color="darkBlueDark"] {
@@ -168,5 +136,9 @@
 
   &[has-color="outline"] {
     background: none;
+  }
+
+  &[has-color="greyLight"] {
+    background: linear-gradient(0deg, #005386 0%, #565aff 48%, #00ffff 100%);
   }
 }

@@ -3,11 +3,13 @@ import { SpinHeader } from "./ui/header/SpinHeader";
 import { useSpinRoot } from "./SpinRoot";
 
 import style from "./Spin.module.scss";
+import { useLuckySpin } from "../../hooks/lucky-spin";
 
 export const SpinPage = () => {
   const {
     animationTime,
     autopilotStatus,
+    getAutopilotStatus,
     currentState,
     gameStarted,
     previousState,
@@ -16,11 +18,16 @@ export const SpinPage = () => {
     userState,
     onSpin,
   } = useSpinRoot();
+  const luckySpinStatus = useLuckySpin();
 
   return (
     <div className={style.spinPage}>
       <div className={style.container}>
-        <SpinHeader autopilotStatus={autopilotStatus} />
+        <SpinHeader
+          autopilotStatus={autopilotStatus}
+          luckySpinStatus={luckySpinStatus}
+          getAutopilotStatus={getAutopilotStatus}
+        />
       </div>
 
       <div className={style.spinContainer}>
