@@ -1,4 +1,5 @@
-import { DetailedHTMLProps, HTMLAttributes, memo } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
+
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFriends";
 import { NavItemLeaderboard } from "../../../../widgets/nav-item-leaderboard/NavItemLeaderboard";
@@ -23,19 +24,24 @@ type SpinHeaderProps = DetailedHTMLProps<
   readonly autopilotStatus: PolPickStoreAutoPilotStatus | null;
   readonly luckySpinStatus: LuckySpinStatus | null;
   readonly getAutopilotStatus: () => void;
+  readonly getLuckySpinStatus: () => void;
 };
 
 export const SpinHeader = ({
   autopilotStatus,
   luckySpinStatus,
   getAutopilotStatus,
+  getLuckySpinStatus,
   className,
   ...props
 }: SpinHeaderProps) => {
   console.log("autopilotStatus", autopilotStatus);
 
   const autopilotData = calculateAutopilotBoosterData(autopilotStatus);
-  const luckySpinData = calculateLuckySpinData(luckySpinStatus);
+  const luckySpinData = calculateLuckySpinData(
+    luckySpinStatus,
+    getLuckySpinStatus
+  );
 
   const BOOSTERS: BoosterWidgetData[] = [
     autopilotData.boosterData,
@@ -93,7 +99,7 @@ export const SpinHeader = ({
       </div>
 
       <div className={style.boosters}>
-        {BOOSTERS.map(({ name, time, type, isVisible }) =>
+        {BOOSTERS.map(({ name, time, type, isVisible, timeOverHandler }) =>
           isVisible ? (
             <BoosterWidget
               key={type}
@@ -101,6 +107,7 @@ export const SpinHeader = ({
               boosterImage={<img {...getBoosterImage(type)} />}
               boosterName={name}
               boosterTime={time}
+              timeOverHandler={timeOverHandler}
             />
           ) : null
         )}

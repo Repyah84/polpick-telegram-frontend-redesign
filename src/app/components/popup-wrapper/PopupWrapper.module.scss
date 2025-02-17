@@ -36,6 +36,10 @@
     background: linear-gradient(180deg, #078CC6 0%, #005682 9.5%, #10275C 45.5%, #16164E 63.5%, #1D003D 100%);
   }
 
+  &[has-color="lightBlue"] {
+    background: linear-gradient(180deg, #078CC6 0%, #005682 9.5%, #10275C 45.5%, #16164E 63.5%, #1D003D 100%);
+  }
+
   &[has-color="darkBlue"] {
     background: linear-gradient(
       180deg,

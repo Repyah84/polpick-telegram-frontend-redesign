@@ -18,7 +18,7 @@ export const SpinPage = () => {
     userState,
     onSpin,
   } = useSpinRoot();
-  const luckySpinStatus = useLuckySpin();
+  const { getLuckySpinStatus, luckySpinStatus } = useLuckySpin();
 
   return (
     <div className={style.spinPage}>
@@ -27,6 +27,7 @@ export const SpinPage = () => {
           autopilotStatus={autopilotStatus}
           luckySpinStatus={luckySpinStatus}
           getAutopilotStatus={getAutopilotStatus}
+          getLuckySpinStatus={getLuckySpinStatus}
         />
       </div>
 

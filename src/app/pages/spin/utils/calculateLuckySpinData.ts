@@ -13,7 +13,8 @@ interface CalculateAutopilotBoosterDataResult {
 }
 
 export const calculateLuckySpinData = (
-  luckySpinStatus: LuckySpinStatus | null
+  luckySpinStatus: LuckySpinStatus | null,
+  getLuckySpinStatus: () => void
 ): CalculateAutopilotBoosterDataResult => {
   if (luckySpinStatus === null) {
     return {
@@ -40,6 +41,7 @@ export const calculateLuckySpinData = (
       name: "Lucky spins",
       time: boosterTime,
       type: "lucky-spin",
+      timeOverHandler: getLuckySpinStatus,
     },
     popupData: {
       boosterTimer: boosterTime,

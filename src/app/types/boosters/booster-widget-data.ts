@@ -5,4 +5,5 @@ export interface BoosterWidgetData {
   readonly type: PopupType;
   readonly time: number;
   readonly isVisible: boolean;
+  readonly timeOverHandler?: () => void;
 }

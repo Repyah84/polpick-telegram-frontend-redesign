@@ -90,6 +90,20 @@ export const routes: RouteObject[] = [
         ],
       },
       {
+        path: PolPickPages.BOOSTERS,
+        element: <Boosters />,
+        children: [
+          {
+            index: true,
+            element: <BoostersTemporaryPage />,
+          },
+          {
+            path: PolPickPages.BOOSTERS_PERMANENT,
+            element: <BoostersPermanentPage />,
+          },
+        ],
+      },
+      {
         path: `${PolPickPages.CHEST}/:type`,
         element: <ChestPage />,
       },
