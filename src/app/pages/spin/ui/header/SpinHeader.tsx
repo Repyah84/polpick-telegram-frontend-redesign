@@ -45,18 +45,6 @@ export const SpinHeader = ({
 
   const BOOSTERS: BoosterWidgetData[] = [
     autopilotData.boosterData,
-    {
-      name: "Energy",
-      type: "store-double-rewards",
-      time: 600000,
-      isVisible: true,
-    },
-    {
-      name: "Multiplier X5",
-      type: "bets-history",
-      time: 600000,
-      isVisible: true,
-    },
     luckySpinData.boosterData,
   ];
 
