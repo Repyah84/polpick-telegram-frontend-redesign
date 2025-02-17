@@ -1,106 +1,61 @@
 .cardWrapper {
-    position: relative;
-}
-
-.buttonWrapper {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translate(-50%);
-    width: 156px;
+  position: relative;
 }
 
 .card {
-    height: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 8px 16px 16px 16px;
-    background: linear-gradient(360deg, #01000a 0%, #110476 82%);
-    border: 0.5px solid #11eadf66;
-    border-radius: 8px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 16px 16px;
+  background: linear-gradient(360deg, #01000a 0%, #110476 82%);
+  border: 0.5px solid #11eadf66;
+  border-radius: 8px;
 }
 
 .refresh {
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
 }
 
 .active {
-    background:
-        linear-gradient(0.04deg, #01000A 0.04%, #00BBFF 117.85%);
+  background: linear-gradient(0.04deg, #01000a 0.04%, #00bbff 117.85%);
 }
 
 .counter {
-    position: absolute;
-    top: 0;
-    right: 10px;
+  position: absolute;
+  top: 0;
+  right: 10px;
 }
 
 .header {
-    font-size: 18px;
-    text-align: center;
-    font-family: "Bangers";
-    letter-spacing: 2px;
-    line-height: 19px;
+  font-size: 18px;
+  text-align: center;
+  font-family: "Bangers";
+  letter-spacing: 2px;
+  line-height: 19px;
 }
 
 .headerContainer {
-    min-height: 62px;
+  min-height: 62px;
 }
 
 .description {
-    color: #d9d9d9;
-    font-size: 10px;
-    text-align: center;
-    font-family: sans-serif;
-    padding-top: 5px;
+  color: #d9d9d9;
+  font-size: 10px;
+  text-align: center;
+  font-family: sans-serif;
+  padding-top: 5px;
 }
 
 .count {
-    position: relative;
-    height: 72px;
+  position: relative;
+  height: 72px;
 }
 
 .slot {
-    position: absolute;
-    width: 95px;
-    top: 0px;
-    left: 0;
-}
-
-.buttonContent {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    height: 32px;
-    width: 135px;
-    align-items: center;
-    padding: 0 12px;
-}
-
-.timerButtonContent {
-    font-size: 14px;
-    color: #2d7dbe;
-    height: 32px;
-    width: 135px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.button {
-    width: 100%;
-    z-index: 1;
-    letter-spacing: 1px;
-    font-size: 16px;
-}
-
-.coins {
-    color: #fff;
-}
-
-.mr4 {
-    margin-right: 4px;
+  position: absolute;
+  width: 95px;
+  top: 0px;
+  left: 0;
 }

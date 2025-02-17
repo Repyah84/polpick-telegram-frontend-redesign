@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Counter } from "../../../boosters/ui/counter/Counter";
 import { EarnComponent } from "../../../../components/earn/Earn";
-import { TimerComponent } from "../../../../components/timer/Timer";
-import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
 
 import { useStore } from "../../../../hooks/store";
 
@@ -16,8 +14,9 @@ import styles from "./Autopilot.module.scss";
 import AutopilotImage from "../../../../../assets/img/webp/autopilot.webp";
 
 import SmallRocketImage from "../../../../../assets/img/webp/coin.webp";
+import { AutopilotButton } from "../AutopilotButton/AutopilotButton";
 
-export const AutopilotCard = ({
+export const Autopilot = ({
   name,
   price,
   farmingRate,
@@ -33,9 +32,11 @@ export const AutopilotCard = ({
 }: PolPickStoreAutoPilot) => {
   // TODO: update after Hero page will be done
   const isUserHaveLevel2 = true;
-  const timeDifference = Math.max(boosterEndTime - new Date().getTime(), 0);
-  const rest = timeDifference % 1000;
-  const clearTime = rest === 0 ? timeDifference : timeDifference - rest + 1000;
+  const clearTime = useMemo(() => {
+    const timeDifference = Math.max(boosterEndTime - new Date().getTime(), 0);
+    const rest = timeDifference % 1000;
+    return rest === 0 ? timeDifference : timeDifference - rest + 1000;
+  }, [boosterEndTime]);
   const {
     buyItem,
     autoPilotCollectReward,
@@ -53,14 +54,13 @@ export const AutopilotCard = ({
     useState<number>(initialFarmedCoins);
   const isAllChargesUsed = charges === chargesUsed;
   const opacity = !isUserHaveLevel2 ? styles.opacity60 : "";
-  const [startTimer, setStartTimer] = useState(false);
   const farmPerSecond = (maxFarm / activeTime) * 1000;
+  const hasPrice = !isUserHaveLevel2 || (isUserHaveLevel2 && !isPurchased);
+  const isBtnDisabled = (isAllChargesUsed && !isActive) || !isUserHaveLevel2;
 
   const timerStart = () => {
     timer.current = setInterval(() => {
-      setAutopilotFarmedCoins((prev) => {
-        return prev + farmPerSecond;
-      });
+      setAutopilotFarmedCoins((prev) => prev + farmPerSecond);
     }, 1000);
   };
 
@@ -76,23 +76,13 @@ export const AutopilotCard = ({
 
   useEffect(() => {
     if (isActive) {
-      setStartTimer(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    console.log({
-      startTimer,
-    });
-
-    if (startTimer) {
       timerStart();
     }
 
     return () => {
       clearTimer();
     };
-  }, [startTimer]);
+  }, [isActive]);
 
   const onCollect = async () => {
     await autoPilotCollectReward();
@@ -101,93 +91,29 @@ export const AutopilotCard = ({
 
   const onStart = async () => {
     await autoPilotStart();
-    setStartTimer(true);
     await getStoreItems();
     setAutopilotFarmedCoins(0);
   };
 
   const timerOver = async () => {
-    clearTimer();
-    setStartTimer(false);
     await autoPilotStatus();
     await getStoreItems();
   };
 
-  const getButton = () => {
-    if (!isUserHaveLevel2) {
-      return (
-        <>
-          <ButtonCommon buttonColor="disabled" className={styles.button}>
-            <div className={styles.buttonContent}>
-              Locked <EarnComponent value={price} className={styles.coins} />
-            </div>
-          </ButtonCommon>
-        </>
-      );
-    }
-
+  const onButtonClick = () => {
     if (isUserHaveLevel2 && !isPurchased) {
-      return (
-        <ButtonCommon
-          buttonColor="primary"
-          className={styles.button}
-          onClick={() => {
-            buyItem(type);
-          }}
-        >
-          <div className={styles.buttonContent}>
-            Buy <EarnComponent value={price} className={styles.coins} />
-          </div>
-        </ButtonCommon>
-      );
-    }
-
-    if (isPurchased && !isActive && !receivedReward) {
-      return (
-        <ButtonCommon
-          buttonColor="primary"
-          className={styles.button}
-          onClick={onCollect}
-        >
-          <div className={styles.collectButtonContent}>Collect</div>
-        </ButtonCommon>
-      );
+      buyItem(type);
+      return;
     }
 
     if (receivedReward && !isAllChargesUsed) {
-      return (
-        <ButtonCommon
-          buttonColor="primary"
-          className={styles.button}
-          onClick={onStart}
-        >
-          <span className={styles.collectButtonContent}>Start</span>
-        </ButtonCommon>
-      );
+      onStart();
+      return;
     }
 
-    if (isAllChargesUsed && !isActive) {
-      return (
-        <ButtonCommon buttonColor="disabled" className={styles.button}>
-          <span
-            className={styles.buttonRefreshContent}
-            style={{ color: "rgba(255, 255, 255, 1)" }}
-          >
-            <span style={{ marginRight: "4px" }}>You raced limit</span>
-          </span>
-        </ButtonCommon>
-      );
-    }
-
-    if (isActive) {
-      return (
-        <ButtonCommon buttonColor="accept" className={styles.button}>
-          <span className={styles.buttonRefreshContent}>
-            <span style={{ marginRight: "4px" }}>Active</span>
-            <TimerComponent run={true} time={clearTime} timerOver={timerOver} />
-          </span>
-        </ButtonCommon>
-      );
+    if (isPurchased && !isActive && !receivedReward) {
+      onCollect();
+      return;
     }
   };
 
@@ -257,7 +183,18 @@ export const AutopilotCard = ({
         <p className={styles.warning}>Reach level 2 to unlock</p>
       )}
 
-      <div className={styles.buttonContainer}>{getButton()}</div>
+      <AutopilotButton
+        clearTime={clearTime}
+        hasPrice={hasPrice}
+        isActive={isActive}
+        isAllChargesUsed={isAllChargesUsed}
+        isBtnDisabled={isBtnDisabled}
+        isUserHaveLevel2={isUserHaveLevel2}
+        onButtonClick={onButtonClick}
+        receivedReward={receivedReward}
+        timerOver={timerOver}
+        price={price}
+      />
     </div>
   );
 };

@@ -1,7 +1,5 @@
-import { EarnComponent } from "../../../../components/earn/Earn";
 import { Counter } from "../../../boosters/ui/counter/Counter";
-import { TimerComponent } from "../../../../components/timer/Timer";
-import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
+import { LuckySpinButton } from "../LuckySpinButton/LuckySpinButton";
 
 import { useStore } from "../../../../hooks/store";
 
@@ -24,41 +22,17 @@ export const LuckySpin = ({
 }: PolPickStoreLuckySpin) => {
   const { buyItem, getStoreItems } = useStore();
   const counterTime = timeUntilNextUse - new Date().getTime();
+  const isStatusBuy = status === "buy";
 
   const buyTemporaryBooster = () => {
     buyItem(type);
   };
 
-  const getButton = () => {
-    if (status === "buy") {
-      return (
-        <ButtonCommon
-          buttonColor="primary"
-          className={styles.button}
-          onClick={buyTemporaryBooster}
-        >
-          <div className={styles.buttonContent}>
-            <span>Buy</span>
-            <EarnComponent value={price} className={styles.coins} />
-          </div>
-        </ButtonCommon>
-      );
+  const onButtonClick = () => {
+    if (isStatusBuy) {
+      buyTemporaryBooster();
+      return;
     }
-
-    return (
-      <ButtonCommon buttonColor="active" className={styles.button}>
-        <span className={styles.timerButtonContent}>
-          <span className={styles.mr4}>
-            {status === "refresh" ? "Refresh in" : "Active"}
-          </span>
-          <TimerComponent
-            run={true}
-            time={counterTime}
-            timerOver={getStoreItems}
-          />
-        </span>
-      </ButtonCommon>
-    );
   };
 
   return (
@@ -78,7 +52,14 @@ export const LuckySpin = ({
         </div>
       </div>
 
-      <div className={styles.buttonWrapper}>{getButton()}</div>
+      <LuckySpinButton
+        counterTime={counterTime}
+        getStoreItems={getStoreItems}
+        isStatusBuy={isStatusBuy}
+        onButtonClick={onButtonClick}
+        price={price}
+        status={status}
+      />
     </div>
   );
 };

@@ -10,10 +10,7 @@
   margin-top: var(--polpick-popup-mt);
   margin-bottom: var(--polpick-popup-mb);
 
-  max-height: calc(
-    var(--polpick-app-height) - var(--polpick-popup-mb) -
-      var(--polpick-popup-mt)
-  );
+  max-height: calc(var(--polpick-app-height) - var(--polpick-popup-mb) - var(--polpick-popup-mt));
 
   display: grid;
   grid-template-rows: auto auto 1fr;
@@ -24,16 +21,10 @@
   box-shadow: 0px -12px 16px 0px hsla(240, 7%, 5%, 0.6);
 
   &[has-color="blue"] {
-    background: linear-gradient(
-      180deg,
-      #078cc6 0%,
-      #005682 9.5%,
-      #1d003d 54.5%
-    );
-  }
-
-  &[has-color="lightBlue"] {
-    background: linear-gradient(180deg, #078CC6 0%, #005682 9.5%, #10275C 45.5%, #16164E 63.5%, #1D003D 100%);
+    background: linear-gradient(180deg,
+        #078cc6 0%,
+        #005682 9.5%,
+        #1d003d 54.5%);
   }
 
   &[has-color="lightBlue"] {
@@ -41,13 +32,11 @@
   }
 
   &[has-color="darkBlue"] {
-    background: linear-gradient(
-      180deg,
-      #5a6bc5 0%,
-      #43428f 21.5%,
-      #2b185b 72.5%,
-      #1d003d 100%
-    );
+    background: linear-gradient(180deg,
+        #5a6bc5 0%,
+        #43428f 21.5%,
+        #2b185b 72.5%,
+        #1d003d 100%);
   }
 
   &[has-color="violet"] {
@@ -75,12 +64,10 @@
   }
 
   &[has-color="red"] {
-    background: linear-gradient(
-      179.92deg,
-      #ff0b0b 0.07%,
-      #670a69 44.11%,
-      #00183d 106.74%
-    );
+    background: linear-gradient(179.92deg,
+        #ff0b0b 0.07%,
+        #670a69 44.11%,
+        #00183d 106.74%);
   }
 
   &[is-fill="true"] {

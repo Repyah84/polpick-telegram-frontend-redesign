@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { PopupDailyRewardsData } from "../../widgets/popup-daily-reward/PopupDailyReward";
 import { useRewards } from "../../hooks/rewards";
-import { useAutopilot } from "../../hooks/autopilot";
 import { usePopup } from "../../hooks/popup";
 import { useSlots } from "../../hooks/slots";
 import { useMetrics } from "../../hooks/metrics";
@@ -15,7 +14,6 @@ export const useSpinRoot = () => {
   });
 
   const { openPopup } = usePopup();
-  const { autopilotStatus, getAutopilotStatus } = useAutopilot();
   const { rewards } = useRewards();
 
   const {
@@ -73,9 +71,7 @@ export const useSpinRoot = () => {
     showResult,
     gameStarted,
     animationTime,
-    autopilotStatus,
     openPopup,
     onSpin,
-    getAutopilotStatus,
   };
 };

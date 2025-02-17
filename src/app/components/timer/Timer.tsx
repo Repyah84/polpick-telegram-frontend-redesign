@@ -39,7 +39,7 @@ export const TimerComponent = ({
   }, [time]);
 
   useEffect(() => {
-    if (!run || timeRef.current === undefined || time < 0) {
+    if (!run || timeRef.current === undefined || time <= 0) {
       return;
     }
 

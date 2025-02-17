@@ -99,18 +99,17 @@ export const SpinHeader = ({
       </div>
 
       <div className={style.boosters}>
-        {BOOSTERS.map(
-          ({ name, time, type, isVisible, timeOverHandler }) =>
-            isVisible && (
-              <BoosterWidget
-                key={type}
-                onClick={opPopupOpen(type)}
-                boosterImage={<img {...getBoosterImage(type)} />}
-                boosterName={name}
-                boosterTime={time}
-                timeOverHandler={timeOverHandler}
-              />
-            )
+        {BOOSTERS.filter((b) => b.isVisible).map(
+          ({ name, time, type, timeOverHandler }) => (
+            <BoosterWidget
+              key={type}
+              onClick={opPopupOpen(type)}
+              boosterImage={<img {...getBoosterImage(type)} />}
+              boosterName={name}
+              boosterTime={time}
+              timeOverHandler={timeOverHandler}
+            />
+          )
         )}
       </div>
     </div>
