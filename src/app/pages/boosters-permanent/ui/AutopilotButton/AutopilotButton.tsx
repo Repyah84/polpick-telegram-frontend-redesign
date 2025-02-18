@@ -58,7 +58,7 @@ export const AutopilotButton: FC<AutopilotButtonProps> = ({
               <span>{!isUserHaveLevel2 ? "Locked" : "Buy"}</span>
               <EarnComponent value={price} className={styles.coins} />
             </>
-          ) : isAllChargesUsed && !isActive ? (
+          ) : isAllChargesUsed && !isActive && receivedReward ? (
             <span className={styles.buttonLimit}>You raced limit</span>
           ) : (
             <span className={styles.collectButtonContent}>

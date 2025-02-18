@@ -39,12 +39,7 @@ export const BoosterWidget = ({
 
       <div className={style.container}>
         <span className={style.boosterName}>{boosterName}</span>
-
-        <TimerComponent
-          run={true}
-          time={boosterTime}
-          timerOver={timeOverHandler}
-        />
+        <TimerComponent run time={boosterTime} timerOver={timeOverHandler} />
       </div>
     </div>
   );

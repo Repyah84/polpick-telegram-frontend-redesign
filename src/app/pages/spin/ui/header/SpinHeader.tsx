@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { DetailedHTMLProps, HTMLAttributes, useEffect, useMemo } from "react";
 
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFriends";
@@ -14,7 +14,6 @@ import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-
 import style from "./SpinHeader.module.scss";
 import { LuckySpinStatus } from "../../../../types/store/lucky-spin-status";
 import { calculateAutopilotBoosterData } from "../../utils/calculateAutopilotBoosterData";
-import { BoosterWidgetData } from "../../../../types/boosters/booster-widget-data";
 import { calculateLuckySpinData } from "../../utils/calculateLuckySpinData";
 
 type SpinHeaderProps = DetailedHTMLProps<
@@ -35,18 +34,19 @@ export const SpinHeader = ({
   className,
   ...props
 }: SpinHeaderProps) => {
-  console.log("autopilotStatus", autopilotStatus);
+  useEffect(() => {
+    console.log("autopilotStatus", autopilotStatus);
+  }, []);
 
   const autopilotData = calculateAutopilotBoosterData(autopilotStatus);
-  const luckySpinData = calculateLuckySpinData(
-    luckySpinStatus,
-    getLuckySpinStatus
+  const luckySpinData = useMemo(
+    () => calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus),
+    [luckySpinStatus]
   );
-
-  const BOOSTERS: BoosterWidgetData[] = [
-    autopilotData.boosterData,
-    luckySpinData.boosterData,
-  ];
+  const boosters = useMemo(
+    () => [autopilotData.boosterData, luckySpinData.boosterData],
+    [autopilotData, luckySpinData]
+  );
 
   const { open } = usePopup([
     {
@@ -87,8 +87,9 @@ export const SpinHeader = ({
       </div>
 
       <div className={style.boosters}>
-        {BOOSTERS.filter((b) => b.isVisible).map(
-          ({ name, time, type, timeOverHandler }) => (
+        {boosters
+          .filter((b) => b.isVisible)
+          .map(({ name, time, type, timeOverHandler }) => (
             <BoosterWidget
               key={type}
               onClick={opPopupOpen(type)}
@@ -97,8 +98,7 @@ export const SpinHeader = ({
               boosterTime={time}
               timeOverHandler={timeOverHandler}
             />
-          )
-        )}
+          ))}
       </div>
     </div>
   );

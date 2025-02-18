@@ -11,7 +11,7 @@ import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
 
 import styles from "./Autopilot.module.scss";
 
-import AutopilotImage from "../../../../../assets/img/webp/autopilot.webp";
+import AutopilotImage from "../../../../../assets/img/webp/alien.webp";
 
 import SmallRocketImage from "../../../../../assets/img/webp/coin.webp";
 import { AutopilotButton } from "../AutopilotButton/AutopilotButton";

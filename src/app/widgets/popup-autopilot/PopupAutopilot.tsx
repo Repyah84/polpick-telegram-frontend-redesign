@@ -59,6 +59,12 @@ export const PopupAutopilot: FC<PopupAutopilotProps> = ({ data, onClose }) => {
   };
 
   useEffect(() => {
+    if (farmedCoins >= maxValue) {
+      clearTimer();
+    }
+  }, [farmedCoins]);
+
+  useEffect(() => {
     timerStart();
 
     return () => {
