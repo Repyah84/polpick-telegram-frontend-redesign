@@ -10,7 +10,7 @@ export const useAutopilot = () => {
   const [autopilotStatus, setAutopilotStatus] =
     useState<PolPickStoreAutoPilotStatus | null>(null);
 
-  useEffect(() => {
+  const getAutopilotStatus = () => {
     setPending(true);
 
     void storeAutopilotStatus()
@@ -26,7 +26,11 @@ export const useAutopilot = () => {
       .finally(() => {
         setPending(false);
       });
+  };
+
+  useEffect(() => {
+    getAutopilotStatus();
   }, []);
 
-  return { autopilotStatus, pending, error };
+  return { autopilotStatus, getAutopilotStatus, pending, error };
 };

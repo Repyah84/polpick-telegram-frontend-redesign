@@ -23,7 +23,8 @@ export type PopupType =
   | "chest-open-result"
   | "daily-rewards"
   | "withdraw"
-  | "withdraw-result";
+  | "withdraw-result"
+  | "lucky-spin";
 
 export interface Popup {
   readonly type: PopupType | null;

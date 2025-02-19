@@ -14,12 +14,15 @@ type Props = DetailedHTMLProps<
   readonly boosterImage: ReactNode;
   readonly boosterName: string;
   readonly boosterTime: number;
+  readonly timeOverHandler?: () => void;
 };
+
 export const BoosterWidget = ({
   boosterImage,
   boosterName,
   boosterTime,
   className,
+  timeOverHandler,
   ...props
 }: Props) => {
   return (
@@ -36,8 +39,7 @@ export const BoosterWidget = ({
 
       <div className={style.container}>
         <span className={style.boosterName}>{boosterName}</span>
-
-        <TimerComponent run={true} time={boosterTime} />
+        <TimerComponent run time={boosterTime} timerOver={timeOverHandler} />
       </div>
     </div>
   );

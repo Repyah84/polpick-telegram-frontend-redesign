@@ -1,0 +1,61 @@
+.cardWrapper {
+  position: relative;
+}
+
+.card {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 16px 16px;
+  background: linear-gradient(360deg, #01000a 0%, #110476 82%);
+  border: 0.5px solid #11eadf66;
+  border-radius: 8px;
+}
+
+.refresh {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.active {
+  background: linear-gradient(0.04deg, #01000a 0.04%, #00bbff 117.85%);
+}
+
+.counter {
+  position: absolute;
+  top: 0;
+  right: 10px;
+}
+
+.header {
+  font-size: 18px;
+  text-align: center;
+  font-family: "Bangers";
+  letter-spacing: 2px;
+  line-height: 19px;
+}
+
+.headerContainer {
+  min-height: 62px;
+}
+
+.description {
+  color: #d9d9d9;
+  font-size: 10px;
+  text-align: center;
+  font-family: sans-serif;
+  padding-top: 5px;
+}
+
+.count {
+  position: relative;
+  height: 72px;
+}
+
+.slot {
+  position: absolute;
+  width: 95px;
+  top: 0px;
+  left: 0;
+}
