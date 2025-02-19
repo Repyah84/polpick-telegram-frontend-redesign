@@ -6,9 +6,14 @@ import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
 import style from "./BuildProgress.module.scss";
 
-type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+type Props = DetailedHTMLProps<
+  HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
+> & {
+  readonly progress: number;
+};
 
-export const BuildProgress = ({ className, ...props }: Props) => {
+export const BuildProgress = ({ className, progress, ...props }: Props) => {
   return (
     <div className={mergeClassNames(style.buildProgress, className)} {...props}>
       <span>Astronaut</span>
@@ -16,7 +21,7 @@ export const BuildProgress = ({ className, ...props }: Props) => {
       <ProgressBarComponent
         progressColor="levelUp"
         progressRadius="6px"
-        progress={60}
+        progress={progress}
         className={style.progress}
       />
 

@@ -6,6 +6,8 @@ export enum PolPickPages {
   EARN_LUCKY = "earn-lucky",
   EARN_DAILY = "earn-daily",
   BUILD = "build",
+  BUILD_UPGRADE = "build-update",
+  BUILD_LEVEL_UP = "build-level-up",
   STORE = "store",
   FRIENDS = "friends",
   LEADERBOARD = "leaderboard",

@@ -1,0 +1,15 @@
+export type PolpickSpineSkins =
+  | "1.Base"
+  | "2.Helmet_Upgrade"
+  | "3.Trouses_Upgrade"
+  | "4.Body_Upgrade"
+  | "5.Gloves_Upgrade"
+  | "6.Antene_Upgrade"
+  | "7.Helmet_Upgrade_Backpack"
+  | "0. Base skin"
+  | "1. Trousers upgrade"
+  | "2. Body upgrade + gloves"
+  | "3. Helmet upgrade"
+  | "4. Helmet upgrade"
+  | "5. Tail"
+  | "6. Backpack";

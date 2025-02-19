@@ -1,10 +1,12 @@
 .earn {
+  --polpick-earn-color: var(--polpick-text-color-cold);
+
   display: inline-flex;
   align-items: center;
   justify-content: start;
   column-gap: 5px;
 
-  color: var(--polpick-text-color-cold);
+  color: var(--polpick-earn-color);
 }
 
 .imageWrapper {
