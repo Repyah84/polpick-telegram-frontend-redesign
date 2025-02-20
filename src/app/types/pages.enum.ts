@@ -1,5 +1,7 @@
 export enum PolPickPages {
   SPIN = "/",
+  BOOSTERS = "boosters",
+  BOOSTERS_PERMANENT = "boosters-permanent",
   PREDICT = "predict",
   CHESTS = "chests",
   EARN = "earn",

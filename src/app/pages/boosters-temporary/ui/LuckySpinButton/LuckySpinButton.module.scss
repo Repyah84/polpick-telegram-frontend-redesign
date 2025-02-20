@@ -1,0 +1,43 @@
+.buttonWrapper {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translate(-50%);
+  width: 156px;
+}
+
+.buttonContent {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  height: 32px;
+  width: 135px;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.timerButtonContent {
+  font-size: 14px;
+  color: #2d7dbe;
+  height: 32px;
+  width: 135px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  width: 100%;
+  z-index: 1;
+  letter-spacing: 1px;
+  font-size: 16px;
+}
+
+.coins {
+  color: #fff;
+}
+
+.mr4 {
+  margin-right: 4px;
+}

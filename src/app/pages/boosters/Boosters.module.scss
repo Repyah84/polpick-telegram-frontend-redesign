@@ -1,0 +1,15 @@
+.boostersPage {
+    padding: 0 16px;
+    height: 100%;
+    display: grid;
+    gap: 16px;
+    grid-template-rows: auto 1fr;
+    font-family: "Bangers", "serif";
+}
+
+.header {
+    font-family: "Bangers";
+    font-size: 22px;
+    text-align: center;
+    margin: 16px 0;
+}

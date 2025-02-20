@@ -25,7 +25,6 @@ export const TimerComponent = ({
   format = formatTime,
 }: Props) => {
   const [timeValue, setTimeVale] = useState<{ n: string } | undefined>();
-
   const timeRef = useRef<number | undefined>();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

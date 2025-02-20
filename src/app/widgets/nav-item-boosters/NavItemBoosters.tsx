@@ -5,11 +5,13 @@ import { multiplier5x } from "../../layout/app-layout/AppImages";
 
 import style from "./NavItemBoosters.module.scss";
 import { OrionComponent } from "../../components/orion/Orion";
+import { useNavigate } from "react-router-dom";
+import { PolPickPages } from "../../types/pages.enum";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 export const NavItemBoosters = ({ className, ...props }: Props) => {
-  //TODO ad navigation => useNavigate()
+  const navigation = useNavigate();
 
   return (
     <div
@@ -19,7 +21,10 @@ export const NavItemBoosters = ({ className, ...props }: Props) => {
       <BoxComponent
         boxColor="red"
         boxContent={
-          <div className={style.boostersItem}>
+          <div
+            className={style.boostersItem}
+            onClick={() => navigation(PolPickPages.BOOSTERS)}
+          >
             <OrionComponent
               className={style.orion}
               orionColor="white"

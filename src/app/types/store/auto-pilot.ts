@@ -9,4 +9,9 @@ export interface PolPickStoreAutoPilot extends PolPickStoreItemBase {
   readonly charges: number;
   readonly farmingRate: number;
   readonly timeUntilNextUse: number;
+  readonly isActive: boolean;
+  readonly chargesUsed: number;
+  readonly isPurchased: boolean;
+  readonly boosterEndTime: number;
+  readonly receivedReward: boolean;
 }

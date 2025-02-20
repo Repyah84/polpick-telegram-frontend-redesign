@@ -12,6 +12,7 @@ import { PopupChestOpenResult } from "../widgets/popup-chest-open-result/PopupCh
 import { PopupDailyReward } from "../widgets/popup-daily-reward/PopupDailyReward";
 import { PopupWithdraw } from "../widgets/popup-withdraw/PopupWithdraw";
 import { PopupWithdrawResult } from "../widgets/popup-withdraw-result/PopupWithdrawResult";
+import { PopupLuckySpin } from "../widgets/lucky-spin/PopupLuckySpin";
 
 export const PopupEntity = () => {
   const { popup, close, action } = usePopup();
@@ -21,7 +22,13 @@ export const PopupEntity = () => {
       <>
         <PopupComponent hasPopup={popup.type === "autopilot"}>
           <PopupWrapper wrapperColor="darkBlue" closeFn={close}>
-            <PopupAutopilot data={popup.data} />
+            <PopupAutopilot data={popup.data} onClose={close} />
+          </PopupWrapper>
+        </PopupComponent>
+
+        <PopupComponent hasPopup={popup.type === "lucky-spin"}>
+          <PopupWrapper wrapperColor="lightBlue" closeFn={close}>
+            <PopupLuckySpin data={popup.data} onClose={close} />
           </PopupWrapper>
         </PopupComponent>
 

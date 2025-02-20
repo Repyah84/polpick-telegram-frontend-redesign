@@ -20,6 +20,9 @@ import { WalletPage } from "../../pages/wallet/Wallet";
 import { BuildPage } from "../../pages/build/Build";
 import { BuildLevelUpPage } from "../../pages/build-level-up/BuildLevelUp";
 import { BuildUpgradePage } from "../../pages/build-upgrade/BuildUpgrade";
+import { Boosters } from "../../pages/boosters/Boosters";
+import { BoostersPermanentPage } from "../../pages/boosters-permanent/BoostersPermanent";
+import { BoostersTemporaryPage } from "../../pages/boosters-temporary/BoostersTemporary";
 
 export const routes: RouteObject[] = [
   {
@@ -103,7 +106,21 @@ export const routes: RouteObject[] = [
         element: <ChestPage />,
       },
       {
-        path: PolPickPages.CHEST_OPEN,
+        path: PolPickPages.BOOSTERS,
+        element: <Boosters />,
+        children: [
+          {
+            index: true,
+            element: <BoostersTemporaryPage />,
+          },
+          {
+            path: PolPickPages.BOOSTERS_PERMANENT,
+            element: <BoostersPermanentPage />,
+          },
+        ],
+      },
+      {
+        path: `${PolPickPages.CHEST_OPEN}/:name`,
         element: <ChestOpen />,
       },
       {

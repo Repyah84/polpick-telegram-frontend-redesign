@@ -1,0 +1,16 @@
+.counter {
+    width: 30px;
+    height: 17px;
+    border-radius: 4px;
+    background: radial-gradient(117.74% 117.74% at 50.15% -17.74%, rgba(17, 118, 234, 0.6) 0%, rgba(10, 5, 51, 0.6) 82%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    font-size: 12px;
+    color: #6D7D7B;
+}
+
+.used {
+    color: #00FFFF;
+}

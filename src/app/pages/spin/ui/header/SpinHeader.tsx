@@ -1,4 +1,5 @@
-import { DetailedHTMLProps, HTMLAttributes, memo } from "react";
+import { DetailedHTMLProps, HTMLAttributes, useEffect, useMemo } from "react";
+
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFriends";
 import { NavItemLeaderboard } from "../../../../widgets/nav-item-leaderboard/NavItemLeaderboard";
@@ -11,82 +12,94 @@ import { PopupType } from "../../../../contexts/popup";
 import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
 
 import style from "./SpinHeader.module.scss";
+import { LuckySpinStatus } from "../../../../types/store/lucky-spin-status";
+import { calculateAutopilotBoosterData } from "../../utils/calculateAutopilotBoosterData";
+import { calculateLuckySpinData } from "../../utils/calculateLuckySpinData";
 
-type Props = DetailedHTMLProps<
+type SpinHeaderProps = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
 > & {
   readonly autopilotStatus: PolPickStoreAutoPilotStatus | null;
+  readonly luckySpinStatus: LuckySpinStatus | null;
+  readonly getAutopilotStatus: () => void;
+  readonly getLuckySpinStatus: () => void;
 };
 
-interface Booster {
-  readonly name: string;
-  readonly type: PopupType;
-  readonly time: number;
-}
+export const SpinHeader = ({
+  autopilotStatus,
+  luckySpinStatus,
+  getAutopilotStatus,
+  getLuckySpinStatus,
+  className,
+  ...props
+}: SpinHeaderProps) => {
+  useEffect(() => {
+    console.log("autopilotStatus", autopilotStatus);
+  }, []);
 
-const BOOSTERS: Booster[] = [
-  {
-    name: "Rocket",
-    type: "autopilot",
-    time: 600000,
-  },
-  {
-    name: "Energy",
-    type: "store-double-rewards",
-    time: 600000,
-  },
-  {
-    name: "Multiplier X5",
-    type: "bets-history",
-    time: 600000,
-  },
-];
+  const autopilotData = calculateAutopilotBoosterData(autopilotStatus);
+  const luckySpinData = useMemo(
+    () => calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus),
+    [luckySpinStatus]
+  );
+  const boosters = useMemo(
+    () => [autopilotData.boosterData, luckySpinData.boosterData],
+    [autopilotData, luckySpinData]
+  );
 
-export const SpinHeader = memo(
-  ({ autopilotStatus, className, ...props }: Props) => {
-    console.log(autopilotStatus);
-
-    const { open } = usePopup([
-      {
-        type: "autopilot",
-        data: {
-          boosterTitle: "Autopilot",
-          boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
-          boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
-          boosterTimer: 600000,
-          currentValue: 800,
-          maxValue: 1000,
-        } satisfies PopupAutopilotData,
+  const { open } = usePopup([
+    {
+      type: "autopilot",
+      data: {
+        boosterTitle: "Autopilot",
+        boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
+        boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
+        ...autopilotData.popupData,
+        getAutopilotStatus,
+      } satisfies PopupAutopilotData,
+    },
+    {
+      type: "lucky-spin",
+      data: {
+        boosterTitle: "Lucky Spins",
+        boosterDescription:
+          "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
+        boosterRemark:
+          "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
+        ...luckySpinData.popupData,
       },
-    ]);
+    },
+  ]);
 
-    const opPopupOpen = (value: PopupType) => () => {
-      open(value);
-    };
+  const opPopupOpen = (value: PopupType) => () => {
+    open(value);
+  };
 
-    return (
-      <div {...props} className={mergeClassNames(style.spinHeader, className)}>
-        <div className={style.naItems}>
-          <NavItemFriends />
+  return (
+    <div {...props} className={mergeClassNames(style.spinHeader, className)}>
+      <div className={style.naItems}>
+        <NavItemFriends />
 
-          <NavItemBoosters />
+        <NavItemBoosters />
 
-          <NavItemLeaderboard />
-        </div>
+        <NavItemLeaderboard />
+      </div>
 
-        <div className={style.boosters}>
-          {BOOSTERS.map(({ name, time, type }) => (
+      <div className={style.boosters}>
+        {boosters
+          .filter((b) => b.isVisible)
+          .map(({ name, time, type, timeOverHandler }) => (
             <BoosterWidget
               key={type}
               onClick={opPopupOpen(type)}
               boosterImage={<img {...getBoosterImage(type)} />}
               boosterName={name}
               boosterTime={time}
+              timeOverHandler={timeOverHandler}
             />
           ))}
-        </div>
       </div>
-    );
-  }
-);
+    </div>
+  );
+};
