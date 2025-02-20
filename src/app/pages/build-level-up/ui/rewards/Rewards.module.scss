@@ -1,0 +1,24 @@
+@use "../../../../../styles/animations";
+
+.buildLevelUpRewards {
+  min-width: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reward {
+  --polpick-reward-container-size: 44px;
+
+  font-size: 18px;
+
+  opacity: 0;
+
+  animation: polpick-slide-in 400ms var(--polpick-reward-animation-delay)
+    forwards;
+}
+
+.image {
+  object-fit: cover;
+}

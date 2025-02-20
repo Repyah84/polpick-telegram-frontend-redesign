@@ -17,30 +17,36 @@ export const useUserSkin = () => {
   const updateSkinLevel = () => {
     const { skinLevel, maxLevelSkin } = userSkin;
 
+    let currentSkinLevel = skinLevel + 1;
+
+    if (currentSkinLevel > maxLevelSkin) {
+      currentSkinLevel = maxLevelSkin;
+    }
+
     let data: Partial<UserSkin> = {
-      skinLevel: skinLevel + 1,
+      skinLevel: currentSkinLevel,
       progress: 0,
     };
 
-    if (maxLevelSkin === skinLevel) {
+    if (maxLevelSkin === currentSkinLevel) {
       data = {
         ...data,
         hasUpgrade: true,
         rewards: [
           {
             name: "Meteor",
-            type: "meteor",
-            value: 2,
+            value: "meteor",
+            count: 2,
           },
           {
             name: "Coins",
-            type: "coins",
-            value: 500,
+            value: "coins",
+            count: 500,
           },
           {
             name: "Energy",
-            type: "energy",
-            value: 10,
+            value: "energy",
+            count: 10,
           },
         ],
       };
@@ -50,9 +56,15 @@ export const useUserSkin = () => {
   };
 
   const updateLevel = () => {
-    const currentLevel = userSkin.level;
+    const { level, maxLevel } = userSkin;
 
-    updateUserSkin({ level: currentLevel + 1 });
+    let currentLevel = level + 1;
+
+    if (currentLevel > maxLevel) {
+      currentLevel = maxLevel;
+    }
+
+    updateUserSkin({ level: currentLevel, skinLevel: 1 });
   };
 
   const collectReward = () => {

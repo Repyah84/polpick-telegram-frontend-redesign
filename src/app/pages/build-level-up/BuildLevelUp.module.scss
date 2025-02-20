@@ -1,3 +1,53 @@
 .buildLevelUpPage {
+  height: 100%;
+
   display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.title {
+  margin-top: 40px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.content {
+  position: relative;
+
+  padding-bottom: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+
+  background-image: url("../../../assets/img/webp/planet.webp");
+  background-repeat: no-repeat;
+  background-position: bottom -300px left 46%;
+}
+
+.hero {
+  position: absolute;
+  bottom: 150px;
+  left: 50%;
+
+  translate: -50% 0;
+}
+
+.rewards {
+  padding: 0 16px;
+  margin: 0 auto 7px;
+
+  max-width: calc(278px + 16px * 2);
+  width: 100%;
+}
+
+.action {
+  padding: 0 16px;
+
+  display: flex;
+  justify-content: center;
 }

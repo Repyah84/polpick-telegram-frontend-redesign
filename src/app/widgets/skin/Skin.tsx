@@ -22,9 +22,11 @@ type Props = DetailedHTMLProps<
 > & {
   readonly level: number;
   readonly skinLevel: number;
-  readonly maxLevel: number;
   readonly maxLevelSkin: number;
   readonly offset?: number;
+  readonly startAnimation?: PolpickSpineAnimations;
+  readonly loop?: boolean;
+  readonly updateLevel?: boolean;
   readonly upgradeSkinLevelComplete: () => void;
 };
 
@@ -55,16 +57,16 @@ export const SkinWidget = ({
   level,
   skinLevel,
   className,
-  maxLevel,
   maxLevelSkin,
+  startAnimation = "idle",
   offset = 1,
+  loop = true,
+  updateLevel = false,
   upgradeSkinLevelComplete,
   ...props
 }: Props) => {
   const spinContainer = useRef(null);
-
   const animationSkinLevel = useRef<number>(skinLevel);
-
   const spinePlayer = useRef<SpinePlayer | null>(null);
 
   const animationEventComplete = ({ animation }: TrackEntry) => {
@@ -75,9 +77,11 @@ export const SkinWidget = ({
     const animationName = animation.name as PolpickSpineAnimations;
 
     if (animationName === "upgrade") {
-      updateSkin(SKIN_LEVEL_ADAPTER[level][animationSkinLevel.current]);
+      const currentSkinLevel = animationSkinLevel.current;
 
-      if (maxLevelSkin === animationSkinLevel.current) {
+      updateSkin(SKIN_LEVEL_ADAPTER[level][currentSkinLevel]);
+
+      if (maxLevelSkin === currentSkinLevel) {
         updateAnimation("fly", false);
 
         return;
@@ -86,26 +90,21 @@ export const SkinWidget = ({
       updateAnimation("idle", true);
     }
 
-    if (animationName === "fly") {
-      // updateAnimation("landing", false);
-      upgradeSkinLevelComplete();
-    }
-
     if (animationName === "landing") {
       updateAnimation("happy_idle", true);
     }
+
+    if (animationName === "fly" || animationName === "level up") {
+      upgradeSkinLevelComplete();
+    }
   };
 
-  const playerSuccess = (skinName: string) => (player: SpinePlayer) => {
-    const skeleton = player.skeleton;
+  const playerSuccess = (player: SpinePlayer) => {
+    spinePlayer.current?.animationState?.setEmptyAnimation(0);
 
-    if (skeleton === null) {
-      return;
-    }
+    updateAnimation(startAnimation, loop);
 
-    // console.log("skeleton", skeleton);
-
-    skeleton.setSkinByName(skinName);
+    updateSkin(SKIN_LEVEL_ADAPTER[level][skinLevel]);
 
     player.animationState?.addListener({
       complete: animationEventComplete,
@@ -122,12 +121,10 @@ export const SkinWidget = ({
     animationName: PolpickSpineAnimations,
     loop: boolean
   ) => {
-    spinePlayer.current?.animationState?.setAnimation(0, animationName, loop);
+    spinePlayer.current?.animationState?.setAnimation(1, animationName, loop);
   };
 
   useEffect(() => {
-    console.log(level, skinLevel, maxLevel);
-
     if (spinContainer.current === null) {
       return;
     }
@@ -146,17 +143,16 @@ export const SkinWidget = ({
 
     spinePlayer.current = new SpinePlayer(spinContainer.current, {
       preserveDrawingBuffer: true,
-      animation: "idle",
       showControls: false,
       showLoading: false,
       alpha: true,
       backgroundColor: "#00000000",
       viewport: {
-        padBottom: "-75%",
+        padBottom: "-70%",
         padLeft: "50%",
         padRight: "50%",
       },
-      success: playerSuccess(SKIN_LEVEL_ADAPTER[level][skinLevel]),
+      success: playerSuccess,
       ...resource,
     });
 
@@ -180,6 +176,12 @@ export const SkinWidget = ({
 
     updateAnimation("upgrade", false);
   }, [skinLevel]);
+
+  useEffect(() => {
+    if (updateLevel) {
+      updateAnimation("level up", false);
+    }
+  }, [updateLevel]);
 
   return (
     <div

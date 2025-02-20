@@ -5,6 +5,7 @@ import { BuildProgress } from "./ui/progress/BuildProgress";
 import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
+import { RouterSpinAnimation } from "../../types/spine-animations/router-state";
 
 import style from "./BuildUpgrade.module.scss";
 
@@ -12,7 +13,7 @@ export const BuildUpgradePage = () => {
   const navigate = useNavigate();
 
   const {
-    userSkin: { progress, maxLevel, level, maxLevelSkin, skinLevel },
+    userSkin: { progress, level, maxLevelSkin, skinLevel },
     updateSkinLevel,
     updateUserSkin,
   } = useUserSkin();
@@ -30,7 +31,11 @@ export const BuildUpgradePage = () => {
   };
 
   const upgradeSkinLevelComplete = () => {
-    navigate(`${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`);
+    navigate(`${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`, {
+      state: {
+        isLanding: true,
+      } satisfies RouterSpinAnimation,
+    });
   };
 
   return (
@@ -39,7 +44,6 @@ export const BuildUpgradePage = () => {
 
       <div className={style.content}>
         <SkinWidget
-          maxLevel={maxLevel}
           maxLevelSkin={maxLevelSkin}
           className={style.hero}
           level={level}
