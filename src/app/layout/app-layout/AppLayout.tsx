@@ -16,8 +16,10 @@ import { WebsocketsContext } from "../../contexts/websockets";
 import { Animation } from "../../widgets/animation/Animation";
 import { GameContext } from "../../contexts/games";
 import { LottieContext } from "../../contexts/lottie";
+import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
 
 import style from "./AppLayout.module.scss";
+import { SkinContext } from "../../contexts/skin";
 
 export const AppLayout = () => {
   return (
@@ -30,30 +32,36 @@ export const AppLayout = () => {
                 <QuestContext>
                   <StoreContext>
                     <TonConnect>
-                      <WebsocketsContext>
-                        <GameContext>
-                          <div className={style.appLayout}>
-                            <BgAnimation className={style.bgAnimation} />
-
+                      <SkinContext>
+                        <WebsocketsContext>
+                          <GameContext>
                             <MeteorCounter>
-                              <div className={style.headerContainer}>
-                                <TopBarDynamic className={style.header} />
+                              <div className={style.appLayout}>
+                                <BgAnimation className={style.bgAnimation} />
+
+                                <BgDarkWidget className={style.bgDark} />
+
+                                <div className={style.headerContainer}>
+                                  <TopBarDynamic className={style.header} />
+                                </div>
+
+                                <VewTransition
+                                  matchesLevel={2}
+                                  className={style.main}
+                                />
+
+                                <NavbarWidget className={style.footer} />
+
+                                <Animation
+                                  className={style.animationContainer}
+                                />
                               </div>
+
+                              <PopupEntity />
                             </MeteorCounter>
-
-                            <VewTransition
-                              matchesLevel={2}
-                              className={style.main}
-                            />
-
-                            <NavbarWidget className={style.footer} />
-
-                            <Animation className={style.animationContainer} />
-                          </div>
-
-                          <PopupEntity />
-                        </GameContext>
-                      </WebsocketsContext>
+                          </GameContext>
+                        </WebsocketsContext>
+                      </SkinContext>
                     </TonConnect>
                   </StoreContext>
                 </QuestContext>

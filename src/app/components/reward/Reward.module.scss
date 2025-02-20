@@ -1,4 +1,6 @@
 .popupDailyReward {
+  --polpick-reward-container-size: 14px;
+
   display: inline-flex;
   align-items: center;
   column-gap: 4px;
@@ -10,6 +12,6 @@
 .imageContainer {
   position: relative;
 
-  width: 14px;
-  height: 14px;
+  width: var(--polpick-reward-container-size);
+  height: var(--polpick-reward-container-size);
 }

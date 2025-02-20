@@ -2,7 +2,7 @@ import { PolPickRewardDaily } from "../../../../types/rewards/reward-daily";
 import { PolPickRewardType } from "../../../../types/rewards/reward-type";
 import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-import { PopupDailyReward } from "../reward/PopupDailyReward";
+import { Reward } from "../../../../components/reward/Reward";
 import { commonChest } from "../../../../layout/app-layout/AppImages";
 
 import coin from "../../../../../assets/img/webp/coin.webp";
@@ -22,13 +22,12 @@ export const PopupDailyRewardsCard = ({
   className,
   ...props
 }: Props) => {
-  const images: {
-    [key in PolPickRewardType]: ReactNode;
-  } = {
+  const images: Record<PolPickRewardType, ReactNode> = {
     coins: <img src={coin} className={style.coins} />,
     common: <img src={commonChest} className={style.chest} />,
     energy: <img src={energy} className={style.energy} />,
     legendary: <img src={commonChest} className={style.chest} />,
+    meteor: <></>,
   };
 
   return (
@@ -54,7 +53,7 @@ export const PopupDailyRewardsCard = ({
 
             <div className={style.rewards}>
               {rewards.map((reward, index) => (
-                <PopupDailyReward
+                <Reward
                   key={index}
                   value={reward.count}
                   image={images[reward.value]}

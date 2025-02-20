@@ -48,7 +48,6 @@ export const PopupOpenChest = ({ data, action }: Props) => {
     }
 
     action();
-
     close();
   };
 

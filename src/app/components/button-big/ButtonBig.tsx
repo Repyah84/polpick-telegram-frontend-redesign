@@ -12,7 +12,7 @@ type Props = DetailedHTMLProps<
   ButtonHTMLAttributes<HTMLButtonElement>,
   HTMLButtonElement
 > & {
-  readonly buttonColor: "primary" | "secondary";
+  readonly buttonColor: "primary" | "secondary" | "accept";
   readonly buttonContent: ReactNode;
 };
 
@@ -25,6 +25,7 @@ export const ButtonBigComponent = ({
   const id = useId();
 
   const isPrimary = buttonColor === "primary";
+  const isAccept = buttonColor === "accept";
 
   return (
     <button
@@ -136,7 +137,14 @@ export const ButtonBigComponent = ({
                 k3={1}
               />
               <feColorMatrix values="0 0 0 0 0.08375 0 0 0 0 0 0 0 0 0 0.279167 0 0 0 0.8 0" />
-              <feBlend in2="shape" result="effect1_innerShadow_5128_123205" />
+              <feBlend
+                in2="shape"
+                result={
+                  isAccept
+                    ? "effect1_innerShadow_7729_5330"
+                    : "effect1_innerShadow_5128_123205"
+                }
+              />
             </filter>
 
             <filter
@@ -168,7 +176,14 @@ export const ButtonBigComponent = ({
                 k3={1}
               />
               <feColorMatrix values="0 0 0 0 0.08375 0 0 0 0 0 0 0 0 0 0.279167 0 0 0 0.8 0" />
-              <feBlend in2="shape" result="effect1_innerShadow_5128_123205" />
+              <feBlend
+                in2="shape"
+                result={
+                  isAccept
+                    ? "effect1_innerShadow_7729_5330"
+                    : "effect1_innerShadow_5128_123205"
+                }
+              />
             </filter>
 
             <filter
@@ -200,7 +215,14 @@ export const ButtonBigComponent = ({
                 k3={1}
               />
               <feColorMatrix values="0 0 0 0 0.08375 0 0 0 0 0 0 0 0 0 0.279167 0 0 0 0.8 0" />
-              <feBlend in2="shape" result="effect1_innerShadow_5128_123205" />
+              <feBlend
+                in2="shape"
+                result={
+                  isAccept
+                    ? "effect1_innerShadow_7729_5330"
+                    : "effect1_innerShadow_5128_123205"
+                }
+              />
             </filter>
 
             <filter
@@ -241,8 +263,17 @@ export const ButtonBigComponent = ({
               y2={133.762}
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor={isPrimary ? "#298DFF" : "#29FFED"} />
-              <stop offset={1} stopColor={isPrimary ? "#1C0699" : "#034C54"} />
+              <stop
+                stopColor={
+                  isPrimary ? "#298DFF" : isAccept ? "#FFF829" : "#29FFED"
+                }
+              />
+              <stop
+                offset={1}
+                stopColor={
+                  isPrimary ? "#1C0699" : isAccept ? "#DE5500" : "#034C54"
+                }
+              />
             </linearGradient>
 
             <linearGradient
@@ -253,10 +284,16 @@ export const ButtonBigComponent = ({
               y2={133.762}
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor={isPrimary ? "#298DFF" : "#29FFED"} />
+              <stop
+                stopColor={
+                  isPrimary ? "#298DFF" : isAccept ? "#FFF829" : "#29FFED"
+                }
+              />
               <stop
                 offset={0.31}
-                stopColor={isPrimary ? "#1C0699" : "#034C54"}
+                stopColor={
+                  isPrimary ? "#1C0699" : isAccept ? "#DE5500" : "#034C54"
+                }
               />
             </linearGradient>
 
@@ -268,10 +305,21 @@ export const ButtonBigComponent = ({
               y2={31.6846}
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset={0.145} stopColor="#260040" />
-              <stop offset={0.36} stopOpacity={0} />
-              <stop offset={0.555} stopOpacity={0} />
-              <stop offset={1} stopColor="#260040" />
+              <stop
+                offset={0.145}
+                stopColor={isAccept ? "#FF8F00" : "#260040"}
+              />
+              <stop
+                offset={0.36}
+                stopColor={isAccept ? "#EF0" : ""}
+                stopOpacity={0}
+              />
+              <stop
+                offset={0.555}
+                stopColor={isAccept ? "#FC0" : ""}
+                stopOpacity={0}
+              />
+              <stop offset={1} stopColor={isAccept ? "#FF8F00" : "#260040"} />
             </linearGradient>
 
             <radialGradient
@@ -282,10 +330,12 @@ export const ButtonBigComponent = ({
               gradientUnits="userSpaceOnUse"
               gradientTransform="matrix(87.37665 .08934 -.4889 478.14075 171.423 31.685)"
             >
-              <stop offset={0.405} stopColor="#54E0FF" />
+              <stop offset={0.405} stopColor={isAccept ? "#F80" : "#54E0FF"} />
               <stop
                 offset={0.89}
-                stopColor={isPrimary ? "#410087" : "#005387"}
+                stopColor={
+                  isPrimary ? "#410087" : isAccept ? "#D42F2F" : "#005387"
+                }
               />
             </radialGradient>
 
@@ -295,10 +345,17 @@ export const ButtonBigComponent = ({
               cy={0}
               r={1}
               gradientUnits="userSpaceOnUse"
-              gradientTransform="matrix(50.7683 .01718 -.0522 154.197 171.363 31.698)"
+              gradientTransform={
+                isAccept
+                  ? "matrix(87.37665 .08934 -.4889 478.14075 171.423 31.685)"
+                  : "matrix(50.7683 .01718 -.0522 154.197 171.363 31.698)"
+              }
             >
-              <stop offset={0.643786} stopColor="#0FF" />
-              <stop offset={1} stopColor="#004ABA" />
+              <stop
+                offset={0.643786}
+                stopColor={isAccept ? "#FFD667" : "#0FF"}
+              />
+              <stop offset={1} stopColor={isAccept ? "#BA2B00" : "#004ABA"} />
             </radialGradient>
 
             <radialGradient
@@ -307,12 +364,18 @@ export const ButtonBigComponent = ({
               cy={0}
               r={1}
               gradientUnits="userSpaceOnUse"
-              gradientTransform="matrix(-90.29877 .07565 -.37291 -445.13084 171.363 31.698)"
+              gradientTransform={
+                isAccept
+                  ? "matrix(50.7683 .01718 -.0522 154.197 171.363 31.698)"
+                  : "matrix(-90.29877 .07565 -.37291 -445.13084 171.363 31.698)"
+              }
             >
-              <stop stopColor="#54E0FF" />
+              <stop stopColor={isAccept ? "#FFD23E" : "#54E0FF"} />
               <stop
                 offset={0.89}
-                stopColor={isPrimary ? "#410087" : "#004687"}
+                stopColor={
+                  isPrimary ? "#410087" : isAccept ? "#FF6A00" : "#004687"
+                }
               />
             </radialGradient>
 
@@ -324,8 +387,17 @@ export const ButtonBigComponent = ({
               y2={96.0992}
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor={isPrimary ? "#298DFF" : "#29FFED"} />
-              <stop offset={1} stopColor={isPrimary ? "#1C0699" : "#034C54"} />
+              <stop
+                stopColor={
+                  isPrimary ? "#298DFF" : isAccept ? "#FFF829" : "#29FFED"
+                }
+              />
+              <stop
+                offset={1}
+                stopColor={
+                  isPrimary ? "#1C0699" : isAccept ? "#FF8438" : "#034C54"
+                }
+              />
             </linearGradient>
 
             <linearGradient
@@ -336,10 +408,21 @@ export const ButtonBigComponent = ({
               y2={38.1711}
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset={0.145} stopColor="#260040" />
-              <stop offset={0.36} stopOpacity={0} />
-              <stop offset={0.555} stopOpacity={0} />
-              <stop offset={1} stopColor="#260040" />
+              <stop
+                offset={0.145}
+                stopColor={isAccept ? "#FF8F00" : "#260040"}
+              />
+              <stop
+                offset={0.36}
+                stopColor={isAccept ? "#EF0" : ""}
+                stopOpacity={0}
+              />
+              <stop
+                offset={0.555}
+                stopColor={isAccept ? "#FC0" : ""}
+                stopOpacity={0}
+              />
+              <stop offset={1} stopColor={isAccept ? "#FF8F00" : "#260040"} />
             </linearGradient>
 
             <radialGradient
@@ -348,12 +431,18 @@ export const ButtonBigComponent = ({
               cy={0}
               r={1}
               gradientUnits="userSpaceOnUse"
-              gradientTransform="matrix(3.31354 .82889 -26.72226 106.8244 328.186 38.171)"
+              gradientTransform={
+                isAccept
+                  ? "rotate(.345 -6172.204 54497.22) scale(8.41643 271.336)"
+                  : "matrix(3.31354 .82889 -26.72226 106.8244 328.186 38.171)"
+              }
             >
-              <stop offset={0.405} stopColor="#54E0FF" />
+              <stop offset={0.405} stopColor={isAccept ? "#F80" : "#54E0FF"} />
               <stop
                 offset={0.89}
-                stopColor={isPrimary ? "#410087" : "#006A87"}
+                stopColor={
+                  isPrimary ? "#410087" : isAccept ? "#D42F2F" : "#006A87"
+                }
               />
             </radialGradient>
 
@@ -365,8 +454,17 @@ export const ButtonBigComponent = ({
               y2={96.0992}
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor={isPrimary ? "#298DFF" : "#29FFED"} />
-              <stop offset={1} stopColor={isPrimary ? "#1C0699" : "#034C54"} />
+              <stop
+                stopColor={
+                  isPrimary ? "#298DFF" : isAccept ? "#FFF829" : "#29FFED"
+                }
+              />
+              <stop
+                offset={1}
+                stopColor={
+                  isPrimary ? "#1C0699" : isAccept ? "#FF8438" : "#034C54"
+                }
+              />
             </linearGradient>
 
             <linearGradient
@@ -377,10 +475,21 @@ export const ButtonBigComponent = ({
               y2={38.1711}
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset={0.145} stopColor="#260040" />
-              <stop offset={0.36} stopOpacity={0} />
-              <stop offset={0.555} stopOpacity={0} />
-              <stop offset={1} stopColor="#260040" />
+              <stop
+                offset={0.145}
+                stopColor={isAccept ? "#FF8F00" : "#260040"}
+              />
+              <stop
+                offset={0.36}
+                stopColor={isAccept ? "#EF0" : ""}
+                stopOpacity={0}
+              />
+              <stop
+                offset={0.555}
+                stopColor={isAccept ? "#FC0" : ""}
+                stopOpacity={0}
+              />
+              <stop offset={1} stopColor={isAccept ? "#FF8F00" : "#260040"} />
             </linearGradient>
 
             <radialGradient
@@ -389,12 +498,18 @@ export const ButtonBigComponent = ({
               cy={0}
               r={1}
               gradientUnits="userSpaceOnUse"
-              gradientTransform="rotate(165.956 5.056 19.998) scale(3.41564 110.116)"
+              gradientTransform={
+                isAccept
+                  ? "rotate(179.655 7.35 19.108) scale(8.41643 271.336)"
+                  : "rotate(165.956 5.056 19.998) scale(3.41564 110.116)"
+              }
             >
-              <stop offset={0.405} stopColor="#54E0FF" />
+              <stop offset={0.405} stopColor={isAccept ? "#F80" : "#54E0FF"} />
               <stop
                 offset={0.89}
-                stopColor={isPrimary ? "#410087" : "#006A87"}
+                stopColor={
+                  isPrimary ? "#410087" : isAccept ? "#D42F2F" : "#006A87"
+                }
               />
             </radialGradient>
           </defs>

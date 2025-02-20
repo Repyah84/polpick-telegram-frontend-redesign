@@ -1,0 +1,13 @@
+.bgDark {
+  transition: opacity 200ms;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(3, 1, 4, 0.8) 57.33%
+  );
+
+  &[is-show="true"] {
+    opacity: 0;
+  }
+}

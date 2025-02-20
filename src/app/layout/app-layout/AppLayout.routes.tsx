@@ -18,6 +18,8 @@ import { StoreItemsPage } from "../../pages/store-items/StoreItems";
 import { PolpickPageParams } from "../../types/pages-params.enum";
 import { WalletPage } from "../../pages/wallet/Wallet";
 import { BuildPage } from "../../pages/build/Build";
+import { BuildLevelUpPage } from "../../pages/build-level-up/BuildLevelUp";
+import { BuildUpgradePage } from "../../pages/build-upgrade/BuildUpgrade";
 import { Boosters } from "../../pages/boosters/Boosters";
 import { BoostersPermanentPage } from "../../pages/boosters-permanent/BoostersPermanent";
 import { BoostersTemporaryPage } from "../../pages/boosters-temporary/BoostersTemporary";
@@ -56,6 +58,16 @@ export const routes: RouteObject[] = [
       {
         path: PolPickPages.BUILD,
         element: <BuildPage />,
+        children: [
+          {
+            path: PolPickPages.BUILD_UPGRADE,
+            element: <BuildUpgradePage />,
+          },
+          {
+            path: PolPickPages.BUILD_LEVEL_UP,
+            element: <BuildLevelUpPage />,
+          },
+        ],
       },
       {
         path: PolPickPages.FRIENDS,
