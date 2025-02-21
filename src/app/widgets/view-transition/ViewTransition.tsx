@@ -166,10 +166,6 @@ export const VewTransition = memo(
       timer.current = null;
     };
 
-    useEffect(() => {
-      console.log("Updated elementList:", elementList);
-    }, [elementList]);
-
     return (
       <div
         className={mergeClassNames(style.viewTransition, className)}
