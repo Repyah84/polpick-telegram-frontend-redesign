@@ -4,6 +4,7 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../../../types/pages.enum";
 import { useGames } from "../../../../hooks/games";
+import { Badge } from "../badge/Badge";
 
 import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
@@ -54,13 +55,11 @@ export const MeteorWidget = ({
             </div>
 
             <div className={style.meteorCardContent}>
-              <div className={style.cardText}>{currencyAmount.toFixed(6)}</div>
+              <span className={style.cardText}>
+                {currencyAmount.toFixed(6)}
+              </span>
 
-              <div className={style.cardSubtextWrapper}>
-                <div className={style.cardSubtext}>{currencyPerHour}</div>
-
-                <div className={style.cardSubtextInfo}>per hour</div>
-              </div>
+              <Badge className={style.badge} value={currencyPerHour} />
             </div>
           </div>
         }
