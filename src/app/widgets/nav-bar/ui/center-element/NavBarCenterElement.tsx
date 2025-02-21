@@ -5,8 +5,8 @@ import { OrionNavItem } from "../orion-nav-item/OrionNavItem";
 import { BgNavContainer } from "../bg-nav-container/BgNavContainer";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
-import predictIcon from "../../../../../assets/img/svg/metric.svg";
-import spin from "../../../../../assets/img/svg/lightning-big.svg";
+import predictIcon from "../../../../../assets/img/svg/predict-icon.svg";
+import spin from "../../../../../assets/img/svg/slot-icon.svg";
 
 import style from "./NavBarCenterElement.module.scss";
 
@@ -24,7 +24,7 @@ const NAVIGATION: NavItem[] = [
         style={{
           position: "absolute",
           width: "65%",
-          top: "-23%",
+          top: "-36%",
           left: "18%",
         }}
         src={predictIcon}
@@ -39,9 +39,9 @@ const NAVIGATION: NavItem[] = [
       <img
         style={{
           position: "absolute",
-          width: "70%",
-          top: "-30%",
-          left: "16%",
+          width: "50%",
+          top: "-20%",
+          left: "26%",
         }}
         src={spin}
       />

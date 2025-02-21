@@ -6,7 +6,7 @@ import { PolPikReferralsStepInfo } from "../../types/referrals/step";
 import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
 
-import alien from "../../../assets/img/svg/robotNcoin.svg";
+import alien from "../../../assets/img/webp/robot-and-coin.webp";
 
 import styles from "./PopupFriends.module.scss";
 

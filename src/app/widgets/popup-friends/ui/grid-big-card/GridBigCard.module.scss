@@ -1,68 +1,86 @@
 .bigCard {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 7px;
-    gap: 8px;
-    background: linear-gradient(117.43deg, #11EADF -23.54%, #110476 50.77%);
-    border: 0.5px solid;
-    border-color: #11EADF;
-    box-shadow: 3px 3px 8px 0px #0A0069 inset;
-    border-radius: 4px;
+  padding: 7px;
 
-    .robot {
-        width: 48px;
-        height: 48px;
-    }
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+
+  border: 0.5px solid;
+  border-color: #11eadf;
+  border-radius: 4px;
+
+  background: linear-gradient(117.43deg, #11eadf -23.54%, #110476 50.77%);
+
+  box-shadow: 3px 3px 8px 0px #0a0069 inset;
+
+  .robot {
+    height: 60px;
+  }
+}
+
+.imageContainer {
+  height: 100%;
+
+  display: flex;
+  align-items: end;
 }
 
 #premium {
-    background: linear-gradient(102.29deg, #FFA900 13.44%, #5F006D 33.24%, #110476 75.97%, #110476 104.08%);
-    border-color: #FFA900;
-    position: relative;
+  background: linear-gradient(
+    102.29deg,
+    #ffa900 13.44%,
+    #5f006d 33.24%,
+    #110476 75.97%,
+    #110476 104.08%
+  );
+  border-color: #ffa900;
+  position: relative;
 
-    .star {
-        width: 40px;
-        height: 40px;
-        position: absolute;
-        left: -5px;
-        top: -5px;
-    }
+  .star {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    left: -5px;
+    top: -5px;
+  }
 }
 
 .bigCardContent {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
 }
 
 .bigCardContentItem {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    span {
-        font-size: 10px;
-        font-family: sans-serif;
-    }
+  span {
+    font-size: 10px;
+    font-family: sans-serif;
+  }
 }
 
 .coins {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 4px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
 
-    span {
-        font-family: "Bangers";
-        font-size: 16px;
-    }
+  span {
+    font-family: "Bangers";
+    font-size: 16px;
+  }
 
-    img {
-        width: 18px;
-        height: 18px;
-    }
+  img {
+    width: 18px;
+    height: 18px;
+
+    margin-bottom: 2px;
+  }
 }
 
 .percent {
-    font-family: "Bangers";
-    font-size: 16px;
+  font-family: "Bangers";
+  font-size: 16px;
 }

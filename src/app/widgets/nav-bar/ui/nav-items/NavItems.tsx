@@ -9,7 +9,7 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import chest from "../../../../../assets/img/webp/chest-common.webp";
 import coin from "../../../../../assets/img/webp/coin.webp";
 import rocket from "../../../../../assets/img/webp/rocket.webp";
-import planet from "../../../../../assets/img/webp/planet.png";
+import planet from "../../../../../assets/img/webp/store-icon.webp";
 
 import style from "./NavItems.module.scss";
 
@@ -66,9 +66,9 @@ const NAVIGATION: PolPickLink[] = [
       <img
         style={{
           position: "absolute",
-          width: "56%",
-          top: "8%",
-          left: "22%",
+          width: "50%",
+          top: "16%",
+          left: "26%",
         }}
         src={planet}
       />

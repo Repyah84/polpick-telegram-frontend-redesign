@@ -1,5 +1,5 @@
 import styles from "./GridSmallCard.module.scss";
-import coin from "../../../../../assets/img/svg/coin_rare.svg";
+import coin from "../../../../../assets/img/webp/coin.webp";
 import tgStar from "../../../../../assets/img/svg/friend-star.svg";
 interface SmallCardProps {
   count: string;
@@ -20,13 +20,15 @@ export const GridSmallCard = ({
 
       <div className={styles.cardContent}>
         <div className={styles.common}>
-          <img src={coin} alt="coin" />
+          <img width={18} height={18} src={coin} alt="coin" />
+
           <span>{coins}</span>
         </div>
 
         <div className={styles.common} id={styles.premium}>
           <img src={tgStar} alt="star" className={styles.star} />
-          <img src={coin} alt="coin" />
+
+          <img width={18} height={18} src={coin} alt="coin" />
           <span>{coinsPremium}</span>
         </div>
       </div>

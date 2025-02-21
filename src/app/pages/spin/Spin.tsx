@@ -18,6 +18,7 @@ export const SpinPage = () => {
     userState,
     onSpin,
   } = useSpinRoot();
+
   const { getLuckySpinStatus, luckySpinStatus } = useLuckySpin();
   const { autopilotStatus, getAutopilotStatus } = useAutopilot();
 

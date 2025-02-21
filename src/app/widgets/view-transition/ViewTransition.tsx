@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useOutlet } from "react-router-dom";
+import { UIMatch, useMatches, useOutlet } from "react-router-dom";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { isObject } from "../../utils/is-object";
 
@@ -30,7 +30,7 @@ type Props = DetailedHTMLProps<
   readonly matchesLevel: number;
 };
 
-const TRANSITION_TIME = 300;
+const TRANSITION_TIME = 400;
 
 const getMatches = (
   matchesLevel: number,
@@ -68,8 +68,12 @@ export const VewTransition = memo(
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const outlet = useOutlet();
+    const matches = useMatches();
 
     const [elementList, setElementList] = useState<RouterMatch[]>([]);
+    const [matchesState, setMatchesState] = useState<
+      UIMatch<unknown, unknown>[] | null
+    >(null);
 
     const offset = useMemo(() => {
       if (elementList.length < 2) {
@@ -85,14 +89,42 @@ export const VewTransition = memo(
     }, [elementList]);
 
     useEffect(() => {
+      const currentMatchesLevel = changeMatches(matches);
+
+      if (currentMatchesLevel !== matchesLevel) {
+        return;
+      }
+
       addCurrentView(outlet);
 
+      setMatchesState(matches);
+    }, [matches]);
+
+    useEffect(() => {
       startTransition();
 
       return () => {
         clearTimer();
       };
-    }, [outlet]);
+    }, [elementList]);
+
+    const changeMatches = (currentMatches: UIMatch<unknown, unknown>[]) => {
+      if (matchesState === null) {
+        return matchesLevel;
+      }
+
+      let index = 0;
+
+      for (const match of currentMatches) {
+        if (match.id !== matchesState[index]?.id) {
+          return index + 1;
+        }
+
+        index++;
+      }
+
+      return index;
+    };
 
     const addCurrentView = (
       outlet: React.ReactElement<
@@ -116,18 +148,12 @@ export const VewTransition = memo(
 
     const removePreviousView = () => {
       setElementList((state) => {
-        if (state.length < 2) {
-          return state;
-        }
-
-        state.shift();
-
-        return [...state];
+        return [state[state.length - 1]];
       });
     };
 
     const startTransition = () => {
-      timer.current = setInterval(removePreviousView, TRANSITION_TIME);
+      timer.current = setTimeout(removePreviousView, TRANSITION_TIME);
     };
 
     const clearTimer = () => {
@@ -140,8 +166,13 @@ export const VewTransition = memo(
       timer.current = null;
     };
 
+    useEffect(() => {
+      console.log("Updated elementList:", elementList);
+    }, [elementList]);
+
     return (
       <div
+        className={mergeClassNames(style.viewTransition, className)}
         style={
           {
             "--polpick-view-transition-offset": offset,
@@ -149,7 +180,6 @@ export const VewTransition = memo(
           } as CSSProperties
         }
         {...props}
-        className={mergeClassNames(style.viewTransition, className)}
       >
         {elementList.map(({ route: { id, element } }, index) => (
           <div
