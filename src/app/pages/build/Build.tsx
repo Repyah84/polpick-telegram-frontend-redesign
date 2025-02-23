@@ -14,10 +14,10 @@ export const BuildPage = () => {
   } = useUserSkin();
 
   useEffect(() => {
-    let link = `${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`;
+    let link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`;
 
     if (hasUpgrade) {
-      link = `${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`;
+      link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`;
     }
 
     navigate(link);

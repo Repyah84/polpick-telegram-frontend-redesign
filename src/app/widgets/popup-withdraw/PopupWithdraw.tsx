@@ -76,6 +76,7 @@ export const PopupWithdraw = ({
   return (
     <div className={style.popupWithdraw}>
       <PopupWithdrawLayout
+        hasBgImage={true}
         image={
           <img width={100} className={style.image} src={tonImage} alt="USDT" />
         }

@@ -14,8 +14,6 @@ export const NavBarItemOrion = ({ color, className, ...props }: Props) => {
       has-color={color}
       {...props}
       className={mergeClassNames(style.navBarItemOrion, className)}
-    >
-      <div has-color={color} className={style.core}></div>
-    </div>
+    ></div>
   );
 };

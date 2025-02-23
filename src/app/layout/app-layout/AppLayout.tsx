@@ -17,9 +17,9 @@ import { Animation } from "../../widgets/animation/Animation";
 import { GameContext } from "../../contexts/games";
 import { LottieContext } from "../../contexts/lottie";
 import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
+import { SkinContext } from "../../contexts/skin";
 
 import style from "./AppLayout.module.scss";
-import { SkinContext } from "../../contexts/skin";
 
 export const AppLayout = () => {
   return (

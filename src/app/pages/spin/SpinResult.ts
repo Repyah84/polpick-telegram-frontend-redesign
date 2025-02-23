@@ -63,7 +63,7 @@ export const useSpinResult = (
           } satisfies PopupChestOpenData,
           action: popupAction,
         });
-      }, 2500);
+      }, 3500);
     }
 
     return () => {

@@ -1,7 +1,7 @@
-import coin from "../../../../../assets/img/svg/coin_rare.svg";
+import coin from "../../../../../assets/img/webp/coin.webp";
 import star from "../../../../../assets/img/svg/friend-star.svg";
-import robot from "../../../../../assets/img/svg/robot.svg";
-import goldRobot from "../../../../../assets/img/svg/gold-robot.svg";
+import robot from "../../../../../assets/img/webp/robot.webp";
+import goldRobot from "../../../../../assets/img/webp/robot-premium.webp";
 import styles from "./GridBigCard.module.scss";
 
 interface BigCardProps {
@@ -13,12 +13,23 @@ interface BigCardProps {
 export const GridBigCard = ({ reward, income, isPremium }: BigCardProps) => {
   return (
     <div className={styles.bigCard} id={isPremium ? styles.premium : "common"}>
-      {isPremium ? <img src={star} alt="star" className={styles.star} /> : null}
-      {isPremium ? (
-        <img src={goldRobot} alt="robot" className={styles.robot} />
-      ) : (
-        <img src={robot} alt="robot" className={styles.robot} />
-      )}
+      <div className={styles.imageContainer}>
+        {isPremium && (
+          <img
+            width={20}
+            height={20}
+            src={star}
+            alt="star"
+            className={styles.star}
+          />
+        )}
+
+        <img
+          src={isPremium ? goldRobot : robot}
+          alt="robot"
+          className={styles.robot}
+        />
+      </div>
 
       <div className={styles.bigCardContent}>
         <div className={styles.bigCardContentItem}>
@@ -27,7 +38,7 @@ export const GridBigCard = ({ reward, income, isPremium }: BigCardProps) => {
           <div className={styles.coins}>
             <span>{reward}</span>
 
-            <img src={coin} alt="coin" />
+            <img width={18} height={18} src={coin} alt="coin" />
           </div>
         </div>
 

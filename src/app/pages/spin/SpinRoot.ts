@@ -13,7 +13,7 @@ export const useSpinRoot = () => {
     },
   });
 
-  const { openPopup } = usePopup();
+  const { popup, openPopup } = usePopup();
   const { rewards } = useRewards();
 
   const {
@@ -41,6 +41,10 @@ export const useSpinRoot = () => {
   }, [rewards]);
 
   const onSpin = async () => {
+    if (popup !== null && popup.type !== null) {
+      return null;
+    }
+
     if (userState !== null && userState.energy < 1) {
       openPopup({
         type: "out-of-energy",
