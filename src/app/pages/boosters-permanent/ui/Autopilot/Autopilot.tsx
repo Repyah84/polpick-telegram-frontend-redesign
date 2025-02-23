@@ -1,20 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-
+import { AutopilotButton } from "../AutopilotButton/AutopilotButton";
 import { Counter } from "../../../boosters/ui/counter/Counter";
 import { EarnComponent } from "../../../../components/earn/Earn";
-
 import { useStore } from "../../../../hooks/store";
-
 import { PolPickStoreAutoPilot } from "../../../../types/store/auto-pilot";
-
 import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
 
-import styles from "./Autopilot.module.scss";
-
 import AutopilotImage from "../../../../../assets/img/webp/alien.webp";
-
 import SmallRocketImage from "../../../../../assets/img/webp/coin.webp";
-import { AutopilotButton } from "../AutopilotButton/AutopilotButton";
+
+import styles from "./Autopilot.module.scss";
 
 export const Autopilot = ({
   name,
@@ -69,7 +64,7 @@ export const Autopilot = ({
       return;
     }
 
-    clearTimeout(timer.current);
+    clearInterval(timer.current);
 
     timer.current = null;
   };

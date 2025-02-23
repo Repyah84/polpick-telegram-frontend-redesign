@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { WalletPageState } from "../types/wallet/wallet-page-state";
 import { PopupWithdrawData } from "../widgets/popup-withdraw/PopupWithdraw";
 import { usePopup } from "./popup";
 import { useTonWallet } from "@tonconnect/ui-react";
@@ -8,14 +7,14 @@ import {
   getRandomStatus,
   PopupWithdrawResultData,
 } from "../widgets/popup-withdraw-result/PopupWithdrawResult";
+import { WalletPageState } from "../types/wallet/wallet-page-state";
 
 export const useWallet = () => {
   const { state } = useLocation();
+
   const { openPopup } = usePopup();
 
   const wallet = useTonWallet();
-
-  const [stateData] = useState<WalletPageState | null>(state);
 
   const withdrawResult = async () => {
     setTimeout(() => {
@@ -32,7 +31,9 @@ export const useWallet = () => {
   };
 
   useEffect(() => {
-    if (stateData === null || wallet === null) {
+    const routerState = state as WalletPageState;
+
+    if (routerState === null || !routerState.openPopup || wallet === null) {
       return;
     }
 
@@ -53,7 +54,7 @@ export const useWallet = () => {
     return () => {
       clearTimeout(timer);
     };
-  }, []);
+  }, [state]);
 
   return { wallet };
 };
