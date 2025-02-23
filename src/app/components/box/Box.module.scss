@@ -10,135 +10,196 @@
   background: var(--polpick-box-component-bg);
 
   &[has-color="white"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(29, 20, 88, 0.8) 0%,
-        rgba(174, 173, 171, 0.8) 48%,
-        rgba(255, 255, 254, 0.8) 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(29, 20, 88, 0.8) 0%,
+      rgba(174, 173, 171, 0.8) 48%,
+      rgba(255, 255, 254, 0.8) 100%
+    );
   }
 
   &[has-color="psychotic"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(51, 91, 176, 0.8) 0%,
-        rgba(163, 149, 64, 0.8) 48%,
-        rgba(209, 170, 102, 0.8) 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(51, 91, 176, 0.8) 0%,
+      rgba(163, 149, 64, 0.8) 48%,
+      rgba(209, 170, 102, 0.8) 100%
+    );
   }
 
   &[has-color="blue"] {
-    --polpick-box-component-bg: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
-        #67c4fe 33.5%,
-        #1b005b 100%);
+    --polpick-box-component-bg: radial-gradient(
+      55.84% 427.73% at 50.36% 43.94%,
+      #67c4fe 33.5%,
+      #1b005b 100%
+    );
   }
 
   &[has-color="orange"] {
-    --polpick-box-component-bg: radial-gradient(52.4% 401.34% at 53.8% 42.51%,
-        #faff73 0%,
-        #ff7c04 71.5%);
+    --polpick-box-component-bg: radial-gradient(
+      52.4% 401.34% at 53.8% 42.51%,
+      #faff73 0%,
+      #ff7c04 71.5%
+    );
   }
 
   &[has-color="orangeDark"] {
-    --polpick-box-component-bg: linear-gradient(90deg, #ffc549 0%, #300e44 100%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      #ffc549 0%,
+      #300e44 100%
+    );
   }
 
   &[has-color="orangeDarkX"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(29, 20, 88, 0.8) 0%,
-        rgba(255, 174, 0, 0.8) 48%,
-        rgba(255, 224, 22, 0.8) 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(29, 20, 88, 0.8) 0%,
+      rgba(255, 174, 0, 0.8) 48%,
+      rgba(255, 224, 22, 0.8) 100%
+    );
   }
 
   &[has-color="green"] {
-    --polpick-box-component-bg: radial-gradient(71.21% 457.09% at 43.61% 45.45%,
-        #006863 0%,
-        #ffffff 100%);
+    --polpick-box-component-bg: radial-gradient(
+      71.21% 457.09% at 43.61% 45.45%,
+      #006863 0%,
+      #ffffff 100%
+    );
   }
 
   &[has-color="red"] {
-    --polpick-box-component-bg: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
-        #c03b54 33.5%,
-        #4c0057 53%);
+    --polpick-box-component-bg: radial-gradient(
+      55.84% 427.73% at 50.36% 43.94%,
+      #c03b54 33.5%,
+      #4c0057 53%
+    );
   }
 
   &[has-color="darkBlue"] {
-    --polpick-box-component-bg: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
-        #04d9ff 33.5%,
-        #1d16e4 87%);
+    --polpick-box-component-bg: radial-gradient(
+      55.84% 427.73% at 50.36% 43.94%,
+      #04d9ff 33.5%,
+      #1d16e4 87%
+    );
   }
 
   &[has-color="darkGreen"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(0, 83, 134, 0.2) 0%,
-        rgba(86, 90, 255, 0.2) 48%,
-        rgba(0, 255, 255, 0.2) 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(0, 83, 134, 0.2) 0%,
+      rgba(86, 90, 255, 0.2) 48%,
+      rgba(0, 255, 255, 0.2) 100%
+    );
   }
 
   &[has-color="darkBlueX"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(0, 83, 134, 0.2) 0%,
-        rgba(86, 90, 255, 0.2) 48%,
-        rgba(0, 255, 255, 0.2) 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(0, 83, 134, 0.2) 0%,
+      rgba(86, 90, 255, 0.2) 48%,
+      rgba(0, 255, 255, 0.2) 100%
+    );
   }
 
   &[has-color="dark"] {
-    --polpick-box-component-bg: linear-gradient(90deg,
-        rgba(16, 19, 58, 0.6) -0.52%,
-        rgba(62, 0, 222, 0.6) 91.43%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      rgba(16, 19, 58, 0.6) -0.52%,
+      rgba(62, 0, 222, 0.6) 91.43%
+    );
   }
 
   &[has-color="blueWhite"] {
-    --polpick-box-component-bg: radial-gradient(109.62% 1633.88% at 15.01% 50%,
-        #03bcbf 0%,
-        #ffffff 66%);
+    --polpick-box-component-bg: radial-gradient(
+      109.62% 1633.88% at 15.01% 50%,
+      #03bcbf 0%,
+      #ffffff 66%
+    );
   }
 
   &[has-color="blueWhiteX"] {
-    --polpick-box-component-bg: linear-gradient(0deg, #005386 0%, #565aff 48%, #00ffff 100%);
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      #005386 0%,
+      #565aff 48%,
+      #00ffff 100%
+    );
   }
 
   &[has-color="greenLight"] {
-    --polpick-box-component-bg: linear-gradient(90deg, #4cb453 0%, #2a9b13 100%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      #4cb453 0%,
+      #2a9b13 100%
+    );
   }
 
   &[has-color="redLight"] {
-    --polpick-box-component-bg: linear-gradient(90deg, #ed230f 0%, #963535 100%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      #ed230f 0%,
+      #963535 100%
+    );
   }
 
   &[has-color="greyDark"] {
-    background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.04) 62.45%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 62.45%
+    );
   }
 
   &[has-color="blueLight"] {
-    --polpick-box-component-bg: linear-gradient(0deg,
-        rgba(17, 234, 223, 0.4),
-        rgba(17, 234, 223, 0.4));
+    --polpick-box-component-bg: linear-gradient(
+      0deg,
+      rgba(17, 234, 223, 0.4),
+      rgba(17, 234, 223, 0.4)
+    );
   }
 
   &[has-color="blueBlueDark"] {
-    --polpick-box-component-bg: radial-gradient(55.84% 427.73% at 50.36% 43.94%,
-        #67c4fe 33.5%,
-        #1b005b 100%);
+    --polpick-box-component-bg: radial-gradient(
+      55.84% 427.73% at 50.36% 43.94%,
+      #67c4fe 33.5%,
+      #1b005b 100%
+    );
   }
 
   &[has-color="greenWhite"] {
-    --polpick-box-component-bg: radial-gradient(71.21% 457.09% at 43.61% 45.45%,
-        #006863 0%,
-        #ffffff 100%);
+    --polpick-box-component-bg: radial-gradient(
+      71.21% 457.09% at 43.61% 45.45%,
+      #006863 0%,
+      #ffffff 100%
+    );
   }
 
   &[has-color="darkBlueDark"] {
-    --polpick-box-component-bg: linear-gradient(90deg,
-        rgba(16, 19, 58, 0.6) -0.52%,
-        rgba(62, 0, 222, 0.6) 91.43%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      rgba(16, 19, 58, 0.6) -0.52%,
+      rgba(62, 0, 222, 0.6) 91.43%
+    );
   }
 
   &[has-color="brownBlueDark"] {
-    --polpick-box-component-bg: linear-gradient(90deg, #4c0057 -0.52%, #3e00de 100.52%);
+    --polpick-box-component-bg: linear-gradient(
+      90deg,
+      #4c0057 -0.52%,
+      #3e00de 100.52%
+    );
+  }
+
+  &[has-color="goldDarkBlue"] {
+    --polpick-box-component-bg: linear-gradient(
+      96.02deg,
+      #ffe100 21.49%,
+      #9a06a8 92.76%
+    );
   }
 
   &[has-color="outline"] {
     --polpick-box-component-bg: none;
   }
-
-
 }
