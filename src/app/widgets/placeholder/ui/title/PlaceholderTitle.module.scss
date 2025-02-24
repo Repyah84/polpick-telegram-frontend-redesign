@@ -1,0 +1,35 @@
+%title_part {
+  &:nth-of-type(2) {
+    text-align: right;
+
+    padding-right: 10px;
+
+    translate: 0 -40%;
+  }
+}
+
+.placeholderTitle {
+  display: flex;
+  flex-direction: column;
+
+  font-family: "Bangers", serif;
+  font-size: 87px;
+  line-height: 1;
+}
+
+.titlePart {
+  @extend %title_part;
+
+  background: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.titleShadow {
+  @extend %title_part;
+
+  color: hsla(258, 100%, 50%, 1);
+
+  text-shadow: 0px 0px 5.54px hsla(0, 0%, 100%, 0.3);
+}
