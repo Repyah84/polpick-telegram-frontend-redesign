@@ -102,7 +102,7 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        path: `${PolPickPages.CHEST}/:type`,
+        path: `${PolPickPages.CHEST}/:${PolpickPageParams.CHEST_TYPE}`,
         element: <ChestPage />,
       },
       {
@@ -120,7 +120,7 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        path: `${PolPickPages.CHEST_OPEN}/:name`,
+        path: `${PolPickPages.CHEST_OPEN}`,
         element: <ChestOpen />,
       },
       {

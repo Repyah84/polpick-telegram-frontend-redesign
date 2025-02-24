@@ -1,10 +1,8 @@
 import { FC, useEffect, useRef, useState } from "react";
-
 import { PopupBooster, PopupBoosterData } from "../popup-booster/PopupBooster";
 import { PopupAutopilotProgress } from "./ui/Progress";
 import { OrionComponent } from "../../components/orion/Orion";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
-
 import { useStore } from "../../hooks/store";
 
 import alien from "../../../assets/img/webp/alien.webp";
@@ -53,7 +51,7 @@ export const PopupAutopilot: FC<PopupAutopilotProps> = ({ data, onClose }) => {
       return;
     }
 
-    clearTimeout(timer.current);
+    clearInterval(timer.current);
 
     timer.current = null;
   };

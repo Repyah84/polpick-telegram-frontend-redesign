@@ -8,12 +8,14 @@ import { StoreCard } from "./ui/card/Card";
 import style from "./StoreItems.module.scss";
 
 export const StoreItemsPage = () => {
-  const routerParams = useParams() as {
-    [key: string]: PolpickPurchaseCategory | undefined;
-  };
+  const routerParams =
+    (useParams() as Record<
+      PolpickPageParams.STORE_CATEGORY,
+      PolpickPurchaseCategory
+    >) || null;
 
   const [category] = useState<PolpickPurchaseCategory>(
-    routerParams[PolpickPageParams.STORE_CATEGORY] || "all"
+    routerParams["store-category"] || "all"
   );
 
   const { storeData, buyPurchase } = useStorPurchase();

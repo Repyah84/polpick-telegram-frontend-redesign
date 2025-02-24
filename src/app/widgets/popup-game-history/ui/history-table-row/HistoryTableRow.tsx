@@ -23,7 +23,7 @@ export const HistoryTableRow = ({ bet }: Props) => {
 
       <EarnComponent value={bet.bet} className={style.reward} />
 
-      <span is-win={result.toString()} className={style.resultTitle}>
+      <span is-win={bet.isWin.toString()} className={style.resultTitle}>
         {bet.isWin ? <span>Win</span> : <span>Lose</span>}!
       </span>
 

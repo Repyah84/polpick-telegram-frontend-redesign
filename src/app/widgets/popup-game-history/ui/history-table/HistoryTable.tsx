@@ -1,5 +1,6 @@
 import { PolPickGame } from "../../../../types/game";
 import { HistoryTableRow } from "../history-table-row/HistoryTableRow";
+
 import style from "./HistoryTable.module.scss";
 
 interface Props {

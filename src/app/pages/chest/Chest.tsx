@@ -14,6 +14,7 @@ import { HeaderColor } from "../../components/popup-wrapper/types/header-color";
 import { PolPickPages } from "../../types/pages.enum";
 import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
 import { useChestInfo } from "../../hooks/chestInfo";
+import { PolpickPageParams } from "../../types/pages-params.enum";
 
 import TelegramStar from "../../../assets/img/svg/telegram-star.svg";
 
@@ -27,7 +28,7 @@ const POPUP_BG_OPTIONS: Record<ChestType, HeaderColor> = {
 };
 
 export const ChestPage = () => {
-  const params = useParams() as { type: ChestType }; // this parameter can't be undefined
+  const params = useParams() as Record<PolpickPageParams.CHEST_TYPE, ChestType>;
   const navigate = useNavigate();
 
   const [chestTypeParam] = useState(params.type);
