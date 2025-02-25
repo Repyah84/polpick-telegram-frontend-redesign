@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { rewardsDailyClaim } from "../api/rewards/daily/claim";
+
 import { rewardsDailyValidation } from "../api/rewards/daily/validate";
+
 import { PolpickRewards } from "../types/rewards/rewards";
 
 export const useRewards = () => {
@@ -16,6 +17,7 @@ export const useRewards = () => {
     setRewards(value);
   };
 
+  // TODO: not use
   const rewardsRevalidate = async () =>
     rewardsDailyValidation().then((response) => {
       updateState(response);
@@ -23,7 +25,5 @@ export const useRewards = () => {
       return response;
     });
 
-  const rewardsClaim = () => rewardsDailyClaim();
-
-  return { rewards, rewardsRevalidate, rewardsClaim };
+  return { rewards, rewardsRevalidate };
 };

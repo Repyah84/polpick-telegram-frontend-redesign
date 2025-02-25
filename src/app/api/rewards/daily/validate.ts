@@ -7,6 +7,6 @@ export const rewardsDailyValidation = (): Promise<PolpickRewards | null> =>
   request(() =>
     fetch(
       `${API_URL}/rewards/daily/validate`,
-      userIdHeaderRequest({ method: "GET" })
+      userIdHeaderRequest({ method: "POST" })
     )
   );
