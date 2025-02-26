@@ -1,0 +1,12 @@
+.tutorialTitle {
+  --polpick-tutorial-title-fs: 28px;
+
+  font-family: "Bangers", serif;
+  font-size: vaR(--polpick-tutorial-title-fs);
+
+  text-align: center;
+
+  &[has-size="L"] {
+    --polpick-tutorial-title-fs: 32px;
+  }
+}

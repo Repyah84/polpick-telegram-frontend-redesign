@@ -40,7 +40,6 @@ export const WebsocketsContext = memo(
         heartbeat: {
           interval: 30000,
           message: JSON.stringify({ event: PolPickWsEvenType.PING }),
-          timeout: 60000,
         },
       }
     );
