@@ -1,10 +1,14 @@
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
+import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
+
 import style from "./TutorialBoosters.module.scss";
 
 export const TutorialBoosters = () => {
+  const { nextStep } = useTutorial();
+
   return (
     <TutorialCard
       tutorialCardTitle={
@@ -18,7 +22,7 @@ export const TutorialBoosters = () => {
       }
       tutorialCardContent={<div className={style.content}></div>}
       tutorialCardAction={
-        <ButtonCommon buttonColor="accept">
+        <ButtonCommon onClick={nextStep} buttonColor="accept">
           <TutorialBtnTitle titleColor="primary">got it</TutorialBtnTitle>
         </ButtonCommon>
       }

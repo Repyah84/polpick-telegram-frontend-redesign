@@ -1,16 +1,67 @@
-import { DetailedHTMLProps, HTMLAttributes } from "react";
+import { DetailedHTMLProps, HTMLAttributes, useEffect } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
+import { TutorialSpinStep } from "./ui/spin-step/TutorialSpinStep";
+import { TutorialChestsStep } from "./ui/chests-step/TutorialChestsStep";
+import { TutorialBuildStep } from "./ui/build/TutorialBuildStep";
+import { TutorialEarnStep } from "./ui/earn-step/TutorialEarnStep";
+import { TutorialStoreStep } from "./ui/store/TutorialStoreStep";
+import { TutorialPredictStep } from "./ui/predict/TutorialPredictStep";
+import { TutorialBoosters } from "./ui/boosters/TutorialBoosters";
+import { useTutorial } from "../../hooks/tutorial";
 
 import style from "./Tutorial.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
-export const Tutorial = ({ className, ...props }: Props) => {
-  return (
-    <div className={mergeClassNames(style.tutorial, className)} {...props}>
-      <div className={style.overLay} />
+const TUTORIAL_STEPS = [
+  <TutorialSpinStep />,
+  <TutorialChestsStep />,
+  <TutorialEarnStep />,
+  <TutorialBuildStep />,
+  <TutorialStoreStep />,
+  <TutorialPredictStep />,
+  <TutorialBoosters />,
+];
 
-      <div className={style.stepsContainer}></div>
-    </div>
+export const Tutorial = ({ className, ...props }: Props) => {
+  const { tutorialState, updateState } = useTutorial();
+
+  useEffect(() => {
+    updateState(0);
+  }, []);
+
+  useEffect(() => {
+    console.log("tutorialState", tutorialState);
+  }, [tutorialState]);
+
+  return (
+    tutorialState !== null && (
+      <div className={mergeClassNames(style.tutorial, className)} {...props}>
+        <div className={style.overLay} />
+
+        <div className={style.steps}>
+          {TUTORIAL_STEPS.map(
+            (step, index) =>
+              (tutorialState === index ||
+                tutorialState === index - 1 ||
+                tutorialState === index + 1) && (
+                <div
+                  key={index}
+                  has-step={
+                    index < tutorialState
+                      ? "out"
+                      : index > tutorialState
+                      ? "enter"
+                      : "in"
+                  }
+                  className={style.stepContainer}
+                >
+                  {step}
+                </div>
+              )
+          )}
+        </div>
+      </div>
+    )
   );
 };

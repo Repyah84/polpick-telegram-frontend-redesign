@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { TutorialStateContext } from "../contexts/tutorial";
-import { TutorialState } from "../types/tutorial";
 
 export const useTutorial = () => {
   const context = useContext(TutorialStateContext);
@@ -11,9 +10,19 @@ export const useTutorial = () => {
 
   const { tutorialState, setTutorialState } = context;
 
-  const updateState = (value: TutorialState) => {
+  const updateState = (value: number) => {
     setTutorialState(value);
   };
 
-  return { tutorialState, updateState };
+  const nextStep = () => {
+    setTutorialState((state) => {
+      if (state === null) {
+        return 0;
+      }
+
+      return state + 1;
+    });
+  };
+
+  return { tutorialState, updateState, nextStep };
 };

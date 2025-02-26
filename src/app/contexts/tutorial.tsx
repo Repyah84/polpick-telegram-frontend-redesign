@@ -6,19 +6,16 @@ import {
   SetStateAction,
   useState,
 } from "react";
-import { TutorialState } from "../types/tutorial";
 
 export interface ContextTutorial {
-  tutorialState: TutorialState | null;
-  setTutorialState: Dispatch<SetStateAction<TutorialState | null>>;
+  tutorialState: number | null;
+  setTutorialState: Dispatch<SetStateAction<number | null>>;
 }
 
 export const TutorialStateContext = createContext<ContextTutorial | null>(null);
 
 export const TutorialContext = memo(({ children }: { children: ReactNode }) => {
-  const [tutorialState, setTutorialState] = useState<TutorialState | null>(
-    null
-  );
+  const [tutorialState, setTutorialState] = useState<number | null>(null);
 
   return (
     <TutorialStateContext.Provider value={{ tutorialState, setTutorialState }}>
