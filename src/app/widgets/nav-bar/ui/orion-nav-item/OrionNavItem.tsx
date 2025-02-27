@@ -1,10 +1,8 @@
 import { AnchorHTMLAttributes, DetailedHTMLProps, ReactNode } from "react";
-import { NavItemColor } from "../center-element/NavBarCenterElement";
-import { useMatch } from "react-router-dom";
-import { useMainNavigation } from "../../../../hooks/navigate-with-transition";
 import { OrionContainer } from "../orion-container/OrionContainer";
 import { NavBarItemOrion } from "../orion/Orion";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { NavItemColor } from "../center-element/NavBarCenterElementItems";
 
 import style from "./OrionNavItem.module.scss";
 
@@ -16,6 +14,7 @@ interface Props
   readonly title: string;
   readonly image: ReactNode;
   readonly orionColor: NavItemColor;
+  readonly isActive: boolean;
 }
 
 export const OrionNavItem = ({
@@ -24,20 +23,14 @@ export const OrionNavItem = ({
   className,
   orionColor,
   href,
+  isActive,
   ...props
 }: Props) => {
-  const pathState = useMatch(href as string);
-
-  const { navigation } = useMainNavigation();
-
-  const isActive = pathState !== null;
-
   return (
     <a
       href={href}
       is-active={isActive.toString()}
       className={mergeClassNames(style.orionNavItem, className)}
-      onClick={navigation(href)}
       {...props}
     >
       <OrionContainer

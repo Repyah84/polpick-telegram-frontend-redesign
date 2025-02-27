@@ -22,7 +22,12 @@ export const TutorialSpinGameStep = () => {
       }
       tutorialCardContent={<div className={style.content}></div>}
       tutorialCardAction={
-        <ButtonCommon onClick={nextStep} buttonColor="accept">
+        <ButtonCommon
+          onClick={nextStep}
+          buttonColor="accept"
+          buttonSize="md"
+          className={style.btn}
+        >
           <TutorialBtnTitle titleColor="primary">next</TutorialBtnTitle>
         </ButtonCommon>
       }

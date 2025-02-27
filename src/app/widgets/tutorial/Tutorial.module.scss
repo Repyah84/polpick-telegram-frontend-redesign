@@ -6,10 +6,16 @@
   inset: 0;
 
   display: flex;
-  align-items: center;
   justify-content: center;
 
   z-index: 20;
+}
+
+.layout {
+  @extend %container_x;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
 }
 
 .overLay {
@@ -24,9 +30,13 @@
 }
 
 .steps {
-  @extend %container;
+  $padding: 16px;
 
-  padding: 0 16px;
+  padding: 0 $padding;
+
+  max-width: calc(353px + $padding * 2);
+  width: 100%;
+  margin: 0 auto;
 
   animation: polpick-fade-in 200ms forwards;
 
@@ -60,4 +70,21 @@
 
     opacity: 0;
   }
+}
+
+.headerContainer {
+  padding-top: 15%;
+}
+
+.footerContainer {
+  position: relative;
+
+  padding-top: 15%;
+}
+
+.navItems {
+  position: absolute;
+  inset: 0;
+
+  translate: 0 -38%;
 }

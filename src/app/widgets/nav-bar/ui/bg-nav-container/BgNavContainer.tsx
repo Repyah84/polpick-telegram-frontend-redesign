@@ -1,23 +1,23 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
-import { NavItemColor } from "../center-element/NavBarCenterElement";
-import { useMatch } from "react-router-dom";
 import { useMount } from "../../../../hooks/mount";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { NavItemColor } from "../center-element/NavBarCenterElementItems";
 
 import style from "./BgNavContainer.module.scss";
 
 interface Props
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly color: NavItemColor;
-  readonly link: string;
+  readonly isActive: boolean;
 }
 
-export const BgNavContainer = ({ className, color, link, ...props }: Props) => {
-  const pathState = useMatch(link);
-
-  const isExist = pathState !== null;
-
-  const { state, animationEnd } = useMount(isExist);
+export const BgNavContainer = ({
+  className,
+  color,
+  isActive,
+  ...props
+}: Props) => {
+  const { state, animationEnd } = useMount(isActive);
 
   return (
     state && (
@@ -25,7 +25,7 @@ export const BgNavContainer = ({ className, color, link, ...props }: Props) => {
         {...props}
         onAnimationEnd={animationEnd}
         has-color={color}
-        is-exist={isExist.toString()}
+        is-exist={isActive.toString()}
         className={mergeClassNames(style.bgNavContainer, className)}
       />
     )

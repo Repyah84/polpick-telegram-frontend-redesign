@@ -8,6 +8,7 @@ import { TutorialStoreStep } from "./ui/store/TutorialStoreStep";
 import { TutorialPredictStep } from "./ui/predict/TutorialPredictStep";
 import { TutorialBoosters } from "./ui/boosters/TutorialBoosters";
 import { useTutorial } from "../../hooks/tutorial";
+import { TutorialFooter } from "./ui/footer/TutorialFooter";
 
 import style from "./Tutorial.module.scss";
 
@@ -30,36 +31,43 @@ export const Tutorial = ({ className, ...props }: Props) => {
     updateState(0);
   }, []);
 
-  useEffect(() => {
-    console.log("tutorialState", tutorialState);
-  }, [tutorialState]);
-
   return (
     tutorialState !== null && (
       <div className={mergeClassNames(style.tutorial, className)} {...props}>
         <div className={style.overLay} />
 
-        <div className={style.steps}>
-          {TUTORIAL_STEPS.map(
-            (step, index) =>
-              (tutorialState === index ||
-                tutorialState === index - 1 ||
-                tutorialState === index + 1) && (
-                <div
-                  key={index}
-                  has-step={
-                    index < tutorialState
-                      ? "out"
-                      : index > tutorialState
-                      ? "enter"
-                      : "in"
-                  }
-                  className={style.stepContainer}
-                >
-                  {step}
-                </div>
-              )
-          )}
+        <div className={style.layout}>
+          <div className={style.headerContainer}></div>
+
+          <div className={style.steps}>
+            {TUTORIAL_STEPS.map(
+              (step, index) =>
+                (tutorialState === index ||
+                  tutorialState === index - 1 ||
+                  tutorialState === index + 1) && (
+                  <div
+                    key={index}
+                    has-step={
+                      index < tutorialState
+                        ? "out"
+                        : index > tutorialState
+                        ? "enter"
+                        : "in"
+                    }
+                    className={style.stepContainer}
+                  >
+                    {step}
+                  </div>
+                )
+            )}
+          </div>
+
+          <div className={style.footerContainer}>
+            <TutorialFooter
+              tutorialStep={tutorialState}
+              className={style.navItems}
+            />
+          </div>
         </div>
       </div>
     )

@@ -19,8 +19,9 @@ export const TutorialSpinStep = () => {
       tutorialCardAction={
         <ButtonCommon
           onClick={nextStep}
-          buttonColor="secondary"
+          buttonColor="accept"
           buttonSize="md"
+          className={style.btn}
         >
           <TutorialBtnTitle titleColor="primary">next</TutorialBtnTitle>
         </ButtonCommon>

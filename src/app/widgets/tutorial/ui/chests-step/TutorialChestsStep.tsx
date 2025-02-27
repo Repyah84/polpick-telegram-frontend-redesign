@@ -25,7 +25,8 @@ export const TutorialChestsStep = () => {
         <ButtonCommon
           onClick={nextStep}
           buttonSize="md"
-          buttonColor="secondary"
+          buttonColor="accept"
+          className={style.btn}
         >
           <TutorialBtnTitle titleColor="primary">next</TutorialBtnTitle>
         </ButtonCommon>
