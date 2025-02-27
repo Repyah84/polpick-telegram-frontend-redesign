@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { useRoulette } from "../../hooks/roulette";
 import { ChestType } from "../../types/chest/chest-type";
-import { ChestContains } from "../chest-contains/ChestContains";
-import { HorizontalRoulette } from "../horizontal-roulette/HorizontalRoulette";
 import { useChestInfo } from "../../hooks/chestInfo";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
 
-import style from "./PopupOpenChest.module.scss";
+import { ChestOpen } from "../chest-open/ChestOpen";
 
 export interface PopupChestOpenData {
   readonly chestType: ChestType;
@@ -52,29 +50,12 @@ export const PopupOpenChest = ({ data, action }: Props) => {
   };
 
   return (
-    <div className={style.popupOpenChest}>
-      <div className={style.container}>
-        <div className={style.chestContainsContainer}>
-          <ChestContains
-            type={popupData.chestType}
-            className={style.chestContains}
-            imageUrl={imageUrl}
-          />
-        </div>
-
-        <p className={style.description}>
-          Lorem ipsum dolor sit amet consectetur. Amet enim nullam vitae gravida
-          dui aliquam. Quam quis sed quam magna gravida.
-        </p>
-      </div>
-
-      <div className={style.horizontalRoulette}>
-        <HorizontalRoulette
-          chestRewards={chestRewards}
-          chestRewardIndex={chestReward?.index}
-          rouletteStop={rouletteStop}
-        />
-      </div>
-    </div>
+    <ChestOpen
+      chestType={popupData.chestType}
+      chestRewards={chestRewards}
+      chestRewardIndex={chestReward?.index}
+      chestImage={imageUrl}
+      rouletteStop={rouletteStop}
+    />
   );
 };

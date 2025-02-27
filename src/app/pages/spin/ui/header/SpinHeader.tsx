@@ -1,5 +1,4 @@
-import { DetailedHTMLProps, HTMLAttributes, useEffect, useMemo } from "react";
-
+import { DetailedHTMLProps, HTMLAttributes, useMemo } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { NavItemFriends } from "../../../../widgets/nav-item-friends/NavItemFriends";
 import { NavItemLeaderboard } from "../../../../widgets/nav-item-leaderboard/NavItemLeaderboard";
@@ -10,11 +9,11 @@ import { usePopup } from "../../../../hooks/popup";
 import { PopupAutopilotData } from "../../../../widgets/popup-autopilot/PopupAutopilot";
 import { PopupType } from "../../../../contexts/popup";
 import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
-
-import style from "./SpinHeader.module.scss";
 import { LuckySpinStatus } from "../../../../types/store/lucky-spin-status";
 import { calculateAutopilotBoosterData } from "../../utils/calculateAutopilotBoosterData";
 import { calculateLuckySpinData } from "../../utils/calculateLuckySpinData";
+
+import style from "./SpinHeader.module.scss";
 
 type SpinHeaderProps = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -34,15 +33,13 @@ export const SpinHeader = ({
   className,
   ...props
 }: SpinHeaderProps) => {
-  useEffect(() => {
-    console.log("autopilotStatus", autopilotStatus);
-  }, []);
-
   const autopilotData = calculateAutopilotBoosterData(autopilotStatus);
+
   const luckySpinData = useMemo(
     () => calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus),
     [luckySpinStatus]
   );
+
   const boosters = useMemo(
     () => [autopilotData.boosterData, luckySpinData.boosterData],
     [autopilotData, luckySpinData]

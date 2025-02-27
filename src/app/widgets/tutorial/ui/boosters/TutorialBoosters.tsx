@@ -1,3 +1,4 @@
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
 import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
@@ -7,30 +8,63 @@ import { TutorialTitle } from "../title/TutorialTitle";
 import style from "./TutorialBoosters.module.scss";
 
 export const TutorialBoosters = () => {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
   const { nextStep } = useTutorial();
 
-  return (
-    <TutorialCard
-      tutorialCardTitle={
-        <div>
-          <TutorialTitle titleSize="S">
-            Use Boosters to Elevate your chances
-          </TutorialTitle>
+  const [offset, setOffset] = useState(0);
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
-        </div>
+  useEffect(() => {
+    const element = document.querySelector('[tutorial-element="booster"]');
+
+    if (element === null || cardRef.current === null) {
+      return;
+    }
+
+    const cardRect = cardRef.current.getBoundingClientRect();
+    const boosterRect = element.getBoundingClientRect();
+
+    const offset = boosterRect.bottom + 20 - cardRect.top;
+
+    if (offset <= 0) {
+      return;
+    }
+
+    setOffset(offset);
+  }, []);
+
+  return (
+    <div
+      className={style.cardWrapper}
+      ref={cardRef}
+      style={
+        {
+          "--polpick-tutorial-card-offset": `${offset}px`,
+        } as CSSProperties
       }
-      tutorialCardContent={<div className={style.content}></div>}
-      tutorialCardAction={
-        <ButtonCommon
-          onClick={nextStep}
-          buttonColor="accept"
-          buttonSize="md"
-          className={style.btn}
-        >
-          <TutorialBtnTitle titleColor="primary">got it</TutorialBtnTitle>
-        </ButtonCommon>
-      }
-    />
+    >
+      <TutorialCard
+        tutorialCardTitle={
+          <div>
+            <TutorialTitle titleSize="S">
+              Use Boosters to Elevate your chances
+            </TutorialTitle>
+
+            <p>Lorem ipsum dolor sit amet consectetur.</p>
+          </div>
+        }
+        tutorialCardContent={<div className={style.content}></div>}
+        tutorialCardAction={
+          <ButtonCommon
+            onClick={nextStep}
+            buttonColor="accept"
+            buttonSize="md"
+            className={style.btn}
+          >
+            <TutorialBtnTitle titleColor="primary">got it</TutorialBtnTitle>
+          </ButtonCommon>
+        }
+      />
+    </div>
   );
 };

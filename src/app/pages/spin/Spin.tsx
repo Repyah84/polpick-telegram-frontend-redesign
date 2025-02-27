@@ -1,7 +1,6 @@
 import { SlotMachine } from "./ui/slot-machine/SlotMachine";
 import { SpinHeader } from "./ui/header/SpinHeader";
 import { useSpinRoot } from "./SpinRoot";
-
 import { useLuckySpin } from "../../hooks/lucky-spin";
 import { useAutopilot } from "../../hooks/autopilot";
 

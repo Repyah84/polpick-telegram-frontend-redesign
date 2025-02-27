@@ -11,20 +11,25 @@ import { useTutorial } from "../../hooks/tutorial";
 import { TutorialFooter } from "./ui/footer/TutorialFooter";
 import { TutorialSpinGameStep } from "./ui/spin-game/TutorialSpinGameStep";
 import { TutorialSlotButton } from "./ui/slot-btn/TutorialSlotButton";
+import { TutorialBooster } from "./ui/booster/TutorialBooster";
+import { TutorialChestOpenStep } from "./ui/chest-open/TutorialChestOpenStep";
+import { TutorialChestOpenResult } from "./ui/chest-open-result/TutorialChestOpenResult";
 
 import style from "./Tutorial.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 const TUTORIAL_STEPS = [
-  <TutorialSpinStep />,
-  <TutorialChestsStep />,
-  <TutorialEarnStep />,
-  <TutorialBuildStep />,
-  <TutorialStoreStep />,
-  <TutorialPredictStep />,
-  <TutorialSpinGameStep />,
-  <TutorialBoosters />,
+  <TutorialSpinStep />, //       0
+  <TutorialChestsStep />, //     1
+  <TutorialEarnStep />, //       2
+  <TutorialBuildStep />, //      3
+  <TutorialStoreStep />, //      4
+  <TutorialPredictStep />, //    5
+  <TutorialSpinGameStep />, //   6
+  <TutorialBoosters />, //       7
+  <TutorialChestOpenStep />, //  8
+  <TutorialChestOpenResult />, //9,
 ];
 
 export const Tutorial = ({ className, ...props }: Props) => {
@@ -77,6 +82,13 @@ export const Tutorial = ({ className, ...props }: Props) => {
             className={style.slotBtnContainer}
           >
             <TutorialSlotButton />
+          </div>
+
+          <div
+            is-show={(tutorialState === 7).toString()}
+            className={style.boosterContainer}
+          >
+            <TutorialBooster className={style.booster} />
           </div>
         </div>
       </div>
