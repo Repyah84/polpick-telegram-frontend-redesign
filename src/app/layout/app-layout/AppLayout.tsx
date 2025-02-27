@@ -38,15 +38,13 @@ export const AppLayout = () => {
                         <TutorialContext>
                           <WebsocketsContext>
                             <GameContext>
-                              <div className={style.appLayout}>
-                                <BgAnimation className={style.bgAnimation} />
+                              <Tutorial />
 
+                              <div className={style.appLayout}>
                                 <BgDarkWidget className={style.bgDark} />
 
                                 <MeteorCounter>
-                                  <div className={style.headerContainer}>
-                                    <TopBarDynamic className={style.header} />
-                                  </div>
+                                  <TopBarDynamic className={style.header} />
                                 </MeteorCounter>
 
                                 <VewTransition
@@ -56,14 +54,14 @@ export const AppLayout = () => {
 
                                 <NavbarWidget className={style.footer} />
 
+                                <BgAnimation className={style.bgAnimation} />
+
                                 <Animation
                                   className={style.animationContainer}
                                 />
                               </div>
 
                               <PopupEntity />
-
-                              <Tutorial />
                             </GameContext>
                           </WebsocketsContext>
                         </TutorialContext>

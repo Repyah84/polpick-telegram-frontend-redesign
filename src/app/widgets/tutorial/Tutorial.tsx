@@ -9,6 +9,8 @@ import { TutorialPredictStep } from "./ui/predict/TutorialPredictStep";
 import { TutorialBoosters } from "./ui/boosters/TutorialBoosters";
 import { useTutorial } from "../../hooks/tutorial";
 import { TutorialFooter } from "./ui/footer/TutorialFooter";
+import { TutorialSpinGameStep } from "./ui/spin-game/TutorialSpinGameStep";
+import { TutorialSlotButton } from "./ui/slot-btn/TutorialSlotButton";
 
 import style from "./Tutorial.module.scss";
 
@@ -21,6 +23,7 @@ const TUTORIAL_STEPS = [
   <TutorialBuildStep />,
   <TutorialStoreStep />,
   <TutorialPredictStep />,
+  <TutorialSpinGameStep />,
   <TutorialBoosters />,
 ];
 
@@ -67,6 +70,13 @@ export const Tutorial = ({ className, ...props }: Props) => {
               tutorialStep={tutorialState}
               className={style.navItems}
             />
+          </div>
+
+          <div
+            is-show={(tutorialState === 6).toString()}
+            className={style.slotBtnContainer}
+          >
+            <TutorialSlotButton />
           </div>
         </div>
       </div>

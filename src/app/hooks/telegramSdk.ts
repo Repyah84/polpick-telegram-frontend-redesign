@@ -22,6 +22,8 @@ export const useTelegramSdk = () => {
       }
     });
 
+  const getViewportStableHeight = () => WebApp.viewportStableHeight;
+
   return {
     getPlatform,
     getUser,
@@ -30,5 +32,6 @@ export const useTelegramSdk = () => {
     getStartParam,
     openTelegramLink,
     openInvoiceLink,
+    getViewportStableHeight,
   };
 };

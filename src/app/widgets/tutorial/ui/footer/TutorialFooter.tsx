@@ -37,21 +37,18 @@ export const TutorialFooter = ({
       className={mergeClassNames(style.tutorialFooter, className)}
       {...props}
     >
-      {NAVIGATION.map(
-        ({ link, title, image }) =>
-          TUTORIAL_STEP_ADAPTER[link] === tutorialStep && (
-            <NavItem
-              key={link}
-              has-position={tutorialStep}
-              href={link}
-              linkTitle={title}
-              linkImage={image}
-              className={style.link}
-              isActive={true}
-              onClick={onNavItemClick}
-            />
-          )
-      )}
+      {NAVIGATION.map(({ link, title, image }) => (
+        <NavItem
+          key={link}
+          is-show={(TUTORIAL_STEP_ADAPTER[link] === tutorialStep).toString()}
+          href={link}
+          linkTitle={title}
+          linkImage={image}
+          className={style.link}
+          isActive={true}
+          onClick={onNavItemClick}
+        />
+      ))}
 
       {tutorialStep === 5 && (
         <TutorialFooterNavItems className={style.elementCenterContainer} />

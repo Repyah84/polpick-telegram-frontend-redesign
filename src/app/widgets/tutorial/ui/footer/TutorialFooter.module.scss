@@ -1,4 +1,7 @@
 .tutorialFooter {
+  // background-color: red;
+  // opacity: 0.5;
+
   padding-left: 7px;
   padding-right: 7px;
 
@@ -9,22 +12,28 @@
 }
 
 .link {
+  visibility: hidden;
+
   box-shadow: 0px 4px 4px 0px hsla(249, 93%, 12%, 0.4) inset,
     0px 0px 8px 0px hsla(184, 100%, 38%, 1);
 
-  &[has-position="1"] {
+  &[is-show="true"] {
+    visibility: visible;
+  }
+
+  &:nth-of-type(1) {
     grid-area: 1/1 / 2/2;
   }
 
-  &[has-position="2"] {
+  &:nth-of-type(2) {
     grid-area: 1/2 / 2/3;
   }
 
-  &[has-position="3"] {
+  &:nth-of-type(3) {
     grid-area: 1/4 / 2/5;
   }
 
-  &[has-position="4"] {
+  &:nth-of-type(4) {
     grid-area: 1/5 /2/6;
   }
 }

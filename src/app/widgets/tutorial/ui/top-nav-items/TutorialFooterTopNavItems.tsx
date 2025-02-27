@@ -22,7 +22,7 @@ export const TutorialFooterNavItems = ({ className, ...props }: Props) => {
 
   const [activeLink, setActiveLink] = useState<
     `/${PolPickPages.PREDICT}` | PolPickPages.SPIN
-  >(PolPickPages.SPIN);
+  >(`/${PolPickPages.PREDICT}`);
 
   useEffect(() => {
     changeActiveLink();

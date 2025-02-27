@@ -22,52 +22,48 @@ export const TopBarWidget = ({
   className,
   ...props
 }: Props) => (
-  <div {...props} className={mergeClassNames(styles.container, className)}>
-    <div className={styles.topBarWrapper}>
-      <div className={styles.hotYellowLineContainer}>
-        <div className={styles.hotYellowLine} />
-      </div>
+  <div className={mergeClassNames(styles.topBarWrapper, className)} {...props}>
+    <div className={styles.hotYellowLineContainer}>
+      <div className={styles.hotYellowLine} />
+    </div>
 
-      <div className={styles.cardWrapper}>
-        {topBarPrefix}
+    <div className={styles.cardWrapper}>
+      {topBarPrefix}
 
-        {topBarPostFix}
-      </div>
+      {topBarPostFix}
+    </div>
 
-      <div className={styles.topBarContent}>
-        <div className={styles.topBarBg} />
-        <div className={styles.leftPart} />
-        <div className={styles.centerPart}>
-          <div className={styles.topSection}>
-            <div className={styles.topLine}>
-              <div
-                className={mergeClassNames(styles.topLeftLine, styles.line)}
-              />
-              <div className={styles.topCenterLine} />
-              <div
-                className={mergeClassNames(styles.topRightLine, styles.line)}
-              />
-            </div>
-          </div>
-
-          <div className={styles.bottomSection}>
-            <div className={styles.bottomLine}>
-              <div
-                className={mergeClassNames(styles.bottomLeftLine, styles.line)}
-              />
-              <div className={styles.bottomCenterLine} />
-              <div
-                className={mergeClassNames(styles.bottomRightLine, styles.line)}
-              />
-            </div>
+    <div className={styles.topBarContent}>
+      <div className={styles.topBarBg} />
+      <div className={styles.leftPart} />
+      <div className={styles.centerPart}>
+        <div className={styles.topSection}>
+          <div className={styles.topLine}>
+            <div className={mergeClassNames(styles.topLeftLine, styles.line)} />
+            <div className={styles.topCenterLine} />
+            <div
+              className={mergeClassNames(styles.topRightLine, styles.line)}
+            />
           </div>
         </div>
-        <div className={styles.rightPart} />
-      </div>
 
-      <div className={styles.skyBlueLineContainer}>
-        <div className={styles.skyBlueLine} />
+        <div className={styles.bottomSection}>
+          <div className={styles.bottomLine}>
+            <div
+              className={mergeClassNames(styles.bottomLeftLine, styles.line)}
+            />
+            <div className={styles.bottomCenterLine} />
+            <div
+              className={mergeClassNames(styles.bottomRightLine, styles.line)}
+            />
+          </div>
+        </div>
       </div>
+      <div className={styles.rightPart} />
+    </div>
+
+    <div className={styles.skyBlueLineContainer}>
+      <div className={styles.skyBlueLine} />
     </div>
   </div>
 );
