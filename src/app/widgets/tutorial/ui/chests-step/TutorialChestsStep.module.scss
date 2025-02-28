@@ -1,7 +1,25 @@
+.titleWrapper {
+  max-width: 304px;
+}
+
 .content {
-  height: 265px;
+  position: relative;
+
+  padding-top: 75%;
+
+  width: 100%;
+}
+
+.image {
+  position: absolute;
+  top: -24%;
+  left: 0;
+
+  width: 100%;
 }
 
 .btn {
   width: 100%;
+
+  z-index: 2;
 }

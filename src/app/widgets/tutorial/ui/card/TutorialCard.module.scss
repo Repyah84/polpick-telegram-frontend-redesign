@@ -1,4 +1,14 @@
 .tutorialCard {
+  --polpick-tutorial-car-color: linear-gradient(
+    115.25deg,
+    #00ffff -63.93%,
+    #27043c 55.1%
+  );
+
+  overflow: hidden;
+
+  position: relative;
+
   padding: 16px;
 
   width: 100%;
@@ -14,7 +24,24 @@
 
   border-radius: 8px;
 
-  background: linear-gradient(115.25deg, #00ffff -63.93%, #27043c 55.1%);
+  background: var(--polpick-tutorial-car-color);
 
-  box-shadow: 0 0 0 1px inset hsla(205, 100%, 67%, 1);
+  box-shadow: 0 0 0 1px inset hsla(0, 0%, 100%, 0.1);
+
+  &[has-color="secondary"] {
+    --polpick-tutorial-car-color: linear-gradient(
+      115.25deg,
+      #ff0000 -63.93%,
+      #27043c 67.59%
+    );
+  }
+}
+
+.buttonWrapper {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  justify-content: end;
 }

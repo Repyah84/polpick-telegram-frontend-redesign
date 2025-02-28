@@ -1,0 +1,64 @@
+.content {
+  position: relative;
+
+  padding-top: 80%;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.subtitle {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 5px;
+
+  font-family: "Bangers", serif;
+  font-size: 22px;
+
+  background: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 2;
+}
+
+.accept {
+  padding-right: 3px;
+  font-size: 34px;
+}
+
+.image {
+  position: absolute;
+  top: -6%;
+  left: 0;
+
+  width: 100%;
+}
+
+.btn {
+  width: 100%;
+
+  z-index: 2;
+}
+
+.bg {
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  width: 304px;
+  height: 184px;
+
+  translate: -50% 0;
+
+  border-radius: 50%;
+
+  background: linear-gradient(245deg, #00ffff 30.5%, #fb13ff 100%);
+
+  filter: blur(40px);
+
+  z-index: 1;
+}

@@ -1,0 +1,23 @@
+.content {
+  position: relative;
+
+  padding-top: 88%;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.image {
+  position: absolute;
+
+  top: -12%;
+  left: -5%;
+  width: 110%;
+}
+
+.btn {
+  width: 100%;
+
+  z-index: 2;
+}

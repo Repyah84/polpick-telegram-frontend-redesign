@@ -7,7 +7,7 @@ type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
 > & {
-  readonly titleColor: "primary" | "secondary";
+  readonly titleColor: "primary" | "secondary" | "wrong";
 };
 
 export const TutorialBtnTitle = ({

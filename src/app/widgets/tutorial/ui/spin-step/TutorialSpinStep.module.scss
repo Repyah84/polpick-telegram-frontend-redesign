@@ -1,5 +1,78 @@
+%_title {
+  position: relative;
+
+  grid-area: 1/1 / 2/2;
+
+  font-size: 62px;
+}
+
+.titleWrapper {
+  width: 100%;
+}
+
+.text {
+  font-family: "Bangers", serif;
+  font-size: 22px;
+}
+
+.title {
+  position: relative;
+
+  margin: 0 auto;
+
+  max-width: 225px;
+  width: 100%;
+
+  display: grid;
+
+  text-align: left;
+
+  z-index: 1;
+}
+
+.own {
+  @extend %_title;
+
+  z-index: 2;
+}
+
+.shadow {
+  --polpick-placeholder-title-shadow-color: hsl(203, 91%, 46%);
+
+  @extend %_title;
+
+  translate: 1.5% 1.5%;
+}
+
+.coinGroupImage {
+  position: absolute;
+  top: 6%;
+  left: 120px;
+
+  z-index: 3;
+}
+
+.rocketImage {
+  position: absolute;
+  top: 42%;
+  right: 38%;
+
+  z-index: 3;
+}
+
 .content {
-  height: 245px;
+  position: relative;
+
+  padding-top: 77%;
+
+  width: 100%;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .btn {

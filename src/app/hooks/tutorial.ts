@@ -10,7 +10,7 @@ export const useTutorial = () => {
 
   const { tutorialState, setTutorialState } = context;
 
-  const updateState = (value: number) => {
+  const updateState = (value: number | null) => {
     setTutorialState(value);
   };
 

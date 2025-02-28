@@ -15,6 +15,11 @@ import { TutorialBooster } from "./ui/booster/TutorialBooster";
 import { TutorialChestOpenStep } from "./ui/chest-open/TutorialChestOpenStep";
 import { TutorialChestOpenResult } from "./ui/chest-open-result/TutorialChestOpenResult";
 
+import { TutorialValidate } from "./ui/validate/TutorialValidate";
+import { TutorialSuccess } from "./ui/success/TutorialSuccess";
+import { TutorialFailed } from "./ui/failed/TutorialFailed";
+import { TutorialSkip } from "./ui/skip/TutorialSkip";
+
 import style from "./Tutorial.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
@@ -29,7 +34,11 @@ const TUTORIAL_STEPS = [
   <TutorialSpinGameStep />, //   6
   <TutorialBoosters />, //       7
   <TutorialChestOpenStep />, //  8
-  <TutorialChestOpenResult />, //9,
+  <TutorialChestOpenResult />, //9
+  <TutorialValidate />, //      10
+  <TutorialSuccess />, //       11
+  <TutorialFailed />, //        12
+  <TutorialSkip />, //          13
 ];
 
 export const Tutorial = ({ className, ...props }: Props) => {

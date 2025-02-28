@@ -1,7 +1,43 @@
 .content {
-  height: 243px;
+  position: relative;
+
+  padding-top: 86%;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: -5%;
+
+  width: 105%;
 }
 
 .btn {
   width: 100%;
+
+  z-index: 2;
+}
+
+.bg {
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  width: 304px;
+  height: 184px;
+
+  translate: -50% 0;
+
+  border-radius: 50%;
+
+  background: linear-gradient(245deg, #00ffff 30.5%, #fb13ff 100%);
+
+  filter: blur(40px);
+
+  z-index: 1;
 }

@@ -2,20 +2,39 @@ import { ButtonCommon } from "../../../../components/button-common/ButtonCommon"
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
+import { useTutorial } from "../../../../hooks/tutorial";
+
+import image from "../../../../../assets/img/webp/tutorial/tutorial-open-chest-result.webp";
 
 import style from "./TutorialChestOpenResult.module.scss";
 
 export const TutorialChestOpenResult = () => {
-  const onBtnClick = () => {};
+  const { nextStep } = useTutorial();
+
+  const onBtnClick = () => {
+    nextStep();
+  };
 
   return (
     <TutorialCard
       tutorialCardTitle={
-        <TutorialTitle titleSize="S">
+        <TutorialTitle className={style.title} titleSize="L">
           You’ve opened your first chest
         </TutorialTitle>
       }
-      tutorialCardContent={<div className={style.content}></div>}
+      tutorialCardContent={
+        <div className={style.content}>
+          <div className={style.imageContainer}>
+            <img src={image} className={style.image} />
+          </div>
+
+          <div className={style.subtitle}>
+            Your reward is: <span className={style.accept}>1$</span>
+          </div>
+
+          <p>To Claim Reward you need to join our Telegram</p>
+        </div>
+      }
       tutorialCardAction={
         <ButtonCommon
           onClick={onBtnClick}

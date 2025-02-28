@@ -5,6 +5,8 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 
+import image from "../../../../../assets/img/webp/tutorial/tutorial-booster.webp";
+
 import style from "./TutorialBoosters.module.scss";
 
 export const TutorialBoosters = () => {
@@ -45,7 +47,7 @@ export const TutorialBoosters = () => {
     >
       <TutorialCard
         tutorialCardTitle={
-          <div>
+          <div className={style.titleWrapper}>
             <TutorialTitle titleSize="S">
               Use Boosters to Elevate your chances
             </TutorialTitle>
@@ -53,7 +55,11 @@ export const TutorialBoosters = () => {
             <p>Lorem ipsum dolor sit amet consectetur.</p>
           </div>
         }
-        tutorialCardContent={<div className={style.content}></div>}
+        tutorialCardContent={
+          <div className={style.content}>
+            <img src={image} className={style.image} />
+          </div>
+        }
         tutorialCardAction={
           <ButtonCommon
             onClick={nextStep}
@@ -64,6 +70,7 @@ export const TutorialBoosters = () => {
             <TutorialBtnTitle titleColor="primary">got it</TutorialBtnTitle>
           </ButtonCommon>
         }
+        tutorialCardHost={<div className={style.bg} />}
       />
     </div>
   );

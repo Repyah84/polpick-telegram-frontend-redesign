@@ -9,4 +9,8 @@
   &[has-color="secondary"] {
     --polpick-tutorial-btn-color: var(--polpick-text-color-white);
   }
+
+  &[has-color="wrong"] {
+    --polpick-tutorial-btn-color: var(--polpick-color-wrong-xll);
+  }
 }

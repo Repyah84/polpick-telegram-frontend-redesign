@@ -4,10 +4,50 @@
   translate: 0 var(--polpick-tutorial-card-offset);
 }
 
+.title {
+  max-width: 225px;
+}
+
 .content {
-  height: 232px;
+  position: relative;
+
+  padding-top: 72%;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.image {
+  position: absolute;
+  top: -10%;
+  left: 0;
+
+  width: 100%;
 }
 
 .btn {
   width: 100%;
+
+  z-index: 2;
+}
+
+.bg {
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  width: 304px;
+  height: 184px;
+
+  translate: -50% 0;
+
+  border-radius: 50%;
+
+  background: linear-gradient(245deg, #00ffff 30.5%, #fb13ff 100%);
+
+  filter: blur(40px);
+
+  z-index: 1;
 }

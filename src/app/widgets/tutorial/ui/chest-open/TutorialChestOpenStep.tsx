@@ -5,6 +5,8 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 
+import image from "../../../../../assets/img/webp/tutorial/tutorial-open-chest.webp";
+
 import style from "./TutorialChestOpenStep.module.scss";
 
 export const TutorialChestOpenStep = () => {
@@ -21,12 +23,16 @@ export const TutorialChestOpenStep = () => {
     <TutorialCard
       tutorialCardTitle={
         <div>
-          <TutorialTitle titleSize="S">Congratulations!</TutorialTitle>
+          <TutorialTitle titleSize="L">Congratulations!</TutorialTitle>
 
           <p>on completing the tutorial, here is a welcome bonus from us</p>
         </div>
       }
-      tutorialCardContent={<div className={style.content}></div>}
+      tutorialCardContent={
+        <div className={style.content}>
+          <img src={image} className={style.image} />
+        </div>
+      }
       tutorialCardAction={
         <ButtonCommon
           onClick={onOpenPopup}
@@ -37,6 +43,7 @@ export const TutorialChestOpenStep = () => {
           <TutorialBtnTitle titleColor="primary">Open Chest</TutorialBtnTitle>
         </ButtonCommon>
       }
+      tutorialCardHost={<div className={style.bg} />}
     />
   );
 };

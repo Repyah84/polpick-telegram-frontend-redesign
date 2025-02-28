@@ -4,6 +4,8 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 
+import image from "../../../../../assets/img/webp/tutorial/tutorial-store.webp";
+
 import style from "./TutorialStoreStep.module.scss";
 
 export const TutorialStoreStep = () => {
@@ -12,7 +14,7 @@ export const TutorialStoreStep = () => {
   return (
     <TutorialCard
       tutorialCardTitle={
-        <div>
+        <div className={style.titleWrapper}>
           <TutorialTitle titleSize="S">
             purchase upgrades and coin to unlock levels
           </TutorialTitle>
@@ -20,7 +22,11 @@ export const TutorialStoreStep = () => {
           <p>Lorem ipsum dolor sit amet consectetur.</p>
         </div>
       }
-      tutorialCardContent={<div className={style.content}></div>}
+      tutorialCardContent={
+        <div className={style.content}>
+          <img src={image} className={style.image} />
+        </div>
+      }
       tutorialCardAction={
         <ButtonCommon
           onClick={nextStep}
@@ -31,6 +37,7 @@ export const TutorialStoreStep = () => {
           <TutorialBtnTitle titleColor="primary">next</TutorialBtnTitle>
         </ButtonCommon>
       }
+      tutorialCardHost={<div className={style.bg}></div>}
     />
   );
 };

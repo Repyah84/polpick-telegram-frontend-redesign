@@ -4,6 +4,8 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 
+import image from "../../../../../assets/img/webp/tutorial/tutorial-chests.webp";
+
 import style from "./TutorialChestsStep.module.scss";
 
 export const TutorialChestsStep = () => {
@@ -12,7 +14,7 @@ export const TutorialChestsStep = () => {
   return (
     <TutorialCard
       tutorialCardTitle={
-        <div>
+        <div className={style.titleWrapper}>
           <TutorialTitle titleSize="S">
             Buy chests with real money or reach top 3 and gain them!
           </TutorialTitle>
@@ -20,7 +22,11 @@ export const TutorialChestsStep = () => {
           <p>Lorem ipsum dolor sit amet consectetur.</p>
         </div>
       }
-      tutorialCardContent={<div className={style.content}></div>}
+      tutorialCardContent={
+        <div className={style.content}>
+          <img src={image} className={style.image} />
+        </div>
+      }
       tutorialCardAction={
         <ButtonCommon
           onClick={nextStep}

@@ -4,6 +4,8 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 
+import image from "../../../../../assets/img/webp/tutorial/tutorial-games.webp";
+
 import style from "./TutorialPredictStep.module.scss";
 
 export const TutorialPredictStep = () => {
@@ -18,7 +20,11 @@ export const TutorialPredictStep = () => {
           <p>Lorem ipsum dolor sit amet consectetur.</p>
         </div>
       }
-      tutorialCardContent={<div className={style.content}></div>}
+      tutorialCardContent={
+        <div className={style.content}>
+          <img src={image} className={style.image} />
+        </div>
+      }
       tutorialCardAction={
         <ButtonCommon
           onClick={nextStep}
@@ -29,6 +35,7 @@ export const TutorialPredictStep = () => {
           <TutorialBtnTitle titleColor="primary">next</TutorialBtnTitle>
         </ButtonCommon>
       }
+      tutorialCardHost={<div className={style.bg} />}
     />
   );
 };

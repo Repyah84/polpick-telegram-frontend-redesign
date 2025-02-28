@@ -199,6 +199,18 @@
     );
   }
 
+  &[has-color="yellowLightYellow"] {
+    --polpick-box-component-bg: radial-gradient(
+      94.04% 104.84% at 50.14% 0%,
+      #ffd289 0%,
+      #e29511 100%
+    );
+  }
+
+  &[has-color="justRed"] {
+    --polpick-box-component-bg: var(--polpick-color-wrong-xll);
+  }
+
   &[has-color="outline"] {
     --polpick-box-component-bg: none;
   }

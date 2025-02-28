@@ -1,5 +1,8 @@
 import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
+import { ButtonIconComponent } from "../../../../components/button-icon/ButtonIcon";
+
+import cross from "../../../../../assets/img/svg/cross.svg";
 
 import style from "./TutorialCard.module.scss";
 
@@ -11,6 +14,8 @@ type Props = DetailedHTMLProps<
   readonly tutorialCardContent: ReactNode;
   readonly tutorialCardAction: ReactNode;
   readonly tutorialCardHost?: ReactNode;
+  readonly tutorialCardColor?: "primary" | "secondary";
+  readonly closeFn?: () => void;
 };
 
 export const TutorialCard = ({
@@ -18,11 +23,17 @@ export const TutorialCard = ({
   tutorialCardContent,
   tutorialCardAction,
   tutorialCardHost,
+  tutorialCardColor = "primary",
   className,
+  closeFn,
   ...props
 }: Props) => {
   return (
-    <div className={mergeClassNames(style.tutorialCard, className)} {...props}>
+    <div
+      has-color={tutorialCardColor}
+      className={mergeClassNames(style.tutorialCard, className)}
+      {...props}
+    >
       {tutorialCardTitle}
 
       {tutorialCardContent}
@@ -30,6 +41,18 @@ export const TutorialCard = ({
       {tutorialCardAction}
 
       {tutorialCardHost}
+
+      {closeFn && (
+        <div className={style.buttonWrapper}>
+          <ButtonIconComponent
+            btnType="limpid"
+            btnSize="content"
+            onClick={closeFn}
+          >
+            <img width={25} height={25} src={cross} alt="cross" />
+          </ButtonIconComponent>
+        </div>
+      )}
     </div>
   );
 };
