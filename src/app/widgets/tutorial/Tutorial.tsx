@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, HTMLAttributes, useEffect } from "react";
+import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { TutorialSpinStep } from "./ui/spin-step/TutorialSpinStep";
 import { TutorialChestsStep } from "./ui/chests-step/TutorialChestsStep";
@@ -42,11 +42,7 @@ const TUTORIAL_STEPS = [
 ];
 
 export const Tutorial = ({ className, ...props }: Props) => {
-  const { tutorialState, updateState } = useTutorial();
-
-  useEffect(() => {
-    updateState(0);
-  }, []);
+  const { tutorialState } = useTutorial();
 
   return (
     tutorialState !== null && (
