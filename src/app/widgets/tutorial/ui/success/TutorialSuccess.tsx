@@ -3,16 +3,28 @@ import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
+import { useState } from "react";
+import { SpinnerWidget } from "../../../spinner/Spinner";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-claim.webp";
 
 import style from "./TutorialSuccess.module.scss";
 
 export const TutorialSuccess = () => {
-  const { nextStep } = useTutorial();
+  const { tutorialComplete } = useTutorial();
+
+  const [pending, setPending] = useState(false);
 
   const onBtnClick = () => {
-    nextStep();
+    if (pending) {
+      return;
+    }
+
+    setPending(true);
+
+    tutorialComplete().finally(() => {
+      setPending(false);
+    });
   };
 
   return (
@@ -41,7 +53,13 @@ export const TutorialSuccess = () => {
           <TutorialBtnTitle titleColor="primary">claim 1$</TutorialBtnTitle>
         </ButtonCommon>
       }
-      tutorialCardHost={<div className={style.bg} />}
+      tutorialCardHost={
+        <>
+          <div className={style.bg} />
+
+          {pending && <SpinnerWidget className={style.pendingContainer} />}
+        </>
+      }
     />
   );
 };

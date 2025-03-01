@@ -3,8 +3,6 @@ import { mergeClassNames } from "../../libs/spinner/utils";
 import { PlaceholderTitle } from "./ui/title/PlaceholderTitle";
 import { PlaceholderSocial } from "./ui/social/PlaceholderSocial";
 
-import { SixDotsScale } from "react-svg-spinners";
-
 import friendsImage from "../../../assets/img/svg/friends.svg";
 import rocketImage from "../../../assets/img/webp/rocket-fly.webp";
 import coinGroup from "../../../assets/img/webp/coin-group.webp";
@@ -12,6 +10,7 @@ import coin from "../../../assets/img/webp/coin.webp";
 import coinAra from "../../../assets/img/webp/coin_rare.webp";
 
 import style from "./Placeholder.module.scss";
+import { SpinnerWidget } from "../spinner/Spinner";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
@@ -65,11 +64,7 @@ export const Placeholder = ({ className, ...props }: Props) => {
 
       <div className={style.bottom}>
         <div className={style.pending}>
-          <SixDotsScale
-            color="hsla(180, 100%, 50%, 1)"
-            width={60}
-            height={60}
-          />
+          <SpinnerWidget />
 
           <span className={style.pendingTitle}>loading</span>
         </div>

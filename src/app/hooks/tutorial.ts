@@ -3,6 +3,8 @@ import { TutorialStateContext } from "../contexts/tutorial";
 import { useLocalStorage } from "./local-storage";
 import { PolpickStorageKey } from "../types/storage-key";
 import { useUser } from "./user";
+import { userTutorialComplete } from "../api/users/tutorial/complete";
+import { userVerifySubscription } from "../api/users/verify-subscription";
 
 export const useTutorial = () => {
   const context = useContext(TutorialStateContext);
@@ -11,39 +13,73 @@ export const useTutorial = () => {
     throw new Error("Tutorial context i not provide");
   }
 
-  const { user } = useUser();
+  const { user, userRevalidate } = useUser();
 
-  const { setToStorage, getSDataFromStorage } = useLocalStorage();
+  const { setToStorage, getSDataFromStorage, removeDataFromStorage } =
+    useLocalStorage();
 
   const { tutorialState, setTutorialState } = context;
 
   useEffect(() => {
     if (user === null || user.isTutorialCompleted) {
+      if (tutorialState !== null) {
+        resetStep();
+      }
+
       return;
     }
 
-    const currentState = getCurrentState();
+    const storeStep = getCurrentState();
 
-    updateState(
-      currentState === null || currentState === -1 ? 0 : currentState
-    );
-  }, [user]);
+    if (storeStep !== null && tutorialState === null) {
+      updateState(storeStep);
+
+      return;
+    }
+
+    if (tutorialState === null) {
+      updateState(0);
+    }
+
+    if (tutorialState === 9 || tutorialState === 10) {
+      setToStorage<number>(PolpickStorageKey.TUTORIAL, tutorialState);
+    }
+  }, [user, tutorialState]);
 
   const updateState = (value: number | null) => {
     setTutorialState(value);
-    setToStorage<number | null>(PolpickStorageKey.TUTORIAL, value);
   };
 
   const nextStep = () => {
     const value = tutorialState === null ? 0 : tutorialState + 1;
 
     setTutorialState(value);
-    setToStorage<number>(PolpickStorageKey.TUTORIAL, value);
   };
 
   const getCurrentState = () => {
     return getSDataFromStorage<number>(PolpickStorageKey.TUTORIAL);
   };
 
-  return { tutorialState, updateState, nextStep, getCurrentState };
+  const resetStep = () => {
+    setTutorialState(null);
+
+    removeDataFromStorage(PolpickStorageKey.TUTORIAL);
+  };
+
+  const tutorialComplete = () =>
+    userTutorialComplete().then(() => {
+      return userRevalidate();
+    });
+
+  const subscriptionVerify = () => userVerifySubscription();
+
+  return {
+    tutorialState,
+    updateState,
+    nextStep,
+    getCurrentState,
+    resetStep,
+    tutorialComplete,
+    subscriptionVerify,
+  };
 };

@@ -1,3 +1,5 @@
+@use "../../../../../styles/animations";
+
 .tutorialCard {
   --polpick-tutorial-car-color: linear-gradient(
     115.25deg,
@@ -27,6 +29,8 @@
   background: var(--polpick-tutorial-car-color);
 
   box-shadow: 0 0 0 1px inset hsla(0, 0%, 100%, 0.1);
+
+  animation: polpick-slide-in 300ms forwards;
 
   &[has-color="secondary"] {
     --polpick-tutorial-car-color: linear-gradient(

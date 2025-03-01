@@ -3,16 +3,38 @@ import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
+import { useState } from "react";
+import { SpinnerWidget } from "../../../spinner/Spinner";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-validate.webp";
 
 import style from "./TutorialValidate.module.scss";
 
 export const TutorialValidate = () => {
-  const { nextStep } = useTutorial();
+  const { nextStep, updateState, subscriptionVerify } = useTutorial();
+
+  const [pending, setPending] = useState(false);
 
   const onBtnClick = () => {
-    nextStep();
+    if (pending) {
+      return;
+    }
+
+    setPending(true);
+
+    subscriptionVerify()
+      .then((response) => {
+        if (response === null || !response.isSubscribed) {
+          updateState(12);
+
+          return;
+        }
+
+        nextStep();
+      })
+      .finally(() => {
+        setPending(false);
+      });
   };
 
   return (
@@ -36,6 +58,9 @@ export const TutorialValidate = () => {
         >
           <TutorialBtnTitle titleColor="secondary">Validate</TutorialBtnTitle>
         </ButtonCommon>
+      }
+      tutorialCardHost={
+        pending && <SpinnerWidget className={style.pendingContainer} />
       }
     />
   );

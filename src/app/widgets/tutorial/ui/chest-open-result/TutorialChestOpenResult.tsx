@@ -3,16 +3,21 @@ import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 import { useTutorial } from "../../../../hooks/tutorial";
+import { useTelegramSdk } from "../../../../hooks/telegramSdk";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-open-chest-result.webp";
 
 import style from "./TutorialChestOpenResult.module.scss";
 
 export const TutorialChestOpenResult = () => {
+  const { openTelegramLink } = useTelegramSdk();
+
   const { nextStep } = useTutorial();
 
   const onBtnClick = () => {
     nextStep();
+
+    openTelegramLink("https://t.me/luckyrocketofficial");
   };
 
   return (

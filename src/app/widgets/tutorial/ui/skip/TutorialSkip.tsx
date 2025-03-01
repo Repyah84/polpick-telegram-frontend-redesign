@@ -3,20 +3,32 @@ import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
+import { SpinnerWidget } from "../../../spinner/Spinner";
+import { useState } from "react";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-skip.webp";
 
 import style from "./TutorialSkip.module.scss";
 
 export const TutorialSkip = () => {
-  const { updateState } = useTutorial();
+  const { updateState, tutorialComplete } = useTutorial();
+
+  const [pending, setPending] = useState(false);
 
   const onBtnCancelClick = () => {
     updateState(12);
   };
 
   const onBtnConfirmClick = () => {
-    updateState(null);
+    if (pending) {
+      return;
+    }
+
+    setPending(true);
+
+    tutorialComplete().finally(() => {
+      setPending(false);
+    });
   };
 
   return (
@@ -60,6 +72,9 @@ export const TutorialSkip = () => {
             <TutorialBtnTitle titleColor="primary">confirm</TutorialBtnTitle>
           </ButtonCommon>
         </div>
+      }
+      tutorialCardHost={
+        pending && <SpinnerWidget className={style.pendingContainer} />
       }
     />
   );
