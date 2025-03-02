@@ -20,7 +20,12 @@ export const WebLockScreenWidget = () => {
           orionType="sm"
         />
 
-        <img src={friendsImage} className={style.topImage} />
+        <img
+          width={164}
+          height={142}
+          src={friendsImage}
+          className={style.topImage}
+        />
 
         <PlaceholderTitle
           className={style.own}

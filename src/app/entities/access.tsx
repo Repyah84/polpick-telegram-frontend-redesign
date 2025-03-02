@@ -3,13 +3,11 @@ import { useAccess } from "../hooks/access";
 import { WebLockScreenWidget } from "../widgets/web-lock-screen/WebLockScreen";
 
 export const AccessEntity = memo(({ children }: { children: ReactNode }) => {
-  // const access = useAccess();
+  const access = useAccess();
 
-  // if (access === null) {
-  //   return <></>;
-  // }
+  if (access === null) {
+    return <></>;
+  }
 
-  // return access ? children : <WebLockScreenWidget />;
-
-  return <WebLockScreenWidget />;
+  return access ? children : <WebLockScreenWidget />;
 });
