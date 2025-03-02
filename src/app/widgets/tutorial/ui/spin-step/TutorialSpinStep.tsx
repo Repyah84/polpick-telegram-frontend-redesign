@@ -3,6 +3,7 @@ import { useTutorial } from "../../../../hooks/tutorial";
 import { TutorialBtnTitle } from "../btn-title/TutorialBtnTitle";
 import { TutorialCard } from "../card/TutorialCard";
 import { PlaceholderTitle } from "../../../placeholder/ui/title/PlaceholderTitle";
+import { useMetrics } from "../../../../hooks/metrics";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-welcome.webp";
 import rocketImage from "../../../../../assets/img/webp/rocket-fly.webp";
@@ -12,6 +13,16 @@ import style from "./TutorialSpinStep.module.scss";
 
 export const TutorialSpinStep = () => {
   const { nextStep } = useTutorial();
+
+  useMetrics(
+    {
+      header: "Register User",
+      data: {
+        ["Register"]: "View",
+      },
+    },
+    true
+  );
 
   return (
     <TutorialCard
