@@ -1,9 +1,10 @@
+@use "../../../../styles/mixins";
+
 .popupAutopilotProgress {
   display: inline-flex;
   align-items: center;
 
-  font-family: "Bangers", "serif";
-  font-size: 22px;
+  @include mixins.fontBangers(22px);
 }
 
 .image {

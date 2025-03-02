@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .wrapper {
   margin-top: 10px;
 }
@@ -39,8 +41,7 @@
 }
 
 .title {
-  font-family: "Bangers";
-  font-size: 22px;
-
   text-align: center;
+
+  @include mixins.fontBangers(22px);
 }

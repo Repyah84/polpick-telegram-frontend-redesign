@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 %_title {
   position: relative;
 
@@ -11,8 +13,7 @@
 }
 
 .text {
-  font-family: "Bangers", serif;
-  font-size: 22px;
+  @include mixins.fontBangers(22px);
 }
 
 .title {

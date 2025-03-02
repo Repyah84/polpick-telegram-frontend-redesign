@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .box {
   width: 100%;
 
@@ -54,7 +56,7 @@
 }
 
 .btnContent {
-  font-family: "Bangers", serif;
-  font-size: 16px;
   margin-left: 4px;
+
+  @include mixins.fontBangers(16px);
 }

@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .imageContainer {
   position: relative;
   padding: 0 16px;
@@ -30,9 +32,7 @@
   z-index: 1;
 
   h2 {
-    font-size: 22px;
-    font-weight: 400;
-    font-family: "Bangers";
+    @include mixins.fontBangers(22px);
   }
 
   p {

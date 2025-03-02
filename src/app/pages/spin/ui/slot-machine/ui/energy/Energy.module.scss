@@ -1,3 +1,5 @@
+@use "../../../../../../../styles/mixins";
+
 .slotsEnergy {
   display: grid;
 }
@@ -16,13 +18,13 @@
   justify-content: center;
   column-gap: 3px;
 
-  font-family: "Bangers", "serif";
-  font-size: 14px;
   color: var(--polpick-text-color-white);
 
   transform: translateY(13%);
 
   z-index: 2;
+
+  @include mixins.fontBangers(14px);
 }
 
 .maxEnergy {

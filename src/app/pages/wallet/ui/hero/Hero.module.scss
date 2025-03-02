@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 %_item-position {
   position: absolute;
 }
@@ -91,9 +93,7 @@
 }
 
 .meteorBalance {
-  font-family: "Bangers", serif;
-
-  font-size: 32px;
+  @include mixins.fontBangers(32px);
 }
 
 .meteorBalanceTitle {

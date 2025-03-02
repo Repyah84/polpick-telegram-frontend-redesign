@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .chestPage {
   overflow: auto;
 
@@ -34,11 +36,12 @@
   position: absolute;
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
-  font-family: "Bangers";
-  font-size: 24px;
-  line-height: 26px;
+
   letter-spacing: 1px;
+
+  @include mixins.fontBangers(24);
 }
 
 .openChestWithStart {

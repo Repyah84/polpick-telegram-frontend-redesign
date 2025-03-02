@@ -1,4 +1,5 @@
 @use "../../../styles/layout";
+@use "../../../styles/mixins";
 
 %_title {
   position: relative;
@@ -164,8 +165,6 @@
   align-items: center;
   justify-content: space-between;
 
-  font-family: "Bangers", serif;
-
   z-index: 1;
 }
 
@@ -178,9 +177,9 @@
 }
 
 .pendingTitle {
-  font-size: 16px;
-
   color: hsla(180, 100%, 50%, 1);
+
+  @include mixins.fontBangers(16px);
 }
 
 .socialContainer {
@@ -189,9 +188,9 @@
 }
 
 .more {
-  font-size: 22px;
-
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(22px);
 }
 
 .social {

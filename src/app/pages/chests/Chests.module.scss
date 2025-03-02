@@ -1,4 +1,5 @@
 @use "../../../styles/layout";
+@use "../../../styles/mixins";
 
 .chestsContainer {
   display: flex;
@@ -11,14 +12,13 @@
 }
 
 .title {
-  font-size: 26px;
-  font-family: "Bangers";
+  margin: 30px 0 10px;
+
   line-height: 28px;
+
   color: var(--polpick-text-color-white);
 
-  letter-spacing: 2px;
-
-  margin: 30px 0 10px;
+  @include mixins.fontBangers(26px);
 }
 
 .chestListWrapper {

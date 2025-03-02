@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 %_element {
   grid-area: 1/1 / 2/2;
 }
@@ -54,11 +56,9 @@
   flex-direction: column;
   align-items: start;
 
-  font-family: "Bangers", "serif";
-
-  font-size: 18px;
-
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(18px);
 }
 
 .textPrimary {

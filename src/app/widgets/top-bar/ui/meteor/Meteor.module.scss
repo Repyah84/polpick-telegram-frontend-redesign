@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .meteorWidget {
   padding-left: 16px;
 
@@ -48,8 +50,6 @@
   display: flex;
   flex-direction: column;
 
-  font-family: "Bangers";
-
   text-wrap: nowrap;
 }
 
@@ -62,10 +62,11 @@
 .cardText {
   margin-bottom: 2px;
 
-  font-size: 16px;
-  line-height: 15px;
+  line-height: 17px;
 
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(16px);
 }
 
 .cardSubtextWrapper {
@@ -73,16 +74,16 @@
 }
 
 .cardSubtext {
-  font-size: 9px;
-
   color: rgba(188, 228, 255, 1);
+
+  @include mixins.fontBangers(9px);
 }
 
 .cardSubtextInfo {
   margin-left: 2px;
 
-  font-size: 8px;
   font-family: "Inria Sans", serif;
+  font-size: 8px;
   font-weight: 700;
 
   color: rgba(181, 196, 252, 1);

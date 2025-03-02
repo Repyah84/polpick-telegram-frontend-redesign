@@ -1,10 +1,11 @@
+@use "../../../../../styles/mixins";
+
 .tutorialBtnTitle {
   --polpick-tutorial-btn-color: var(--polpick-color-primary-xll);
 
-  font-family: "Bangers", serif;
-  font-size: 16px;
-
   color: var(--polpick-tutorial-btn-color);
+
+  @include mixins.fontBangers(16px);
 
   &[has-color="secondary"] {
     --polpick-tutorial-btn-color: var(--polpick-text-color-white);

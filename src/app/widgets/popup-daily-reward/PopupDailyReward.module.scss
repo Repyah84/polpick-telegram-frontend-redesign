@@ -1,4 +1,5 @@
 @use "../../../styles/layout";
+@use "../../../styles/mixins";
 
 .popupDailyReward {
   padding: 0 16px;
@@ -10,12 +11,12 @@
 
 .title {
   margin-bottom: 20px;
-  font-family: "Bangers", serif;
-  font-size: 22px;
 
   text-align: center;
 
   z-index: 1;
+
+  @include mixins.fontBangers(22px);
 }
 
 .rewards {

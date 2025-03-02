@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .rocketWidget {
   display: inline-flex;
 
@@ -34,10 +36,9 @@
 }
 
 .rocketCardContent {
-  font-family: "Bangers";
-
-  font-size: 16px;
-  line-height: 15px;
+  line-height: 17px;
 
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(16px);
 }

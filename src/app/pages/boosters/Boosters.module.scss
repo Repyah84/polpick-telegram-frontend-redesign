@@ -1,15 +1,19 @@
+@use "../../../styles/mixins";
+
 .boostersPage {
-    padding: 0 16px;
-    height: 100%;
-    display: grid;
-    gap: 16px;
-    grid-template-rows: auto 1fr;
-    font-family: "Bangers", "serif";
+  padding: 0 16px;
+
+  height: 100%;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
 }
 
 .header {
-    font-family: "Bangers";
-    font-size: 22px;
-    text-align: center;
-    margin: 16px 0;
+  margin: 16px 0;
+
+  text-align: center;
+
+  @include mixins.fontBangers(22px);
 }

@@ -1,5 +1,6 @@
 @use "../../../styles/buttons";
 @use "../../../styles/layout";
+@use "../../../styles/mixins";
 
 %_title {
   position: relative;
@@ -110,10 +111,9 @@
 }
 
 .subTitle {
-  font-family: "Bangers", serif;
-  font-size: 32px;
-
   z-index: 2;
+
+  @include mixins.fontBangers(32px);
 }
 
 .available {

@@ -1,16 +1,16 @@
+@use "../../../../../styles/mixins";
+
 .leaderboardPositionColor {
   --polpick-leaderboard-position-color: var(--polpick-text-color-white);
 
   display: inline-flex;
-
-  font-family: "Bangers", serif;
-  font-size: 22px;
 
   background: var(--polpick-leaderboard-position-color);
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
+  @include mixins.fontBangers(22px);
   &[has-rank="1"] {
     --polpick-leaderboard-position-color: radial-gradient(
       86.52% 100% at 50.14% 0%,

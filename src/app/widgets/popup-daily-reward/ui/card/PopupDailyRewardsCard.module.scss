@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 %_items {
   position: absolute;
 }
@@ -20,8 +22,6 @@
   background: var(--polpick-popup-daily-reward-card-bg);
   border-radius: 4px;
 
-  font-family: "Bangers", serif;
-
   color: var(--polpick-text-color-white);
 
   &[is-claimed="true"] {
@@ -34,15 +34,15 @@
 }
 
 .title {
-  font-size: 24px;
-
   text-align: center;
+
+  @include mixins.fontBangers(24px);
 }
 
 .suTitle {
-  font-size: 16px;
-
   text-align: center;
+
+  @include mixins.fontBangers(16px);
 }
 
 .imageContainer {

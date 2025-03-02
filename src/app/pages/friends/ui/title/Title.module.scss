@@ -1,12 +1,17 @@
+@use "../../../../../styles/mixins";
+
 .mainText {
-  background: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+  min-width: 255px;
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-family: "Bangers";
-  font-size: 32px;
+
+  background: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+
   text-align: center;
-  min-width: 255px;
+
+  @include mixins.fontBangers(32px);
 }
 
 .coinsQuantity {
@@ -15,13 +20,14 @@
     #ffd289 0%,
     #e29511 100%
   );
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-family: "Bangers";
-  font-size: 26px;
-  width: fit-content;
+
   width: 52px;
+
+  @include mixins.fontBangers(26px);
 }
 
 .subtitleContainer {
@@ -38,9 +44,9 @@
 }
 
 .subtitle {
-  font-size: 22px;
-  color: #ffffff;
-  font-family: "Bangers";
+  color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(22px);
 }
 
 .descr {

@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .container {
   position: relative;
 
@@ -149,10 +151,7 @@
 }
 
 .chestContains {
-  font-family: "Bangers";
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 1px;
+  @include mixins.fontBangers(16px);
 }
 
 // center part
@@ -245,23 +244,20 @@
 }
 
 .chestType {
-  font-family: "Bangers";
-  font-size: 18px;
-  font-weight: 400;
-  letter-spacing: 1px;
   line-height: 19px;
+
+  @include mixins.fontBangers(18px);
 }
 
 .chestAmount {
   margin-left: 12px;
-  font-family: "Bangers";
-  font-size: 26px;
-  font-weight: 400;
-  letter-spacing: 1px;
-  line-height: 27px;
 
   background-image: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+
+  line-height: 27px;
+
+  @include mixins.fontBangers(26px);
 }

@@ -1,10 +1,11 @@
+@use "../../../../../styles/mixins";
+
 .buildProgress {
   display: grid;
 
-  font-family: "Bangers", serif;
-  font-size: 14px;
-
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(14px);
 }
 
 .progress {

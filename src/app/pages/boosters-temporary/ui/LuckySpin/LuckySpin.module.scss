@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .cardWrapper {
   position: relative;
 }
@@ -29,11 +31,11 @@
 }
 
 .header {
-  font-size: 18px;
   text-align: center;
-  font-family: "Bangers";
-  letter-spacing: 2px;
+
   line-height: 19px;
+
+  @include mixins.fontBangers(18px);
 }
 
 .headerContainer {

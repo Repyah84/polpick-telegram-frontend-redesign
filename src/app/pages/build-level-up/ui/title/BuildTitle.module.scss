@@ -1,8 +1,9 @@
-.buildTitle {
-  font-family: "Bangers", serif;
-  font-size: 20px;
+@use "../../../../../styles/mixins";
 
+.buildTitle {
   text-align: center;
 
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(20px);
 }
