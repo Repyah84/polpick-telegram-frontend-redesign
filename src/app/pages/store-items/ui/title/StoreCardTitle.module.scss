@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
 
-  @include mixins.fontBangers(16px);
+  @include mixins.fontBangers(14px);
 
   &[has-many="true"] {
     justify-content: space-between;
