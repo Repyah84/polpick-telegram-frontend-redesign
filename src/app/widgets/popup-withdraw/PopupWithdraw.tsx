@@ -8,6 +8,8 @@ import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import tonImage from "../../../assets/img/webp/USDT.webp";
 
 import style from "./PopupWithdraw.module.scss";
+import { useTonAddress } from "@tonconnect/ui-react";
+import { WithdrawBody } from "../../api/withdraw/withdraw-body";
 
 export interface PopupWithdrawData {
   readonly userLevel: number;
@@ -23,7 +25,7 @@ export const PopupWithdraw = ({
   close,
 }: {
   data: unknown;
-  action: () => Promise<void>;
+  action: (value: WithdrawBody) => Promise<void>;
   close: () => void;
 }) => {
   const [
@@ -35,7 +37,7 @@ export const PopupWithdraw = ({
       userLevelProgress,
     },
   ] = useState(data as PopupWithdrawData);
-
+  const rawAddress = useTonAddress();
   const [value, setValue] = useState<undefined | number>();
 
   const valueChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -61,7 +63,10 @@ export const PopupWithdraw = ({
       return;
     }
 
-    action();
+    action({
+      withdrawAmountUSDT: value,
+      recipientsAddress: rawAddress,
+    });
 
     close();
   };

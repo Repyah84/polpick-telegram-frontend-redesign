@@ -13,8 +13,7 @@
 .content {
   grid-area: 1/1 / 2/2;
 
-  padding-left: 16px;
-  padding-right: 30px;
+  padding: 0 16px;
 
   display: flex;
   align-items: center;
@@ -34,13 +33,15 @@
   margin-bottom: 5px;
 
   display: grid;
+
+  width: 50px;
 }
 
 .image {
   position: absolute;
   width: 120px;
   top: -86px;
-  left: -54px;
+  right: -34px;
 }
 
 .title {
