@@ -4,6 +4,7 @@ import { TutorialCard } from "../card/TutorialCard";
 import { TutorialTitle } from "../title/TutorialTitle";
 import { useTutorial } from "../../../../hooks/tutorial";
 import { useTelegramSdk } from "../../../../hooks/telegramSdk";
+import { TG_URL } from "../../../../const/tg-url";
 
 import image from "../../../../../assets/img/webp/tutorial/tutorial-open-chest-result.webp";
 
@@ -17,7 +18,7 @@ export const TutorialChestOpenResult = () => {
   const onBtnClick = () => {
     nextStep();
 
-    openTelegramLink("https://t.me/luckyrocketofficial");
+    openTelegramLink(TG_URL);
   };
 
   return (

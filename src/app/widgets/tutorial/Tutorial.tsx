@@ -14,7 +14,6 @@ import { TutorialSlotButton } from "./ui/slot-btn/TutorialSlotButton";
 import { TutorialBooster } from "./ui/booster/TutorialBooster";
 import { TutorialChestOpenStep } from "./ui/chest-open/TutorialChestOpenStep";
 import { TutorialChestOpenResult } from "./ui/chest-open-result/TutorialChestOpenResult";
-
 import { TutorialValidate } from "./ui/validate/TutorialValidate";
 import { TutorialSuccess } from "./ui/success/TutorialSuccess";
 import { TutorialFailed } from "./ui/failed/TutorialFailed";

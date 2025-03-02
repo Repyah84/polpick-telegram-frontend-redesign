@@ -2,6 +2,7 @@ import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { PlaceholderTitle } from "./ui/title/PlaceholderTitle";
 import { PlaceholderSocial } from "./ui/social/PlaceholderSocial";
+import { SpinnerWidget } from "../spinner/Spinner";
 
 import friendsImage from "../../../assets/img/svg/friends.svg";
 import rocketImage from "../../../assets/img/webp/rocket-fly.webp";
@@ -10,7 +11,6 @@ import coin from "../../../assets/img/webp/coin.webp";
 import coinAra from "../../../assets/img/webp/coin_rare.webp";
 
 import style from "./Placeholder.module.scss";
-import { SpinnerWidget } from "../spinner/Spinner";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 

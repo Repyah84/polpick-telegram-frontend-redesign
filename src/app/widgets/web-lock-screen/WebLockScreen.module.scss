@@ -1,0 +1,90 @@
+@use "../../../styles/buttons";
+@use "../../../styles/layout";
+
+.webLockScreen {
+  @extend %container;
+
+  margin: 0 auto;
+
+  max-width: 768px;
+  width: 100%;
+  height: var(--polpick-app-height, 100%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 30px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(13, 1, 29, 1) 0%,
+    rgba(61, 10, 130, 1) 70%
+  );
+}
+
+.title {
+  max-width: 331px;
+  margin: 0 auto;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.action {
+  @extend %container;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.item {
+  padding: 10px 18px;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 8px;
+
+  border-radius: 16px;
+
+  color: var(--polpick-text-color-white);
+
+  transform: translateY(-2px);
+
+  transition: box-shadow 200ms, transform 200ms;
+
+  text-decoration: none;
+
+  background: radial-gradient(
+    94.04% 104.84% at 50.14% 0%,
+    #6fa5ff 0%,
+    #2158ff 100%
+  );
+
+  box-shadow: 0px 2px 0px 0px rgba(16, 56, 255, 0.5),
+    0px 0px 5px 0px inset rgba(255, 255, 255, 0.6),
+    0px 0px 40px 0px rgba(79, 128, 255, 0.2),
+    0px 2px 20px 0px rgba(0, 0, 0, 0.25), 1px 3px 4px 0px rgba(0, 0, 0, 0.15);
+
+  cursor: pointer;
+
+  &:active {
+    transform: translateY(-1px);
+
+    box-shadow: 0px 1px 0px 0px rgba(16, 56, 255, 0.5),
+      0px 0px 5px 0px inset rgba(255, 255, 255, 0.6),
+      0px 0px 40px 0px rgba(79, 128, 255, 0.2),
+      0px 2px 20px 0px rgba(0, 0, 0, 0.25), 1px 3px 4px 0px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
