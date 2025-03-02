@@ -61,7 +61,7 @@ export const TutorialFooterNavItems = ({ className, ...props }: Props) => {
   const onNavItemClick = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
   ) => {
-    e.stopPropagation();
+    e.preventDefault();
   };
 
   return (

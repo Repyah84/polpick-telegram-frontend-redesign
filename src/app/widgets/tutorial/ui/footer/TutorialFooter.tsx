@@ -29,7 +29,7 @@ export const TutorialFooter = ({
   const onNavItemClick = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
   ) => {
-    e.stopPropagation();
+    e.preventDefault();
   };
 
   return (
