@@ -19,16 +19,13 @@ export const useWallet = () => {
 
   const withdrawResult = async (dto: WithdrawBody) => {
     const result = await withdrawUsdt(dto);
-
-    if (result === null) {
-      throw new Error("Error while withdrawing usdt.");
-    }
+    const resultStatus = result === null ? "error" : result.status;
 
     openPopup({
       type: "withdraw-result",
       data: {
-        popupBg: result.status === "error" ? "red" : "blue",
-        resultType: result.status,
+        popupBg: resultStatus === "error" ? "red" : "blue",
+        resultType: resultStatus,
       } satisfies PopupWithdrawResultData,
     });
   };
@@ -36,7 +33,12 @@ export const useWallet = () => {
   useEffect(() => {
     const routerState = state as WalletPageState;
 
-    if (routerState === null || !routerState.openPopup || wallet === null) {
+    if (
+      routerState === null ||
+      !routerState.openPopup ||
+      wallet === null ||
+      userData === null
+    ) {
       return;
     }
 
@@ -45,8 +47,8 @@ export const useWallet = () => {
         type: "withdraw",
         data: {
           userLevel: 6,
-          currencyBalance: userData?.usdtBalance || 0,
-          minCurrencyValue: userData?.minWithdrawAmount || 1,
+          currencyBalance: userData.usdtBalance,
+          minCurrencyValue: userData.minWithdrawAmount,
           userLevelAllowance: 5,
           userLevelProgress: 70,
         } satisfies PopupWithdrawData,

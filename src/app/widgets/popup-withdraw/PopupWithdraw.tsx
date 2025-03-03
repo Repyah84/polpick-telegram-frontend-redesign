@@ -39,6 +39,7 @@ export const PopupWithdraw = ({
   ] = useState(data as PopupWithdrawData);
   const rawAddress = useTonAddress();
   const [value, setValue] = useState<undefined | number>();
+  const [isPending, setIsPending] = useState(false);
 
   const valueChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = Number(e.target.value);
@@ -58,15 +59,18 @@ export const PopupWithdraw = ({
       !isUserLevelEnough ||
       !validatorRequired(value) ||
       !validatorMin(value) ||
-      !validatorMax(value)
+      !validatorMax(value) ||
+      isPending
     ) {
       return;
     }
 
+    setIsPending(true);
+
     action({
       withdrawAmountUSDT: value,
       recipientsAddress: rawAddress,
-    });
+    }).finally(() => setIsPending(false));
 
     close();
   };

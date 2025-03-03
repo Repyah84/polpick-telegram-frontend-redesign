@@ -20,8 +20,6 @@ type Props = DetailedHTMLProps<
 export const WalletAction = ({ wallet, className, ...props }: Props) => {
   const [tonConnectUI] = useTonConnectUI();
 
-  console.log("wallet", wallet, "tonConnectUI", tonConnectUI);
-
   const onButtonConnectClick = () => {
     tonConnectUI.openModal();
   };

@@ -13,7 +13,6 @@ export interface PolPickUserInfo {
   readonly chestsAndPrices: ChestAndPrice[];
   readonly chestsConfig: ChestConfig[];
   readonly meteorInfo: PolpickMeteorInfo;
-  readonly walletAddress: string | null;
   readonly usdtBalance: number;
   readonly completedTutorialReward: number;
   readonly minWithdrawAmount: number;
