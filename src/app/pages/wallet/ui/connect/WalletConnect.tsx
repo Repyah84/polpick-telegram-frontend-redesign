@@ -14,10 +14,7 @@ type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 export const WalletConnect = ({ className, ...props }: Props) => {
   const [tonConnectUI] = useTonConnectUI();
   const rawAddress = useTonAddress();
-
   const { onClipboard } = useClipboard();
-
-  console.log("rawAddress", rawAddress);
 
   const onCopyClick = () => {
     onClipboard(rawAddress);

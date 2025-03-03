@@ -40,7 +40,9 @@ export const TopBarDynamic = memo(({ className, ...props }: Props) => {
 
   const postFix = useMemo(() => {
     if (pathname.includes("chest") || pathname === "/wallet") {
-      return <USDT className={style.topBarItem} value={0} />;
+      return (
+        <USDT className={style.topBarItem} value={userData?.usdtBalance || 0} />
+      );
     }
 
     if (pathname === "/predict") {

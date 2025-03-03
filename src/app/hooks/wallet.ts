@@ -3,37 +3,42 @@ import { useLocation } from "react-router-dom";
 import { PopupWithdrawData } from "../widgets/popup-withdraw/PopupWithdraw";
 import { usePopup } from "./popup";
 import { useTonWallet } from "@tonconnect/ui-react";
-import {
-  getRandomStatus,
-  PopupWithdrawResultData,
-} from "../widgets/popup-withdraw-result/PopupWithdrawResult";
+import { PopupWithdrawResultData } from "../widgets/popup-withdraw-result/PopupWithdrawResult";
 import { WalletPageState } from "../types/wallet/wallet-page-state";
+import { useUserInfo } from "./user-info";
+import { withdrawUsdt } from "../api/withdraw/withdraw";
+import { WithdrawBody } from "../api/withdraw/withdraw-body";
 
 export const useWallet = () => {
   const { state } = useLocation();
+  const { userData } = useUserInfo();
 
   const { openPopup } = usePopup();
 
   const wallet = useTonWallet();
 
-  const withdrawResult = async () => {
-    setTimeout(() => {
-      const result = getRandomStatus();
+  const withdrawResult = async (dto: WithdrawBody) => {
+    const result = await withdrawUsdt(dto);
+    const resultStatus = result === null ? "error" : result.status;
 
-      openPopup({
-        type: "withdraw-result",
-        data: {
-          popupBg: result === "error" ? "red" : "blue",
-          resultType: result,
-        } satisfies PopupWithdrawResultData,
-      });
-    }, 300);
+    openPopup({
+      type: "withdraw-result",
+      data: {
+        popupBg: resultStatus === "error" ? "red" : "blue",
+        resultType: resultStatus,
+      } satisfies PopupWithdrawResultData,
+    });
   };
 
   useEffect(() => {
     const routerState = state as WalletPageState;
 
-    if (routerState === null || !routerState.openPopup || wallet === null) {
+    if (
+      routerState === null ||
+      !routerState.openPopup ||
+      wallet === null ||
+      userData === null
+    ) {
       return;
     }
 
@@ -42,12 +47,12 @@ export const useWallet = () => {
         type: "withdraw",
         data: {
           userLevel: 6,
-          currencyBalance: 30,
-          minCurrencyValue: 10,
+          currencyBalance: userData.usdtBalance,
+          minCurrencyValue: userData.minWithdrawAmount,
           userLevelAllowance: 5,
           userLevelProgress: 70,
         } satisfies PopupWithdrawData,
-        action: withdrawResult,
+        action: (value) => withdrawResult(value as WithdrawBody),
       });
     }, 300);
 

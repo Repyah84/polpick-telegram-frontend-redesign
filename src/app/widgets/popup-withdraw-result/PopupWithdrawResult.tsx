@@ -5,18 +5,7 @@ import { HeaderColor } from "../../components/popup-wrapper/types/header-color";
 import image from "../../../assets/img/webp/two-usdt.webp";
 
 import style from "./PopupWithdrawResult.module.scss";
-
-export const getRandomStatus = (): PopupWithdrawResultType => {
-  const statuses: Array<PopupWithdrawResultType> = [
-    "success",
-    "pending",
-    "error",
-  ];
-
-  return statuses[Math.floor(Math.random() * statuses.length)];
-};
-
-type PopupWithdrawResultType = "success" | "pending" | "error";
+import { PopupWithdrawResultType } from "../../types/withdraw/popup-withdraw-result-type";
 
 interface Typography {
   readonly title: string;
