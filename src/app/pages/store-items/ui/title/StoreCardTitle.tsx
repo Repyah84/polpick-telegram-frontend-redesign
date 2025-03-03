@@ -9,17 +9,16 @@ type Props = {
 
 export const StoreCardTitle = ({ items }: Props) => {
   return (
-    <h3
-      has-many={(items.length > 1).toString()}
-      className={style.storeCardTitle}
-    >
+    <h3 className={style.storeCardTitle}>
       {items.map((item, index) => (
         <Fragment key={index}>
-          <span>
+          <span className={style.titlePart}>
             {item.value} {item.type}
           </span>
 
-          {index !== items.length - 1 && <span> + </span>}
+          {index !== items.length - 1 && (
+            <span className={style.plus}> + </span>
+          )}
         </Fragment>
       ))}
     </h3>
