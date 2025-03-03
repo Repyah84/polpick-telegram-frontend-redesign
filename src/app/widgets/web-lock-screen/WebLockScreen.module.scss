@@ -1,0 +1,156 @@
+@use "../../../styles/buttons";
+@use "../../../styles/layout";
+@use "../../../styles/mixins";
+
+%_title {
+  position: relative;
+
+  grid-area: 2/1 / 3/2;
+
+  font-size: 42px;
+}
+
+.webLockScreen {
+  @extend %container;
+
+  overflow: auto;
+
+  margin: 0 auto;
+
+  padding: 20px 0;
+
+  max-width: 768px;
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Inria Sans", serif;
+
+  background: linear-gradient(
+    180deg,
+    rgba(13, 1, 29, 1) 0%,
+    rgba(61, 10, 130, 1) 70%
+  );
+}
+
+.hero {
+  position: relative;
+
+  display: grid;
+
+  max-width: 164px;
+  width: 100%;
+}
+
+.bg {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+
+  width: 454px;
+  height: 145px;
+
+  translate: -50% -50%;
+  rotate: 155deg;
+
+  border-radius: 50%;
+
+  background: linear-gradient(90deg, #0f4ce4 30.5%, #fb13ff 100%);
+
+  filter: blur(60px);
+}
+
+.orion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 400px;
+
+  translate: -50% -50%;
+
+  filter: blur(12px) !important;
+}
+
+.topImage {
+  grid-area: 1/1 / 2/2;
+
+  translate: 0 32px;
+}
+
+.own {
+  @extend %_title;
+
+  z-index: 2;
+}
+
+.shadow {
+  @extend %_title;
+
+  translate: 1% 3%;
+}
+
+.rocketImage {
+  position: absolute;
+  top: 36%;
+  right: 20%;
+
+  z-index: 3;
+}
+
+.coinGroupImage {
+  position: absolute;
+  top: -3%;
+  left: 77px;
+
+  z-index: 3;
+}
+
+.subTitle {
+  z-index: 2;
+
+  @include mixins.fontBangers(32px);
+}
+
+.available {
+  font-size: 14px;
+
+  z-index: 2;
+}
+
+.imageCode {
+  border-radius: 20px;
+
+  margin: 40px 0;
+}
+
+.link {
+  position: relative;
+
+  background: linear-gradient(180deg, #60c2ff 10%, #ffffff 69%);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  &::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: block;
+    height: 1px;
+
+    background-color: var(--polpick-text-color-white);
+  }
+}

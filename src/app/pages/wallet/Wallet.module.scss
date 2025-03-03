@@ -1,5 +1,6 @@
+@use "../../../styles/mixins";
+
 %_title-font {
-  font-family: "Bangers", serif;
   text-align: center;
 }
 
@@ -23,13 +24,13 @@
 .title {
   @extend %_title-font;
 
-  font-size: 30px;
+  @include mixins.fontBangers(30px);
 }
 
 .subtitle {
   @extend %_title-font;
 
-  font-size: 22px;
+  @include mixins.fontBangers(22px);
 }
 
 .heroContainer {

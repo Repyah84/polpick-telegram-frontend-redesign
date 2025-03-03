@@ -13,7 +13,13 @@ export const useAccess = () => {
   useEffect(() => {
     const platform = getPlatform();
 
-    if (mode === AppMode.DEVELOPMENT || mode === AppMode.STAGING) {
+    console.log("APP+MODE", mode);
+
+    if (
+      mode === AppMode.DEVELOPMENT ||
+      mode === AppMode.STAGING ||
+      mode === AppMode.TEST
+    ) {
       setAccess(
         platform === TelegramPlatforms.IOS ||
           platform === TelegramPlatforms.ANDROID ||

@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .boosterWidget {
   position: relative;
 
@@ -39,8 +41,7 @@
 }
 
 .boosterName {
-  font-family: "Bangers";
-  font-size: 10px;
+  @include mixins.fontBangers(10px);
 }
 
 .orion {

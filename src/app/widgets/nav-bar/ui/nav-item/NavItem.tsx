@@ -1,10 +1,4 @@
-import {
-  AnchorHTMLAttributes,
-  DetailedHTMLProps,
-  ReactNode,
-  useMemo,
-} from "react";
-import { useMatches } from "react-router-dom";
+import { AnchorHTMLAttributes, DetailedHTMLProps, ReactNode } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 
 import style from "./NavItem.module.scss";
@@ -15,29 +9,24 @@ type Props = DetailedHTMLProps<
 > & {
   readonly linkImage: ReactNode;
   readonly linkTitle: string;
+  readonly isActive: boolean;
 };
 
 export const NavItem = ({
   linkTitle,
   linkImage,
   className,
+  isActive,
   href,
   ...props
 }: Props) => {
-  const matches = useMatches();
-
-  const pathState = useMemo(
-    () => matches.some(({ pathname }) => pathname === href),
-    [href, matches]
-  );
-
   return (
     <a
       {...props}
       href={href}
       className={mergeClassNames(style.navItem, className)}
     >
-      <div is-active={pathState.toString()} className={style.layout} />
+      <div is-active={isActive.toString()} className={style.layout} />
 
       <div className={style.imageContainer}>{linkImage}</div>
 

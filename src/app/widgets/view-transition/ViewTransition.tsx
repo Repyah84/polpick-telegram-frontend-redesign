@@ -106,7 +106,7 @@ export const VewTransition = memo(
       return () => {
         clearTimer();
       };
-    }, [elementList]);
+    }, [matchesState]);
 
     const changeMatches = (currentMatches: UIMatch<unknown, unknown>[]) => {
       if (matchesState === null) {

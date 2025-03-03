@@ -1,20 +1,22 @@
 @use "../../../../../styles/backgrounds";
+@use "../../../../../styles/mixins";
 
 .navItem {
   @extend %navItem;
+
+  overflow: hidden;
 
   display: grid;
 
   grid-template-rows: 1fr 1fr;
 
-  font-family: "Bangers";
-  font-size: 16px;
-
   text-decoration: none;
 
   border-radius: calc(0% + 4px);
 
-  overflow: hidden;
+  border: 1px solid var(--polpick-color-brown-xxl);
+
+  @include mixins.fontBangers(16px);
 }
 
 .layout {

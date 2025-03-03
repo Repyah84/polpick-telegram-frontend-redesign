@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .popupWithdrawHero {
   position: relative;
 
@@ -44,8 +46,7 @@
 }
 
 .title {
-  font-family: "Bangers", serif;
-  font-size: 18px;
+  @include mixins.fontBangers(18px);
 }
 
 .subTitle {
@@ -56,8 +57,7 @@
 }
 
 .balance {
-  font-family: "Bangers", serif;
-  font-size: 20px;
-
   z-index: 2;
+
+  @include mixins.fontBangers(20px);
 }

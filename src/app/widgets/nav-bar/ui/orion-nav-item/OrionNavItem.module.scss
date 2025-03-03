@@ -1,15 +1,16 @@
+@use "../../../../../styles/mixins";
+
 .orionNavItem {
   --nav-nar-item-bg-color: -webkit-linear-gradient(#60c2ff 10%, #ffffff 69%);
 
   display: grid;
   grid-template-rows: 1fr 1fr;
 
-  font-family: "Bangers";
-  font-size: 16px;
-
   translate: 0 -10%;
 
   text-decoration: none;
+
+  @include mixins.fontBangers(16px);
 }
 
 .imageContainer {

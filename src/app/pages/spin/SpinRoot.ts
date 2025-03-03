@@ -4,6 +4,7 @@ import { useRewards } from "../../hooks/rewards";
 import { usePopup } from "../../hooks/popup";
 import { useSlots } from "../../hooks/slots";
 import { useMetrics } from "../../hooks/metrics";
+import { useUser } from "../../hooks/user";
 
 export const useSpinRoot = () => {
   const { trackEvent } = useMetrics({
@@ -15,6 +16,7 @@ export const useSpinRoot = () => {
 
   const { popup, openPopup } = usePopup();
   const { rewards } = useRewards();
+  const { user } = useUser();
 
   const {
     userState,
@@ -28,7 +30,12 @@ export const useSpinRoot = () => {
   } = useSlots();
 
   useEffect(() => {
-    if (rewards === null || rewards.isClaimed) {
+    if (
+      user === null ||
+      !user.isTutorialCompleted ||
+      rewards === null ||
+      rewards.isClaimed
+    ) {
       return;
     }
 
@@ -38,7 +45,7 @@ export const useSpinRoot = () => {
         rewards: rewards.rewards,
       } satisfies PopupDailyRewardsData,
     });
-  }, [rewards]);
+  }, [rewards, user]);
 
   const onSpin = async () => {
     if (popup !== null && popup.type !== null) {

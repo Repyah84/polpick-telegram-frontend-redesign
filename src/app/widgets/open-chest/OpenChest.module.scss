@@ -1,20 +1,27 @@
+@use "../../.././styles/mixins";
+
 .chestOpenLayout {
-  font-family: "Bangers";
   overflow: hidden;
 }
 
 .title {
   position: relative;
+
   margin-top: 25px;
+
   text-align: center;
-  font-size: 32px;
+
   z-index: 2;
+
+  @include mixins.fontBangers(32px);
 }
 
 .subTitle {
-  text-align: center;
-  font-size: 26px;
   margin: 0 auto;
+
+  text-align: center;
+
+  @include mixins.fontBangers(26px);
 }
 
 .imageWrapper {
@@ -64,7 +71,8 @@
   flex-direction: row;
   align-items: center;
   gap: 4px;
-  font-size: 16px;
+
+  @include mixins.fontBangers(16px);
 }
 
 .reward img {
@@ -78,7 +86,7 @@
 }
 
 .rewardTitle {
-  font-size: 16px;
-  font-family: "Bangers";
   text-align: center;
+
+  @include mixins.fontBangers(16px);
 }

@@ -1,4 +1,5 @@
 @use "../../../styles/buttons";
+@use "../../../styles/mixins";
 
 .buttonCommon {
   --polpick-button-common-bg-color: transparent;
@@ -10,12 +11,11 @@
 
   display: inline-flex;
 
-  font-size: 16px;
-  font-family: "Bangers", serif;
-
   border-radius: var(--polpick-button-common-radius);
 
   cursor: pointer;
+
+  @include mixins.fontBangers(16px);
 }
 
 .boxComponent {
@@ -52,31 +52,39 @@
   }
 
   &[has-color="primary"] {
-    --polpick-button-common-bg-color: radial-gradient(58.02% 50% at 49.85% 0%,
-        #00ffff 0%,
-        #5032fd 100%);
+    --polpick-button-common-bg-color: radial-gradient(
+      58.02% 50% at 49.85% 0%,
+      #00ffff 0%,
+      #5032fd 100%
+    );
 
     --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(244, 90%, 10%, 1) inset,
       0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
   }
 
   &[has-color="secondary"] {
-    --polpick-button-common-bg-color: linear-gradient(265.74deg,
-        #008cff 8.61%,
-        #00bcbf 128.89%);
+    --polpick-button-common-bg-color: linear-gradient(
+      265.74deg,
+      #008cff 8.61%,
+      #00bcbf 128.89%
+    );
 
-    --polpick-button-common-box-shadow: 0px -6.44px 5.16px 0px hsla(258,
+    --polpick-button-common-box-shadow: 0px -6.44px 5.16px 0px hsla(
+        258,
         100%,
         14%,
-        0.8) inset;
+        0.8
+      ) inset;
 
     --polpick-button-common-color: hsla(207, 62%, 46%, 1);
   }
 
   &[has-color="accept"] {
-    --polpick-button-common-bg-color: radial-gradient(174.75% 87.56% at 48.86% 29.55%,
-        #ffffff 0%,
-        #72f7f0 100%);
+    --polpick-button-common-bg-color: radial-gradient(
+      174.75% 87.56% at 48.86% 29.55%,
+      #ffffff 0%,
+      #72f7f0 100%
+    );
 
     --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(244, 90%, 10%, 1) inset,
       0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
@@ -85,16 +93,54 @@
   &[has-color="pending"] {
     --polpick-button-common-bg-color: var(--polpick-text-color-white);
 
-    --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(244,
-        91%,
-        22%,
-        0.2) inset,
+    --polpick-button-common-box-shadow: 0px -4px 4px 0px hsla(
+          244,
+          91%,
+          22%,
+          0.2
+        ) inset,
       0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
 
     --polpick-button-common-color: hsla(240, 5%, 7%, 1);
   }
 
-  &>* {
+  &[has-color="watch"] {
+    --polpick-button-common-bg-color: radial-gradient(
+      58.02% 50% at 49.85% 0%,
+      #ffb429 0%,
+      #ff8800 100%
+    );
+
+    --polpick-button-common-box-shadow: 0px -4px 8px 0px hsla(
+          244,
+          90%,
+          10%,
+          0.6
+        ) inset,
+      0px -4px 4px 0px hsla(0, 0%, 0%, 0.4) inset;
+
+    --polpick-button-common-color: var(--polpick-text-color-white);
+  }
+
+  &[has-color="wrong"] {
+    --polpick-button-common-bg-color: radial-gradient(
+      174.75% 87.56% at 48.86% 29.55%,
+      #ffffff 0%,
+      #ff6466 100%
+    );
+
+    --polpick-button-common-box-shadow: 0px -4px 13.1px 0px hsla(
+          352,
+          100%,
+          32%,
+          1
+        ) inset,
+      0px -4px 4px 0px hsla(223, 71%, 19%, 0.4) inset;
+
+    --polpick-button-common-color: var(--polpick-color-wrong-xll);
+  }
+
+  & > * {
     z-index: 1;
   }
 
@@ -121,9 +167,11 @@
 }
 
 .buttonCommon:disabled .buttonContent {
-  --polpick-button-common-bg-color: radial-gradient(58.02% 50% at 49.85% 0%,
-      #ffffff 0%,
-      #939393 100%);
+  --polpick-button-common-bg-color: radial-gradient(
+    58.02% 50% at 49.85% 0%,
+    #ffffff 0%,
+    #939393 100%
+  );
   --polpick-button-common-box-shadow: 0px -4px 4px 0px rgba(6, 3, 47, 1) inset,
     0px -4px 4px 0px rgba(0, 0, 0, 0.4) inset,
     0px 7px 7.5px 0px rgba(0, 0, 0, 0.6);
@@ -131,5 +179,9 @@
 }
 
 .buttonCommon:disabled .boxComponent {
-  --polpick-box-component-bg: radial-gradient(44.55% 122.12% at 50.13% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%) !important;
+  --polpick-box-component-bg: radial-gradient(
+    44.55% 122.12% at 50.13% 0%,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
 }

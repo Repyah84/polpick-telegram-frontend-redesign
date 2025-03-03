@@ -1,86 +1,30 @@
-import { DetailedHTMLProps, HTMLAttributes } from "react";
-import { PolPickLink } from "../../../../types/link";
-import { PolPickPages } from "../../../../types/pages.enum";
+import { DetailedHTMLProps, HTMLAttributes, useMemo } from "react";
 import { useMainNavigation } from "../../../../hooks/navigate-with-transition";
 import { NavItem } from "../nav-item/NavItem";
 import { NavBarCenterElement } from "../center-element/NavBarCenterElement";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-
-import chest from "../../../../../assets/img/webp/chest-common.webp";
-import coin from "../../../../../assets/img/webp/coin.webp";
-import rocket from "../../../../../assets/img/webp/rocket.webp";
-import planet from "../../../../../assets/img/webp/store-icon.webp";
+import { useMatches } from "react-router-dom";
+import { NAVIGATION } from "./NavItemsLinks";
 
 import style from "./NavItems.module.scss";
-
-const NAVIGATION: PolPickLink[] = [
-  {
-    link: `/${PolPickPages.CHESTS}`,
-    title: "CHESTS",
-    image: (
-      <img
-        style={{
-          position: "absolute",
-          width: "62%",
-          top: "30%",
-          left: "17%",
-        }}
-        src={chest}
-      />
-    ),
-  },
-  {
-    link: `/${PolPickPages.EARN}`,
-    title: "EARN",
-    image: (
-      <img
-        style={{
-          position: "absolute",
-          width: "70%",
-          top: "-8%",
-          left: "22%",
-        }}
-        src={coin}
-      />
-    ),
-  },
-  {
-    link: `/${PolPickPages.BUILD}`,
-    title: "BUILD",
-    image: (
-      <img
-        style={{
-          position: "absolute",
-          width: "64%",
-          top: "34%",
-          left: "18%",
-        }}
-        src={rocket}
-      />
-    ),
-  },
-  {
-    link: `/${PolPickPages.STORE}`,
-    title: "STORE",
-    image: (
-      <img
-        style={{
-          position: "absolute",
-          width: "50%",
-          top: "16%",
-          left: "26%",
-        }}
-        src={planet}
-      />
-    ),
-  },
-];
 
 export const NavItems = ({
   className,
   ...props
 }: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
   const { navigation } = useMainNavigation();
+
+  const matches = useMatches();
+
+  const pathState = useMemo(() => {
+    for (const { link } of NAVIGATION) {
+      if (matches.some(({ pathname }) => pathname === link)) {
+        return link;
+      }
+    }
+
+    return "[eq";
+  }, [matches]);
 
   return (
     <div {...props} className={mergeClassNames(style.navItems, className)}>
@@ -91,6 +35,7 @@ export const NavItems = ({
           linkTitle={title}
           linkImage={image}
           className={style.link}
+          isActive={link === pathState}
           onClick={navigation(link)}
         />
       ))}

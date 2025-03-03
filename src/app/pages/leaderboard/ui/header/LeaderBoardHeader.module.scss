@@ -1,3 +1,5 @@
+@use "../.././../../../styles/mixins";
+
 %_grid-element {
   grid-area: 1/1 / 2/2;
 }
@@ -47,8 +49,9 @@
 }
 
 .title {
-  font-size: 22px;
   text-align: center;
 
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(22px);
 }

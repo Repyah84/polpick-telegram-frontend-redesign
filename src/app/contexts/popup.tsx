@@ -3,20 +3,8 @@ import { createContext, memo, ReactNode, useState } from "react";
 export type PopupType =
   | "invite-friends"
   | "bets-history"
-  | "rewards-info"
-  | "chest-exchange"
-  | "store-rocket-bot-buy"
-  | "store-rocket-bot-claim"
-  | "store-rocket-bot-timer"
-  | "store-rocket-update"
-  | "store-recharge-energy"
-  | "store-lucky-spin"
-  | "store-out-of-gold-popup"
   | "store-double-rewards"
   | "out-of-energy"
-  | "tutorial-multiplier"
-  | "leader-board-win-reward"
-  | "leader-board-reward"
   | "autopilot"
   | "chest-contains"
   | "chest-open"
@@ -24,7 +12,8 @@ export type PopupType =
   | "daily-rewards"
   | "withdraw"
   | "withdraw-result"
-  | "lucky-spin";
+  | "lucky-spin"
+  | "tutorial-chest-open";
 
 export interface Popup {
   readonly type: PopupType | null;

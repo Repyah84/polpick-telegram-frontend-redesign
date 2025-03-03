@@ -6,8 +6,7 @@
 
   position: relative;
 
-  font-family: "Bangers";
-  font-size: 12px;
+  @include mixins.fontBangers(12px);
 }
 
 .naItems {

@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .popupWrapper {
   display: flex;
   flex-direction: column;
@@ -9,7 +11,6 @@
   position: relative;
   height: 172px;
   width: 100%;
-
 }
 
 .chestEllipse {
@@ -59,13 +60,13 @@
 }
 
 .title {
-  font-family: "Bangers";
-  font-size: 22px;
-  line-height: 23px;
-  letter-spacing: 1px;
-  font-weight: 400;
   margin-top: 16px;
+
+  line-height: 23px;
+
   color: rgba(255, 255, 255, 1);
+
+  @include mixins.fontBangers(22px);
 }
 
 .description {

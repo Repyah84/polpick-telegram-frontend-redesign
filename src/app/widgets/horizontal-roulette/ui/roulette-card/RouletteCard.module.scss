@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .cardWrapper {
   width: 150px;
   height: 158px;
@@ -9,7 +11,12 @@
 }
 
 .orangeBg {
-  background: linear-gradient(180deg, #FF9304 2.5%, #DE5954 45%, rgba(77, 0, 136, 0.1) 95.85%);
+  background: linear-gradient(
+    180deg,
+    #ff9304 2.5%,
+    #de5954 45%,
+    rgba(77, 0, 136, 0.1) 95.85%
+  );
 }
 
 .cardImageWrapper {
@@ -19,7 +26,6 @@
 
   transform: translate(-50%, -60%);
 }
-
 
 .cardImageWrapper img {
   height: 80px;
@@ -60,9 +66,7 @@
 }
 
 .rewardAmount {
-  font-size: 14px;
-  font-weight: 400;
-  font-family: "Bangers";
   line-height: 15px;
-  letter-spacing: 1px;
+
+  @include mixins.fontBangers(14px);
 }

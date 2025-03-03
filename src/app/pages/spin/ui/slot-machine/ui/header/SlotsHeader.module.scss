@@ -1,8 +1,9 @@
+@use "../../../../../../../styles/mixins";
+
 .slotsHeader {
   display: grid;
 
-  font-family: "Bangers", "serif";
-  font-size: 14px;
+  @include mixins.fontBangers(14px);
 }
 
 .image {

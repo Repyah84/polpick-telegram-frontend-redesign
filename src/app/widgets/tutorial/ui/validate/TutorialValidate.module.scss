@@ -1,0 +1,33 @@
+.content {
+  position: relative;
+
+  padding-top: 88%;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.image {
+  position: absolute;
+
+  top: -12%;
+  left: -5%;
+  width: 110%;
+}
+
+.btn {
+  width: 100%;
+
+  z-index: 2;
+}
+
+.pendingContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  translate: -50% -50%;
+
+  z-index: 2;
+}

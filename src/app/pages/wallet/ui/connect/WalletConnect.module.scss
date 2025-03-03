@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .walletConnect {
   display: grid;
 
@@ -36,8 +38,7 @@
 }
 
 .contentTitle {
-  font-family: "Bangers", serif;
-  font-size: 22px;
+  @include mixins.fontBangers(22px);
 }
 
 .walletId {

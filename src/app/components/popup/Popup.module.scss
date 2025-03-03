@@ -20,15 +20,15 @@
   background-color: var(--polpick-color-dark-xxl);
 
   &[is-overlay="true"] {
-    animation: polpick-popup-overlay-show 200ms forwards ease-in-out;
+    animation: polpick-popup-overlay-show 300ms forwards ease-in-out;
   }
 
   &[is-overlay="false"] {
-    animation: polpick-popup-overlay-hide 200ms forwards ease-in-out;
+    animation: polpick-popup-overlay-hide 300ms forwards ease-in-out;
   }
 
   &[has-overlay="false"] {
-    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -38,8 +38,6 @@
   display: flex;
   align-items: var(--polpick-popup-x-item-position);
   justify-content: center;
-
-  // max-height: 100%;
 
   &[is-layout="true"] {
     animation: var(--polpick-popup-animation-slide-in);

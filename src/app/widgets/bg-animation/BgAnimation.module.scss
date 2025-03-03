@@ -1,3 +1,7 @@
+@use "../../../styles/animations";
+
 .bgAnimation {
   display: inline-flex;
+
+  // animation: polpick-fade-in 300ms forwards;
 }

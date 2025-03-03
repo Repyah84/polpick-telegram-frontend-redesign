@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .popupBooster {
   padding: 0 16px;
 
@@ -9,10 +11,9 @@
 .boosterTitle {
   margin-bottom: 8px;
 
-  font-family: "Bangers", serif;
-  font-size: 22px;
-
   color: var(--polpick-text-color-white);
+
+  @include mixins.fontBangers(22px);
 }
 
 .boosterDescription {

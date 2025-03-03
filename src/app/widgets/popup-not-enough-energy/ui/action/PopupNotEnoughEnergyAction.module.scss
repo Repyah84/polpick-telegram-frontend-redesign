@@ -1,4 +1,5 @@
 @use "../.././../.././../styles/buttons";
+@use "../.././../.././../styles/mixins";
 
 %_item {
   display: grid;
@@ -12,14 +13,13 @@
 }
 
 %_title {
-  font-family: "Bangers", serif;
-  font-size: 20px;
-
   color: var(--polpick-text-color-white);
 
   translate: calc(var(--polpick-popup-action-btn-offset) * -6%) 0;
 
   z-index: 1;
+
+  @include mixins.fontBangers(20px);
 }
 
 .popupNotEnoughEnergyAction {

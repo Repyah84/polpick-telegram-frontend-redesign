@@ -6,10 +6,6 @@
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background: url("../../../assets/img/webp/app-bg.webp");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .bgDark {
@@ -30,16 +26,16 @@
   z-index: 1;
 }
 
-.headerContainer {
-  margin-top: 20px;
+.header {
   grid-area: 1/1 / 2/2;
+
+  margin: 20px auto 0;
   padding: 0 16px;
 
-  z-index: 6;
-}
+  max-width: calc(353px + 16px * 2);
+  width: 100%;
 
-.header {
-  @extend %container;
+  z-index: 6;
 }
 
 .main {

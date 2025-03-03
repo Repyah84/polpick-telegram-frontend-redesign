@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .popupDailyReward {
   --polpick-reward-container-size: 14px;
 
@@ -5,8 +7,7 @@
   align-items: center;
   column-gap: 4px;
 
-  font-family: "Bangers", serif;
-  font-size: 12px;
+  @include mixins.fontBangers(12px);
 }
 
 .imageContainer {

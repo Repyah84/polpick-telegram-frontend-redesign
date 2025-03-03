@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .storeCardBadge {
   min-height: 15px;
 
@@ -17,8 +19,7 @@
 }
 
 .value {
-  font-family: "Bangers", serif;
-  font-size: 12px;
+  @include mixins.fontBangers(12px);
 }
 
 .title {

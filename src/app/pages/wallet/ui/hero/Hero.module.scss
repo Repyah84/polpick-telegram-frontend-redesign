@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 %_item-position {
   position: absolute;
 }
@@ -79,7 +81,7 @@
 .meteorBalanceContainer {
   grid-area: 1/1 / 2/2;
 
-  width: 56%;
+  width: 60%;
 
   margin-left: 32%;
 
@@ -91,9 +93,7 @@
 }
 
 .meteorBalance {
-  font-family: "Bangers", serif;
-
-  font-size: 32px;
+  @include mixins.fontBangers(32px);
 }
 
 .meteorBalanceTitle {

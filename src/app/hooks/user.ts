@@ -2,8 +2,7 @@ import { useTelegramSdk } from "./telegramSdk";
 import { useCerateUser } from "../store/user";
 import { serializedUser } from "../utils/user-serialized";
 import { useEffect } from "react";
-import { userTutorialComplete } from "../api/users/tutorial";
-import { userTutorialMultiplayerComplete } from "../api/users/tutorial-multiplayer";
+import { userTutorialMultiplayerComplete } from "../api/users/multiplier-tutorial/complete";
 
 export const useUser = () => {
   const { getUser, getStartParam } = useTelegramSdk();
@@ -11,8 +10,6 @@ export const useUser = () => {
   const user = useCerateUser((state) => state.user);
 
   const getPolPickUser = useCerateUser((state) => state.getUser);
-
-  const tutorialComplete = () => userTutorialComplete();
 
   const tutorialMultiplayerComplete = () => userTutorialMultiplayerComplete();
 
@@ -47,7 +44,6 @@ export const useUser = () => {
 
   return {
     user,
-    tutorialComplete,
     tutorialMultiplayerComplete,
     userRevalidate,
   };

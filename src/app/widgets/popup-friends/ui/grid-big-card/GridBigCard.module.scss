@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .bigCard {
   padding: 7px;
 
@@ -68,8 +70,7 @@
   gap: 4px;
 
   span {
-    font-family: "Bangers";
-    font-size: 16px;
+    @include mixins.fontBangers(16px);
   }
 
   img {
@@ -81,6 +82,5 @@
 }
 
 .percent {
-  font-family: "Bangers";
-  font-size: 16px;
+  @include mixins.fontBangers(16px);
 }

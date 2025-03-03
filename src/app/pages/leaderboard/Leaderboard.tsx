@@ -70,7 +70,7 @@ export const LeaderboardPage = () => {
         <LeaderboardTimer className={style.timer} time={time} />
       </div>
 
-      <VewTransition className={style.outlet} matchesLevel={3} />
+      <VewTransition matchesLevel={3} />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 @use "../../../../../styles/animations";
+@use "../../../../../styles/mixins";
 
 .bets {
   min-height: 183px;
@@ -28,14 +29,12 @@
 .betsTitle {
   min-width: 35px;
 
-  font-family: "Bangers", serif;
-
-  font-size: 22px;
-
   background: -webkit-linear-gradient(#60c2ff 10%, #ffffff 69%);
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  @include mixins.fontBangers(22px);
 }
 
 .button {

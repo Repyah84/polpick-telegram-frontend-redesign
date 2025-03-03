@@ -1,4 +1,5 @@
 @use "../../../styles/buttons";
+@use "../../../styles/mixins";
 
 .buttonBigComponent {
   @extend %button;
@@ -8,12 +9,11 @@
 
   display: inline-flex;
 
-  font-family: "Bangers", "serif";
-  font-size: 24px;
-
   color: var(--polpick-text-color-white);
 
   cursor: pointer;
+
+  @include mixins.fontBangers(24px);
 }
 
 .buttonBigComponent:active .active {

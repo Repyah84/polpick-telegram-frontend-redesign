@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .energy {
   display: inline-flex;
 
@@ -66,13 +68,12 @@
   display: inline-flex;
   align-items: center;
 
-  font-family: "Bangers", serif;
-  font-size: 14px;
-
   background: -webkit-linear-gradient(#ffffff 0%, #6fc3ff 100%);
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  @include mixins.fontBangers(14px);
 }
 
 .progress {

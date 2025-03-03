@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .card {
   display: flex;
   flex-direction: column;
@@ -19,8 +21,7 @@
   justify-content: center;
 
   span {
-    font-family: "Bangers";
-    font-size: 22px;
+    @include mixins.fontBangers(22px);
   }
 }
 
@@ -45,8 +46,7 @@
   }
 
   span {
-    font-family: "Bangers";
-    font-size: 12px;
+    @include mixins.fontBangers(12px);
   }
 }
 

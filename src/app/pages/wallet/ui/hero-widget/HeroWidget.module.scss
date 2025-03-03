@@ -1,3 +1,5 @@
+@use "../../../../../styles/mixins";
+
 .heroWidget {
   width: 100%;
 
@@ -16,10 +18,9 @@
 .balance {
   grid-area: 1/1 / 2/2;
 
-  font-family: "Bangers", serif;
-  font-size: 12px;
-
   color: hsla(204, 100%, 87%, 1);
+
+  @include mixins.fontBangers(12px);
 }
 
 .balanceTitle {

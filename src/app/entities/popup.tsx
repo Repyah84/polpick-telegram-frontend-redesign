@@ -13,8 +13,10 @@ import { PopupDailyReward } from "../widgets/popup-daily-reward/PopupDailyReward
 import { PopupWithdraw } from "../widgets/popup-withdraw/PopupWithdraw";
 import { PopupWithdrawResult } from "../widgets/popup-withdraw-result/PopupWithdrawResult";
 import { PopupLuckySpin } from "../widgets/lucky-spin/PopupLuckySpin";
+import { PopupTutorialChestOpen } from "../widgets/popup-tutorial-chest-open/PopupTutorialChestOpen";
+import { memo } from "react";
 
-export const PopupEntity = () => {
+export const PopupEntity = memo(() => {
   const { popup, close, action } = usePopup();
 
   return (
@@ -91,7 +93,16 @@ export const PopupEntity = () => {
             <PopupWithdrawResult data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
+
+        <PopupComponent
+          hasOverlay={false}
+          hasPopup={popup.type === "tutorial-chest-open"}
+        >
+          <PopupWrapper wrapperColor="violet">
+            <PopupTutorialChestOpen close={close} />
+          </PopupWrapper>
+        </PopupComponent>
       </>
     )
   );
-};
+});

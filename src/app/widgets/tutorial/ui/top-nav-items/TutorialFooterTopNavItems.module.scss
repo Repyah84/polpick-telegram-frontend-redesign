@@ -1,0 +1,64 @@
+@use "../../../../../styles/backgrounds";
+
+%_layout {
+  grid-area: 1/1 / 2/2;
+
+  border-radius: calc(0% + 100px);
+}
+
+.navBarCenterElement {
+  position: relative;
+
+  width: 100%;
+
+  display: grid;
+
+  border-radius: calc(0% + 100px);
+
+  &::after {
+    content: "";
+
+    display: block;
+
+    position: absolute;
+    inset: -28px -10px -10px -10px;
+
+    background: linear-gradient(
+      214.01deg,
+      rgba(28, 18, 165, 0.6) -89.08%,
+      #0f0117 66.94%
+    );
+
+    border-radius: 8px;
+
+    border: 1px solid var(--polpick-color-brown-xxl);
+
+    box-shadow: 0px 4px 4px 0px hsla(249, 93%, 12%, 0.4) inset,
+      0px 0px 15px 0px hsla(184, 100%, 38%, 1);
+  }
+}
+
+.layout {
+  @extend %_layout;
+
+  z-index: 1;
+}
+
+.bgLayout {
+  @extend %navItem;
+  @extend %_layout;
+
+  padding-top: 35%;
+}
+
+.navItems {
+  grid-area: 1/1 / 2/2;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+}
+
+.navItem {
+  z-index: 2;
+}

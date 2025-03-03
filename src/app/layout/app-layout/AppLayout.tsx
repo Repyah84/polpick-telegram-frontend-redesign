@@ -18,6 +18,8 @@ import { GameContext } from "../../contexts/games";
 import { LottieContext } from "../../contexts/lottie";
 import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
 import { SkinContext } from "../../contexts/skin";
+import { Tutorial } from "../../widgets/tutorial/Tutorial";
+import { TutorialContext } from "../../contexts/tutorial";
 
 import style from "./AppLayout.module.scss";
 
@@ -33,17 +35,17 @@ export const AppLayout = () => {
                   <StoreContext>
                     <TonConnect>
                       <SkinContext>
-                        <WebsocketsContext>
-                          <GameContext>
-                            <MeteorCounter>
-                              <div className={style.appLayout}>
-                                <BgAnimation className={style.bgAnimation} />
+                        <TutorialContext>
+                          <WebsocketsContext>
+                            <GameContext>
+                              <Tutorial />
 
+                              <div className={style.appLayout}>
                                 <BgDarkWidget className={style.bgDark} />
 
-                                <div className={style.headerContainer}>
+                                <MeteorCounter>
                                   <TopBarDynamic className={style.header} />
-                                </div>
+                                </MeteorCounter>
 
                                 <VewTransition
                                   matchesLevel={2}
@@ -52,15 +54,17 @@ export const AppLayout = () => {
 
                                 <NavbarWidget className={style.footer} />
 
+                                <BgAnimation className={style.bgAnimation} />
+
                                 <Animation
                                   className={style.animationContainer}
                                 />
                               </div>
 
                               <PopupEntity />
-                            </MeteorCounter>
-                          </GameContext>
-                        </WebsocketsContext>
+                            </GameContext>
+                          </WebsocketsContext>
+                        </TutorialContext>
                       </SkinContext>
                     </TonConnect>
                   </StoreContext>
