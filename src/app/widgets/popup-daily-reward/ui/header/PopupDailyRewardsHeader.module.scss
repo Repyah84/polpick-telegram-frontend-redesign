@@ -1,19 +1,36 @@
 .popupDailyRewardsHeader {
   position: relative;
 
+  margin: 10px auto 0;
+
+  width: 120px;
+  height: 109px;
+
   display: flex;
   justify-content: center;
 }
 
 .image {
+  width: 100%;
+
   z-index: 1;
+}
+
+.imageBuble {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+
+  width: 190%;
+
+  translate: -50% 50%;
 }
 
 .orion {
   position: absolute;
-  top: -165px;
+  top: -170%;
   left: 50%;
   translate: -50% 0;
 
-  width: 100%;
+  width: 400%;
 }

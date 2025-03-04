@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { PopupWithdrawLayout } from "../../components/popup-withdraw-layout/PopupWithdrawLayout";
 import { HeaderColor } from "../../components/popup-wrapper/types/header-color";
+import { PopupWithdrawResultType } from "../../types/withdraw/popup-withdraw-result-type";
 
 import image from "../../../assets/img/webp/two-usdt.webp";
 
 import style from "./PopupWithdrawResult.module.scss";
-import { PopupWithdrawResultType } from "../../types/withdraw/popup-withdraw-result-type";
 
 interface Typography {
   readonly title: string;

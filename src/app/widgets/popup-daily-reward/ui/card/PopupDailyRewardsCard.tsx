@@ -1,6 +1,11 @@
 import { PolPickRewardDaily } from "../../../../types/rewards/reward-daily";
 import { PolPickRewardType } from "../../../../types/rewards/reward-type";
-import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
+import {
+  CSSProperties,
+  DetailedHTMLProps,
+  HTMLAttributes,
+  ReactNode,
+} from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { Reward } from "../../../../components/reward/Reward";
 import { commonChest } from "../../../../layout/app-layout/AppImages";
@@ -15,10 +20,12 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly reward: PolPickRewardDaily;
+  readonly animationDelay: number;
 };
 
 export const PopupDailyRewardsCard = ({
   reward: { day, imageUrl, isClaimed, rewards },
+  animationDelay,
   className,
   ...props
 }: Props) => {
@@ -34,6 +41,11 @@ export const PopupDailyRewardsCard = ({
     <div
       is-claimed={isClaimed.toString()}
       className={mergeClassNames(style.popupDailyRewardsCard, className)}
+      style={
+        {
+          "--polpick-popup-daily-reward-card-animation-delay": `${animationDelay}ms`,
+        } as CSSProperties
+      }
       {...props}
     >
       <h3 className={style.title}>day {day}</h3>
