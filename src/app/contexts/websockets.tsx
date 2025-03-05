@@ -31,18 +31,25 @@ export const WebsocketsContext = memo(
       throw new Error("User is not defined");
     }
 
-    const params = new URLSearchParams();
-    params.append("userId", `${user.id}`);
+    const wsUrl = () => {
+      const params = new URLSearchParams();
+      params.append("userId", `${user.id}`);
 
-    const { lastMessage, readyState, sendMessage } = useWebSocket(
-      `${ws}?${params.toString()}`,
-      {
-        heartbeat: {
-          interval: 30000,
-          message: JSON.stringify({ event: PolPickWsEvenType.PING }),
-        },
-      }
-    );
+      return `${ws}?${params.toString()}`;
+    };
+
+    const { lastMessage, readyState, sendMessage } = useWebSocket(wsUrl(), {
+      share: true,
+      shouldReconnect: (event) => {
+        console.log("CLOS EVENT", event);
+
+        return true;
+      },
+      heartbeat: {
+        interval: 30000,
+        message: JSON.stringify({ event: PolPickWsEvenType.PING }),
+      },
+    });
 
     const changeSubscriptions = (
       eventType: PolPickWsEvenType.SUBSCRIBE | PolPickWsEvenType.UNSUBSCRIBE,
