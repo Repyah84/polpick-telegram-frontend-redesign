@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { EarnComponent } from "../../components/earn/Earn";
 import { SkinWidget } from "../../widgets/skin/Skin";
@@ -11,23 +13,16 @@ import style from "./BuildUpgrade.module.scss";
 
 export const BuildUpgradePage = () => {
   const navigate = useNavigate();
-
-  const {
-    userSkin: { progress, level, maxLevelSkin, skinLevel },
-    updateSkinLevel,
-    updateUserSkin,
-  } = useUserSkin();
+  const [isPending, setIsPending] = useState(false);
+  const { userSkin, astronautUpgrade } = useUserSkin();
 
   const onButtonClick = () => {
-    if (maxLevelSkin === skinLevel) {
+    if (isPending) {
       return;
     }
 
-    updateUserSkin({ progress: 100 });
-
-    setTimeout(() => {
-      updateSkinLevel();
-    }, 200);
+    setIsPending(true);
+    astronautUpgrade().finally(() => setIsPending(false));
   };
 
   const upgradeSkinLevelComplete = () => {
@@ -40,31 +35,45 @@ export const BuildUpgradePage = () => {
 
   return (
     <div className={style.buildUpgradePage}>
-      <BuildProgress className={style.progress} progress={progress} />
-
-      <div className={style.content}>
-        <SkinWidget
-          maxLevelSkin={maxLevelSkin}
-          className={style.hero}
-          level={level}
-          skinLevel={skinLevel}
-          offset={1.2}
-          upgradeSkinLevelComplete={upgradeSkinLevelComplete}
-        />
-
-        <div className={style.action}>
-          <ButtonBigComponent
-            onClick={onButtonClick}
-            buttonColor="accept"
-            buttonContent={
-              <div className={style.btnUpdateContent}>
-                <span>Upgrade for</span>
-                <EarnComponent className={style.earn} value={10} />K
-              </div>
-            }
+      {userSkin && (
+        <>
+          <BuildProgress
+            className={style.progress}
+            progress={userSkin.progress}
+            nextStepInfo={userSkin.nextStepInfo}
           />
-        </div>
-      </div>
+
+          <div className={style.content}>
+            <SkinWidget
+              maxLevelSkin={userSkin.maxLevelSkin}
+              className={style.hero}
+              level={userSkin.level}
+              skinLevel={userSkin.skinLevel}
+              offset={1.2}
+              upgradeSkinLevelComplete={upgradeSkinLevelComplete}
+            />
+
+            {userSkin.nextStepInfo && (
+              <div className={style.action}>
+                <ButtonBigComponent
+                  onClick={onButtonClick}
+                  buttonColor="accept"
+                  buttonContent={
+                    <div className={style.btnUpdateContent}>
+                      <span>Upgrade for</span>
+                      <EarnComponent
+                        className={style.earn}
+                        value={userSkin.nextStepInfo.upgradePrice / 1000}
+                      />
+                      K
+                    </div>
+                  }
+                />
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 };

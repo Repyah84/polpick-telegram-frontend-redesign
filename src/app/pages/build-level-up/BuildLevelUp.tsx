@@ -13,22 +13,23 @@ import style from "./BuildLevelUp.module.scss";
 
 export const BuildLevelUpPage = () => {
   const navigate = useNavigate();
-
   const { state } = useLocation();
   const [animationState] = useState(state as RouterSpinAnimation | null);
-
-  const {
-    userSkin: { hasUpgrade, level, maxLevelSkin, skinLevel, rewards },
-    updateLevel,
-    collectReward,
-  } = useUserSkin();
+  const [isPending, setIsPending] = useState(false);
+  const { userSkin, astronautCollect } = useUserSkin();
 
   const startAnimation: PolpickSpineAnimations =
-    animationState?.isLanding && hasUpgrade ? "landing" : "happy_idle";
+    animationState?.isLanding && userSkin?.hasUpgrade
+      ? "landing"
+      : "happy_idle";
+  const isMaxLevel =
+    userSkin?.level === userSkin?.maxLevel &&
+    userSkin?.maxLevelSkin === userSkin?.skinLevel;
 
   const onButtonClick = () => {
-    if (hasUpgrade) {
-      collectReward();
+    if (userSkin?.hasUpgrade && !isPending) {
+      setIsPending(true);
+      astronautCollect().finally(() => setIsPending(false));
 
       return;
     }
@@ -36,39 +37,56 @@ export const BuildLevelUpPage = () => {
     navigate(`${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`);
   };
 
-  const upgradeSkinLevelComplete = () => {
-    updateLevel();
-  };
+  const upgradeSkinLevelComplete = () => {};
 
   return (
     <div className={style.buildLevelUpPage}>
-      <BuildTitle className={style.title} hasUpgrade={hasUpgrade} />
-
-      <div className={style.content}>
-        <SkinWidget
-          maxLevelSkin={maxLevelSkin}
-          className={style.hero}
-          level={level}
-          skinLevel={skinLevel}
-          offset={1.7}
-          startAnimation={startAnimation}
-          loop={animationState === null || skinLevel === 1}
-          updateLevel={!hasUpgrade}
-          upgradeSkinLevelComplete={upgradeSkinLevelComplete}
-        />
-
-        <BuildLevelUpRewards className={style.rewards} rewards={rewards} />
-
-        <div className={style.action}>
-          <ButtonBigComponent
-            onClick={onButtonClick}
-            buttonColor="accept"
-            buttonContent={
-              <span>{hasUpgrade ? "collect" : "back to upgrade"}</span>
-            }
+      {userSkin && (
+        <>
+          <BuildTitle
+            className={style.title}
+            isMaxLevel={isMaxLevel}
+            hasUpgrade={userSkin.hasUpgrade}
           />
-        </div>
-      </div>
+
+          <div className={style.content}>
+            <SkinWidget
+              maxLevelSkin={userSkin.maxLevelSkin}
+              className={style.hero}
+              level={userSkin.level}
+              skinLevel={userSkin.skinLevel}
+              offset={1.7}
+              startAnimation={startAnimation}
+              loop={
+                animationState === null ||
+                userSkin.skinLevel === 0 ||
+                userSkin.skinLevel === userSkin.maxLevel
+              }
+              updateLevel={!userSkin.hasUpgrade}
+              upgradeSkinLevelComplete={upgradeSkinLevelComplete}
+            />
+
+            <BuildLevelUpRewards
+              className={style.rewards}
+              rewards={userSkin.levelRewards}
+            />
+
+            {(!isMaxLevel || userSkin.hasUpgrade) && (
+              <div className={style.action}>
+                <ButtonBigComponent
+                  onClick={onButtonClick}
+                  buttonColor="accept"
+                  buttonContent={
+                    <span>
+                      {userSkin.hasUpgrade ? "collect" : "back to upgrade"}
+                    </span>
+                  }
+                />
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 };

@@ -1,8 +1,12 @@
 import { useContext } from "react";
-import { SkinStateContext, UserSkin } from "../pages/build/Build.context";
+
+import { BuildContext } from "../contexts/build";
+
+import { astronautCollectReward } from "../api/astronaut/post-astronaut-collect";
+import { astronautUpgradeLevel } from "../api/astronaut/post-astronaut-upgrade";
 
 export const useUserSkin = () => {
-  const context = useContext(SkinStateContext);
+  const context = useContext(BuildContext);
 
   if (context === null) {
     throw new Error("Skin context is not provide");
@@ -10,72 +14,24 @@ export const useUserSkin = () => {
 
   const { userSkin, setUserSkin } = context;
 
-  const updateUserSkin = (value: Partial<UserSkin>) => {
-    setUserSkin((state) => ({ ...state, ...value }));
-  };
+  const astronautCollect = () =>
+    astronautCollectReward().then((astronaut) => {
+      if (astronaut) {
+        setUserSkin(astronaut);
+      }
+    });
 
-  const updateSkinLevel = () => {
-    const { skinLevel, maxLevelSkin } = userSkin;
-
-    let currentSkinLevel = skinLevel + 1;
-
-    if (currentSkinLevel > maxLevelSkin) {
-      currentSkinLevel = maxLevelSkin;
-    }
-
-    let data: Partial<UserSkin> = {
-      skinLevel: currentSkinLevel,
-      progress: 0,
-    };
-
-    if (maxLevelSkin === currentSkinLevel) {
-      data = {
-        ...data,
-        hasUpgrade: true,
-        rewards: [
-          {
-            name: "Meteor",
-            value: "meteor",
-            count: 2,
-          },
-          {
-            name: "Coins",
-            value: "coins",
-            count: 500,
-          },
-          {
-            name: "Energy",
-            value: "energy",
-            count: 10,
-          },
-        ],
-      };
-    }
-
-    updateUserSkin(data);
-  };
-
-  const updateLevel = () => {
-    const { level, maxLevel } = userSkin;
-
-    let currentLevel = level + 1;
-
-    if (currentLevel > maxLevel) {
-      currentLevel = maxLevel;
-    }
-
-    updateUserSkin({ level: currentLevel, skinLevel: 1 });
-  };
-
-  const collectReward = () => {
-    updateUserSkin({ hasUpgrade: false, rewards: [] });
-  };
+  const astronautUpgrade = () =>
+    astronautUpgradeLevel().then((astronaut) => {
+      if (astronaut) {
+        setUserSkin(astronaut);
+      }
+    });
 
   return {
     userSkin,
-    updateSkinLevel,
-    updateLevel,
-    collectReward,
-    updateUserSkin,
+    astronautCollect,
+    astronautUpgrade,
+    setUserSkin,
   };
 };

@@ -1,10 +1,10 @@
 import { CSSProperties, DetailedHTMLProps, HTMLAttributes } from "react";
-import { RewardItem } from "../../../../types/rewards/reward-item";
 
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { commonChest } from "../../../../layout/app-layout/AppImages";
 import { PolPickRewardType } from "../../../../types/rewards/reward-type";
 import { Reward } from "../../../../components/reward/Reward";
+import { LevelReward } from "../../../../types/astronaut/astronaut";
 
 import coin from "../../../../../assets/img/webp/coin.webp";
 import energy from "../../../../../assets/img/webp/battery.webp";
@@ -16,7 +16,7 @@ type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
 > & {
-  readonly rewards: RewardItem[];
+  readonly rewards: LevelReward[];
 };
 
 export const BuildLevelUpRewards = ({

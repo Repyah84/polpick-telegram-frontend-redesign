@@ -3,29 +3,48 @@ import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
+import { SkinContext } from "../../contexts/skin";
 
 import style from "./Build.module.scss";
+import { getAstronaut } from "../../api/astronaut/get-astronaut";
 
-export const BuildPage = () => {
+const BuildPageContent = () => {
   const navigate = useNavigate();
-
-  const {
-    userSkin: { hasUpgrade },
-  } = useUserSkin();
+  const { setUserSkin } = useUserSkin();
 
   useEffect(() => {
-    let link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`;
+    getAstronaut().then((astronaut) => {
+      if (astronaut !== null) {
+        setUserSkin(astronaut);
 
-    if (hasUpgrade) {
-      link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`;
-    }
+        const { hasUpgrade, level, maxLevel, maxLevelSkin, skinLevel } =
+          astronaut;
 
-    navigate(link);
+        const showLevelUpPage =
+          (level === maxLevel && skinLevel === maxLevelSkin) || hasUpgrade;
+
+        let link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`;
+
+        if (showLevelUpPage) {
+          link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_LEVEL_UP}`;
+        }
+
+        navigate(link);
+      }
+    });
   }, []);
 
   return (
     <div className={style.buildPage}>
       <VewTransition matchesLevel={3} />
     </div>
+  );
+};
+
+export const BuildPage = () => {
+  return (
+    <SkinContext>
+      <BuildPageContent />
+    </SkinContext>
   );
 };

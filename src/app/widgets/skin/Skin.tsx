@@ -34,22 +34,22 @@ const SKIN_LEVEL_ADAPTER: {
   [ket: number]: { [key: number]: PolpickSpineSkins };
 } = {
   1: {
-    1: "1.Base",
-    2: "2.Helmet_Upgrade",
-    3: "3.Trouses_Upgrade",
-    4: "4.Body_Upgrade",
-    5: "5.Gloves_Upgrade",
-    6: "6.Antene_Upgrade",
-    7: "7.Helmet_Upgrade_Backpack",
+    0: "1.Base",
+    1: "2.Helmet_Upgrade",
+    2: "3.Trouses_Upgrade",
+    3: "4.Body_Upgrade",
+    4: "5.Gloves_Upgrade",
+    5: "6.Antene_Upgrade",
+    6: "7.Helmet_Upgrade_Backpack",
   },
   2: {
-    1: "0. Base skin",
-    2: "1. Trousers upgrade",
-    3: "2. Body upgrade + gloves",
-    4: "3. Helmet upgrade",
-    5: "4. Helmet upgrade",
-    6: "5. Tail",
-    7: "6. Backpack",
+    0: "0. Base skin",
+    1: "1. Trousers upgrade",
+    2: "2. Body upgrade + gloves",
+    3: "3. Helmet upgrade",
+    4: "4. Helmet upgrade",
+    5: "5. Tail",
+    6: "6. Backpack",
   },
 };
 
