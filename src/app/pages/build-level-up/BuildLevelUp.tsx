@@ -92,7 +92,7 @@ export const BuildLevelUpPage = () => {
                 is-show={nextLevel.toString()}
                 source={ANIMATION_SOURCE_CONFIG[userSkin.level + 1]}
                 level={userSkin.level}
-                skinLevel={userSkin.skinLevel}
+                skinLevel={0}
                 offset={1.7}
                 loop={true}
               />
