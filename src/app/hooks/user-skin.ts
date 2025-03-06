@@ -38,6 +38,8 @@ export const useUserSkin = () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { level, ...data } = value;
 
+    console.log("upgradeBufferUserSkin", value);
+
     setBufferUserSkin((state) => {
       if (state === null) {
         return value;
@@ -55,6 +57,8 @@ export const useUserSkin = () => {
     value: Astronaut | null,
     ...fn: ((value: Astronaut) => void)[]
   ) => {
+    console.log("fn", fn, "value", value);
+
     if (value) {
       fn.forEach((fn) => fn(value));
     }
