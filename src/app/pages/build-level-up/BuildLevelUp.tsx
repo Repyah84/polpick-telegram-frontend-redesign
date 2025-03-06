@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BuildTitle } from "./ui/title/BuildTitle";
 import { useUserSkin } from "../../hooks/user-skin";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
@@ -34,6 +34,10 @@ export const BuildLevelUpPage = () => {
     userSkin !== null &&
     userSkin.level === userSkin.maxLevel &&
     userSkin.maxLevelSkin === userSkin.skinLevel;
+
+  useEffect(() => {
+    console.log("userSkin", userSkin);
+  }, [userSkin]);
 
   const onButtonClick = () => {
     if (userSkin && userSkin.hasUpgrade && !isPending) {
