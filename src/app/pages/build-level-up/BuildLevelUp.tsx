@@ -17,11 +17,7 @@ export const BuildLevelUpPage = () => {
 
   const { state } = useLocation();
 
-  const {
-    bufferUserSkin: userSkin,
-    astronautCollect,
-    mergeStates,
-  } = useUserSkin();
+  const { bufferUserSkin: userSkin, astronautCollect } = useUserSkin();
 
   const [animationState] = useState(state as RouterSpinAnimation | null);
   const [isPending, setIsPending] = useState(false);
@@ -60,8 +56,6 @@ export const BuildLevelUpPage = () => {
   };
 
   const upgradeSkinLevelComplete = () => {
-    mergeStates();
-
     setIsLevelUpdate(false);
 
     setNextLevel(true);
