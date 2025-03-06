@@ -174,6 +174,8 @@ export const SkinWidget = ({
   useEffect(() => {
     if (skinLevel !== animationSkinLevel.current) {
       updateAnimation("upgrade", false);
+
+      animationSkinLevel.current = skinLevel;
     }
 
     if (updateLevel) {
