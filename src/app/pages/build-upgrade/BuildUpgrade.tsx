@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { EarnComponent } from "../../components/earn/Earn";
 import { SkinWidget } from "../../widgets/skin/Skin";
@@ -8,13 +7,16 @@ import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
 import { RouterSpinAnimation } from "../../types/spine-animations/router-state";
+import { ANIMATION_SOURCE_CONFIG } from "../build/AnimationSourceConfig";
 
 import style from "./BuildUpgrade.module.scss";
 
 export const BuildUpgradePage = () => {
   const navigate = useNavigate();
+
   const [isPending, setIsPending] = useState(false);
-  const { userSkin, astronautUpgrade } = useUserSkin();
+
+  const { bufferUserSkin: userSkin, astronautUpgrade } = useUserSkin();
 
   const onButtonClick = () => {
     if (isPending) {
@@ -22,6 +24,7 @@ export const BuildUpgradePage = () => {
     }
 
     setIsPending(true);
+
     astronautUpgrade().finally(() => setIsPending(false));
   };
 
@@ -45,11 +48,14 @@ export const BuildUpgradePage = () => {
 
           <div className={style.content}>
             <SkinWidget
-              maxLevelSkin={userSkin.maxLevelSkin}
+              source={ANIMATION_SOURCE_CONFIG[userSkin.level]}
               className={style.hero}
               level={userSkin.level}
               skinLevel={userSkin.skinLevel}
               offset={1.2}
+              finalAnimation={
+                userSkin.skinLevel === userSkin.maxLevelSkin ? "fly" : null
+              }
               upgradeSkinLevelComplete={upgradeSkinLevelComplete}
             />
 

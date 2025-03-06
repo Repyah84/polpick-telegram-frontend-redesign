@@ -1,8 +1,6 @@
-import { memo, ReactNode, useEffect, useState } from "react";
+import { memo, ReactNode, useState } from "react";
 
 import { BuildContext } from "./build";
-
-import { getAstronaut } from "../api/astronaut/get-astronaut";
 
 import { Astronaut } from "../types/astronaut/astronaut";
 

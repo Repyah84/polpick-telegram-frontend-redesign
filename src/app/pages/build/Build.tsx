@@ -4,12 +4,13 @@ import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
 import { SkinContext } from "../../contexts/skin";
+import { getAstronaut } from "../../api/astronaut/get-astronaut";
 
 import style from "./Build.module.scss";
-import { getAstronaut } from "../../api/astronaut/get-astronaut";
 
 const BuildPageContent = () => {
   const navigate = useNavigate();
+
   const { setUserSkin } = useUserSkin();
 
   useEffect(() => {

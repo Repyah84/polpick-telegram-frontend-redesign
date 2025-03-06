@@ -8,28 +8,50 @@ import { PolpickSpineAnimations } from "../../types/spine-animations/animations"
 import { RouterSpinAnimation } from "../../types/spine-animations/router-state";
 import { PolPickPages } from "../../types/pages.enum";
 import { BuildLevelUpRewards } from "./ui/rewards/Rewards";
+import { ANIMATION_SOURCE_CONFIG } from "../build/AnimationSourceConfig";
 
 import style from "./BuildLevelUp.module.scss";
 
 export const BuildLevelUpPage = () => {
   const navigate = useNavigate();
+
   const { state } = useLocation();
+
+  const {
+    bufferUserSkin: userSkin,
+    astronautCollect,
+    mergeStates,
+  } = useUserSkin();
+
   const [animationState] = useState(state as RouterSpinAnimation | null);
   const [isPending, setIsPending] = useState(false);
-  const { userSkin, astronautCollect } = useUserSkin();
+  const [isLevelUpdate, setIsLevelUpdate] = useState(false);
+  const [nextLevel, setNextLevel] = useState(false);
 
-  const startAnimation: PolpickSpineAnimations =
-    animationState?.isLanding && userSkin?.hasUpgrade
-      ? "landing"
-      : "happy_idle";
+  const startAnimation: PolpickSpineAnimations = animationState?.isLanding
+    ? "landing"
+    : userSkin?.hasUpgrade
+    ? "happy_idle"
+    : "idle";
+
   const isMaxLevel =
-    userSkin?.level === userSkin?.maxLevel &&
-    userSkin?.maxLevelSkin === userSkin?.skinLevel;
+    userSkin !== null &&
+    userSkin.level === userSkin.maxLevel &&
+    userSkin.maxLevelSkin === userSkin.skinLevel;
 
   const onButtonClick = () => {
-    if (userSkin?.hasUpgrade && !isPending) {
+    if (userSkin && userSkin.hasUpgrade && !isPending) {
       setIsPending(true);
-      astronautCollect().finally(() => setIsPending(false));
+
+      astronautCollect()
+        .then(() => {
+          if (userSkin.level < userSkin.maxLevel) {
+            setIsLevelUpdate(true);
+          }
+        })
+        .finally(() => {
+          setIsPending(false);
+        });
 
       return;
     }
@@ -37,7 +59,13 @@ export const BuildLevelUpPage = () => {
     navigate(`${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`);
   };
 
-  const upgradeSkinLevelComplete = () => {};
+  const upgradeSkinLevelComplete = () => {
+    mergeStates();
+
+    setIsLevelUpdate(false);
+
+    setNextLevel(true);
+  };
 
   return (
     <div className={style.buildLevelUpPage}>
@@ -50,21 +78,31 @@ export const BuildLevelUpPage = () => {
           />
 
           <div className={style.content}>
-            <SkinWidget
-              maxLevelSkin={userSkin.maxLevelSkin}
-              className={style.hero}
-              level={userSkin.level}
-              skinLevel={userSkin.skinLevel}
-              offset={1.7}
-              startAnimation={startAnimation}
-              loop={
-                animationState === null ||
-                userSkin.skinLevel === 0 ||
-                userSkin.skinLevel === userSkin.maxLevel
-              }
-              updateLevel={!userSkin.hasUpgrade}
-              upgradeSkinLevelComplete={upgradeSkinLevelComplete}
-            />
+            {!nextLevel && (
+              <SkinWidget
+                className={style.heroOne}
+                source={ANIMATION_SOURCE_CONFIG[userSkin.level]}
+                level={userSkin.level}
+                skinLevel={userSkin.skinLevel}
+                offset={1.7}
+                startAnimation={startAnimation}
+                loop={animationState === null || userSkin.skinLevel === 0}
+                updateLevel={isLevelUpdate}
+                upgradeSkinLevelComplete={upgradeSkinLevelComplete}
+              />
+            )}
+
+            {ANIMATION_SOURCE_CONFIG[userSkin.level + 1] && (
+              <SkinWidget
+                className={style.heroTwo}
+                is-show={nextLevel.toString()}
+                source={ANIMATION_SOURCE_CONFIG[userSkin.level + 1]}
+                level={userSkin.level}
+                skinLevel={userSkin.skinLevel}
+                offset={1.7}
+                loop={true}
+              />
+            )}
 
             <BuildLevelUpRewards
               className={style.rewards}
