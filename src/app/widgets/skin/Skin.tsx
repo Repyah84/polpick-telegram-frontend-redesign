@@ -140,8 +140,6 @@ export const SkinWidget = ({
       return;
     }
 
-    console.log("Sours", source);
-
     spinePlayer.current = new SpinePlayer(spinContainer.current, {
       skeleton: source.skeleton,
       atlas: source.atlas,

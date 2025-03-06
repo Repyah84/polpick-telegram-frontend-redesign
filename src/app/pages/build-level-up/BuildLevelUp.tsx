@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BuildTitle } from "./ui/title/BuildTitle";
 import { useUserSkin } from "../../hooks/user-skin";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
@@ -13,6 +13,8 @@ import { ANIMATION_SOURCE_CONFIG } from "../build/AnimationSourceConfig";
 import style from "./BuildLevelUp.module.scss";
 
 export const BuildLevelUpPage = () => {
+  const levelUpdate = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const navigate = useNavigate();
 
   const { state } = useLocation();
@@ -36,8 +38,10 @@ export const BuildLevelUpPage = () => {
     userSkin.maxLevelSkin === userSkin.skinLevel;
 
   useEffect(() => {
-    console.log("userSkin", userSkin);
-  }, [userSkin]);
+    return () => {
+      clearLevelUpdate();
+    };
+  }, []);
 
   const onButtonClick = () => {
     if (userSkin && userSkin.hasUpgrade && !isPending) {
@@ -47,6 +51,8 @@ export const BuildLevelUpPage = () => {
         .then(() => {
           if (userSkin.level < userSkin.maxLevel) {
             setIsLevelUpdate(true);
+
+            updateLevel();
           }
         })
         .finally(() => {
@@ -57,6 +63,22 @@ export const BuildLevelUpPage = () => {
     }
 
     navigate(`${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`);
+  };
+
+  const clearLevelUpdate = () => {
+    if (levelUpdate.current === null) {
+      return;
+    }
+
+    clearTimeout(levelUpdate.current);
+
+    levelUpdate.current = null;
+  };
+
+  const updateLevel = () => {
+    clearLevelUpdate();
+
+    levelUpdate.current = setTimeout(upgradeSkinLevelComplete, 3000);
   };
 
   const upgradeSkinLevelComplete = () => {
@@ -86,21 +108,21 @@ export const BuildLevelUpPage = () => {
                 startAnimation={startAnimation}
                 loop={animationState === null || userSkin.skinLevel === 0}
                 updateLevel={isLevelUpdate}
-                upgradeSkinLevelComplete={upgradeSkinLevelComplete}
               />
             )}
 
-            {ANIMATION_SOURCE_CONFIG[userSkin.level + 1] && (
-              <SkinWidget
-                className={style.heroTwo}
-                is-show={nextLevel.toString()}
-                source={ANIMATION_SOURCE_CONFIG[userSkin.level + 1]}
-                level={userSkin.level + 1}
-                skinLevel={0}
-                offset={1.7}
-                loop={true}
-              />
-            )}
+            {userSkin.level < userSkin.maxLevel &&
+              ANIMATION_SOURCE_CONFIG[userSkin.level + 1] && (
+                <SkinWidget
+                  className={style.heroTwo}
+                  is-show={nextLevel.toString()}
+                  source={ANIMATION_SOURCE_CONFIG[userSkin.level + 1]}
+                  level={userSkin.level + 1}
+                  skinLevel={0}
+                  offset={1.7}
+                  loop={true}
+                />
+              )}
 
             <BuildLevelUpRewards
               className={style.rewards}
