@@ -8,13 +8,27 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly hasUpgrade: boolean;
+  readonly isMaxLevel: boolean;
 };
 
-export const BuildTitle = ({ hasUpgrade, className, ...props }: Props) => {
+export const BuildTitle = ({
+  hasUpgrade,
+  isMaxLevel,
+  className,
+  ...props
+}: Props) => {
   return (
     <div className={mergeClassNames(style.buildTitle, className)} {...props}>
       <h2>
-        {hasUpgrade ? (
+        {isMaxLevel && (
+          <span>
+            reached <br /> max level
+          </span>
+        )}
+
+        {isMaxLevel ? (
+          <></>
+        ) : hasUpgrade ? (
           <span>
             Congratulations! <br /> You have leveled up
           </span>

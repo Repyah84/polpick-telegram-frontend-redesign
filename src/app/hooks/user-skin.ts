@@ -1,81 +1,65 @@
-import { useContext } from "react";
-import { SkinStateContext, UserSkin } from "../pages/build/Build.context";
+import { useContext, useEffect, useState } from "react";
+import { BuildContext } from "../contexts/build";
+import { astronautCollectReward } from "../api/astronaut/post-astronaut-collect";
+import { astronautUpgradeLevel } from "../api/astronaut/post-astronaut-upgrade";
+import { Astronaut } from "../types/astronaut/astronaut";
 
 export const useUserSkin = () => {
-  const context = useContext(SkinStateContext);
+  const context = useContext(BuildContext);
 
   if (context === null) {
     throw new Error("Skin context is not provide");
   }
 
   const { userSkin, setUserSkin } = context;
+  const [bufferUserSkin, setBufferUserSkin] = useState<Astronaut | null>(null);
 
-  const updateUserSkin = (value: Partial<UserSkin>) => {
-    setUserSkin((state) => ({ ...state, ...value }));
+  useEffect(() => {
+    if (userSkin !== null && bufferUserSkin === null) {
+      setBufferUserSkin(userSkin);
+    }
+  }, [userSkin, bufferUserSkin]);
+
+  const astronautCollect = () =>
+    astronautCollectReward().then((astronaut) => {
+      hasUserSkin(astronaut, updateUserSkin, upgradeBufferUserSkin);
+    });
+
+  const astronautUpgrade = () =>
+    astronautUpgradeLevel().then((astronaut) => {
+      hasUserSkin(astronaut, updateUserSkin, upgradeBufferUserSkin);
+    });
+
+  const updateUserSkin = (value: Astronaut) => {
+    setUserSkin(value);
   };
 
-  const updateSkinLevel = () => {
-    const { skinLevel, maxLevelSkin } = userSkin;
+  const upgradeBufferUserSkin = (value: Astronaut) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { level, ...data } = value;
 
-    let currentSkinLevel = skinLevel + 1;
+    setBufferUserSkin((state) => {
+      if (state === null) {
+        return value;
+      }
 
-    if (currentSkinLevel > maxLevelSkin) {
-      currentSkinLevel = maxLevelSkin;
-    }
-
-    let data: Partial<UserSkin> = {
-      skinLevel: currentSkinLevel,
-      progress: 0,
-    };
-
-    if (maxLevelSkin === currentSkinLevel) {
-      data = {
-        ...data,
-        hasUpgrade: true,
-        rewards: [
-          {
-            name: "Meteor",
-            value: "meteor",
-            count: 2,
-          },
-          {
-            name: "Coins",
-            value: "coins",
-            count: 500,
-          },
-          {
-            name: "Energy",
-            value: "energy",
-            count: 10,
-          },
-        ],
-      };
-    }
-
-    updateUserSkin(data);
+      return { ...state, ...data };
+    });
   };
 
-  const updateLevel = () => {
-    const { level, maxLevel } = userSkin;
-
-    let currentLevel = level + 1;
-
-    if (currentLevel > maxLevel) {
-      currentLevel = maxLevel;
+  const hasUserSkin = (
+    value: Astronaut | null,
+    ...fn: ((value: Astronaut) => void)[]
+  ) => {
+    if (value) {
+      fn.forEach((fn) => fn(value));
     }
-
-    updateUserSkin({ level: currentLevel, skinLevel: 1 });
-  };
-
-  const collectReward = () => {
-    updateUserSkin({ hasUpgrade: false, rewards: [] });
   };
 
   return {
-    userSkin,
-    updateSkinLevel,
-    updateLevel,
-    collectReward,
-    updateUserSkin,
+    bufferUserSkin,
+    astronautCollect,
+    astronautUpgrade,
+    setUserSkin,
   };
 };

@@ -8,7 +8,7 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly image: ReactNode;
-  readonly value: number;
+  readonly value: number | string;
 };
 
 export const Reward = ({ image, value, className, ...props }: Props) => {

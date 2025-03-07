@@ -1,20 +1,15 @@
 import { memo, ReactNode, useState } from "react";
-import { UserSkin, SkinStateContext } from "../pages/build/Build.context";
+
+import { BuildContext } from "./build";
+
+import { Astronaut } from "../types/astronaut/astronaut";
 
 export const SkinContext = memo(({ children }: { children: ReactNode }) => {
-  const [userSkin, setUserSkin] = useState<UserSkin>({
-    hasUpgrade: false,
-    level: 1,
-    progress: 50,
-    skinLevel: 1,
-    maxLevel: 2,
-    maxLevelSkin: 7,
-    rewards: [],
-  });
+  const [userSkin, setUserSkin] = useState<Astronaut | null>(null);
 
   return (
-    <SkinStateContext.Provider value={{ userSkin, setUserSkin }}>
+    <BuildContext.Provider value={{ userSkin, setUserSkin }}>
       {children}
-    </SkinStateContext.Provider>
+    </BuildContext.Provider>
   );
 });

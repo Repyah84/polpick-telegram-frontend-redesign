@@ -14,7 +14,7 @@
 
   border-radius: calc(0% + 4px);
 
-  border: 1px solid var(--polpick-color-brown-xxl);
+  box-shadow: 0 0 0 0.5px inset var(--polpick-color-brown-xxl);
 
   @include mixins.fontBangers(16px);
 }

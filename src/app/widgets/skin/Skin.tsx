@@ -16,40 +16,46 @@ import { PolpickSpineSkins } from "../../types/spine-animations/skins";
 
 import style from "./Skin.module.scss";
 
+export type SpineAnimationSource = Pick<
+  SpinePlayerConfig,
+  "skeleton" | "atlas"
+>;
+
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
 > & {
   readonly level: number;
   readonly skinLevel: number;
-  readonly maxLevelSkin: number;
+  readonly source: SpineAnimationSource;
   readonly offset?: number;
   readonly startAnimation?: PolpickSpineAnimations;
   readonly loop?: boolean;
   readonly updateLevel?: boolean;
-  readonly upgradeSkinLevelComplete: () => void;
+  readonly finalAnimation?: null | PolpickSpineAnimations;
+  readonly upgradeSkinLevelComplete?: () => void;
 };
 
 const SKIN_LEVEL_ADAPTER: {
   [ket: number]: { [key: number]: PolpickSpineSkins };
 } = {
   1: {
-    1: "1.Base",
-    2: "2.Helmet_Upgrade",
-    3: "3.Trouses_Upgrade",
-    4: "4.Body_Upgrade",
-    5: "5.Gloves_Upgrade",
-    6: "6.Antene_Upgrade",
-    7: "7.Helmet_Upgrade_Backpack",
+    0: "1.Base",
+    1: "2.Helmet_Upgrade",
+    2: "3.Trouses_Upgrade",
+    3: "4.Body_Upgrade",
+    4: "5.Gloves_Upgrade",
+    5: "6.Antene_Upgrade",
+    6: "7.Helmet_Upgrade_Backpack",
   },
   2: {
-    1: "0. Base skin",
-    2: "1. Trousers upgrade",
-    3: "2. Body upgrade + gloves",
-    4: "3. Helmet upgrade",
-    5: "4. Helmet upgrade",
-    6: "5. Tail",
-    7: "6. Backpack",
+    0: "0. Base skin",
+    1: "1. Trousers upgrade",
+    2: "2. Body upgrade + gloves",
+    3: "3. Helmet upgrade",
+    4: "4. Helmet upgrade",
+    5: "5. Tail",
+    6: "6. Backpack",
   },
 };
 
@@ -57,17 +63,19 @@ export const SkinWidget = ({
   level,
   skinLevel,
   className,
-  maxLevelSkin,
   startAnimation = "idle",
   offset = 1,
   loop = true,
   updateLevel = false,
+  finalAnimation = null,
+  source,
   upgradeSkinLevelComplete,
   ...props
 }: Props) => {
   const spinContainer = useRef(null);
   const animationSkinLevel = useRef<number>(skinLevel);
   const spinePlayer = useRef<SpinePlayer | null>(null);
+  const finalAnimationRef = useRef<null | PolpickSpineAnimations>(null);
 
   const animationEventComplete = ({ animation }: TrackEntry) => {
     if (animation === null) {
@@ -78,11 +86,12 @@ export const SkinWidget = ({
 
     if (animationName === "upgrade") {
       const currentSkinLevel = animationSkinLevel.current;
+      const finalAnimation = finalAnimationRef.current;
 
       updateSkin(SKIN_LEVEL_ADAPTER[level][currentSkinLevel]);
 
-      if (maxLevelSkin === currentSkinLevel) {
-        updateAnimation("fly", false);
+      if (finalAnimation !== null) {
+        updateAnimation(finalAnimation, false);
 
         return;
       }
@@ -95,12 +104,14 @@ export const SkinWidget = ({
     }
 
     if (animationName === "fly" || animationName === "level up") {
-      upgradeSkinLevelComplete();
+      if (upgradeSkinLevelComplete !== undefined) {
+        upgradeSkinLevelComplete();
+      }
     }
   };
 
   const playerSuccess = (player: SpinePlayer) => {
-    spinePlayer.current?.animationState?.setEmptyAnimation(0);
+    player?.animationState?.setEmptyAnimation(0);
 
     updateAnimation(startAnimation, loop);
 
@@ -129,19 +140,9 @@ export const SkinWidget = ({
       return;
     }
 
-    let resource: Pick<SpinePlayerConfig, "skeleton" | "atlas"> = {
-      skeleton: "/LuckyRocket_Character_Astronaut.json",
-      atlas: "/LuckyRocket_Character_Astronaut.atlas.txt",
-    };
-
-    if (level > 1) {
-      resource = {
-        skeleton: "/LuckyRocket_Character_Cat.json",
-        atlas: "/LuckyRocket_Character_Cat.atlas.txt",
-      };
-    }
-
     spinePlayer.current = new SpinePlayer(spinContainer.current, {
+      skeleton: source.skeleton,
+      atlas: source.atlas,
       preserveDrawingBuffer: true,
       showControls: false,
       showLoading: false,
@@ -153,7 +154,6 @@ export const SkinWidget = ({
         padRight: "50%",
       },
       success: playerSuccess,
-      ...resource,
     });
 
     return () => {
@@ -172,16 +172,18 @@ export const SkinWidget = ({
   }, [level]);
 
   useEffect(() => {
-    animationSkinLevel.current = skinLevel;
+    if (skinLevel !== animationSkinLevel.current) {
+      updateAnimation("upgrade", false);
 
-    updateAnimation("upgrade", false);
-  }, [skinLevel]);
+      animationSkinLevel.current = skinLevel;
+    }
 
-  useEffect(() => {
     if (updateLevel) {
       updateAnimation("level up", false);
     }
-  }, [updateLevel]);
+
+    finalAnimationRef.current = finalAnimation;
+  }, [skinLevel, updateLevel, finalAnimation]);
 
   return (
     <div

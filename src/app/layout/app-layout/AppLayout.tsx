@@ -17,7 +17,6 @@ import { Animation } from "../../widgets/animation/Animation";
 import { GameContext } from "../../contexts/games";
 import { LottieContext } from "../../contexts/lottie";
 import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
-import { SkinContext } from "../../contexts/skin";
 import { Tutorial } from "../../widgets/tutorial/Tutorial";
 import { TutorialContext } from "../../contexts/tutorial";
 
@@ -34,38 +33,34 @@ export const AppLayout = () => {
                 <QuestContext>
                   <StoreContext>
                     <TonConnect>
-                      <SkinContext>
-                        <TutorialContext>
-                          <WebsocketsContext>
-                            <GameContext>
-                              <Tutorial />
+                      <TutorialContext>
+                        <WebsocketsContext>
+                          <GameContext>
+                            <Tutorial />
 
-                              <div className={style.appLayout}>
-                                <BgDarkWidget className={style.bgDark} />
+                            <div className={style.appLayout}>
+                              <BgDarkWidget className={style.bgDark} />
 
-                                <MeteorCounter>
-                                  <TopBarDynamic className={style.header} />
-                                </MeteorCounter>
+                              <MeteorCounter>
+                                <TopBarDynamic className={style.header} />
+                              </MeteorCounter>
 
-                                <VewTransition
-                                  matchesLevel={2}
-                                  className={style.main}
-                                />
+                              <VewTransition
+                                matchesLevel={2}
+                                className={style.main}
+                              />
 
-                                <NavbarWidget className={style.footer} />
+                              <NavbarWidget className={style.footer} />
 
-                                <BgAnimation className={style.bgAnimation} />
+                              <BgAnimation className={style.bgAnimation} />
 
-                                <Animation
-                                  className={style.animationContainer}
-                                />
-                              </div>
+                              <Animation className={style.animationContainer} />
+                            </div>
 
-                              <PopupEntity />
-                            </GameContext>
-                          </WebsocketsContext>
-                        </TutorialContext>
-                      </SkinContext>
+                            <PopupEntity />
+                          </GameContext>
+                        </WebsocketsContext>
+                      </TutorialContext>
                     </TonConnect>
                   </StoreContext>
                 </QuestContext>
