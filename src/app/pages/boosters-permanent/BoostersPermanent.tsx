@@ -1,29 +1,7 @@
-import { Autopilot } from "./ui/Autopilot/Autopilot";
-import { EnergyUpgrade } from "./ui/EnergyUpgrade/EnergyUpgrade";
 import { useStore } from "../../hooks/store";
-import { PolPickStoreItem } from "../../types/store/item";
-import { PolPickStoreItemType } from "../../types/store/item-type";
-import { Astronaut } from "../../types/astronaut/astronaut";
+import { BoosterStoreWidget } from "../../widgets/booster-store/BoosterStore";
 
 import styles from "./BoostersPermanent.module.scss";
-
-const GetBooster = ({
-  item,
-  astronaut,
-}: {
-  readonly item: PolPickStoreItem;
-  readonly astronaut: Astronaut;
-}) => {
-  if (item.type === PolPickStoreItemType.AUTO_PILOT) {
-    return <Autopilot autoPilot={item} astronaut={astronaut} />;
-  }
-
-  if (item.type === PolPickStoreItemType.ROCKET_UPDATES) {
-    return <EnergyUpgrade {...item} />;
-  }
-
-  return <></>;
-};
 
 export const BoostersPermanentPage = () => {
   const { boosters, astronaut } = useStore();
@@ -37,7 +15,7 @@ export const BoostersPermanentPage = () => {
       {boosters
         .find((v) => v.name === "Permanent")
         ?.items.map((item) => (
-          <GetBooster key={item.id} item={item} astronaut={astronaut} />
+          <BoosterStoreWidget key={item.id} item={item} astronaut={astronaut} />
         ))}
     </div>
   );
