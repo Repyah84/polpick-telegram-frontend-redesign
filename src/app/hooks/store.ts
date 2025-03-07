@@ -6,6 +6,7 @@ import { storePurchase } from "../api/store/purchase";
 import { StoreStateContext } from "../contexts/store";
 import { PolPickStoreItemType } from "../types/store/item-type";
 import { storeItems } from "../api/store/configuration";
+import { getAstronaut } from "../api/astronaut/get-astronaut";
 
 export const useStore = () => {
   const storeContext = useContext(StoreStateContext);
@@ -14,7 +15,7 @@ export const useStore = () => {
     throw new Error("StoreStateContext not defined");
   }
 
-  const { boosters, setBoosters } = storeContext;
+  const { boosters, setBoosters, astronaut, setAstronaut } = storeContext;
 
   const buyItem = (type: PolPickStoreItemType) =>
     storePurchase(type).then((response) => {
@@ -31,12 +32,14 @@ export const useStore = () => {
 
   const getStoreItems = async () => {
     const boosters = await storeItems();
+    const astronautConfig = await getAstronaut();
 
-    if (boosters === null) {
-      throw new Error("Can`t get boosters");
+    if (boosters === null || astronautConfig === null) {
+      throw new Error("Can`t get data [boosters][astronautConfig]");
     }
 
     setBoosters(boosters.categories);
+    setAstronaut(astronautConfig);
   };
 
   return {
@@ -46,5 +49,6 @@ export const useStore = () => {
     autoPilotStatus,
     getStoreItems,
     boosters,
+    astronaut,
   };
 };

@@ -1,10 +1,11 @@
+import { WithdrawContext } from "../../contexts/withdraw";
 import { useWallet } from "../../hooks/wallet";
 import { WalletAction } from "./ui/action/WalletAction";
 import { HeroWallet } from "./ui/hero/Hero";
 
 import style from "./Wallet.module.scss";
 
-export const WalletPage = () => {
+const WalletPageContent = () => {
   const { wallet } = useWallet();
 
   return (
@@ -19,5 +20,13 @@ export const WalletPage = () => {
 
       <WalletAction wallet={wallet} className={style.walletAction} />
     </div>
+  );
+};
+
+export const WalletPage = () => {
+  return (
+    <WithdrawContext>
+      <WalletPageContent />
+    </WithdrawContext>
   );
 };

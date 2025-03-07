@@ -9,7 +9,7 @@ import tonImage from "../../../assets/img/webp/USDT.webp";
 
 import style from "./PopupWithdraw.module.scss";
 import { useTonAddress } from "@tonconnect/ui-react";
-import { WithdrawBody } from "../../api/withdraw/withdraw-body";
+import { WithdrawBody } from "../../types/withdraw/withdraw-body";
 
 export interface PopupWithdrawData {
   readonly userLevel: number;

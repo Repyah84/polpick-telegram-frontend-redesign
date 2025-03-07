@@ -10,6 +10,11 @@ import AutopilotImage from "../../../../../assets/img/webp/alien.webp";
 import SmallRocketImage from "../../../../../assets/img/webp/coin.webp";
 
 import styles from "./Autopilot.module.scss";
+import { Astronaut } from "../../../../types/astronaut/astronaut";
+
+interface Props extends PolPickStoreAutoPilot {
+  astronaut: Astronaut;
+}
 
 export const Autopilot = ({
   name,
@@ -24,9 +29,9 @@ export const Autopilot = ({
   maxFarm,
   receivedReward,
   boosterEndTime,
-}: PolPickStoreAutoPilot) => {
-  // TODO: update after Hero page will be done
-  const isUserHaveLevel2 = true;
+  astronaut,
+}: Props) => {
+  const isUserHaveLevel2 = astronaut.level >= 2;
   const clearTime = useMemo(() => {
     const timeDifference = Math.max(boosterEndTime - new Date().getTime(), 0);
     const rest = timeDifference % 1000;
