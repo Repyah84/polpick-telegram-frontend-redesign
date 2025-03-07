@@ -27,7 +27,7 @@ export const StoreCard = ({
       boxColor="blueLight"
       boxContent={
         <div has-type={type} className={style.storeCard}>
-          <StoreCardTitle items={purchaseItems} />
+          <StoreCardTitle items={purchaseItems} className={style.title} />
 
           <div className={style.badgeContainer}>
             <StoreCardBadge value={discount} />
