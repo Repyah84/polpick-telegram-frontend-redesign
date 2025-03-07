@@ -19,10 +19,17 @@
   flex-direction: column;
   align-items: center;
 
+  opacity: 0;
+
   background: var(--polpick-popup-daily-reward-card-bg);
   border-radius: 4px;
 
   color: var(--polpick-text-color-white);
+
+  box-shadow: 0 0 0 0.5px inset hsla(205, 100%, 67%, 1);
+
+  animation: reward-fade-in-animation 500ms
+    var(--polpick-popup-daily-reward-card-animation-delay) forwards;
 
   &[is-claimed="true"] {
     --polpick-popup-daily-reward-card-bg: linear-gradient(
@@ -71,6 +78,8 @@
 }
 
 .image {
+  width: 100%;
+
   object-fit: contain;
 }
 
@@ -112,4 +121,19 @@
   top: -3px;
   left: 0;
   width: 130%;
+}
+
+@keyframes reward-fade-in-animation {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.05;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
 }

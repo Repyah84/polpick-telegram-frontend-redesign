@@ -1,0 +1,194 @@
+@use "../../../../../styles/mixins";
+
+%_items {
+  position: absolute;
+}
+
+.currentRewardContainer {
+  position: relative;
+}
+
+.currentReward {
+  position: absolute;
+
+  left: 50%;
+  bottom: 50%;
+
+  translate: -50% 50%;
+
+  width: 200px;
+  height: 200px;
+
+  display: grid;
+  grid-template-rows: 1fr auto;
+
+  opacity: 0;
+
+  z-index: 2;
+
+  &[is-show="true"] {
+    animation: reward-fade-in 800ms 500ms forwards;
+  }
+
+  &[is-show="false"] {
+    animation: reward-fade-out 300ms forwards;
+  }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+
+  background-color: black;
+
+  opacity: 0;
+
+  &[is-show="true"] {
+    animation: bg-fade-in 300ms 300ms forwards;
+  }
+
+  &[is-show="false"] {
+    animation: bg-fade-out 300ms forwards;
+  }
+}
+
+.imageContainer {
+  grid-area: 1/1 / 2/2;
+
+  position: relative;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.rewards {
+  grid-area: 2/1 / 3/2;
+
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  opacity: 0;
+
+  animation: rewards-slide-in 300ms 1300ms forwards;
+}
+
+.orionContainer {
+  grid-area: 1/1 / 2/2;
+
+  position: relative;
+}
+
+.rewardItem {
+  @include mixins.fontBangers(28px);
+}
+
+.orion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 300%;
+
+  translate: -50% -50%;
+
+  filter: blur(12px) !important;
+
+  z-index: -1;
+
+  animation: orion-rotate 10000ms linear infinite;
+}
+
+.coins {
+  @extend %_items;
+
+  top: -17px;
+  left: -17px;
+  width: 300%;
+}
+
+.chest {
+  @extend %_items;
+
+  top: -17px;
+  left: -17px;
+  width: 300%;
+}
+
+.energy {
+  @extend %_items;
+
+  top: -14px;
+  left: -18px;
+  width: 300%;
+}
+
+@keyframes reward-fade-in {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.5;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes reward-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rewards-slide-in {
+  0% {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes orion-rotate {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@keyframes bg-fade-out {
+  0% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bg-fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0.7;
+  }
+}
