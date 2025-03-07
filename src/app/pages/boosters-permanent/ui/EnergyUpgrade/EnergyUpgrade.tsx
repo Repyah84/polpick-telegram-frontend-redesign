@@ -1,12 +1,9 @@
 import { FC } from "react";
-
 import { Counter } from "../../../boosters/ui/counter/Counter";
 import { EarnComponent } from "../../../../components/earn/Earn";
 import { ButtonCommon } from "../../../../components/button-common/ButtonCommon";
-
 import { useStore } from "../../../../hooks/store";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-
 import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
 import { PolPickStoreRocketUpdates } from "../../../../types/store/rocket-updates";
 

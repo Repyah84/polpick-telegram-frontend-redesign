@@ -5,38 +5,37 @@ import { EarnComponent } from "../../../../components/earn/Earn";
 import { useStore } from "../../../../hooks/store";
 import { PolPickStoreAutoPilot } from "../../../../types/store/auto-pilot";
 import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
+import { Astronaut } from "../../../../types/astronaut/astronaut";
 
 import AutopilotImage from "../../../../../assets/img/webp/alien.webp";
 import SmallRocketImage from "../../../../../assets/img/webp/coin.webp";
 
 import styles from "./Autopilot.module.scss";
-import { Astronaut } from "../../../../types/astronaut/astronaut";
 
-interface Props extends PolPickStoreAutoPilot {
-  astronaut: Astronaut;
+interface Props {
+  readonly astronaut: Astronaut;
+  readonly autoPilot: PolPickStoreAutoPilot;
 }
 
 export const Autopilot = ({
-  name,
-  price,
-  farmingRate,
-  charges,
-  type,
-  isActive,
-  chargesUsed,
-  isPurchased,
-  activeTime,
-  maxFarm,
-  receivedReward,
-  boosterEndTime,
   astronaut,
+  autoPilot: {
+    name,
+    price,
+    farmingRate,
+    charges,
+    type,
+    isActive,
+    chargesUsed,
+    isPurchased,
+    activeTime,
+    maxFarm,
+    receivedReward,
+    boosterEndTime,
+  },
 }: Props) => {
-  const isUserHaveLevel2 = astronaut.level >= 2;
-  const clearTime = useMemo(() => {
-    const timeDifference = Math.max(boosterEndTime - new Date().getTime(), 0);
-    const rest = timeDifference % 1000;
-    return rest === 0 ? timeDifference : timeDifference - rest + 1000;
-  }, [boosterEndTime]);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const {
     buyItem,
     autoPilotCollectReward,
@@ -44,19 +43,29 @@ export const Autopilot = ({
     getStoreItems,
     autoPilotStatus,
   } = useStore();
+
+  const clearTime = useMemo(() => {
+    const timeDifference = Math.max(boosterEndTime - new Date().getTime(), 0);
+
+    const rest = timeDifference % 1000;
+
+    return rest === 0 ? timeDifference : timeDifference - rest + 1000;
+  }, [boosterEndTime]);
+
+  const isUserHaveLevel2 = astronaut.level >= 2;
   const description = BOOSTERS_DESCRIPTIONS[type];
   const showFarm =
     isPurchased && isUserHaveLevel2 && (isActive || !receivedReward);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const initialFarmedCoins =
     (maxFarm * (activeTime - (clearTime > 0 ? clearTime : 0))) / activeTime;
-  const [autopilotFarmedCoins, setAutopilotFarmedCoins] =
-    useState<number>(initialFarmedCoins);
   const isAllChargesUsed = charges === chargesUsed;
   const opacity = !isUserHaveLevel2 ? styles.opacity60 : "";
   const farmPerSecond = (maxFarm / activeTime) * 1000;
   const hasPrice = !isUserHaveLevel2 || (isUserHaveLevel2 && !isPurchased);
   const isBtnDisabled = (isAllChargesUsed && !isActive) || !isUserHaveLevel2;
+
+  const [autopilotFarmedCoins, setAutopilotFarmedCoins] =
+    useState<number>(initialFarmedCoins);
 
   const timerStart = () => {
     timer.current = setInterval(() => {
