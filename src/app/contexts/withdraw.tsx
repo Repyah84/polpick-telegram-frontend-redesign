@@ -13,46 +13,44 @@ import { WithdrawConfig } from "../types/withdraw/withdraw-config";
 import { getAstronaut } from "../api/astronaut/get-astronaut";
 import { getWithdrawConfig } from "../api/withdraw/get-withdraw-config";
 
+interface AstronautWithdrawConfig {
+  astronaut: Astronaut;
+  withdrawConfig: WithdrawConfig;
+}
+
 export interface ContextWithdraw {
-  astronaut: Astronaut | null;
-  withdrawConfig: WithdrawConfig | null;
-  setAstronaut: Dispatch<SetStateAction<Astronaut | null>>;
-  setWithdrawConfig: Dispatch<SetStateAction<WithdrawConfig | null>>;
+  astronautWithdrawConfig: AstronautWithdrawConfig | null;
+  setAstronautWithdrawConfig: Dispatch<
+    SetStateAction<AstronautWithdrawConfig | null>
+  >;
 }
 
 export const WithdrawStateContext = createContext<ContextWithdraw | null>(null);
 
 export const WithdrawContext = memo(({ children }: { children: ReactNode }) => {
-  const [astronaut, setAstronaut] = useState<Astronaut | null>(null);
-  const [withdrawConfig, setWithdrawConfig] = useState<WithdrawConfig | null>(
-    null
-  );
+  const [astronautWithdrawConfig, setAstronautWithdrawConfig] =
+    useState<AstronautWithdrawConfig | null>(null);
 
   useEffect(() => {
-    (async () => await loadData())();
-  }, []);
+    void Promise.all([getAstronaut(), getWithdrawConfig()]).then(
+      ([astronaut, withdrawConfig]) => {
+        if (astronaut === null || withdrawConfig === null) {
+          return;
+        }
 
-  const loadData = () =>
-    Promise.all([
-      getAstronaut().then((response) => {
-        if (response !== null) {
-          setAstronaut(response);
-        }
-      }),
-      getWithdrawConfig().then((response) => {
-        if (response !== null) {
-          setWithdrawConfig(response);
-        }
-      }),
-    ]);
+        setAstronautWithdrawConfig({
+          astronaut,
+          withdrawConfig,
+        });
+      }
+    );
+  }, []);
 
   return (
     <WithdrawStateContext.Provider
       value={{
-        astronaut,
-        setAstronaut,
-        withdrawConfig,
-        setWithdrawConfig,
+        astronautWithdrawConfig,
+        setAstronautWithdrawConfig,
       }}
     >
       {children}

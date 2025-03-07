@@ -8,10 +8,9 @@ export const useWithdraw = () => {
     throw new Error("Withdraw context not found.");
   }
 
-  const { astronaut, withdrawConfig } = context;
+  const { astronautWithdrawConfig } = context;
 
   return {
-    astronaut,
-    withdrawConfig,
+    astronautWithdrawConfig,
   };
 };
