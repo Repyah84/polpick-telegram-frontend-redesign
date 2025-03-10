@@ -15,5 +15,4 @@ export interface PolPickUserInfo {
   readonly meteorInfo: PolpickMeteorInfo;
   readonly usdtBalance: number;
   readonly completedTutorialReward: number;
-  readonly minWithdrawAmount: number;
 }
