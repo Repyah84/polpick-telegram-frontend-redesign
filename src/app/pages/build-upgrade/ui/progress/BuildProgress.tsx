@@ -1,11 +1,11 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { ProgressBarComponent } from "../../../../components/progress-bar/ProgressBar";
+import { NextStepInfo } from "../../../../types/astronaut/astronaut";
 
 import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
 import style from "./BuildProgress.module.scss";
-import { NextStepInfo } from "../../../../types/astronaut/astronaut";
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
@@ -13,12 +13,14 @@ type Props = DetailedHTMLProps<
 > & {
   readonly progress: number;
   readonly nextStepInfo: NextStepInfo | null;
+  readonly maxLevel: boolean;
 };
 
 export const BuildProgress = ({
-  className,
   progress,
   nextStepInfo,
+  maxLevel,
+  className,
   ...props
 }: Props) => {
   return (
@@ -32,16 +34,20 @@ export const BuildProgress = ({
         className={style.progress}
       />
 
-      {nextStepInfo && (
-        <div className={style.rewardWrapper}>
-          <span>Upgrade {nextStepInfo.newItemName}</span>
+      {maxLevel ? (
+        <span>You reached max level</span>
+      ) : (
+        nextStepInfo && (
+          <div className={style.rewardWrapper}>
+            <span>Upgrade {nextStepInfo.newItemName}</span>
 
-          <div className={style.reward}>
-            <span>+{nextStepInfo.additionalMeteorClaim}/hr</span>
+            <div className={style.reward}>
+              <span>+{nextStepInfo.additionalMeteorClaim}/hr</span>
 
-            <img src={meteorImage} width={22} height={22} />
+              <img src={meteorImage} width={22} height={22} />
+            </div>
           </div>
-        </div>
+        )
       )}
     </div>
   );
