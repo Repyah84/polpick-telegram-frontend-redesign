@@ -13,50 +13,27 @@ import {
 import { mergeClassNames } from "../../libs/spinner/utils";
 import { PolpickSpineAnimations } from "../../types/spine-animations/animations";
 import { PolpickSpineSkins } from "../../types/spine-animations/skins";
+import { SKIN_LEVEL_UPGRADE_CONFIG } from "../../configs/spine-skin-level-upgrade";
+import { SpineAnimationSourceData } from "../../types/spine-animations/animation-source";
 
 import style from "./Skin.module.scss";
-
-export type SpineAnimationSource = Pick<
-  SpinePlayerConfig,
-  "skeleton" | "atlas"
->;
 
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
 > & {
+  readonly sources: SpineAnimationSourceData;
   readonly level: number;
   readonly skinLevel: number;
-  readonly source: SpineAnimationSource;
   readonly offset?: number;
   readonly startAnimation?: PolpickSpineAnimations;
   readonly loop?: boolean;
-  readonly updateLevel?: boolean;
-  readonly finalAnimation?: null | PolpickSpineAnimations;
-  readonly upgradeSkinLevelComplete?: () => void;
-};
-
-const SKIN_LEVEL_ADAPTER: {
-  [ket: number]: { [key: number]: PolpickSpineSkins };
-} = {
-  1: {
-    0: "1.Base",
-    1: "2.Helmet_Upgrade",
-    2: "3.Trouses_Upgrade",
-    3: "4.Body_Upgrade",
-    4: "5.Gloves_Upgrade",
-    5: "6.Antene_Upgrade",
-    6: "7.Helmet_Upgrade_Backpack",
-  },
-  2: {
-    0: "0. Base skin",
-    1: "1. Trousers upgrade",
-    2: "2. Body upgrade + gloves",
-    3: "3. Helmet upgrade",
-    4: "4. Helmet upgrade",
-    5: "5. Tail",
-    6: "6. Backpack",
-  },
+  readonly nextAnimation?: null | PolpickSpineAnimations;
+  readonly viewport?: SpinePlayerConfig["viewport"];
+  readonly resetPlayer?: boolean;
+  readonly animationComplete?: (event: TrackEntry) => void;
+  readonly animationStart?: (event: TrackEntry) => void;
+  readonly spinePlayerReady?: (player: SpinePlayer) => void;
 };
 
 export const SkinWidget = ({
@@ -66,18 +43,32 @@ export const SkinWidget = ({
   startAnimation = "idle",
   offset = 1,
   loop = true,
-  updateLevel = false,
-  finalAnimation = null,
-  source,
-  upgradeSkinLevelComplete,
+  nextAnimation = null,
+  sources,
+  viewport,
+  resetPlayer = false,
+  animationComplete,
+  animationStart,
+  spinePlayerReady,
   ...props
 }: Props) => {
   const spinContainer = useRef(null);
   const animationSkinLevel = useRef<number>(skinLevel);
   const spinePlayer = useRef<SpinePlayer | null>(null);
-  const finalAnimationRef = useRef<null | PolpickSpineAnimations>(null);
 
-  const animationEventComplete = ({ animation }: TrackEntry) => {
+  const animationEventStart = (event: TrackEntry) => {
+    if (animationStart !== undefined) {
+      animationStart(event);
+    }
+  };
+
+  const animationEventComplete = (event: TrackEntry) => {
+    const { animation } = event;
+
+    if (animationComplete !== undefined) {
+      animationComplete(event);
+    }
+
     if (animation === null) {
       return;
     }
@@ -86,15 +77,8 @@ export const SkinWidget = ({
 
     if (animationName === "upgrade") {
       const currentSkinLevel = animationSkinLevel.current;
-      const finalAnimation = finalAnimationRef.current;
 
-      updateSkin(SKIN_LEVEL_ADAPTER[level][currentSkinLevel]);
-
-      if (finalAnimation !== null) {
-        updateAnimation(finalAnimation, false);
-
-        return;
-      }
+      updateSkin(SKIN_LEVEL_UPGRADE_CONFIG[level][currentSkinLevel]);
 
       updateAnimation("idle", true);
     }
@@ -102,23 +86,24 @@ export const SkinWidget = ({
     if (animationName === "landing") {
       updateAnimation("happy_idle", true);
     }
-
-    if (animationName === "fly" || animationName === "level up") {
-      if (upgradeSkinLevelComplete !== undefined) {
-        upgradeSkinLevelComplete();
-      }
-    }
   };
 
   const playerSuccess = (player: SpinePlayer) => {
+    if (spinePlayerReady !== undefined) {
+      spinePlayerReady(player);
+    }
+
+    console.log(player.skeleton?.data.skins);
+
     player?.animationState?.setEmptyAnimation(0);
 
     updateAnimation(startAnimation, loop);
 
-    updateSkin(SKIN_LEVEL_ADAPTER[level][skinLevel]);
+    updateSkin(SKIN_LEVEL_UPGRADE_CONFIG[level][skinLevel]);
 
     player.animationState?.addListener({
       complete: animationEventComplete,
+      start: animationEventStart,
     });
   };
 
@@ -141,18 +126,19 @@ export const SkinWidget = ({
     }
 
     spinePlayer.current = new SpinePlayer(spinContainer.current, {
-      skeleton: source.skeleton,
-      atlas: source.atlas,
+      skeleton: sources.skeletonName,
+      atlas: sources.atlasName,
+      rawDataURIs: {
+        [sources.skeletonName]: `data:application/json;base64,${sources.source.skeleton}`,
+        [sources.atlasName]: `data:application/octet-stream;base64,${sources.source.atlas}`,
+        [sources.imageName]: `data:image/png;base64,${sources.source.image}`,
+      },
       preserveDrawingBuffer: true,
       showControls: false,
       showLoading: false,
       alpha: true,
       backgroundColor: "#00000000",
-      viewport: {
-        padBottom: "-70%",
-        padLeft: "50%",
-        padRight: "50%",
-      },
+      viewport,
       success: playerSuccess,
     });
 
@@ -163,13 +149,14 @@ export const SkinWidget = ({
 
       spinePlayer.current.animationState?.removeListener({
         complete: animationEventComplete,
+        start: animationEventStart,
       });
 
       spinePlayer.current.dispose();
 
       spinePlayer.current = null;
     };
-  }, [level]);
+  }, [level, sources]);
 
   useEffect(() => {
     if (skinLevel !== animationSkinLevel.current) {
@@ -178,12 +165,18 @@ export const SkinWidget = ({
       animationSkinLevel.current = skinLevel;
     }
 
-    if (updateLevel) {
-      updateAnimation("level up", false);
+    if (nextAnimation !== null) {
+      updateAnimation(nextAnimation, false);
+    }
+  }, [skinLevel, nextAnimation]);
+
+  useEffect(() => {
+    if (!spinContainer.current || !spinePlayer.current || !resetPlayer) {
+      return;
     }
 
-    finalAnimationRef.current = finalAnimation;
-  }, [skinLevel, updateLevel, finalAnimation]);
+    spinePlayer.current.dispose();
+  }, [resetPlayer]);
 
   return (
     <div

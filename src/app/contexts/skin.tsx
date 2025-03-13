@@ -1,15 +1,10 @@
-import { memo, ReactNode, useState } from "react";
-
-import { BuildContext } from "./build";
+import { createContext, Dispatch, SetStateAction } from "react";
 
 import { Astronaut } from "../types/astronaut/astronaut";
 
-export const SkinContext = memo(({ children }: { children: ReactNode }) => {
-  const [userSkin, setUserSkin] = useState<Astronaut | null>(null);
+export interface AstronautSkin {
+  readonly userSkin: Astronaut | null;
+  readonly setUserSkin: Dispatch<SetStateAction<Astronaut | null>>;
+}
 
-  return (
-    <BuildContext.Provider value={{ userSkin, setUserSkin }}>
-      {children}
-    </BuildContext.Provider>
-  );
-});
+export const SkinContext = createContext<AstronautSkin | null>(null);

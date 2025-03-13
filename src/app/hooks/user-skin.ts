@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from "react";
-import { BuildContext } from "../contexts/build";
+import { SkinContext } from "../contexts/skin";
 import { astronautCollectReward } from "../api/astronaut/post-astronaut-collect";
 import { astronautUpgradeLevel } from "../api/astronaut/post-astronaut-upgrade";
 import { Astronaut } from "../types/astronaut/astronaut";
 
 export const useUserSkin = () => {
-  const context = useContext(BuildContext);
+  const context = useContext(SkinContext);
 
   if (context === null) {
     throw new Error("Skin context is not provide");
@@ -57,6 +57,7 @@ export const useUserSkin = () => {
   };
 
   return {
+    userSkin,
     bufferUserSkin,
     astronautCollect,
     astronautUpgrade,

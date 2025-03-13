@@ -1,3 +1,4 @@
+import { TrackEntry } from "@esotericsoftware/spine-player";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { BuildTitle } from "./ui/title/BuildTitle";
@@ -8,23 +9,44 @@ import { PolpickSpineAnimations } from "../../types/spine-animations/animations"
 import { RouterSpinAnimation } from "../../types/spine-animations/router-state";
 import { PolPickPages } from "../../types/pages.enum";
 import { BuildLevelUpRewards } from "./ui/rewards/Rewards";
-import { ANIMATION_SOURCE_CONFIG } from "../build/AnimationSourceConfig";
+import { SpineEffectsWidget } from "../../widgets/spine-effects/SpineEffects";
+import {
+  ANIMATION_EFFECT_CONFIG,
+  SpineAnimationEffectsData,
+} from "../../configs/spine-effects";
+import { useSpineAnimationSource } from "../../hooks/animation-source";
+import { AnimationContextSourceProvider } from "../../providers/animation-source";
+import { SPINE_ANIMATION_VIEWPORT_CONFIG } from "../../configs/spine-animation-viewport";
 
 import style from "./BuildLevelUp.module.scss";
 
 export const BuildLevelUpPage = () => {
-  const levelUpdate = useRef<ReturnType<typeof setTimeout> | null>(null);
+  return (
+    <AnimationContextSourceProvider>
+      <BuildLevelUp />
+    </AnimationContextSourceProvider>
+  );
+};
+
+const BuildLevelUp = () => {
+  const timerLevelUp = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const effectsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const navigate = useNavigate();
 
   const { state } = useLocation();
 
+  const { resource } = useSpineAnimationSource();
+
   const { bufferUserSkin: userSkin, astronautCollect } = useUserSkin();
 
   const [animationState] = useState(state as RouterSpinAnimation | null);
+
   const [isPending, setIsPending] = useState(false);
-  const [isLevelUpdate, setIsLevelUpdate] = useState(false);
+  const [isLevelUpdate, setIsLevelUpdate] =
+    useState<PolpickSpineAnimations | null>(null);
   const [nextLevel, setNextLevel] = useState(false);
+  const [effects, setEffects] = useState<SpineAnimationEffectsData>();
 
   const startAnimation: PolpickSpineAnimations = animationState?.isLanding
     ? "landing"
@@ -40,6 +62,7 @@ export const BuildLevelUpPage = () => {
   useEffect(() => {
     return () => {
       clearLevelUpdate();
+      clearEffectsTimer();
     };
   }, []);
 
@@ -50,7 +73,7 @@ export const BuildLevelUpPage = () => {
       astronautCollect()
         .then(() => {
           if (userSkin.level < userSkin.maxLevel) {
-            setIsLevelUpdate(true);
+            setIsLevelUpdate("level up");
 
             updateLevel();
           }
@@ -66,25 +89,61 @@ export const BuildLevelUpPage = () => {
   };
 
   const clearLevelUpdate = () => {
-    if (levelUpdate.current === null) {
+    if (timerLevelUp.current === null) {
       return;
     }
 
-    clearTimeout(levelUpdate.current);
+    clearTimeout(timerLevelUp.current);
 
-    levelUpdate.current = null;
+    timerLevelUp.current = null;
+  };
+
+  const clearEffectsTimer = () => {
+    if (effectsTimer.current === null) {
+      return;
+    }
+
+    clearTimeout(effectsTimer.current);
+
+    effectsTimer.current = null;
   };
 
   const updateLevel = () => {
     clearLevelUpdate();
 
-    levelUpdate.current = setTimeout(upgradeSkinLevelComplete, 3000);
+    timerLevelUp.current = setTimeout(upgradeSkinLevelComplete, 1600);
   };
 
   const upgradeSkinLevelComplete = () => {
-    setIsLevelUpdate(false);
+    setIsLevelUpdate(null);
 
     setNextLevel(true);
+  };
+
+  const animationStart = ({ animation }: TrackEntry) => {
+    if (animation === null) {
+      return;
+    }
+
+    const animationName = animation.name as PolpickSpineAnimations;
+
+    if (animationName === "level up") {
+      clearEffectsTimer();
+
+      effectsTimer.current = setTimeout(() => {
+        setEffects(ANIMATION_EFFECT_CONFIG["level up"]);
+      }, 1200);
+    }
+  };
+
+  const playerReady = () => {
+    if (startAnimation === "landing") {
+      clearEffectsTimer();
+
+      effectsTimer.current = setTimeout(() => {
+        setEffects(ANIMATION_EFFECT_CONFIG["landing"]);
+      }, 600);
+    }
   };
 
   return (
@@ -98,50 +157,60 @@ export const BuildLevelUpPage = () => {
           />
 
           <div className={style.content}>
-            {!nextLevel && (
+            {resource.map((source, index) => (
               <SkinWidget
-                className={style.heroOne}
-                source={ANIMATION_SOURCE_CONFIG[userSkin.level]}
-                level={userSkin.level}
-                skinLevel={userSkin.skinLevel}
+                sources={source}
+                key={source.level}
+                viewport={
+                  index === 0
+                    ? SPINE_ANIMATION_VIEWPORT_CONFIG[source.level]
+                    : { padBottom: "-75%", padLeft: "50%", padRight: "50%" }
+                }
+                className={index === 0 ? style.heroOne : style.heroTwo}
+                level={source.level}
+                is-show={nextLevel.toString()}
+                skinLevel={index === 0 ? userSkin.skinLevel : 0}
                 offset={1.7}
-                startAnimation={startAnimation}
-                loop={animationState === null || userSkin.skinLevel === 0}
-                updateLevel={isLevelUpdate}
+                startAnimation={index === 0 ? startAnimation : "idle"}
+                loop={
+                  index === 0
+                    ? animationState === null || userSkin.skinLevel === 0
+                    : true
+                }
+                nextAnimation={index === 0 ? isLevelUpdate : null}
+                animationStart={animationStart}
+                spinePlayerReady={playerReady}
               />
-            )}
+            ))}
 
-            {userSkin.level < userSkin.maxLevel &&
-              ANIMATION_SOURCE_CONFIG[userSkin.level + 1] && (
-                <SkinWidget
-                  className={style.heroTwo}
-                  is-show={nextLevel.toString()}
-                  source={ANIMATION_SOURCE_CONFIG[userSkin.level + 1]}
-                  level={userSkin.level + 1}
-                  skinLevel={0}
-                  offset={1.7}
-                  loop={true}
-                />
-              )}
+            <SpineEffectsWidget
+              className={style.effects}
+              offset={4}
+              config={effects?.lending?.config}
+            />
+
+            <SpineEffectsWidget
+              className={style.effects}
+              offset={2.5}
+              config={effects?.levelUp?.config}
+            />
 
             <BuildLevelUpRewards
               className={style.rewards}
               rewards={userSkin.levelRewards}
             />
 
-            {(!isMaxLevel || userSkin.hasUpgrade) && (
-              <div className={style.action}>
-                <ButtonBigComponent
-                  onClick={onButtonClick}
-                  buttonColor="accept"
-                  buttonContent={
-                    <span>
-                      {userSkin.hasUpgrade ? "collect" : "back to upgrade"}
-                    </span>
-                  }
-                />
-              </div>
-            )}
+            <div className={style.action}>
+              <ButtonBigComponent
+                onClick={onButtonClick}
+                buttonColor="accept"
+                buttonContent={
+                  <span>
+                    {userSkin.hasUpgrade ? "collect" : "back to upgrade"}
+                  </span>
+                }
+              />
+            </div>
           </div>
         </>
       )}
