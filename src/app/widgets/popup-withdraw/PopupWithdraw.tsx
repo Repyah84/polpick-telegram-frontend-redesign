@@ -5,7 +5,7 @@ import { PopupWithdrawProgress } from "./ui/progress/PopupWithdrawProgress";
 import { PopupWithdrawInput } from "./ui/input/PopupWithdrawInput";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
 import { useTonAddress } from "@tonconnect/ui-react";
-import { WithdrawBody } from "../../api/withdraw/withdraw-body";
+import { WithdrawBody } from "../../types/withdraw/withdraw-body";
 
 import tonImage from "../../../assets/img/webp/USDT.webp";
 

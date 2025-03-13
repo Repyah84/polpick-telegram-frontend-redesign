@@ -7,15 +7,15 @@ import { PopupWithdrawResultData } from "../widgets/popup-withdraw-result/PopupW
 import { WalletPageState } from "../types/wallet/wallet-page-state";
 import { useUserInfo } from "./user-info";
 import { withdrawUsdt } from "../api/withdraw/withdraw";
-import { WithdrawBody } from "../api/withdraw/withdraw-body";
+import { WithdrawBody } from "../types/withdraw/withdraw-body";
+import { useWithdraw } from "./withdraw";
 
 export const useWallet = () => {
   const { state } = useLocation();
   const { userData } = useUserInfo();
-
   const { openPopup } = usePopup();
-
   const wallet = useTonWallet();
+  const { astronautWithdrawConfig } = useWithdraw();
 
   const withdrawResult = async (dto: WithdrawBody) => {
     const result = await withdrawUsdt(dto);
@@ -37,20 +37,26 @@ export const useWallet = () => {
       routerState === null ||
       !routerState.openPopup ||
       wallet === null ||
-      userData === null
+      userData === null ||
+      astronautWithdrawConfig === null
     ) {
       return;
     }
+
+    const {
+      astronaut: { level, progress },
+      withdrawConfig: { minPriceForWithdraw, astronautLevelForWithdraw },
+    } = astronautWithdrawConfig;
 
     const timer = setTimeout(() => {
       openPopup({
         type: "withdraw",
         data: {
-          userLevel: 6,
+          userLevel: level,
           currencyBalance: userData.usdtBalance,
-          minCurrencyValue: userData.minWithdrawAmount,
-          userLevelAllowance: 5,
-          userLevelProgress: 70,
+          minCurrencyValue: minPriceForWithdraw,
+          userLevelAllowance: astronautLevelForWithdraw,
+          userLevelProgress: progress,
         } satisfies PopupWithdrawData,
         action: (value) => withdrawResult(value as WithdrawBody),
       });
