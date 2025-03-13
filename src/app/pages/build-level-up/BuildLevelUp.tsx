@@ -16,6 +16,7 @@ import {
 } from "../../configs/spine-effects";
 import { useSpineAnimationSource } from "../../hooks/animation-source";
 import { AnimationContextSourceProvider } from "../../providers/animation-source";
+import { SPINE_ANIMATION_VIEWPORT_CONFIG } from "../../configs/spine-animation-viewport";
 
 import style from "./BuildLevelUp.module.scss";
 
@@ -160,6 +161,11 @@ const BuildLevelUp = () => {
               <SkinWidget
                 sources={source}
                 key={source.level}
+                viewport={
+                  index === 0
+                    ? SPINE_ANIMATION_VIEWPORT_CONFIG[source.level]
+                    : { padBottom: "-75%", padLeft: "50%", padRight: "50%" }
+                }
                 className={index === 0 ? style.heroOne : style.heroTwo}
                 level={source.level}
                 is-show={nextLevel.toString()}
@@ -177,21 +183,17 @@ const BuildLevelUp = () => {
               />
             ))}
 
-            {effects?.lending && (
-              <SpineEffectsWidget
-                className={style.effects}
-                offset={4}
-                config={effects.lending.config}
-              />
-            )}
+            <SpineEffectsWidget
+              className={style.effects}
+              offset={4}
+              config={effects?.lending?.config}
+            />
 
-            {effects?.levelUp && (
-              <SpineEffectsWidget
-                className={style.effects}
-                offset={2.5}
-                config={effects.levelUp.config}
-              />
-            )}
+            <SpineEffectsWidget
+              className={style.effects}
+              offset={2.5}
+              config={effects?.levelUp?.config}
+            />
 
             <BuildLevelUpRewards
               className={style.rewards}

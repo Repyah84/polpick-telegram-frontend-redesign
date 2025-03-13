@@ -1,4 +1,8 @@
-import { SpinePlayer, TrackEntry } from "@esotericsoftware/spine-player";
+import {
+  SpinePlayer,
+  SpinePlayerConfig,
+  TrackEntry,
+} from "@esotericsoftware/spine-player";
 import {
   useRef,
   useEffect,
@@ -25,6 +29,8 @@ type Props = DetailedHTMLProps<
   readonly startAnimation?: PolpickSpineAnimations;
   readonly loop?: boolean;
   readonly nextAnimation?: null | PolpickSpineAnimations;
+  readonly viewport?: SpinePlayerConfig["viewport"];
+  readonly resetPlayer?: boolean;
   readonly animationComplete?: (event: TrackEntry) => void;
   readonly animationStart?: (event: TrackEntry) => void;
   readonly spinePlayerReady?: (player: SpinePlayer) => void;
@@ -39,6 +45,8 @@ export const SkinWidget = ({
   loop = true,
   nextAnimation = null,
   sources,
+  viewport,
+  resetPlayer = false,
   animationComplete,
   animationStart,
   spinePlayerReady,
@@ -85,7 +93,7 @@ export const SkinWidget = ({
       spinePlayerReady(player);
     }
 
-    console.log(player.skeleton);
+    console.log(player.skeleton?.data.skins);
 
     player?.animationState?.setEmptyAnimation(0);
 
@@ -130,11 +138,7 @@ export const SkinWidget = ({
       showLoading: false,
       alpha: true,
       backgroundColor: "#00000000",
-      viewport: {
-        padBottom: "-70%",
-        padLeft: "50%",
-        padRight: "50%",
-      },
+      viewport,
       success: playerSuccess,
     });
 
@@ -165,6 +169,14 @@ export const SkinWidget = ({
       updateAnimation(nextAnimation, false);
     }
   }, [skinLevel, nextAnimation]);
+
+  useEffect(() => {
+    if (!spinContainer.current || !spinePlayer.current || !resetPlayer) {
+      return;
+    }
+
+    spinePlayer.current.dispose();
+  }, [resetPlayer]);
 
   return (
     <div

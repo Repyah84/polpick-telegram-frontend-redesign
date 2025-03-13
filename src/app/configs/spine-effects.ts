@@ -112,7 +112,7 @@ const backpackUpgrade: SpineAnimationEffectsData = {
   upgrade: viewportUpgradeEffect,
   starFris: {
     config: {
-      viewport: { padBottom: "-5%", padLeft: "-30%" },
+      viewport: { padBottom: "20%", padLeft: "-30%" },
       success: viewportUpgradeStarsEffectSuccess,
     },
     size: 1.3,
@@ -172,7 +172,7 @@ const lending: SpineAnimationEffectsData = {
 const levelUp: SpineAnimationEffectsData = {
   levelUp: {
     config: {
-      viewport: { padBottom: "2%", padLeft: "25%" },
+      viewport: { padBottom: "-2%", padLeft: "25%" },
       success: (player: SpinePlayer) => {
         const animationName: SpineAnimationEffects = "level_up_effect";
 
@@ -222,9 +222,31 @@ export const ANIMATION_UPDATE_SKINS_EFFECTS_CONFIG: Partial<
   "1. Trousers upgrade": trousesUgrade,
   "2. Body upgrade + gloves": bodyCloversUpdate,
   "3. Helmet upgrade": helmetUpgrade,
-  "4. Helmet upgrade": earsUpdate,
+  "4. Helmet upgrade": helmetUpgrade,
   "5. Tail": tailUpgrade,
   "6. Backpack": backpackUpgrade,
+  "2. Helmet upgrade": helmetUpgrade,
+  "3. Body upgrade": bodyUpgrade,
+  "4. Gloves upgrade + small antenna": gloversUpgrade,
+  "5. Trousers upgrade + bigger antenna": trousesUgrade,
+  "6. Helmet details upgrade + backpack": backpackUpgrade,
+  "7. Antenna upgrade": earsUpdate,
+  "2. Trousers upgrade": trousesUgrade,
+  "3. Body and gloves upgrade": bodyUpgrade,
+  "6. Spikes": backpackUpgrade,
+  "7. Helmet upgrade": helmetUpgrade,
+  "5. Glass upgrade": helmetUpgrade,
+  "6. Ears upgrade": earsUpdate,
+  "7. Backpack upgrade": backpackUpgrade,
+  "2. Trousers uograde": trousesUgrade,
+  "4, Helmet upgrade": helmetUpgrade,
+  "6. Cloak": earsUpdate,
+  "5.Helmet upgrade": helmetUpgrade,
+  "6.Helmet upgrade": helmetUpgrade,
+  "7. Tail": tailUpgrade,
+  "5. Helmet upgrade": helmetUpgrade,
+  "6. Helmet upgrade": helmetUpgrade,
+  "7.Helmet upgrade": helmetUpgrade,
 };
 
 export const ANIMATION_EFFECT_CONFIG: Partial<

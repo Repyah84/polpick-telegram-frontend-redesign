@@ -154,6 +154,11 @@ const BuildUpgrade = () => {
                 sources.level === userSkin.level && (
                   <SkinWidget
                     key={sources.level}
+                    viewport={{
+                      padBottom: "-70%",
+                      padLeft: "50%",
+                      padRight: "50%",
+                    }}
                     sources={sources}
                     className={style.hero}
                     level={userSkin.level}
@@ -166,29 +171,23 @@ const BuildUpgrade = () => {
                 )
             )}
 
-            {effects?.upgrade && (
-              <SpineEffectsWidget
-                className={style.heroUpgrade}
-                offset={2}
-                config={effects.upgrade.config}
-              />
-            )}
+            <SpineEffectsWidget
+              className={style.heroUpgrade}
+              offset={2}
+              config={effects?.upgrade?.config}
+            />
 
-            {effects?.starFris && (
-              <SpineEffectsWidget
-                className={style.heroUpgrade}
-                offset={effects.starFris.size}
-                config={effects.starFris.config}
-              />
-            )}
+            <SpineEffectsWidget
+              className={style.heroUpgrade}
+              offset={effects?.starFris?.size}
+              config={effects?.starFris?.config}
+            />
 
-            {effects?.starSecond && (
-              <SpineEffectsWidget
-                className={style.heroUpgrade}
-                offset={effects.starSecond.size}
-                config={effects.starSecond.config}
-              />
-            )}
+            <SpineEffectsWidget
+              className={style.heroUpgrade}
+              offset={effects?.starSecond?.size}
+              config={effects?.starSecond?.config}
+            />
 
             {userSkin.nextStepInfo && (
               <div className={style.action}>

@@ -1,3 +1,4 @@
+import { SpinePlayer, SpinePlayerConfig } from "@esotericsoftware/spine-player";
 import {
   CSSProperties,
   DetailedHTMLProps,
@@ -6,7 +7,6 @@ import {
   useRef,
 } from "react";
 import { mergeClassNames } from "../../libs/spinner/utils";
-import { SpinePlayer, SpinePlayerConfig } from "@esotericsoftware/spine-player";
 import { useSpineEffects } from "../../hooks/spine-effects";
 
 import style from "./SpineEffects.module.scss";
@@ -22,11 +22,14 @@ type Props = DetailedHTMLProps<
 > & {
   readonly config?: SpineEffectsConfig;
   readonly offset?: number;
+  readonly resetPlayer?: boolean;
+  readonly spinePlayerReady?: (player: SpinePlayer) => void;
 };
 
 export const SpineEffectsWidget = ({
   config,
   offset = 1,
+  resetPlayer = false,
   className,
   ...props
 }: Props) => {
@@ -75,6 +78,14 @@ export const SpineEffectsWidget = ({
       spinePlayer.current = null;
     };
   }, [config, resource]);
+
+  useEffect(() => {
+    if (!spinContainer.current || !spinePlayer.current || !resetPlayer) {
+      return;
+    }
+
+    spinePlayer.current.dispose();
+  }, [resetPlayer]);
 
   return (
     <div
