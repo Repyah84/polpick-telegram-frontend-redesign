@@ -34,13 +34,10 @@
   left: 50%;
 
   translate: -50% 0;
-}
 
-.heroUpgrade {
-  position: absolute !important;
-  left: 50%;
-
-  translate: -50% 0;
+  &[is-visible="false"] {
+    visibility: hidden;
+  }
 }
 
 .action {

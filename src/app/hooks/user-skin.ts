@@ -12,22 +12,26 @@ export const useUserSkin = () => {
   }
 
   const { userSkin, setUserSkin } = context;
-  const [bufferUserSkin, setBufferUserSkin] = useState<Astronaut | null>(null);
+  const [userSkinCash, setUserSkinCash] = useState<Astronaut | null>(null);
 
   useEffect(() => {
-    if (userSkin !== null && bufferUserSkin === null) {
-      setBufferUserSkin(userSkin);
+    if (userSkin !== null && userSkinCash === null) {
+      setUserSkinCash(userSkin);
     }
-  }, [userSkin, bufferUserSkin]);
+  }, [userSkin, userSkinCash]);
 
   const astronautCollect = () =>
     astronautCollectReward().then((astronaut) => {
       hasUserSkin(astronaut, updateUserSkin, upgradeBufferUserSkin);
+
+      return astronaut;
     });
 
   const astronautUpgrade = () =>
     astronautUpgradeLevel().then((astronaut) => {
       hasUserSkin(astronaut, updateUserSkin, upgradeBufferUserSkin);
+
+      return astronaut;
     });
 
   const updateUserSkin = (value: Astronaut) => {
@@ -38,7 +42,7 @@ export const useUserSkin = () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { level, ...data } = value;
 
-    setBufferUserSkin((state) => {
+    setUserSkinCash((state) => {
       if (state === null) {
         return value;
       }
@@ -58,7 +62,7 @@ export const useUserSkin = () => {
 
   return {
     userSkin,
-    bufferUserSkin,
+    userSkinCash,
     astronautCollect,
     astronautUpgrade,
     setUserSkin,
