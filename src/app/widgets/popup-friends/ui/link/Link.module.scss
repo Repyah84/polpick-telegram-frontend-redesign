@@ -24,7 +24,11 @@
   padding: 8px 16px;
 
   span {
-    color: #4f80ff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+
+    color: var(--polpick-color-primary-xxs);
 
     @include mixins.fontBangers(14px);
   }

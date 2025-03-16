@@ -11,11 +11,13 @@ import { WithdrawBody } from "../types/withdraw/withdraw-body";
 import { useWithdraw } from "./withdraw";
 
 export const useWallet = () => {
-  const { state } = useLocation();
-  const { userData } = useUserInfo();
-  const { openPopup } = usePopup();
   const wallet = useTonWallet();
+
+  const { state } = useLocation();
+
+  const { userData } = useUserInfo();
   const { astronautWithdrawConfig } = useWithdraw();
+  const { openPopup } = usePopup();
 
   const withdrawResult = async (dto: WithdrawBody) => {
     const result = await withdrawUsdt(dto);
@@ -65,7 +67,7 @@ export const useWallet = () => {
     return () => {
       clearTimeout(timer);
     };
-  }, [state]);
+  }, [state, astronautWithdrawConfig, wallet]);
 
   return { wallet };
 };

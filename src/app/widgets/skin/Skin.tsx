@@ -18,6 +18,8 @@ import { SpineAnimationSourceData } from "../../types/spine-animations/animation
 
 import style from "./Skin.module.scss";
 
+//will remove
+
 type Props = DetailedHTMLProps<
   HTMLAttributes<HTMLDivElement>,
   HTMLDivElement
