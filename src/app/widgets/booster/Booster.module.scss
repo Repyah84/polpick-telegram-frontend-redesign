@@ -41,6 +41,8 @@
 }
 
 .boosterName {
+  text-align: center;
+
   @include mixins.fontBangers(10px);
 }
 

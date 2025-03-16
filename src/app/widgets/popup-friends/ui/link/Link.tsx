@@ -1,8 +1,9 @@
 import { useClipboard } from "../../../../hooks/clipboard";
+import styles from "./Link.module.scss";
 
 import chain from "../../../../../assets/img/svg/chain.svg";
 
-import styles from "./Link.module.scss";
+import { ButtonIconComponent } from "../../../../components/button-icon/ButtonIcon";
 
 interface LinkProps {
   text: string | null;
@@ -25,7 +26,13 @@ export const Link = ({ text, url }: LinkProps) => {
       <div className={styles.link}>
         <span>{text}</span>
 
-        <img src={chain} alt="chain" onClick={onImageCopyClick} />
+        <ButtonIconComponent
+          btnType="inline"
+          btnSize="content"
+          onClick={onImageCopyClick}
+        >
+          <img src={chain} alt="chain" />
+        </ButtonIconComponent>
       </div>
     </div>
   );
