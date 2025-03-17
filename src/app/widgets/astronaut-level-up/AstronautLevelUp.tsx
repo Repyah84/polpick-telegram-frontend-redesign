@@ -95,6 +95,27 @@ export const AstronautLevelUpWidget = ({
   };
 
   const createEvent = (scene: Phaser.Scene) => {
+    const textureHero = scene.spine.getAtlas("hero-atlas").pages[0].texture;
+
+    if (textureHero !== null) {
+      textureHero.setFilters(
+        spine.TextureFilter.MipMapLinearLinear,
+        spine.TextureFilter.MipMapLinearLinear
+      );
+    }
+
+    if (!hasMaxLevel) {
+      const textureHeroNext = scene.spine.getAtlas("hero-next-level-atlas")
+        .pages[0].texture;
+
+      if (textureHeroNext !== null) {
+        textureHeroNext.setFilters(
+          spine.TextureFilter.MipMapLinearLinear,
+          spine.TextureFilter.MipMapLinearLinear
+        );
+      }
+    }
+
     if (scene !== undefined && scene instanceof AstronautLevelUp) {
       const { hero, effectsSmoke, effects } = scene;
 
@@ -182,8 +203,6 @@ export const AstronautLevelUpWidget = ({
   };
 
   useEffect(() => {
-    console.log(skinLevel);
-
     if (phaserContainer.current === null) {
       return;
     }
@@ -196,7 +215,6 @@ export const AstronautLevelUpWidget = ({
       type: Phaser.AUTO,
       scene: [astronaut],
       transparent: true,
-      antialias: true,
       parent: phaserContainer.current,
       callbacks: {
         postBoot: (game: Phaser.Game) => {

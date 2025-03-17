@@ -85,6 +85,15 @@ export const AstronautWidget = ({
   };
 
   const createEvent = (scene: Phaser.Scene) => {
+    const texture = scene.spine.getAtlas("hero-atlas").pages[0].texture;
+
+    if (texture !== null) {
+      texture.setFilters(
+        spine.TextureFilter.MipMapLinearLinear,
+        spine.TextureFilter.MipMapLinearLinear
+      );
+    }
+
     if (scene !== undefined && scene instanceof Astronaut) {
       const { hero } = scene;
 
@@ -214,7 +223,6 @@ export const AstronautWidget = ({
       type: Phaser.AUTO,
       scene: [astronaut],
       transparent: true,
-      antialias: true,
       parent: phaserContainer.current,
       callbacks: {
         postBoot: (game: Phaser.Game) => {
