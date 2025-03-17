@@ -43,8 +43,8 @@ export const BuildLevelUpPage = () => {
       setIsPending(true);
 
       astronautCollect()
-        .then(() => {
-          if (userSkinCash.level === userSkinCash.maxLevel) {
+        .then((response) => {
+          if (response === null || userSkinCash.level === userSkinCash.maxLevel) {
             return;
           }
 
