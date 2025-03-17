@@ -5,7 +5,7 @@ export const FlagLine = forwardRef<SVGSVGElement, { isFinish?: boolean }>(
     return (
       <svg
         ref={ref}
-        y={0}
+        y={12}
         width="260"
         height="190"
         viewBox="0 0 220 220"
