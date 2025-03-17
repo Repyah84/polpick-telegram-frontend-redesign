@@ -6,8 +6,8 @@ import { EnergyEmptyUi } from "./ui/energy-empty/EnergyEmpty";
 import { ChartLayout } from "./ui/layout/Layout";
 import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { Bets } from "./ui/bets/Bets";
-import { ChartComponent } from "./ui/chart/Chart";
 import { useLottie } from "../../hooks/lottie";
+import { Chart } from "./ui/chart/Chart";
 
 import style from "./Predict.module.scss";
 
@@ -44,6 +44,7 @@ export const PredictPage = () => {
         <div className={style.graphLayout}>
           <div className={style.chartLayout}>
             <ChartLayout />
+            <div className={style.blur}></div>
           </div>
 
           {isGameRun !== null && (
@@ -55,16 +56,17 @@ export const PredictPage = () => {
             className={style.chartContainer}
           >
             {realtimeData.length > 0 && userInfoState && (
-              <ChartComponent
-                gameEndDelay={500}
-                time={gameTime}
-                price={price}
+              <Chart
                 data={realtimeData}
-                game={isGameRun}
+                height={200}
                 isBlur={
                   win !== null ||
                   (userInfoState.energy < 1 && isGameRun === null)
                 }
+                isGameRun={isGameRun !== null}
+                game={isGameRun}
+                gameEndDelay={500}
+                price={price}
               />
             )}
           </div>

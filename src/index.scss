@@ -49,15 +49,3 @@ h5,
 p {
   margin: 0;
 }
-
-.apexcharts-series {
-  path {
-    stroke: var(--polpick-chart-color);
-
-    transition: stroke 100ms;
-  }
-}
-
-.apexcharts-line-series.apexcharts-plot-series {
-  transform: translateX(-50px);
-}
