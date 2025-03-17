@@ -22,6 +22,7 @@ type Props = DetailedHTMLProps<
   readonly delay?: number;
   readonly addAnimation: AstronautAnimations | null;
   readonly animationEnd?: (entry: spine.TrackEntry) => void;
+  readonly isReadyToUpdate?: () => void;
 };
 
 export const AstronautLevelUpWidget = ({
@@ -33,6 +34,7 @@ export const AstronautLevelUpWidget = ({
   delay = 450,
   className,
   animationEnd,
+  isReadyToUpdate,
   ...props
 }: Props) => {
   const phaserContainer = useRef<HTMLDivElement | null>(null);
@@ -132,6 +134,10 @@ export const AstronautLevelUpWidget = ({
       }
 
       setSkin(SKIN_LEVEL_UPGRADE_CONFIG[level][skinLevel], hero);
+
+      if (isReadyToUpdate !== undefined) {
+        isReadyToUpdate();
+      }
     }
   };
 

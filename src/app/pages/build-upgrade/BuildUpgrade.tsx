@@ -19,13 +19,13 @@ export const BuildUpgradePage = () => {
   const { userSkinCash, astronautUpgrade } = useUserSkin();
 
   const [isPending, setIsPending] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
+  const [readyToUpdate, setReadyToUpdate] = useState(false);
 
   const [nextAnimation, setNextAnimation] =
     useState<null | AstronautAnimations>(null);
 
   const onButtonClick = () => {
-    if (isPending) {
+    if (isPending || !readyToUpdate) {
       return;
     }
 
@@ -58,18 +58,22 @@ export const BuildUpgradePage = () => {
     });
   };
 
-  const animationEnd = (entry: TrackEntry) => {
-    setNextAnimation(null);
-
+  const animationComplete = (entry: TrackEntry) => {
     if (entry.animation === null) {
       return;
     }
 
     if (entry.animation.name === PolpickSpineAnimations.FLY) {
-      setIsVisible(false);
-
       upgradeSkinLevelComplete();
     }
+  };
+
+  const animationEnd = () => {
+    setNextAnimation(null);
+  };
+
+  const isReadyToUpdate = () => {
+    setReadyToUpdate(true);
   };
 
   return (
@@ -85,12 +89,13 @@ export const BuildUpgradePage = () => {
 
           <div className={style.content}>
             <AstronautWidget
-              is-visible={isVisible.toString()}
               level={userSkinCash.level}
               skinLevel={userSkinCash.skinLevel}
               addAnimation={nextAnimation}
               className={style.hero}
               animationEnd={animationEnd}
+              animationComplete={animationComplete}
+              isReadyToUpdate={isReadyToUpdate}
             />
 
             {userSkinCash.nextStepInfo && (

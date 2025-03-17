@@ -63,13 +63,8 @@ export class AstronautLevelUp extends Phaser.Scene {
   }
 
   public create() {
-    console.log("create");
-
     this.hero = this.add.spine(X, Y, "hero-data", "hero-atlas");
     this.hero.setScale(0.19);
-
-    console.log("animationStateData", this.hero.animationStateData);
-    console.log("this._effects", this.hero);
 
     if (!this.hasNextLevel) {
       this.heroNextLevel = this.make.spine({

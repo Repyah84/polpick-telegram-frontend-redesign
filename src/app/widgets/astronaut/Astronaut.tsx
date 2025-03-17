@@ -8,6 +8,7 @@ import { PolpickSpineAnimations } from "../../types/spine-animations/animations"
 import { SKIN_LEVEL_UPGRADE_CONFIG } from "../../configs/spine-skin-level-upgrade";
 import { SpineAnimationEffects } from "../../types/spine-animations/animation-effects";
 import { AstronautAnimations } from "../../types/spine-animations/animations-type";
+import { ANIMATION_UPDATE_SKINS_EFFECTS_CONFIG } from "../../configs/spine-effects";
 
 import style from "./Astronaut.module.scss";
 
@@ -20,6 +21,8 @@ type Props = DetailedHTMLProps<
   readonly addAnimation: AstronautAnimations | null;
   readonly delay?: number;
   readonly animationEnd?: (entry: spine.TrackEntry) => void;
+  readonly animationComplete?: (entry: spine.TrackEntry) => void;
+  readonly isReadyToUpdate?: () => void;
 };
 
 export const AstronautWidget = ({
@@ -29,11 +32,19 @@ export const AstronautWidget = ({
   delay = 450,
   className,
   animationEnd,
+  isReadyToUpdate,
+  animationComplete,
   ...props
 }: Props) => {
   const phaserContainer = useRef<HTMLDivElement | null>(null);
   const phaser = useRef<Phaser.Game | null>(null);
   const currentSkinLevel = useRef<number>(skinLevel);
+
+  const animationCompleteEvent = (entry: spine.TrackEntry) => {
+    if (animationComplete !== undefined) {
+      animationComplete(entry);
+    }
+  };
 
   const animationEndEvent = (entry: spine.TrackEntry) => {
     if (animationEnd !== undefined) {
@@ -57,12 +68,6 @@ export const AstronautWidget = ({
     if (animationName === PolpickSpineAnimations.UPGRADE) {
       setSkin(SKIN_LEVEL_UPGRADE_CONFIG[level][currentSkinLevel.current], hero);
     }
-
-    if (animationName === PolpickSpineAnimations.FLY) {
-      hero.animationState.clearTracks();
-
-      hero.destroy();
-    }
   };
 
   const setSkin = (skinName: string, game: spine.SpineGameObject) => {
@@ -85,6 +90,7 @@ export const AstronautWidget = ({
 
       hero.animationState.addListener({
         end: animationEndEvent,
+        complete: animationCompleteEvent,
       });
 
       hero.animationState.addAnimation(0, PolpickSpineAnimations.IDLE, true);
@@ -93,6 +99,10 @@ export const AstronautWidget = ({
         SKIN_LEVEL_UPGRADE_CONFIG[level][currentSkinLevel.current];
 
       setSkin(skinName, hero);
+
+      if (isReadyToUpdate !== undefined) {
+        isReadyToUpdate();
+      }
     }
   };
 
@@ -111,19 +121,56 @@ export const AstronautWidget = ({
       return null;
     }
 
-    const hero = scene.hero;
-    const effectUpgrade = scene.effects;
+    const { hero, effects, starEffectOne, starEffectTwo } = scene;
 
     hero.animationState.setAnimation(0, PolpickSpineAnimations.UPGRADE, false);
     hero.animationState.addAnimation(0, PolpickSpineAnimations.IDLE, true);
 
-    effectUpgrade.animationState.setEmptyAnimation(0);
-    effectUpgrade.animationState.addAnimation(
+    effects.animationState.setEmptyAnimation(0);
+    effects.animationState.addAnimation(
       0,
       SpineAnimationEffects.UPGRADE_EFFECT,
       false,
       0.7
     );
+
+    const skinName = SKIN_LEVEL_UPGRADE_CONFIG[level][currentSkinLevel.current];
+
+    const starsPosition = ANIMATION_UPDATE_SKINS_EFFECTS_CONFIG[skinName];
+
+    starEffectTwo.animationState.setEmptyAnimation(0);
+    starEffectOne.animationState.setEmptyAnimation(0);
+
+    if (starsPosition?.starFris) {
+      const { X, Y, scale } = starsPosition.starFris;
+
+      starEffectOne.animationState.addAnimation(
+        0,
+        SpineAnimationEffects.STAR_EFFECT,
+        true,
+        0.8
+      );
+
+      starEffectOne.animationState.addEmptyAnimation(0, 0, 2.4);
+
+      starEffectOne.setPosition(X, Y);
+      starEffectOne.setScale(scale);
+    }
+
+    if (starsPosition?.starSecond) {
+      const { X, Y, scale } = starsPosition.starSecond;
+
+      starEffectTwo.animationState.addAnimation(
+        0,
+        SpineAnimationEffects.STAR_EFFECT,
+        true,
+        0.8
+      );
+      starEffectTwo.animationState.addEmptyAnimation(0, 0, 2.4);
+
+      starEffectTwo.setPosition(X, Y);
+      starEffectTwo.setScale(scale);
+    }
 
     return scene;
   };
@@ -144,7 +191,6 @@ export const AstronautWidget = ({
       0.2
     );
     hero.animationState.addAnimation(0, PolpickSpineAnimations.FLY, false, 3);
-    hero.animationState.addEmptyAnimation(0);
 
     effectSmoke.animationState.setEmptyAnimation(0);
     effectSmoke.animationState.addAnimation(
@@ -205,6 +251,7 @@ export const AstronautWidget = ({
       if (scene instanceof Astronaut && scene.hero) {
         scene.hero.animationState.removeListener({
           end: animationEndEvent,
+          complete: animationCompleteEvent,
         });
       }
 
@@ -215,7 +262,7 @@ export const AstronautWidget = ({
   }, []);
 
   useEffect(() => {
-    if (addAnimation === null) {
+    if (addAnimation === null || phaser.current === null) {
       return;
     }
 

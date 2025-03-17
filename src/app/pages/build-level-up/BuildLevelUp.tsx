@@ -23,6 +23,7 @@ export const BuildLevelUpPage = () => {
   const [isPending, setIsPending] = useState(false);
   const [nextAnimation, setNextAnimation] =
     useState<null | AstronautAnimations>(null);
+  const [readyToUpdate, setReadyToUpdate] = useState(false);
 
   const startAnimation = animationState?.isLanding
     ? PolpickSpineAnimations.LENDING
@@ -34,7 +35,11 @@ export const BuildLevelUpPage = () => {
     userSkinCash.maxLevelSkin === userSkinCash.skinLevel;
 
   const onButtonClick = () => {
-    if (userSkinCash && userSkinCash.hasUpgrade && !isPending) {
+    if (!readyToUpdate || isPending) {
+      return;
+    }
+
+    if (userSkinCash && userSkinCash.hasUpgrade) {
       setIsPending(true);
 
       astronautCollect()
@@ -59,6 +64,10 @@ export const BuildLevelUpPage = () => {
     setNextAnimation(null);
   };
 
+  const isReadyToUpdate = () => {
+    setReadyToUpdate(true);
+  };
+
   return (
     <div className={style.buildLevelUpPage}>
       {userSkinCash && (
@@ -78,6 +87,7 @@ export const BuildLevelUpPage = () => {
               skinLevel={userSkinCash.skinLevel}
               hasMaxLevel={userSkinCash.level === userSkinCash.maxLevel}
               animationEnd={animationEnd}
+              isReadyToUpdate={isReadyToUpdate}
             />
 
             <BuildLevelUpRewards
@@ -87,6 +97,7 @@ export const BuildLevelUpPage = () => {
 
             <div className={style.action}>
               <ButtonBigComponent
+                disabled={!readyToUpdate}
                 onClick={onButtonClick}
                 buttonColor="accept"
                 buttonContent={

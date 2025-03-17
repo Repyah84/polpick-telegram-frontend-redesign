@@ -43,13 +43,8 @@ export class Astronaut extends Phaser.Scene {
   }
 
   public create() {
-    console.log("create");
-
     this.hero = this.add.spine(X, Y, "hero-data", "hero-atlas");
     this.hero.setScale(0.15);
-
-    console.log("animationStateData", this.hero.animationStateData);
-    console.log("this._effects", this.hero);
 
     this.effects = this.add.spine(X, Y, "effects-data", "effects-atlas");
     this.effects.setScale(0.17);
@@ -58,24 +53,14 @@ export class Astronaut extends Phaser.Scene {
     this.effectsSmoke.setScale(0.3);
     this.effectsSmoke.animationState.timeScale = 0.4;
 
-    this.starEffectOne = this.add.spine(
-      100,
-      300,
-      "effects-data",
-      "effects-atlas"
-    );
+    this.starEffectOne = this.add.spine(X, Y, "effects-data", "effects-atlas");
     this.starEffectOne.animationState.setEmptyAnimation(0);
     this.starEffectOne.setScale(0.3);
-    this.starEffectOne.animationState.timeScale = 0.4;
+    this.starEffectOne.animationState.timeScale = 0.8;
 
-    this.starEffectTwo = this.add.spine(
-      250,
-      300,
-      "effects-data",
-      "effects-atlas"
-    );
+    this.starEffectTwo = this.add.spine(X, Y, "effects-data", "effects-atlas");
     this.starEffectTwo.animationState.setEmptyAnimation(0);
     this.starEffectTwo.setScale(0.3);
-    this.starEffectTwo.animationState.timeScale = 0.4;
+    this.starEffectTwo.animationState.timeScale = 0.8;
   }
 }
