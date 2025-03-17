@@ -42,9 +42,10 @@ export const PredictPage = () => {
     <div className={style.predictPage}>
       <div className={style.wrapper}>
         <div className={style.graphLayout}>
+          <div className={style.blur}></div>
+
           <div className={style.chartLayout}>
             <ChartLayout />
-            <div className={style.blur}></div>
           </div>
 
           {isGameRun !== null && (
