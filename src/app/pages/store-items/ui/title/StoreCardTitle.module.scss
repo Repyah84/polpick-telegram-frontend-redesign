@@ -6,7 +6,7 @@
   justify-content: center;
   flex-wrap: wrap;
 
-  @include mixins.fontBangers(14px);
+  @include mixins.fontBangers(12px);
 }
 
 .titlePart {
