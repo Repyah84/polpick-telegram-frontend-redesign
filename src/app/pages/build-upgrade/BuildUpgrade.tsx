@@ -85,6 +85,7 @@ export const BuildUpgradePage = () => {
             progress={userSkinCash.progress}
             nextStepInfo={userSkinCash.nextStepInfo}
             maxLevel={userSkinCash.maxLevel === userSkinCash.level}
+            level={userSkinCash.level}
           />
 
           <div className={style.content}>

@@ -2,6 +2,7 @@ import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { ProgressBarComponent } from "../../../../components/progress-bar/ProgressBar";
 import { NextStepInfo } from "../../../../types/astronaut/astronaut";
+import { BUILD_AVATAR_NAME_CONFIG } from "../../../../configs/build-avatar-name";
 
 import meteorImage from "../../../../../assets/img/svg/meteor.svg";
 
@@ -14,18 +15,20 @@ type Props = DetailedHTMLProps<
   readonly progress: number;
   readonly nextStepInfo: NextStepInfo | null;
   readonly maxLevel: boolean;
+  readonly level: number;
 };
 
 export const BuildProgress = ({
   progress,
   nextStepInfo,
   maxLevel,
+  level,
   className,
   ...props
 }: Props) => {
   return (
     <div className={mergeClassNames(style.buildProgress, className)} {...props}>
-      <span>Astronaut</span>
+      <span>{BUILD_AVATAR_NAME_CONFIG[level]}</span>
 
       <ProgressBarComponent
         progressColor="levelUp"
