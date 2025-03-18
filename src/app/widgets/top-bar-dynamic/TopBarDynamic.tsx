@@ -20,7 +20,8 @@ export const TopBarDynamic = memo(({ className, ...props }: Props) => {
       pathname.includes("leaderboard") ||
       pathname === "/predict" ||
       pathname === "/wallet" ||
-      pathname.includes("build")
+      pathname.includes("build") ||
+      pathname === "/"
     ) {
       return (
         <MeteorWidget
@@ -46,7 +47,11 @@ export const TopBarDynamic = memo(({ className, ...props }: Props) => {
       );
     }
 
-    if (pathname === "/predict" || pathname.includes("build")) {
+    if (
+      pathname === "/predict" ||
+      pathname.includes("build") ||
+      pathname === "/"
+    ) {
       return (
         <RocketWidget
           className={style.topBarItem}
