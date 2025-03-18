@@ -4,21 +4,20 @@ import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
 import { SkinContextProvider } from "../../providers/skin";
-import { EffectsContextProvider } from "../../providers/effects";
 
 import style from "./Build.module.scss";
 
 const BuildPageContent = () => {
   const navigate = useNavigate();
 
-  const { bufferUserSkin } = useUserSkin();
+  const { userSkinCash } = useUserSkin();
 
   useEffect(() => {
-    if (bufferUserSkin === null) {
+    if (userSkinCash === null) {
       return;
     }
 
-    const { hasUpgrade } = bufferUserSkin;
+    const { hasUpgrade } = userSkinCash;
 
     let link = `/${PolPickPages.BUILD}/${PolPickPages.BUILD_UPGRADE}`;
 
@@ -27,7 +26,7 @@ const BuildPageContent = () => {
     }
 
     navigate(link);
-  }, [bufferUserSkin]);
+  }, [userSkinCash]);
 
   return (
     <div className={style.buildPage}>
@@ -39,9 +38,7 @@ const BuildPageContent = () => {
 export const BuildPage = () => {
   return (
     <SkinContextProvider>
-      <EffectsContextProvider>
-        <BuildPageContent />
-      </EffectsContextProvider>
+      <BuildPageContent />
     </SkinContextProvider>
   );
 };

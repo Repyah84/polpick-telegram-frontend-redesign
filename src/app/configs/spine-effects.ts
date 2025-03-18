@@ -1,212 +1,88 @@
-import { SpinePlayer } from "@esotericsoftware/spine-player";
 import { PolpickSpineSkins } from "../types/spine-animations/skins";
-import { SpineEffectsConfig } from "../widgets/spine-effects/SpineEffects";
-import { PolpickSpineAnimations } from "../types/spine-animations/animations";
-import { SpineAnimationEffects } from "../types/spine-animations/animation-effects";
 
-export type SpineAnimationEffectsDataType =
-  | "upgrade"
-  | "starFris"
-  | "starSecond"
-  | "lending"
-  | "levelUp";
+export type SpineAnimationEffectsDataType = "starFris" | "starSecond";
 
-export interface SpineAnimationEffectsDataConfig {
-  readonly config: SpineEffectsConfig;
-  readonly size?: number;
+export interface SpineEffectsConfig {
+  readonly X: number;
+  readonly Y: number;
+  readonly scale: number;
 }
 
 export type SpineAnimationEffectsData = Partial<
-  Record<SpineAnimationEffectsDataType, SpineAnimationEffectsDataConfig>
+  Record<SpineAnimationEffectsDataType, SpineEffectsConfig>
 >;
 
-const viewportUpgradeStarsEffectSuccess = (player: SpinePlayer) => {
-  const animationName: SpineAnimationEffects = "star_effect";
-
-  const trackEntry = player.animationState?.setAnimation(
-    0,
-    animationName,
-    true
-  );
-
-  if (trackEntry === undefined) {
-    return;
-  }
-
-  trackEntry.timeScale = 0.7;
-};
-
-const viewportUpgradeEffect: SpineAnimationEffectsDataConfig = {
-  config: {
-    viewport: { padBottom: "-50%", padLeft: "15%" },
-    success: (player: SpinePlayer) => {
-      const animationName: SpineAnimationEffects = "upgrade_effect";
-
-      player.animationState?.setAnimation(0, animationName, false);
-    },
-  },
-};
-
 const helmetUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "5%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.8,
+    X: 220,
+    Y: 365,
+    scale: 0.35,
   },
 };
 
 const trousesUgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "-20%", padRight: "10%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.4,
+    X: 220,
+    Y: 450,
+    scale: 0.3,
   },
 };
 
 const bodyUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "5%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.3,
+    X: 220,
+    Y: 385,
+    scale: 0.25,
   },
 };
 
 const gloversUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "35%", padLeft: "-25%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
+    X: 190,
+    Y: 350,
+    scale: 0.18,
   },
   starSecond: {
-    config: {
-      viewport: { padBottom: "50%", padRight: "-80%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.1,
+    X: 270,
+    Y: 325,
+    scale: 0.18,
   },
 };
 
 const anteneUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "20%", padLeft: "-40%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.7,
+    X: 160,
+    Y: 300,
+    scale: 0.25,
   },
 };
 
 const backpackUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "20%", padLeft: "-30%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.3,
-  },
-};
-
-const bodyCloversUpdate: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
-  starFris: {
-    config: {
-      viewport: { padBottom: "70%", padLeft: "130%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-  },
-  starSecond: {
-    config: {
-      viewport: { padBottom: "35%", padRight: "35%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
+    X: 180,
+    Y: 385,
+    scale: 0.25,
   },
 };
 
 const tailUpgrade: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "-20%", padLeft: "-40%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.4,
-  },
-};
-
-const lending: SpineAnimationEffectsData = {
-  lending: {
-    config: {
-      viewport: { padBottom: "-160%" },
-      success: (player: SpinePlayer) => {
-        const animationName: SpineAnimationEffects = "smoke_fx";
-
-        const trackEntry = player.animationState?.setAnimation(
-          0,
-          animationName,
-          false
-        );
-
-        if (trackEntry === undefined) {
-          return;
-        }
-
-        trackEntry.timeScale = 0.4;
-      },
-    },
-  },
-};
-
-const levelUp: SpineAnimationEffectsData = {
-  levelUp: {
-    config: {
-      viewport: { padBottom: "-2%", padLeft: "25%" },
-      success: (player: SpinePlayer) => {
-        const animationName: SpineAnimationEffects = "level_up_effect";
-
-        const trackEntry = player.animationState?.setAnimation(
-          0,
-          animationName,
-          false
-        );
-
-        if (trackEntry === undefined) {
-          return;
-        }
-
-        trackEntry.timeScale = 0.4;
-      },
-    },
+    X: 170,
+    Y: 430,
+    scale: 0.25,
   },
 };
 
 const earsUpdate: SpineAnimationEffectsData = {
-  upgrade: viewportUpgradeEffect,
   starFris: {
-    config: {
-      viewport: { padBottom: "55%", padLeft: "-50%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.4,
+    X: 170,
+    Y: 280,
+    scale: 0.22,
   },
   starSecond: {
-    config: {
-      viewport: { padBottom: "80%", padRight: "-40%" },
-      success: viewportUpgradeStarsEffectSuccess,
-    },
-    size: 1.4,
+    X: 240,
+    Y: 245,
+    scale: 0.2,
   },
 };
 
@@ -220,8 +96,8 @@ export const ANIMATION_UPDATE_SKINS_EFFECTS_CONFIG: Partial<
   "6.Antene_Upgrade": anteneUpgrade,
   "7.Helmet_Upgrade_Backpack": backpackUpgrade,
   "1. Trousers upgrade": trousesUgrade,
-  "2. Body upgrade + gloves": bodyCloversUpdate,
-  "3. Helmet upgrade": helmetUpgrade,
+  "2. Body upgrade + gloves": bodyUpgrade,
+  "3. Helmet upgrade": earsUpdate,
   "4. Helmet upgrade": helmetUpgrade,
   "5. Tail": tailUpgrade,
   "6. Backpack": backpackUpgrade,
@@ -233,25 +109,18 @@ export const ANIMATION_UPDATE_SKINS_EFFECTS_CONFIG: Partial<
   "7. Antenna upgrade": earsUpdate,
   "2. Trousers upgrade": trousesUgrade,
   "3. Body and gloves upgrade": bodyUpgrade,
-  "6. Spikes": backpackUpgrade,
+  "6. Spikes": helmetUpgrade,
   "7. Helmet upgrade": helmetUpgrade,
   "5. Glass upgrade": helmetUpgrade,
   "6. Ears upgrade": earsUpdate,
   "7. Backpack upgrade": backpackUpgrade,
   "2. Trousers uograde": trousesUgrade,
   "4, Helmet upgrade": helmetUpgrade,
-  "6. Cloak": earsUpdate,
+  "6. Cloak": backpackUpgrade,
   "5.Helmet upgrade": helmetUpgrade,
   "6.Helmet upgrade": helmetUpgrade,
   "7. Tail": tailUpgrade,
   "5. Helmet upgrade": helmetUpgrade,
   "6. Helmet upgrade": helmetUpgrade,
   "7.Helmet upgrade": helmetUpgrade,
-};
-
-export const ANIMATION_EFFECT_CONFIG: Partial<
-  Record<PolpickSpineAnimations, SpineAnimationEffectsData>
-> = {
-  landing: lending,
-  "level up": levelUp,
 };
