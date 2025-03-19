@@ -3,13 +3,16 @@
   --polpick-popup-animation-slide-in: var(--polpick-animation-slide-in);
   --polpick-popup-animation-slide-out: var(--polpick-animation-slide-out);
 
-  position: fixed;
-
-  display: grid;
-
   overflow: hidden;
 
-  inset: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: var(--polpick-app-height);
+
+  display: grid;
 
   z-index: 12;
 }
