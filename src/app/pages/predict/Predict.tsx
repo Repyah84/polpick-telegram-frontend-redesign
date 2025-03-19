@@ -10,6 +10,7 @@ import { useLottie } from "../../hooks/lottie";
 import { Chart } from "./ui/chart/Chart";
 
 import style from "./Predict.module.scss";
+import { useState } from "react";
 
 const valueIsNotNull = (value: unknown): value is NonNullable<unknown> => {
   return value !== null && value !== undefined;
@@ -17,6 +18,8 @@ const valueIsNotNull = (value: unknown): value is NonNullable<unknown> => {
 
 export const PredictPage = () => {
   const { lottie } = useLottie();
+
+  const [canScroll, setCanScroll] = useState(true);
 
   const {
     win,
@@ -38,8 +41,12 @@ export const PredictPage = () => {
     gameRunUp,
   } = useGame();
 
+  const sliderActive = (active: boolean) => {
+    setCanScroll(!active);
+  };
+
   return (
-    <div className={style.predictPage}>
+    <div className={style.predictPage} can-scroll={canScroll.toString()}>
       <div className={style.wrapper}>
         <div className={style.graphLayout}>
           <div className={style.blur}></div>
@@ -129,6 +136,7 @@ export const PredictPage = () => {
           className={style.bets}
           pointerData={pointerData}
           onBetChange={addBet}
+          isSliderActive={sliderActive}
         />
       </div>
     </div>

@@ -19,6 +19,7 @@ type Props = DetailedHTMLProps<
   readonly pointerData: Pointer[];
   readonly betsHistory: PolPickGame[];
   readonly onBetChange: (value: number) => void;
+  readonly isSliderActive?: (active: boolean) => void;
 };
 
 export const Bets = ({
@@ -27,6 +28,7 @@ export const Bets = ({
   betsHistory,
   onBetChange,
   pointerData,
+  isSliderActive,
   className,
   ...props
 }: Props) => {
@@ -73,6 +75,7 @@ export const Bets = ({
             value={bet}
             pointerData={pointerData}
             onChange={onBetChange}
+            isActive={isSliderActive}
           />
         </div>
       )}
