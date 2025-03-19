@@ -1,3 +1,8 @@
+@use "../../../styles/mixins";
+
+
+
+
 .container {
   --polpick-reward-color: var(--polpick-text-color-white);
 
@@ -6,6 +11,8 @@
 }
 
 .title {
+  @include mixins.fontBangers(11px);
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
