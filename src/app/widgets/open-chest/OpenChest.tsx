@@ -56,21 +56,26 @@ export const OpenChest = ({ stateData }: Props) => {
   const { chestBackground, title } = chestParameters[stateData.chestType];
   const [isLoaded, setIsLoaded] = useState(false);
 
+  const imageLoaded = () => {
+    setIsLoaded(true);
+  };
+
   return (
     <div className={style.chestOpenLayout}>
       <h2 className={style.title}>
         You opened a <br /> {title}
       </h2>
 
-      <div className={style.imageWrapper} is-loaded={isLoaded.toString()}>
+      <div className={style.imageWrapper}>
         <img
           src={stateData?.openUrl}
           alt="chest"
-          onLoad={() => setIsLoaded(true)}
+          onLoad={imageLoaded}
           className={style.chest}
+          is-loaded={isLoaded.toString()}
         />
 
-        <div className={style.chestBgContainer}>
+        <div is-loaded={isLoaded.toString()} className={style.chestBgContainer}>
           <img src={chestBackground} alt="background" />
         </div>
       </div>
