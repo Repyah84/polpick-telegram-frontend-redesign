@@ -15,7 +15,7 @@ import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.s
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
 import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
 import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
-import { useState } from "react";
+import { CSSProperties, useState } from "react";
 
 interface ChestParameters {
   chestBackground: string;
@@ -84,8 +84,16 @@ export const OpenChest = ({ stateData }: Props) => {
         <h3 className={style.subTitle}>your reward is</h3>
 
         <div className={style.rewardList}>
-          {stateData?.rewards?.map((reward) => (
-            <div key={reward.type} className={style.reward}>
+          {stateData?.rewards?.map((reward, index) => (
+            <div
+              style={
+                {
+                  "--polpik-chest-reward-animation-delay": `${index * 200}ms`,
+                } as CSSProperties
+              }
+              key={reward.type}
+              className={style.reward}
+            >
               <img
                 width={44}
                 height={44}

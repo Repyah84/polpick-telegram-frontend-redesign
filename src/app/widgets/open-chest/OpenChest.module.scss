@@ -88,9 +88,12 @@
   align-items: center;
   gap: 4px;
 
+  opacity: 0;
+
   @include mixins.fontBangers(16px);
 
-  animation: polpick-slide-in 500ms forwards;
+  animation: polpick-slide-in 500ms
+    calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
 }
 
 .reward img {
