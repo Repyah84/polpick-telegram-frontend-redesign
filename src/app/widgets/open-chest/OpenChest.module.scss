@@ -1,4 +1,6 @@
 @use "../../.././styles/mixins";
+@use "../../.././styles/animations";
+
 
 .chestOpenLayout {
   overflow: hidden;
@@ -31,6 +33,11 @@
 
   display: flex;
   justify-content: center;
+  opacity: 0;
+
+  &[is-loaded="true"] {
+    animation: polpick-show-in 500ms forwards;
+  }
 }
 
 .chest {
@@ -73,6 +80,8 @@
   gap: 4px;
 
   @include mixins.fontBangers(16px);
+
+  animation: polpick-slide-in 500ms forwards;
 }
 
 .reward img {

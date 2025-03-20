@@ -15,6 +15,7 @@ import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.s
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
 import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
 import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
+import { useState } from "react";
 
 interface ChestParameters {
   chestBackground: string;
@@ -53,6 +54,7 @@ interface Props {
 
 export const OpenChest = ({ stateData }: Props) => {
   const { chestBackground, title } = chestParameters[stateData.chestType];
+  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <div className={style.chestOpenLayout}>
@@ -60,8 +62,13 @@ export const OpenChest = ({ stateData }: Props) => {
         You opened a <br /> {title}
       </h2>
 
-      <div className={style.imageWrapper}>
-        <img src={stateData?.openUrl} alt="chest" className={style.chest} />
+      <div className={style.imageWrapper} is-loaded={isLoaded.toString()}>
+        <img
+          src={stateData?.openUrl}
+          alt="chest"
+          onLoad={() => setIsLoaded(true)}
+          className={style.chest}
+        />
 
         <div className={style.chestBgContainer}>
           <img src={chestBackground} alt="background" />
