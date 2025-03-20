@@ -84,27 +84,28 @@ export const OpenChest = ({ stateData }: Props) => {
         <h3 className={style.subTitle}>your reward is</h3>
 
         <div className={style.rewardList}>
-          {stateData?.rewards?.map((reward, index) => (
-            <div
-              style={
-                {
-                  "--polpik-chest-reward-animation-delay": `${index * 200}ms`,
-                } as CSSProperties
-              }
-              key={reward.type}
-              className={style.reward}
-            >
-              <img
-                width={44}
-                height={44}
-                src={CHEST_REWARDS_IMAGES[reward.type]}
-                alt={reward.type}
-                className={style[reward.type]}
-              />
+          {isLoaded &&
+            stateData?.rewards?.map((reward, index) => (
+              <div
+                style={
+                  {
+                    "--polpik-chest-reward-animation-delay": `${index * 200}ms`,
+                  } as CSSProperties
+                }
+                key={reward.type}
+                className={style.reward}
+              >
+                <img
+                  width={44}
+                  height={44}
+                  src={CHEST_REWARDS_IMAGES[reward.type]}
+                  alt={reward.type}
+                  className={style[reward.type]}
+                />
 
-              <span className={style.rewardTitle}>{reward.amount}</span>
-            </div>
-          ))}
+                <span className={style.rewardTitle}>{reward.amount}</span>
+              </div>
+            ))}
         </div>
       </div>
     </div>
