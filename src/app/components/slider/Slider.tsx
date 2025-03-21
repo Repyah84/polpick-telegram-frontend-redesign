@@ -15,9 +15,10 @@ interface CustomSliderProps {
   readonly min?: number;
   readonly max?: number;
   readonly disabled?: boolean;
-  readonly onChange?: (value: number) => void;
   readonly pointerData: Pointer[];
   readonly value?: number;
+  readonly onChange?: (value: number) => void;
+  readonly isActive?: (active: boolean) => void;
 }
 
 export const SliderComponent = memo(
@@ -28,17 +29,23 @@ export const SliderComponent = memo(
     pointerData,
     value,
     onChange,
+    isActive,
   }: CustomSliderProps) => {
+    const sliderRef = useRef<HTMLDivElement | null>(null);
+    const isDragging = useRef<boolean>(false);
+
     const [sliderValue, setSliderValue] = useState<number>(
       pointerData.find(({ value: v }) => v === value)?.position ||
         pointerData[0].position
     );
 
-    const sliderRef = useRef<HTMLDivElement | null>(null);
+    const onWidgetActive = () => {
+      if (isActive !== undefined) {
+        isActive(true);
+      }
+    };
 
-    const isDragging = useRef<boolean>(false);
-
-    const handleMouseMove = (event: MouseEvent) => {
+    const handleMouseMove = (event: MouseEvent | TouchEvent) => {
       requestAnimationFrame(() => {
         if (!isDragging.current || !sliderRef.current || disabled) {
           return;
@@ -95,6 +102,10 @@ export const SliderComponent = memo(
         return;
       }
 
+      if (isActive !== undefined) {
+        isActive(false);
+      }
+
       isDragging.current = false;
 
       setSliderValue((value) => {
@@ -128,19 +139,17 @@ export const SliderComponent = memo(
       window.addEventListener("mouseup", handleMouseUp);
       window.addEventListener("mousemove", handleMouseMove);
       window.addEventListener("touchend", handleMouseUp);
-      window.addEventListener("touchmove", handleMouseMove as EventListener);
+      window.addEventListener("touchmove", handleMouseMove);
 
       return () => {
         window.removeEventListener("mouseup", handleMouseUp);
         window.removeEventListener("mousemove", handleMouseMove);
         window.removeEventListener("touchend", handleMouseUp);
-        window.removeEventListener(
-          "touchmove",
-          handleMouseMove as EventListener
-        );
+        window.removeEventListener("touchmove", handleMouseMove);
       };
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    const position = ((max - sliderValue) / (max - min)) * -100;
 
     return (
       <div
@@ -150,34 +159,40 @@ export const SliderComponent = memo(
         onMouseDown={handleMouseDown}
         onTouchStart={handleMouseDown}
       >
+        <div className={style.lineContainer}>
+          <div
+            style={{
+              translate: `${position}% 0`,
+            }}
+            className={style.line}
+          />
+        </div>
+
         <div
+          className={style.thumbContainer}
           style={{
-            right: `${
-              sliderValue === pointerData[pointerData.length - 1].position
-                ? 0
-                : ((max - sliderValue) / (max - min)) * 100
-            }%`,
+            translate: `${position}% 0`,
           }}
-          className={style.line}
-        />
-
-        <div
-          className={style.customSliderThumb}
-          style={{ left: `${((sliderValue - min) / (max - min)) * 100}%` }}
         >
-          <div className={style.customSliderThumbWidget}>
-            <ImageWrapper
-              width={20}
-              height={20}
-              top={-6}
-              right={-2}
-              bottom={0}
-              left={-6}
+          <div className={style.customSliderThumb}>
+            <div
+              onTouchStart={onWidgetActive}
+              onMouseDown={onWidgetActive}
+              className={style.customSliderThumbWidget}
             >
-              <img src={coinSvg} />
-            </ImageWrapper>
+              <ImageWrapper
+                width={20}
+                height={20}
+                top={-6}
+                right={-2}
+                bottom={0}
+                left={-6}
+              >
+                <img src={coinSvg} />
+              </ImageWrapper>
 
-            {value}
+              {value}
+            </div>
           </div>
         </div>
 
