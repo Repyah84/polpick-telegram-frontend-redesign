@@ -1,4 +1,5 @@
 @use "../../.././styles/mixins";
+@use "../../.././styles/animations";
 
 .chestOpenLayout {
   overflow: hidden;
@@ -38,16 +39,31 @@
 
   object-fit: cover;
 
+  opacity: 0;
+
   z-index: 2;
+
+  &[is-loaded="true"] {
+    animation: polpick-show-in 500ms forwards linear;
+  }
 }
 
 .chestBgContainer {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1;
+
   width: 100%;
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0;
+
+  z-index: 1;
+
+  &[is-loaded="true"] {
+    animation: polpick-fade-in 300ms forwards;
+  }
 }
 
 .rewardContainer {
@@ -72,7 +88,12 @@
   align-items: center;
   gap: 4px;
 
+  opacity: 0;
+
   @include mixins.fontBangers(16px);
+
+  animation: polpick-slide-in 500ms
+    calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
 }
 
 .reward img {

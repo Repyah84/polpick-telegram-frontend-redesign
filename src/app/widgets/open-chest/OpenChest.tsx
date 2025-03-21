@@ -15,6 +15,7 @@ import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.s
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
 import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
 import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
+import { CSSProperties, useState } from "react";
 
 interface ChestParameters {
   chestBackground: string;
@@ -53,6 +54,11 @@ interface Props {
 
 export const OpenChest = ({ stateData }: Props) => {
   const { chestBackground, title } = chestParameters[stateData.chestType];
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const imageLoaded = () => {
+    setIsLoaded(true);
+  };
 
   return (
     <div className={style.chestOpenLayout}>
@@ -61,9 +67,15 @@ export const OpenChest = ({ stateData }: Props) => {
       </h2>
 
       <div className={style.imageWrapper}>
-        <img src={stateData?.openUrl} alt="chest" className={style.chest} />
+        <img
+          src={stateData?.openUrl}
+          alt="chest"
+          onLoad={imageLoaded}
+          className={style.chest}
+          is-loaded={isLoaded.toString()}
+        />
 
-        <div className={style.chestBgContainer}>
+        <div is-loaded={isLoaded.toString()} className={style.chestBgContainer}>
           <img src={chestBackground} alt="background" />
         </div>
       </div>
@@ -72,19 +84,28 @@ export const OpenChest = ({ stateData }: Props) => {
         <h3 className={style.subTitle}>your reward is</h3>
 
         <div className={style.rewardList}>
-          {stateData?.rewards?.map((reward) => (
-            <div key={reward.type} className={style.reward}>
-              <img
-                width={44}
-                height={44}
-                src={CHEST_REWARDS_IMAGES[reward.type]}
-                alt={reward.type}
-                className={style[reward.type]}
-              />
+          {isLoaded &&
+            stateData?.rewards?.map((reward, index) => (
+              <div
+                style={
+                  {
+                    "--polpik-chest-reward-animation-delay": `${index * 200}ms`,
+                  } as CSSProperties
+                }
+                key={reward.type}
+                className={style.reward}
+              >
+                <img
+                  width={44}
+                  height={44}
+                  src={CHEST_REWARDS_IMAGES[reward.type]}
+                  alt={reward.type}
+                  className={style[reward.type]}
+                />
 
-              <span className={style.rewardTitle}>{reward.amount}</span>
-            </div>
-          ))}
+                <span className={style.rewardTitle}>{reward.amount}</span>
+              </div>
+            ))}
         </div>
       </div>
     </div>
