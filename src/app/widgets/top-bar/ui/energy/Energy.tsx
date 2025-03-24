@@ -31,6 +31,7 @@ export const Energy = ({
 
   const progress =
     currentEnergy > maxEnergy ? 100 : (currentEnergy / maxEnergy) * 100;
+  const isShowTimer = maxEnergy > currentEnergy;
 
   return (
     <div className={mergeClassNames(style.energy, className)} {...props}>
@@ -44,11 +45,16 @@ export const Energy = ({
 
             <div className={style.energyContainer}>
               <div className={style.top}>
-                <div className={style.time}>
-                  {m}:{s}
-                </div>
+                {isShowTimer && (
+                  <div className={style.time}>
+                    {m}:{s}
+                  </div>
+                )}
 
-                <span className={style.progressValue}>
+                <span
+                  is-show-timer={isShowTimer.toString()}
+                  className={style.progressValue}
+                >
                   <CountAnimation duration={2000} value={currentEnergy} />/
                   {maxEnergy}
                 </span>

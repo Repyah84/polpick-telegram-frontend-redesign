@@ -64,6 +64,7 @@
 
 .progressValue {
   padding-right: 1px;
+  margin-left: 5px;
 
   display: inline-flex;
   align-items: center;
@@ -72,6 +73,10 @@
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  &[is-show-timer="false"] {
+    margin-left: 4px
+  }
 
   @include mixins.fontBangers(14px);
 }
