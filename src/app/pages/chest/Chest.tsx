@@ -75,9 +75,9 @@ export const ChestPage = () => {
       return;
     }
 
-    setIsRoll(true);
-
     if (chestAmountAndPrice.amount > 0) {
+      setIsRoll(true);
+
       onRoll();
 
       return;
