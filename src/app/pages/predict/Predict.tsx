@@ -7,10 +7,10 @@ import { ChartLayout } from "./ui/layout/Layout";
 import { EarnPageTimerUi } from "./ui/timer/Timer";
 import { Bets } from "./ui/bets/Bets";
 import { useLottie } from "../../hooks/lottie";
+import { useState } from "react";
 import { Chart } from "./ui/chart/Chart";
 
 import style from "./Predict.module.scss";
-import { useState } from "react";
 
 const valueIsNotNull = (value: unknown): value is NonNullable<unknown> => {
   return value !== null && value !== undefined;

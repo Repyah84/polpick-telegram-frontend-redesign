@@ -1,4 +1,6 @@
 .tabletContainer {
+  position: relative;
+
   width: 8px;
   height: 8px;
 
@@ -8,9 +10,9 @@
 
   box-shadow: 0 0 0 2px inset var(--polpick-chart-color);
 
-  margin-left: -2px;
-  margin-top: -2px;
+  margin-left: -4px;
 
+  transition: transform var(--polpick-chart-animation-step-time, 1000) linear;
 }
 
 .tablet {
@@ -31,4 +33,6 @@
   color: var(--polpick-text-color-white);
 
   background-color: var(--polpick-chart-color);
+
+  transition: translate 1s linear;
 }

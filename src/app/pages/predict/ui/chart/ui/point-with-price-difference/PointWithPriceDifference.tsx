@@ -12,7 +12,6 @@ export const PointWithPriceDifference = ({ x, y, value, gameIsRun }: Props) => {
     <div
       style={{
         transform: `translate(${x}px, ${y}px)`,
-        transition: "all 2s",
       }}
       className={style.tabletContainer}
     >
