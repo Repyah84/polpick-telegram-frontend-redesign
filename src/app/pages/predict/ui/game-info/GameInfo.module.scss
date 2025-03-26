@@ -12,7 +12,7 @@
 .title {
   margin-top: 12px;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 
   color: var(--polpick-text-color-bright);
@@ -32,8 +32,8 @@
 .value {
   margin: 6px 0;
 
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 700;
 
   color: var(--polpick-text-color-white);
 
@@ -43,7 +43,7 @@
 }
 
 .progress {
-  min-width: 118px;
+  min-width: 128px;
 
   display: grid;
   grid-template-columns: auto 1fr auto auto;

@@ -180,7 +180,7 @@ export const Autopilot = ({
             </div>
             <div className={styles.autopilotCoins}>
               <span className={styles.farmedCoins}>
-                {autopilotFarmedCoins.toFixed(0)} /{" "}
+                {autopilotFarmedCoins.toFixed(0)}/
               </span>
               <span className={styles.maxFarmedCoins}>{maxFarm}</span>
             </div>

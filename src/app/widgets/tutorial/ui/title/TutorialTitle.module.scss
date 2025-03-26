@@ -1,10 +1,11 @@
+@use '../../../../../styles/mixins';
+
+
 .tutorialTitle {
   --polpick-tutorial-title-fs: 26px;
 
-  font-family: "Bangers", serif;
-  font-size: vaR(--polpick-tutorial-title-fs);
+  @include mixins.fontBangers(var(--polpick-tutorial-title-fs));
   letter-spacing: 1.5px;
-
   text-align: center;
 
   &[has-size="L"] {

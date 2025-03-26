@@ -1,3 +1,5 @@
+@use '../../../../../styles/mixins';
+
 %_element {
   grid-area: 1/1 / 2/2;
 }
@@ -42,4 +44,6 @@
   text-overflow: ellipsis;
   overflow: hidden;
   width: 100%;
+
+  @include mixins.fontBangers(22px);
 }

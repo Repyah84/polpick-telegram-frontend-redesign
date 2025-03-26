@@ -1,3 +1,5 @@
+@use '../../../../../styles/mixins';
+
 .counter {
     width: 30px;
     height: 17px;
@@ -9,6 +11,8 @@
     padding: 2px 4px;
     font-size: 12px;
     color: #6D7D7B;
+
+    @include mixins.fontBangers(12px);
 }
 
 .used {

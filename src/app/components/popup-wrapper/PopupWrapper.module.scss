@@ -27,6 +27,10 @@
         #1d003d 54.5%);
   }
 
+  &[has-color="darkGreen"] {
+    background: linear-gradient(180deg, #02736D 0%, #0A6069 9.5%, #00183D 54.5%);
+  }
+
   &[has-color="lightBlue"] {
     background: linear-gradient(180deg, #078CC6 0%, #005682 9.5%, #10275C 45.5%, #16164E 63.5%, #1D003D 100%);
   }

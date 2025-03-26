@@ -35,8 +35,6 @@
   margin-bottom: 5px;
 
   display: grid;
-
-  width: 50px;
 }
 
 .image {
@@ -60,4 +58,8 @@
 .balance {
   z-index: 2;
   @include mixins.fontBangers(20px);
+
+  width: 60px;
+  display: flex;
+  justify-content: center;
 }

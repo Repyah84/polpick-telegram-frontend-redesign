@@ -6,7 +6,6 @@ import { OrionComponent } from "../../components/orion/Orion";
 import SlotIcon from "../../../assets/img/svg/slot-icon.svg";
 
 import styles from "./PopupLuckySpin.module.scss";
-import { Counter } from "../../pages/boosters/ui/counter/Counter";
 
 export interface LuckySpinData extends PopupBoosterData {
   readonly boosterTimer: number;
@@ -37,16 +36,7 @@ export const PopupLuckySpin: FC<PopupLuckySpinProps> = ({ data }) => {
         </div>
       }
       boosterContent={<></>}
-      boosterTitle={
-        <div className={styles.title}>
-          {boosterTitle}
-          <Counter
-            total={charges}
-            used={chargesUsed}
-            id={styles.customCounter}
-          />
-        </div>
-      }
+      boosterTitle={<div className={styles.title}>{boosterTitle}</div>}
       {...popupData}
     />
   );
