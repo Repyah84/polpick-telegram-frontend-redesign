@@ -242,9 +242,6 @@ export const Chart = ({
       const offset = xSc(data[data.length - aOs].x);
       const offsetTime = (gameDuration / 1000) * xScaleValue;
 
-      /**
-       * first line
-       */
       $selectedPrice
         .transition()
         .duration(1000)
@@ -253,18 +250,14 @@ export const Chart = ({
         .attr("x2", offset + LINE_OFFSET)
         .attr("y1", ySc(price))
         .attr("y2", ySc(price));
-      /**
-       * price block
-       */
+
       $selectedPriceBlock
         .transition()
         .ease(d3.easeLinear)
         .duration(1000)
         .attr("x", Math.max(0, offset + LINE_OFFSET))
         .attr("y", ySc(price) - 12);
-      /**
-       *  second line
-       */
+
       $selectedRef
         .transition()
         .ease(d3.easeLinear)
@@ -273,17 +266,13 @@ export const Chart = ({
         .attr("x2", offset + OFFSET - 10 + offsetTime)
         .attr("y1", ySc(price))
         .attr("y2", ySc(price));
-      /**
-       * Position configurations for start  lines
-       */
+
       $startLine
         .transition()
         .ease(d3.easeLinear)
         .duration(TRANSITION_DURATION)
         .attr("x", offset - FLAG_OFFSET);
-      /**
-       * Position configurations for  finish lines
-       */
+
       $finishLine
         .transition()
         .ease(d3.easeLinear)
@@ -333,7 +322,7 @@ export const Chart = ({
     const offsetTime = (gameDuration / 1000) * chain;
 
     /**
-     * first line
+     * Position first line
      */
     $selectedPrice
       .attr("x1", offset + OFFSET)
@@ -341,13 +330,13 @@ export const Chart = ({
       .attr("y1", ySc(price))
       .attr("y2", ySc(price));
     /**
-     * price block
+     * Position price block
      */
     $selectedPriceBlock
       .attr("x", Math.max(0, offset + LINE_OFFSET))
       .attr("y", ySc(price) - 12);
     /**
-     *  second line
+     * Position second line
      */
     $selectedRef
       .attr("x1", offset + OFFSET + PRICE_BLOCK_OFFSET)
@@ -355,11 +344,11 @@ export const Chart = ({
       .attr("y1", ySc(price))
       .attr("y2", ySc(price));
     /**
-     * Position configurations for start  lines
+     * Position configurations for start lines
      */
     $startLine.attr("x", offset - FLAG_OFFSET);
     /**
-     * Position configurations for  finish lines
+     * Position configurations for finish lines
      */
     $finishLine.attr("x", offset - FLAG_OFFSET - 10 + offsetTime);
 
