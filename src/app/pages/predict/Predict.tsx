@@ -75,6 +75,7 @@ export const PredictPage = () => {
                 game={isGameRun}
                 gameEndDelay={500}
                 price={price}
+                gameDuration={gameTime}
               />
             )}
           </div>

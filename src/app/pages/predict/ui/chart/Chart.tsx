@@ -27,12 +27,18 @@ interface ChartProps {
   readonly game: GameActionTime;
   readonly gameEndDelay: number;
   readonly price: number;
+  readonly gameDuration: number;
 }
 
 const TRANSITION_DURATION = 1000;
 const GREY_COLOR = "rgba(255, 255, 255, 0.52)";
 const GREEN_COLOR = "rgba(53, 208, 106, 1)";
 const RED_COLOR = "rgba(232, 81, 81, 1)";
+
+const OFFSET = 20;
+const FLAG_OFFSET = OFFSET;
+const LINE_OFFSET = 50;
+const PRICE_BLOCK_OFFSET = 90;
 
 export const Chart = ({
   data,
@@ -41,6 +47,7 @@ export const Chart = ({
   isGameRun,
   game,
   price,
+  gameDuration,
 }: ChartProps) => {
   const svgRef = useRef<any>(null);
   const lineRef = useRef<any>(null);
@@ -57,17 +64,16 @@ export const Chart = ({
   const xScale = useRef<d3.ScaleTime<number, number, never>>();
   const yScale = useRef<d3.ScaleLinear<number, number, never>>();
 
+  const animationOffset = useRef<null | number>(null);
+
   const [isPending, setIsPending] = useState(true);
-  const [selectedTimeStart, setSelectedTimeStart] = useState<number | null>(
-    null
-  );
   const [pointWithPriceLabelPosition, setPointWithPriceLabelPosition] =
     useState<PolPickChartDataPoint>({
       x: 0,
       y: 0,
     });
 
-  const lastPrice = useMemo(() => data[data.length - 2]?.y ?? 0, [data]);
+  const lastPrice = useMemo(() => data[data.length - 1]?.y ?? 0, [data]);
 
   const isPriceLessSelected = useMemo(
     () => (lastPrice ?? 0) < (price ?? 0),
@@ -99,7 +105,7 @@ export const Chart = ({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsPending(false);
-    }, 3000);
+    }, 2000);
 
     return () => {
       if (timeout) {
@@ -109,29 +115,38 @@ export const Chart = ({
   }, []);
 
   useEffect(() => {
-    const currDate = Date.now();
-
-    const width = getWidth();
+    if (data.length === 0) {
+      return;
+    }
 
     const $line = d3.select(lineRef.current);
     const $area = d3.select(areaRef.current);
-    const $rect = d3.select(rectRef.current);
     const $yAxisGroup = d3.select(yAxisGroupRef.current);
     const $areaGradient = d3.select(areaGradientRef.current);
 
-    const $stops = $areaGradient.selectAll("stop");
+    const width = getWidth();
 
     const YMin = d3.min(data, (d) => d.y) as any;
     const YMax = d3.max(data, (d) => d.y) as any;
 
-    xScale.current = d3.scaleTime().range([0, width]);
+    xScale.current = d3
+      .scaleUtc()
+      .domain(data.map(({ x }) => x))
+      .range([0, getWidth()]);
+
     yScale.current = d3
       .scaleLinear()
       .domain([YMin - 20, YMax + 20])
       .range([height - 10, 0]);
 
+    const $stops = $areaGradient.selectAll("stop");
+
     const xSc = xScale.current;
     const ySc = yScale.current;
+
+    if (!xSc || !ySc) {
+      return;
+    }
 
     if (!isGameRun) {
       $line.attr("stroke", GREY_COLOR);
@@ -170,44 +185,51 @@ export const Chart = ({
       (d: any) => ySc(d.y)
     );
 
+    const currDate = Date.now();
+
     xSc.domain([currDate - 10000, currDate + 5000]);
-    $rect.attr("width", xSc(currDate - TRANSITION_DURATION));
+
+    // xSc.domain([data[data.length - 11].x, data[data.length - 1].x + 5000]);
+
     $areaGradient.attr("y1", ySc(YMax));
     $line.attr("d", line(data));
     $area.attr("d", area(data as any));
 
-    const xScaleValue = currDate - 9000;
+    const xScaleValue =
+      xSc(data[data.length - 1].x) - xSc(data[data.length - 2].x);
 
     $line
       .transition()
       .duration(0)
-      .attr("transform", `translate(${xSc(xScaleValue)})`)
+      .attr("transform", `translate(${xScaleValue})`)
       .on("end", () => {
         $line
           .transition()
           .ease(d3.easeLinear)
           .duration(TRANSITION_DURATION)
-          .attr("transform", `translate(${xSc(currDate - 10000)})`);
+          .attr("transform", `translate(0)`);
       });
 
     $area
       .transition()
       .duration(0)
-      .attr("transform", `translate(${xSc(xScaleValue)})`)
+      .attr("transform", `translate(${xScaleValue})`)
       .on("end", () => {
         $area
           .transition()
           .ease(d3.easeLinear)
           .duration(TRANSITION_DURATION)
-          .attr("transform", `translate(${xSc(currDate - 10000)})`);
+          .attr("transform", `translate(0)`);
       });
 
     setPointWithPriceLabelPosition({
-      x: xSc(currDate - TRANSITION_DURATION),
-      y: ySc(lastPrice + 3) - height,
+      x: xSc(data[data.length - 1].x),
+      y: ySc(data[data.length - 1].y + 4) - height,
     });
 
-    if (selectedTimeStart) {
+    const aOs = animationOffset.current;
+
+    if (aOs !== null) {
       const $startLine = d3.select(startFlagRef.current);
       const $finishLine = d3.select(finishFlagRef.current);
       const $selectedPrice = d3.select(firstLineRef.current);
@@ -217,71 +239,74 @@ export const Chart = ({
       const xSc = xScale.current;
       const ySc = yScale.current;
 
-      /**
-       * first line
-       */
+      const offset = xSc(data[data.length - aOs].x);
+      const offsetTime = (gameDuration / 1000) * xScaleValue;
+
       $selectedPrice
         .transition()
         .duration(1000)
         .ease(d3.easeLinear)
-        .attr("x1", xSc(selectedTimeStart + 1850))
-        .attr("x2", xSc(selectedTimeStart + 3900))
+        .attr("x1", offset + OFFSET)
+        .attr("x2", offset + LINE_OFFSET)
         .attr("y1", ySc(price))
         .attr("y2", ySc(price));
-      /**
-       * price block
-       */
+
       $selectedPriceBlock
         .transition()
         .ease(d3.easeLinear)
         .duration(1000)
-        .attr("x", Math.max(0, xSc(selectedTimeStart) + 90))
+        .attr("x", Math.max(0, offset + LINE_OFFSET))
         .attr("y", ySc(price) - 12);
-      /**
-       *  second line
-       */
+
       $selectedRef
         .transition()
         .ease(d3.easeLinear)
         .duration(1000)
-        .attr("x1", xSc(selectedTimeStart + 6350))
-        .attr("x2", xSc(selectedTimeStart + 11700))
+        .attr("x1", offset + OFFSET + PRICE_BLOCK_OFFSET)
+        .attr("x2", offset + OFFSET - 10 + offsetTime)
         .attr("y1", ySc(price))
         .attr("y2", ySc(price));
-      /**
-       * Position configurations for start  lines
-       */
+
       $startLine
         .transition()
         .ease(d3.easeLinear)
         .duration(TRANSITION_DURATION)
-        .attr("x", xSc(selectedTimeStart));
-      /**
-       * Position configurations for  finish lines
-       */
+        .attr("x", offset - FLAG_OFFSET);
+
       $finishLine
         .transition()
         .ease(d3.easeLinear)
         .duration(TRANSITION_DURATION)
-        .attr("x", xSc(selectedTimeStart + 10000));
+        .attr("x", offset - FLAG_OFFSET - 10 + offsetTime);
+
+      animationOffset.current = aOs + 1;
     }
   }, [
     data,
     price,
     height,
     isGameRun,
-    lastPrice,
+    gameDuration,
     isPriceLessSelected,
-    selectedTimeStart,
     getWidth,
   ]);
+
+  useEffect(() => {
+    if (data.length === 0 || !xScale.current) {
+      return;
+    }
+
+    const xSc = xScale.current;
+
+    const $rect = d3.select(rectRef.current);
+
+    $rect.attr("width", xSc(data[data.length - 1].x));
+  }, [data]);
 
   useEffect(() => {
     if (!xScale.current || !yScale.current || !isGameRun) {
       return;
     }
-
-    const selectedTimeStart = Date.now() - 2500;
 
     const $startLine = d3.select(startFlagRef.current);
     const $finishLine = d3.select(finishFlagRef.current);
@@ -292,41 +317,45 @@ export const Chart = ({
     const xSc = xScale.current;
     const ySc = yScale.current;
 
+    const offset = xSc(data[data.length - 1].x);
+    const chain = xSc(data[data.length - 1].x) - xSc(data[data.length - 2].x);
+    const offsetTime = (gameDuration / 1000) * chain;
+
     /**
-     * first line
+     * Position first line
      */
     $selectedPrice
-      .attr("x1", xSc(selectedTimeStart + 1850))
-      .attr("x2", xSc(selectedTimeStart + 3900))
+      .attr("x1", offset + OFFSET)
+      .attr("x2", offset + LINE_OFFSET)
       .attr("y1", ySc(price))
       .attr("y2", ySc(price));
     /**
-     * price block
+     * Position price block
      */
     $selectedPriceBlock
-      .attr("x", Math.max(0, xSc(selectedTimeStart) + 90))
+      .attr("x", Math.max(0, offset + LINE_OFFSET))
       .attr("y", ySc(price) - 12);
     /**
-     *  second line
+     * Position second line
      */
     $selectedRef
-      .attr("x1", xSc(selectedTimeStart + 6350))
-      .attr("x2", xSc(selectedTimeStart + 12350))
+      .attr("x1", offset + OFFSET + PRICE_BLOCK_OFFSET)
+      .attr("x2", offset + OFFSET - 10 + offsetTime)
       .attr("y1", ySc(price))
       .attr("y2", ySc(price));
     /**
-     * Position configurations for start  lines
+     * Position configurations for start lines
      */
-    $startLine.attr("x", xSc(selectedTimeStart));
+    $startLine.attr("x", offset - FLAG_OFFSET);
     /**
-     * Position configurations for  finish lines
+     * Position configurations for finish lines
      */
-    $finishLine.attr("x", xSc(selectedTimeStart + 10000));
+    $finishLine.attr("x", offset - FLAG_OFFSET - 10 + offsetTime);
 
-    setSelectedTimeStart(selectedTimeStart);
+    animationOffset.current = 2;
 
     return () => {
-      setSelectedTimeStart(null);
+      animationOffset.current = null;
     };
   }, [isGameRun]);
 

@@ -137,6 +137,10 @@ export const useGame = () => {
       const { rate, timestamp } = message.data as PolPickWsRateEvent["data"];
 
       setRealtimeData((state) => {
+        if (state.length === 0) {
+          return state;
+        }
+
         return [...state, { x: timestamp, y: rate }].slice(-60);
       });
     }
