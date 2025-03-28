@@ -20,6 +20,7 @@ const HEADER_META = new Map<HeaderColor, string>([
   ["darkBlueX", violet],
   ["red", red],
   ["lightBlue", blue],
+  ["darkGreen", blue],
 ]);
 
 export const getPopUpWrapperHeader = (value: HeaderColor) => {

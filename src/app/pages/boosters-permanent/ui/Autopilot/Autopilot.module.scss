@@ -49,8 +49,14 @@
   color: #d9d9d9;
   font-size: 10px;
   text-align: center;
-  font-family: sans-serif;
+  font-family: "Inria Sans", serif;
+
   padding-top: 5px;
+}
+
+.autopilotCoins {
+  display: flex;
+  align-items: center;
 }
 
 .reward {
@@ -70,7 +76,7 @@
 
 .warning {
   font-size: 10px;
-  font-family: sans-serif;
+  font-family: "Inria Sans", serif;
   padding-bottom: 6px;
   z-index: 2;
   text-align: center;

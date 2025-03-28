@@ -19,21 +19,17 @@
   box-shadow: var(--polpick-orion-bsh-color);
 
   &[has-color="orange"] {
-    --polpick-orion-bg-color: radial-gradient(
-      49.94% 49.94% at 50.89% 50.26%,
-      #ff9500 27%,
-      #56063a 97%
-    );
+    --polpick-orion-bg-color: radial-gradient(49.94% 49.94% at 50.89% 50.26%,
+        #ff9500 27%,
+        #56063a 97%);
 
     --polpick-orion-bsh-color: 0px 0px 5.8px 0px #ffcc0099;
   }
 
   &[has-color="blue"] {
-    --polpick-orion-bg-color: radial-gradient(
-      49.49% 49.49% at 50.89% 50.26%,
-      #00ffff 29.5%,
-      #280b38 100%
-    );
+    --polpick-orion-bg-color: radial-gradient(49.49% 49.49% at 50.89% 50.26%,
+        #00ffff 29.5%,
+        #280b38 100%);
 
     --polpick-orion-bsh-color: 0px 0px 3.81px 0px #00ffff;
   }

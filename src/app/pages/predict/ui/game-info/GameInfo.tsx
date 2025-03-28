@@ -6,7 +6,7 @@ import { TimerComponent } from "../../../../components/timer/Timer";
 import { Arrows } from "../arraows/Arrows";
 import { PolPickUserInfo } from "../../../../types/user/user-info";
 
-import lightningIcon from "../../../../../assets/img/svg/lightning.svg";
+import EnergyIcon from "../../../../../assets/img/webp/battery.webp";
 
 import style from "./GameInfo.module.scss";
 
@@ -62,14 +62,14 @@ export const GameInfoContainer = memo(
         </div>
 
         <div className={style.progress}>
-          <img width={20} height={20} src={lightningIcon} alt="lightning" />
+          <img width={20} height={20} src={EnergyIcon} alt="battery" />
 
           <div className={style.progressContainer}>
             <ProgressBarComponent progress={energySize} />
           </div>
 
           <span className={style.progressNumber}>
-            {energy}/<span className={style.point}>{maxEnergy}</span>
+            {energy} / <span className={style.point}>{maxEnergy}</span>
           </span>
         </div>
 

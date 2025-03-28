@@ -8,4 +8,5 @@ export type HeaderColor =
   | "starlight"
   | "darkBlueX"
   | "red"
-  | "lightBlue";
+  | "lightBlue"
+  | "darkGreen";

@@ -39,6 +39,8 @@
 
 .contentTitle {
   @include mixins.fontBangers(22px);
+
+  color: hsla(276, 38%, 95%, 1);
 }
 
 .walletId {

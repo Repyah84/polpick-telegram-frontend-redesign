@@ -80,7 +80,7 @@ export const PopupEntity = memo(() => {
         </PopupComponent>
 
         <PopupComponent hasPopup={popup.type === "withdraw"}>
-          <PopupWrapper wrapperColor="blue" closeFn={close}>
+          <PopupWrapper wrapperColor="darkGreen" closeFn={close}>
             <PopupWithdraw data={popup.data} close={close} action={action} />
           </PopupWrapper>
         </PopupComponent>

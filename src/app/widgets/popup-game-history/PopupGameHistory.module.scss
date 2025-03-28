@@ -1,3 +1,5 @@
+@use '../../../styles//mixins';
+
 .popupGameHistory {
   height: 100%;
 
@@ -53,6 +55,8 @@
   margin-bottom: 15px;
 
   z-index: 1;
+
+  @include mixins.fontBangers(22px)
 }
 
 .tableWrapper {

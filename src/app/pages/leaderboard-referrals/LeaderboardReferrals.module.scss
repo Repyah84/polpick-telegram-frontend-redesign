@@ -39,6 +39,7 @@
 
 .footerValue {
   z-index: 1;
+  @include mixins.fontBangers(26px);
 }
 
 .footerImage {
