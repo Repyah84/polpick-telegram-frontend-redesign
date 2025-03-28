@@ -52,7 +52,7 @@ export const AppLayout = () => {
 
                               <NavbarWidget className={style.footer} />
 
-                              <BgAnimation className={style.bgAnimation} />
+                              {/* <BgAnimation className={style.bgAnimation} /> */}
 
                               <Animation className={style.animationContainer} />
                             </div>
