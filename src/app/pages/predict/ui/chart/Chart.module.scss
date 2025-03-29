@@ -15,3 +15,13 @@
     font-weight: 600;
   }
 }
+
+.gameElement {
+  opacity: 0;
+
+  transition: opacity 200ms;
+
+  &[is-visible="true"] {
+    opacity: 1;
+  }
+}

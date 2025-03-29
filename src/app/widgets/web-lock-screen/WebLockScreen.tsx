@@ -1,4 +1,5 @@
 import { PlaceholderTitle } from "../placeholder/ui/title/PlaceholderTitle";
+import { OrionComponent } from "../../components/orion/Orion";
 
 import imageCode from "../../../assets/img/webp/qr.webp";
 import friendsImage from "../../../assets/img/svg/friends.svg";
@@ -6,7 +7,6 @@ import rocketImage from "../../../assets/img/webp/rocket-fly.webp";
 import coinGroup from "../../../assets/img/webp/coin-group.webp";
 
 import style from "./WebLockScreen.module.scss";
-import { OrionComponent } from "../../components/orion/Orion";
 
 export const WebLockScreenWidget = () => {
   return (
