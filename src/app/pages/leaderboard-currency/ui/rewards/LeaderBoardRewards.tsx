@@ -2,6 +2,8 @@ import { memo } from "react";
 import { ImageWrapper } from "../../../../components/image-wrapper/ImageWrapper";
 import { PolPickLeaderBoard } from "../../../../types/leader-boards/reward";
 import { RewardWidget } from "../../../../widgets/reward/Reward";
+import { getShortNumberExpiation } from "../../../../utils/get-short-number-expiation";
+import { PolPickLeaderBoardRewardsType } from "../../../../types/leader-boards/rewards-type";
 
 import chest from "../../../../../assets/img/svg/chest.svg";
 import chestLeg from "../../../../../assets/img/svg/chest-leg.svg";
@@ -20,13 +22,20 @@ export const LeaderboardRewards = memo(
       bottom: -5,
     };
 
+    const rewardAmount = (value: number, type: PolPickLeaderBoardRewardsType) =>
+      value >= 10000
+        ? getShortNumberExpiation(value)
+        : type !== "coins"
+        ? `X${value}`
+        : `${value}`;
+
     return (
       rewards && (
         <div className={style.leaderBoardRewards}>
           {rewards.map(({ amount, type }, index) => (
             <RewardWidget
               key={index}
-              amount={<span>X{amount}</span>}
+              amount={<span>{rewardAmount(amount, type)}</span>}
               type={type}
               legendaryChest={
                 <ImageWrapper {...imageWrapperChestProps}>
