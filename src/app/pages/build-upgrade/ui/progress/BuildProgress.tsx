@@ -26,9 +26,11 @@ export const BuildProgress = ({
   className,
   ...props
 }: Props) => {
+  const avatarLevel = `${BUILD_AVATAR_NAME_CONFIG[level]} (level ${level})`;
+
   return (
     <div className={mergeClassNames(style.buildProgress, className)} {...props}>
-      <span>{BUILD_AVATAR_NAME_CONFIG[level]}</span>
+      <span>{avatarLevel}</span>
 
       <ProgressBarComponent
         progressColor="levelUp"
@@ -38,7 +40,7 @@ export const BuildProgress = ({
       />
 
       {maxLevel ? (
-        <span>You reached max level</span>
+        <span className={style.maxLevelTitle}>You reached max level</span>
       ) : (
         nextStepInfo && (
           <div className={style.rewardWrapper}>
