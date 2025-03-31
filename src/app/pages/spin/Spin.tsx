@@ -1,8 +1,6 @@
 import { SlotMachine } from "./ui/slot-machine/SlotMachine";
 import { SpinHeader } from "./ui/header/SpinHeader";
 import { useSpinRoot } from "./SpinRoot";
-import { useLuckySpin } from "../../hooks/lucky-spin";
-import { useAutopilot } from "../../hooks/autopilot";
 
 import style from "./Spin.module.scss";
 
@@ -18,18 +16,10 @@ export const SpinPage = () => {
     onSpin,
   } = useSpinRoot();
 
-  const { getLuckySpinStatus, luckySpinStatus } = useLuckySpin();
-  const { autopilotStatus, getAutopilotStatus } = useAutopilot();
-
   return (
     <div className={style.spinPage}>
       <div className={style.container}>
-        <SpinHeader
-          autopilotStatus={autopilotStatus}
-          luckySpinStatus={luckySpinStatus}
-          getAutopilotStatus={getAutopilotStatus}
-          getLuckySpinStatus={getLuckySpinStatus}
-        />
+        <SpinHeader />
       </div>
 
       <div className={style.spinContainer}>
