@@ -36,7 +36,7 @@ const CHEST_OPTIONS: Record<
   },
   GalaxyChest: {
     background: GalacticChestBackground,
-    title: "Galaxy Chest",
+    title: "Galactic Chest",
     ellipse: GalaxyChestEllipse,
   },
   EternalChest: {
