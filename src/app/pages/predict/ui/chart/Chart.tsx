@@ -40,6 +40,8 @@ const FLAG_OFFSET = OFFSET;
 const LINE_OFFSET = 50;
 const PRICE_BLOCK_OFFSET = 90;
 
+const MARGIN_RIGHT = 150;
+
 export const Chart = ({
   data,
   height,
@@ -49,24 +51,29 @@ export const Chart = ({
   price,
   gameDuration,
 }: ChartProps) => {
-  const svgRef = useRef<any>(null);
-  const lineRef = useRef<any>(null);
-  const areaRef = useRef<any>(null);
-  const yAxisGroupRef = useRef<any>(null);
-  const rectRef = useRef<any>(null);
-  const areaGradientRef = useRef<any>(null);
-  const finishFlagRef = useRef<any>(null);
-  const startFlagRef = useRef<any>(null);
-  const selectedPriceBlockRef = useRef<any>(null);
-  const firstLineRef = useRef<any>(null);
-  const secondLineRef = useRef<any>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const lineRef = useRef<SVGPathElement | null>(null);
+  const areaRef = useRef<SVGPathElement | null>(null);
+  const rectRef = useRef<SVGRectElement | null>(null);
+  const areaGradientRef = useRef<SVGLinearGradientElement | null>(null);
+  const finishFlagRef = useRef<SVGSVGElement | null>(null);
+  const startFlagRef = useRef<SVGSVGElement | null>(null);
+  const selectedPriceBlockRef = useRef<SVGSVGElement | null>(null);
+  const firstLineRef = useRef<SVGLineElement | null>(null);
+  const secondLineRef = useRef<SVGLineElement | null>(null);
 
-  const xScale = useRef<d3.ScaleTime<number, number, never>>();
-  const yScale = useRef<d3.ScaleLinear<number, number, never>>();
+  const yAxisGroupRef = useRef<any>(null);
+
+  const xScale = useRef<any>(null);
+  const yScale = useRef<any>(null);
+
+  const YMin = useRef<any>(null);
+  const YMax = useRef<any>(null);
 
   const animationOffset = useRef<null | number>(null);
 
   const [isPending, setIsPending] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
   const [pointWithPriceLabelPosition, setPointWithPriceLabelPosition] =
     useState<PolPickChartDataPoint>({
       x: 0,
@@ -93,11 +100,11 @@ export const Chart = ({
   }, [price, game, lastPrice]);
 
   const getWidth = useCallback(() => {
-    if (!svgRef.current) {
+    if (svgRef.current === null) {
       return 0;
     }
 
-    const element = svgRef.current as HTMLElement;
+    const element = svgRef.current;
 
     return element.getBoundingClientRect().width;
   }, []);
@@ -108,9 +115,7 @@ export const Chart = ({
     }, 2000);
 
     return () => {
-      if (timeout) {
-        clearTimeout(timeout);
-      }
+      clearTimeout(timeout);
     };
   }, []);
 
@@ -121,59 +126,32 @@ export const Chart = ({
 
     const $line = d3.select(lineRef.current);
     const $area = d3.select(areaRef.current);
-    const $yAxisGroup = d3.select(yAxisGroupRef.current);
-    const $areaGradient = d3.select(areaGradientRef.current);
+    const $rect = d3.select(rectRef.current);
 
     const width = getWidth();
 
-    const YMin = d3.min(data, (d) => d.y) as any;
-    const YMax = d3.max(data, (d) => d.y) as any;
+    YMin.current = d3.min(data, (d) => d.y) as any;
+    YMax.current = d3.max(data, (d) => d.y) as any;
 
-    xScale.current = d3
-      .scaleUtc()
-      .domain(data.map(({ x }) => x))
-      .range([0, getWidth()]);
+    xScale.current = d3.scaleLinear(
+      [data.length - 11, data.length - 1],
+      [0, width - MARGIN_RIGHT]
+    );
 
-    yScale.current = d3
-      .scaleLinear()
-      .domain([YMin - 20, YMax + 20])
-      .range([height - 10, 0]);
-
-    const $stops = $areaGradient.selectAll("stop");
+    yScale.current = d3.scaleLinear(
+      [YMin.current - 20, YMax.current + 20],
+      [height - 10, 0]
+    );
 
     const xSc = xScale.current;
     const ySc = yScale.current;
 
-    if (!xSc || !ySc) {
-      return;
-    }
-
-    if (!isGameRun) {
-      $line.attr("stroke", GREY_COLOR);
-      $stops.transition().duration(100).attr("stop-color", GREY_COLOR);
-    } else {
-      if (isPriceLessSelected)
-        $stops.transition().duration(100).attr("stop-color", RED_COLOR);
-      else $stops.transition().duration(100).attr("stop-color", GREEN_COLOR);
-
-      if (isPriceLessSelected) $line.attr("stroke", RED_COLOR);
-      else $line.attr("stroke", GREEN_COLOR);
-    }
-
-    $yAxisGroup.attr("transform", `translate(${width - 43}, 0)`).call(
-      d3
-        .axisRight(ySc)
-        .scale(ySc)
-        .ticks(6)
-        .tickFormat((d) => formatPrice(d as number))
-        .tickSizeOuter(-width - 60)
-        .tickSizeInner(-width - 60)
-    );
+    const xScaleValue = xSc(data.length - 1) - xSc(data.length - 2);
 
     const area = d3
       .area()
-      .x((d: any) => {
-        return xSc(d.x);
+      .x((_d, i) => {
+        return xSc(i);
       })
       .y0(height)
       .y1((d: any) => {
@@ -181,22 +159,13 @@ export const Chart = ({
       });
 
     const line = d3.line(
-      (d) => xSc(d.x),
+      (_d, i) => xSc(i),
       (d: any) => ySc(d.y)
     );
 
-    const currDate = Date.now();
-
-    xSc.domain([currDate - 10000, currDate + 5000]);
-
-    // xSc.domain([data[data.length - 11].x, data[data.length - 1].x + 5000]);
-
-    $areaGradient.attr("y1", ySc(YMax));
+    $rect.attr("width", xSc(data.length - 1));
     $line.attr("d", line(data));
     $area.attr("d", area(data as any));
-
-    const xScaleValue =
-      xSc(data[data.length - 1].x) - xSc(data[data.length - 2].x);
 
     $line
       .transition()
@@ -223,9 +192,52 @@ export const Chart = ({
       });
 
     setPointWithPriceLabelPosition({
-      x: xSc(data[data.length - 1].x),
+      x: xSc(data.length - 1),
       y: ySc(data[data.length - 1].y + 4) - height,
     });
+  }, [data, height, getWidth]);
+
+  useEffect(() => {
+    if (data.length === 0 || !xScale.current || !yScale.current) {
+      return;
+    }
+
+    const $line = d3.select(lineRef.current);
+    const $yAxisGroup = d3.select(yAxisGroupRef.current);
+    const $areaGradient = d3.select(areaGradientRef.current);
+
+    const width = getWidth();
+
+    const xSc = xScale.current;
+    const ySc = yScale.current;
+
+    const stops = $areaGradient.selectAll("stop");
+
+    if (!isGameRun) {
+      $line.attr("stroke", GREY_COLOR);
+      stops.transition().duration(100).attr("stop-color", GREY_COLOR);
+    } else {
+      if (isPriceLessSelected)
+        stops.transition().duration(100).attr("stop-color", RED_COLOR);
+      else stops.transition().duration(100).attr("stop-color", GREEN_COLOR);
+
+      if (isPriceLessSelected) $line.attr("stroke", RED_COLOR);
+      else $line.attr("stroke", GREEN_COLOR);
+    }
+
+    $yAxisGroup.attr("transform", `translate(${width - 43}, 0)`).call(
+      d3
+        .axisRight(ySc)
+        .scale(ySc)
+        .ticks(6)
+        .tickFormat((d) => formatPrice(d as number))
+        .tickSizeOuter(-width - 60)
+        .tickSizeInner(-width - 60)
+    );
+
+    $areaGradient.attr("y1", ySc(YMax.current));
+
+    const xScaleValue = xSc(data.length - 1) - xSc(data.length - 2);
 
     const aOs = animationOffset.current;
 
@@ -236,10 +248,7 @@ export const Chart = ({
       const $selectedPriceBlock = d3.select(selectedPriceBlockRef.current);
       const $selectedRef = d3.select(secondLineRef.current);
 
-      const xSc = xScale.current;
-      const ySc = yScale.current;
-
-      const offset = xSc(data[data.length - aOs].x);
+      const offset = xSc(data.length - aOs);
       const offsetTime = (gameDuration / 1000) * xScaleValue;
 
       $selectedPrice
@@ -292,18 +301,6 @@ export const Chart = ({
   ]);
 
   useEffect(() => {
-    if (data.length === 0 || !xScale.current) {
-      return;
-    }
-
-    const xSc = xScale.current;
-
-    const $rect = d3.select(rectRef.current);
-
-    $rect.attr("width", xSc(data[data.length - 1].x));
-  }, [data]);
-
-  useEffect(() => {
     if (!xScale.current || !yScale.current || !isGameRun) {
       return;
     }
@@ -317,8 +314,8 @@ export const Chart = ({
     const xSc = xScale.current;
     const ySc = yScale.current;
 
-    const offset = xSc(data[data.length - 1].x);
-    const chain = xSc(data[data.length - 1].x) - xSc(data[data.length - 2].x);
+    const offset = xSc(data.length - 1);
+    const chain = xSc(data.length - 1) - xSc(data.length - 2);
     const offsetTime = (gameDuration / 1000) * chain;
 
     /**
@@ -354,8 +351,12 @@ export const Chart = ({
 
     animationOffset.current = 2;
 
+    setIsVisible(true);
+
     return () => {
       animationOffset.current = null;
+
+      setIsVisible(false);
     };
   }, [isGameRun]);
 
@@ -396,18 +397,24 @@ export const Chart = ({
           <path ref={lineRef} fill="none" strokeWidth={2} />
         </g>
 
-        {isGameRun && <FlagLine ref={startFlagRef} />}
+        <g className={styles.gameElement} is-visible={isVisible.toString()}>
+          {isGameRun && <FlagLine ref={startFlagRef} />}
+        </g>
 
-        {isGameRun && <FlagLine ref={finishFlagRef} isFinish={true} />}
+        <g className={styles.gameElement} is-visible={isVisible.toString()}>
+          {isGameRun && <FlagLine ref={finishFlagRef} isFinish={true} />}
+        </g>
 
-        {isGameRun && (
-          <PriceLineWithLabel
-            selectedPrice={price}
-            ref={firstLineRef}
-            selectedPriceBlockRef={selectedPriceBlockRef}
-            selectedRef={secondLineRef}
-          />
-        )}
+        <g className={styles.gameElement} is-visible={isVisible.toString()}>
+          {isGameRun && (
+            <PriceLineWithLabel
+              selectedPrice={price}
+              ref={firstLineRef}
+              selectedPriceBlockRef={selectedPriceBlockRef}
+              selectedRef={secondLineRef}
+            />
+          )}
+        </g>
       </svg>
 
       <PointWithPriceDifference
