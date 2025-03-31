@@ -13,7 +13,7 @@ import style from "./TutorialChestOpenResult.module.scss";
 export const TutorialChestOpenResult = () => {
   const { openTelegramLink } = useTelegramSdk();
 
-  const { nextStep } = useTutorial();
+  const { userData, nextStep } = useTutorial();
 
   const onBtnClick = () => {
     nextStep();
@@ -35,7 +35,10 @@ export const TutorialChestOpenResult = () => {
           </div>
 
           <div className={style.subtitle}>
-            Your reward is: <span className={style.accept}>1$</span>
+            Your reward is:{" "}
+            <span className={style.accept}>
+              {userData?.completedTutorialReward}$
+            </span>
           </div>
 
           <p>To Claim Reward you need to join our Telegram</p>

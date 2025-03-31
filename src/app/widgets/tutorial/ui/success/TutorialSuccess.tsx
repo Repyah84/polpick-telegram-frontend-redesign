@@ -11,7 +11,7 @@ import image from "../../../../../assets/img/webp/tutorial/tutorial-claim.webp";
 import style from "./TutorialSuccess.module.scss";
 
 export const TutorialSuccess = () => {
-  const { tutorialComplete } = useTutorial();
+  const { userData, tutorialComplete } = useTutorial();
 
   const [pending, setPending] = useState(false);
 
@@ -34,7 +34,10 @@ export const TutorialSuccess = () => {
           <TutorialTitle titleSize="L">Success?</TutorialTitle>
 
           <div className={style.subtitle}>
-            Your reward is: <span className={style.accept}>1$</span>
+            Your reward is:{" "}
+            <span className={style.accept}>
+              {userData?.completedTutorialReward}$
+            </span>
           </div>
         </div>
       }
@@ -50,7 +53,9 @@ export const TutorialSuccess = () => {
           buttonColor="accept"
           className={style.btn}
         >
-          <TutorialBtnTitle titleColor="primary">claim 1$</TutorialBtnTitle>
+          <TutorialBtnTitle titleColor="primary">
+            claim {userData?.completedTutorialReward}$
+          </TutorialBtnTitle>
         </ButtonCommon>
       }
       tutorialCardHost={
