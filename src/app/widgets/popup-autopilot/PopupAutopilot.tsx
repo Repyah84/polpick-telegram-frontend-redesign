@@ -50,10 +50,6 @@ export const PopupAutopilot = ({
   });
 
   const onCollect = () => {
-    if (canCollectReward) {
-      return;
-    }
-
     action().finally(() => {
       setFarmedCoins(0);
 
