@@ -1,5 +1,5 @@
-import { WithdrawContext } from "../../contexts/withdraw";
 import { useWallet } from "../../hooks/wallet";
+import { WithdrawContextProvider } from "../../providers/withdraw";
 import { WalletAction } from "./ui/action/WalletAction";
 import { HeroWallet } from "./ui/hero/Hero";
 
@@ -25,8 +25,8 @@ const WalletPageContent = () => {
 
 export const WalletPage = () => {
   return (
-    <WithdrawContext>
+    <WithdrawContextProvider>
       <WalletPageContent />
-    </WithdrawContext>
+    </WithdrawContextProvider>
   );
 };
