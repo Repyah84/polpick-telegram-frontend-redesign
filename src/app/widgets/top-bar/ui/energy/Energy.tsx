@@ -27,7 +27,7 @@ export const Energy = ({
 }: Props) => {
   const {
     time: { m, s },
-  } = useCountdownTimer(time);
+  } = useCountdownTimer({ value: time });
 
   const progress =
     currentEnergy > maxEnergy ? 100 : (currentEnergy / maxEnergy) * 100;

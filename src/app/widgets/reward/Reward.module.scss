@@ -1,13 +1,11 @@
 @use "../../../styles/mixins";
 
-
-
-
 .container {
   --polpick-reward-color: var(--polpick-text-color-white);
 
   display: flex;
   align-items: center;
+  column-gap: 3px;
 }
 
 .title {

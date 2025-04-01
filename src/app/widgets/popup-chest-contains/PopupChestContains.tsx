@@ -36,7 +36,7 @@ const CHEST_OPTIONS: Record<
   },
   GalaxyChest: {
     background: GalacticChestBackground,
-    title: "Galaxy Chest",
+    title: "Galactic Chest",
     ellipse: GalaxyChestEllipse,
   },
   EternalChest: {
@@ -83,6 +83,7 @@ export const PopupChestContains: FC<Props> = ({ data }) => {
       </div>
 
       <div className={styles.title}>{title}</div>
+
       <div className={styles.description}>
         Lorem ipsum dolor sit amet consectetur. Amet enim nullam vitae gravida
         dui aliquam. Quam quis sed quam magna gravida.

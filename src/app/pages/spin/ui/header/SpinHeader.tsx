@@ -54,7 +54,7 @@ export const SpinHeader = ({ className, ...props }: Props) => {
     {
       type: "lucky-spin",
       data: {
-        boosterTitle: "Lucky Spins",
+        boosterTitle: "Lucky Spin",
         boosterDescription:
           "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
         boosterRemark:

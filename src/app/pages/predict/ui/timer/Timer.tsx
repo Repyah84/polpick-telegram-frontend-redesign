@@ -17,7 +17,7 @@ export const EarnPageTimerUi = ({ time, className, ...props }: Props) => {
   const {
     time: { m, s },
     timeByMs,
-  } = useCountdownTimer(time);
+  } = useCountdownTimer({ value: time });
 
   const { startPlaySound } = useSound();
 
