@@ -89,6 +89,8 @@ export const BuildUpgradePage = () => {
           />
 
           <div className={style.content}>
+            <div className={style.bgImage} />
+
             <AstronautWidget
               level={userSkinCash.level}
               skinLevel={userSkinCash.skinLevel}
