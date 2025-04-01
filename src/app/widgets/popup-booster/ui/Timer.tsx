@@ -6,7 +6,7 @@ import style from "./Timer.module.scss";
 export const PopupBoosterTimer = ({ value }: { value: number }) => {
   const {
     time: { h, m, s },
-  } = useCountdownTimer(value);
+  } = useCountdownTimer({ value });
 
   return (
     <div className={style.popupBoosterTimer}>
