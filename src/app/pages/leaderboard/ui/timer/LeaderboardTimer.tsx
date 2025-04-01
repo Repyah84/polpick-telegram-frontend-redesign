@@ -16,7 +16,10 @@ type Props = DetailedHTMLProps<
 export const LeaderboardTimer = ({ time, className, ...props }: Props) => {
   const {
     time: { d, h, m },
-  } = useCountdownTimer(time, { d: "0", h: "0", m: "0", s: "0" });
+  } = useCountdownTimer({
+    value: time,
+    format: { d: "0", h: "0", m: "0", s: "0" },
+  });
 
   return (
     <div
