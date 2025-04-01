@@ -80,12 +80,17 @@ export const OpenChest = ({ stateData }: Props) => {
 
         <div
           is-loaded={isLoaded.toString()}
-          className={mergeClassNames(
-            style.chestBgContainer,
-            stateData.chestType === "GalaxyChest" ? style.galacticBg : ""
-          )}
+          className={mergeClassNames(style.chestBgContainer)}
         >
-          <img src={chestBackground} alt="background" />
+          <img
+            className={
+              stateData.chestType === "GalaxyChest"
+                ? style.imageGalaxyChest
+                : style.imgDefault
+            }
+            src={chestBackground}
+            alt="background"
+          />
         </div>
       </div>
 

@@ -1,7 +1,6 @@
 @use "../../.././styles/mixins";
 @use "../../.././styles/animations";
 
-
 .title {
   position: relative;
 
@@ -52,6 +51,10 @@
 
   width: 100%;
 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   transform: translate(-50%, -45%);
 
   opacity: 0;
@@ -61,17 +64,13 @@
   &[is-loaded="true"] {
     animation: polpick-fade-in 300ms forwards;
   }
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.chestBgContainer img {
-  width: 100vw;
+.imgDefault {
+  width: 100%;
 }
 
-.galacticBg img {
+.imageGalaxyChest {
   width: 300px;
 }
 
@@ -101,7 +100,8 @@
 
   @include mixins.fontBangers(16px);
 
-  animation: polpick-slide-in 500ms calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
+  animation: polpick-slide-in 500ms
+    calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
 }
 
 .reward img {
