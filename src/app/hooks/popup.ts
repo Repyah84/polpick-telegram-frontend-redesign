@@ -1,7 +1,5 @@
 import { useContext, useState } from "react";
 import { Popup, PopupStateContext, PopupType } from "../contexts/popup";
-import { useTelegramSdk } from "./telegramSdk";
-import { TelegramPlatforms } from "../types/telegram-platforms";
 
 export const usePopup = (popupListData?: Popup[] | undefined) => {
   const context = useContext(PopupStateContext);
@@ -12,12 +10,9 @@ export const usePopup = (popupListData?: Popup[] | undefined) => {
     );
   }
 
-  const { popup, setPopup, popupPosition, setPopupPosition } = context;
+  const { popup, setPopup } = context;
 
   const [loading, setLoading] = useState(false);
-  const { getPlatform } = useTelegramSdk();
-  const platform = getPlatform();
-  const isAndroid = platform === TelegramPlatforms.ANDROID;
 
   const open = (value: PopupType): void => {
     const popup = popupListData?.find(({ type }) => type === value);
@@ -55,14 +50,6 @@ export const usePopup = (popupListData?: Popup[] | undefined) => {
     }
   };
 
-  const changePopupPosition = (position: "up" | "down") => {
-    if (isAndroid) {
-      return;
-    }
-
-    setPopupPosition(position === "up" ? "start" : "end");
-  };
-
   return {
     popup,
     loading,
@@ -71,7 +58,5 @@ export const usePopup = (popupListData?: Popup[] | undefined) => {
     action,
     setLoading,
     openPopup,
-    changePopupPosition,
-    popupPosition,
   };
 };
