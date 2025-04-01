@@ -1,8 +1,8 @@
 import { DetailedHTMLProps, HTMLAttributes, useEffect, useState } from "react";
 import { useSound } from "../../../../hooks/sounds";
 import { useCountdownTimer } from "../../../../hooks/timer";
+import { WatchIconComponent } from "../../../../components/icons/watch/Watch";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-import { TimerIcon } from "./ui/TimerIcon";
 
 import style from "./Timer.module.scss";
 
@@ -44,11 +44,11 @@ export const EarnPageTimerUi = ({ time, className, ...props }: Props) => {
       {...props}
     >
       <div className={style.container}>
+        <WatchIconComponent />
+
         <span className={style.currentTime}>
           {m}:{s}
         </span>
-
-        <TimerIcon className={style.timeIcon} />
       </div>
     </div>
   );

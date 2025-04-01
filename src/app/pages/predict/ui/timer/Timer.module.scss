@@ -11,27 +11,14 @@
 }
 
 .container {
-  display: grid;
+  display: flex;
+  align-items: center;
+  column-gap: 2px;
 }
 
 .currentTime {
-  grid-area: 1/1 / 2/2;
+  min-width: 32px;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  z-index: 1;
-
-  font-size: 6px;
+  font-size: 12px;
   font-weight: 700;
-}
-
-.timeIcon {
-  grid-area: 1/1 / 2/2;
-
-  width: 32px;
-  height: 30px;
-
-  margin-right: -2px;
 }
