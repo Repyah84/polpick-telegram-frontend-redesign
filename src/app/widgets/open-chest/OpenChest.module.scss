@@ -70,10 +70,6 @@
   width: 100%;
 }
 
-.imageGalaxyChest {
-  width: 300px;
-}
-
 .rewardContainer {
   position: relative;
   z-index: 1;
@@ -100,8 +96,7 @@
 
   @include mixins.fontBangers(16px);
 
-  animation: polpick-slide-in 500ms
-    calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
+  animation: polpick-slide-in 500ms calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
 }
 
 .reward img {

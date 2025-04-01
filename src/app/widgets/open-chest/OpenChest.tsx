@@ -17,8 +17,8 @@ import SmallUsdtIcon from "../../../assets/img/webp/roulette/five-corner-usdt.we
 // Chests backgrounds
 import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.svg";
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
-import GalacticBackground from "../../../assets/img/svg/open-chests-backgrounds/galactic.svg";
-import EternalBackground from "../../../assets/img/svg/open-chests-backgrounds/eternal.svg";
+import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
+import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
 
 interface ChestParameters {
   chestBackground: string;
@@ -83,11 +83,7 @@ export const OpenChest = ({ stateData }: Props) => {
           className={mergeClassNames(style.chestBgContainer)}
         >
           <img
-            className={
-              stateData.chestType === "GalaxyChest"
-                ? style.imageGalaxyChest
-                : style.imgDefault
-            }
+            className={style.imgDefault}
             src={chestBackground}
             alt="background"
           />
