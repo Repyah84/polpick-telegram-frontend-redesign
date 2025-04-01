@@ -1,3 +1,7 @@
+import { CSSProperties, useState } from "react";
+
+import { mergeClassNames } from "../../libs/spinner/utils";
+
 import { ChestType } from "../../types/chest/chest-type";
 import { SingleChestReward } from "../../types/chest/chest-rewards";
 import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
@@ -13,9 +17,8 @@ import SmallUsdtIcon from "../../../assets/img/webp/roulette/five-corner-usdt.we
 // Chests backgrounds
 import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.svg";
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
-import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
-import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
-import { CSSProperties, useState } from "react";
+import GalacticBackground from "../../../assets/img/svg/open-chests-backgrounds/galactic.svg";
+import EternalBackground from "../../../assets/img/svg/open-chests-backgrounds/eternal.svg";
 
 interface ChestParameters {
   chestBackground: string;
@@ -61,7 +64,7 @@ export const OpenChest = ({ stateData }: Props) => {
   };
 
   return (
-    <div className={style.chestOpenLayout}>
+    <div>
       <h2 className={style.title}>
         You opened a <br /> {title}
       </h2>
@@ -75,7 +78,13 @@ export const OpenChest = ({ stateData }: Props) => {
           is-loaded={isLoaded.toString()}
         />
 
-        <div is-loaded={isLoaded.toString()} className={style.chestBgContainer}>
+        <div
+          is-loaded={isLoaded.toString()}
+          className={mergeClassNames(
+            style.chestBgContainer,
+            stateData.chestType === "GalaxyChest" ? style.galacticBg : ""
+          )}
+        >
           <img src={chestBackground} alt="background" />
         </div>
       </div>

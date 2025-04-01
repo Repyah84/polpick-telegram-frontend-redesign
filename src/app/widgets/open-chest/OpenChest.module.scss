@@ -1,9 +1,6 @@
 @use "../../.././styles/mixins";
 @use "../../.././styles/animations";
 
-.chestOpenLayout {
-  overflow: hidden;
-}
 
 .title {
   position: relative;
@@ -55,7 +52,7 @@
 
   width: 100%;
 
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -45%);
 
   opacity: 0;
 
@@ -64,6 +61,18 @@
   &[is-loaded="true"] {
     animation: polpick-fade-in 300ms forwards;
   }
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chestBgContainer img {
+  width: 100vw;
+}
+
+.galacticBg img {
+  width: 300px;
 }
 
 .rewardContainer {
@@ -92,8 +101,7 @@
 
   @include mixins.fontBangers(16px);
 
-  animation: polpick-slide-in 500ms
-    calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
+  animation: polpick-slide-in 500ms calc(400ms + var(--polpik-chest-reward-animation-delay)) forwards;
 }
 
 .reward img {
