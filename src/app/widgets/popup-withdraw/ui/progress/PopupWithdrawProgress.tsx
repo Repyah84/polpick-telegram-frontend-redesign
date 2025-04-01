@@ -20,22 +20,24 @@ export const PopupWithdrawProgress = ({
   className,
   ...props
 }: Props) => {
+  const progress = (userLevel * 100 + userLevelProgress) / userLevelAllowance;
+
   return (
     <div
       className={mergeClassNames(style.popupWithdrawProgress, className)}
       {...props}
     >
       <div className={style.levels}>
-        <span>level{userLevel}</span>
+        <span>level 1</span>
 
-        <span>level{userLevel + 1}</span>
+        <span>level {userLevelAllowance}</span>
       </div>
 
       <ProgressBarComponent
         progressRadius="20px"
         progressColor="red"
         className={style.progress}
-        progress={userLevelProgress}
+        progress={progress}
       />
 
       <p className={style.title}>

@@ -5,6 +5,7 @@ import { PolpickStorageKey } from "../types/storage-key";
 import { useUser } from "./user";
 import { userTutorialComplete } from "../api/users/tutorial/complete";
 import { userVerifySubscription } from "../api/users/verify-subscription";
+import { useUserInfo } from "./user-info";
 
 export const useTutorial = () => {
   const context = useContext(TutorialStateContext);
@@ -14,6 +15,7 @@ export const useTutorial = () => {
   }
 
   const { user, userRevalidate } = useUser();
+  const { userData } = useUserInfo();
 
   const { setToStorage, getSDataFromStorage, removeDataFromStorage } =
     useLocalStorage();
@@ -74,6 +76,7 @@ export const useTutorial = () => {
   const subscriptionVerify = () => userVerifySubscription();
 
   return {
+    userData,
     tutorialState,
     updateState,
     nextStep,

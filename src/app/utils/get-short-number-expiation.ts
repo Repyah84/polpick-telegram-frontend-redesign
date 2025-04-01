@@ -11,7 +11,7 @@ export const getShortNumberExpiation = (value: number): string => {
     return format(value / 1_000, "k");
   }
 
-  return value.toFixed(0);
+  return `${value}`;
 };
 
 const format = (num: number, suffix: string) => {

@@ -20,7 +20,7 @@ export const calculateLuckySpinData = (
     return {
       boosterData: {
         isVisible: false,
-        name: "Lucky spins",
+        name: "Lucky spin",
         time: 0,
         type: "lucky-spin",
       },
@@ -38,7 +38,7 @@ export const calculateLuckySpinData = (
   return {
     boosterData: {
       isVisible: luckySpinStatus.isActive,
-      name: "Lucky spins",
+      name: "Lucky spin",
       time: boosterTime,
       type: "lucky-spin",
       timeOverHandler: getLuckySpinStatus,

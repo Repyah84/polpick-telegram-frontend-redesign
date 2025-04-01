@@ -24,7 +24,7 @@ const chestParameters: Record<ChestType, ChestParameters> = {
   },
   GalaxyChest: {
     chestBackground: GalacticBackground,
-    title: "Galaxy Chest",
+    title: "Galactic Chest",
   },
   CommonChest: {
     chestBackground: MeteorBackground,

@@ -1,7 +1,4 @@
-import { FC } from "react";
-
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-
 import { SingleChestReward } from "../../../../types/chest/chest-rewards";
 
 import styles from "./Reward.module.scss";
@@ -14,6 +11,7 @@ import SmallEnergyImage from "../../../../../assets/img/webp/roulette/small-ener
 
 import FirstItemRewardBg from "../../../../../assets/img/svg/chest-rewards-background/first-item-bg.svg";
 import SecondItemRewardBg from "../../../../../assets/img/svg/chest-rewards-background/second-item-bg.svg";
+import { getShortNumberExpiation } from "../../../../utils/get-short-number-expiation";
 
 type RewardClass =
   | "firstReward"
@@ -48,12 +46,7 @@ interface Props {
 
 const REWARDS_INDEXES_WITH_BG = [0, 1];
 
-export const Reward: FC<Props> = ({
-  index,
-  probability,
-  rewards,
-  rewardImage,
-}) => {
+export const Reward = ({ index, probability, rewards, rewardImage }: Props) => {
   const isSingleReward = rewards.length === 1 ? "" : styles.twoRewards;
   const className = rewardNumberInClasses[index];
 
@@ -92,8 +85,10 @@ export const Reward: FC<Props> = ({
 
               <div className={styles.text}>
                 {reward.rangeTo === reward.rangeFrom
-                  ? reward.rangeTo
-                  : `${reward.rangeFrom}-${reward.rangeTo}`}
+                  ? getShortNumberExpiation(reward.rangeTo)
+                  : `${getShortNumberExpiation(
+                      reward.rangeFrom
+                    )}-${getShortNumberExpiation(reward.rangeTo)}`}
               </div>
             </div>
           ))}

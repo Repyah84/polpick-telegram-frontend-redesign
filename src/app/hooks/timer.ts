@@ -4,14 +4,22 @@ import { getMinutesFromMillisecond } from "../utils/get-minutes-from-ms";
 import { getSecondsFromMilliseconds } from "../utils/get-seconds-from-ms";
 import { getDaysFromMilliseconds } from "../utils/get-days-from-ms";
 
-interface TimeData {
+export interface TimeDate {
   readonly s: string;
   readonly m: string;
   readonly h: string;
   readonly d: string;
 }
 
-const TIMER_DEFAULT_VALUE: TimeData = {
+export interface TimerData {
+  readonly step?: number;
+  readonly value?: number;
+  readonly format?: TimeDate;
+  readonly timerEnd?: () => void;
+  readonly timerComplete?: () => void;
+}
+
+const TIMER_DEFAULT_VALUE: TimeDate = {
   d: "00",
   h: "00",
   m: "00",
@@ -20,44 +28,69 @@ const TIMER_DEFAULT_VALUE: TimeData = {
 
 const TIMER_COUNTDOWN_VALUE = 1000;
 
-export const useCountdownTimer = (value: number, format?: TimeData) => {
-  const timerValue = useRef<number>(0);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+export const useCountdownTimer = ({
+  step,
+  value,
+  format,
+  timerComplete,
+  timerEnd,
+}: TimerData) => {
+  const timerValueRef = useRef<number>(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [time, setTime] = useState<TimeData>(format || TIMER_DEFAULT_VALUE);
+  const [timerValue, setTimerValue] = useState(value);
   const [timeByMs, setTimeByMs] = useState<number>(0);
+  const [time, setTime] = useState<TimeDate>(format ?? TIMER_DEFAULT_VALUE);
+  const [countdownValue, setCountdownValue] = useState(
+    step ?? TIMER_COUNTDOWN_VALUE
+  );
 
   useEffect(() => {
-    const rest = value % TIMER_COUNTDOWN_VALUE;
+    if (timerValue === undefined) {
+      return;
+    }
 
-    const clearTime = rest === 0 ? value : value - rest + TIMER_COUNTDOWN_VALUE;
+    const rest = timerValue % countdownValue;
 
-    timerValue.current = clearTime;
+    const clearTime = timerValue - rest;
 
-    timeUpdate(clearTime);
+    if (clearTime <= 0) {
+      return;
+    }
 
-    setTimeByMs(timerValue.current);
+    timerUpdate(clearTime);
 
-    startTimer(timerAction);
+    startTimer(timerAction, rest === 0 ? countdownValue : rest);
 
     return () => {
       clearTimer();
     };
-  }, [value]);
+  }, [timerValue, countdownValue]);
+
+  const timerUpdate = (value: number) => {
+    timerValueRef.current = value;
+
+    timeUpdate(value);
+
+    setTimeByMs(value);
+  };
 
   const timerAction = () => {
-    if (timerValue.current <= 0) {
-      return;
+    const time = timerValueRef.current - countdownValue;
+
+    timerUpdate(time);
+
+    if (timerComplete !== undefined) {
+      timerComplete();
     }
 
-    const time = timerValue.current - TIMER_COUNTDOWN_VALUE;
-    timerValue.current = time;
+    if (timerEnd !== undefined && time === 0) {
+      timerEnd();
+    }
 
-    timeUpdate(time);
-
-    setTimeByMs(timerValue.current);
-
-    startTimer(timerAction);
+    if (time > 0) {
+      startTimer(timerAction, countdownValue);
+    }
   };
 
   const timeUpdate = (time: number) => {
@@ -69,21 +102,26 @@ export const useCountdownTimer = (value: number, format?: TimeData) => {
     }));
   };
 
-  const startTimer = (action: () => void) => {
+  const startTimer = (action: () => void, time: number) => {
     clearTimer();
 
-    timer.current = setTimeout(action, TIMER_COUNTDOWN_VALUE);
+    timerRef.current = setTimeout(action, time);
   };
 
   const clearTimer = () => {
-    if (timer.current === null) {
+    if (timerRef.current === null) {
       return;
     }
 
-    clearTimeout(timer.current);
+    clearTimeout(timerRef.current);
 
-    timer.current = null;
+    timerRef.current = null;
   };
 
-  return { time, timeByMs, startTimer, clearTimer };
+  const timerRun = (time: number, step?: number) => {
+    setTimerValue(() => time);
+    setCountdownValue(() => step ?? TIMER_COUNTDOWN_VALUE);
+  };
+
+  return { time, timeByMs, timerRun, clearTimer };
 };
