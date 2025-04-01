@@ -65,6 +65,10 @@ export const PopupAutopilot = ({
   }, []);
 
   const onCollect = () => {
+    if (canCollectReward) {
+      return;
+    }
+
     action().finally(() => {
       setFarmedCoins(0);
 
@@ -93,15 +97,12 @@ export const PopupAutopilot = ({
         />
       }
       boosterAction={
-        canCollectReward ? (
-          <ButtonBigComponent
-            onClick={onCollect}
-            buttonColor="primary"
-            buttonContent="collect"
-          />
-        ) : (
-          <></>
-        )
+        <ButtonBigComponent
+          disabled={!canCollectReward}
+          onClick={onCollect}
+          buttonColor="primary"
+          buttonContent="collect"
+        />
       }
       {...popupData}
     />

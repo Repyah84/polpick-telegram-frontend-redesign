@@ -57,7 +57,7 @@ export const calculateAutopilotBoosterData = (
       boosterTimer: clearTime,
       currentValue: autopilotCurrentValue,
       maxValue: autopilotStatus.maxFarm,
-      canCollectReward: autopilotStatus.rewardReceived,
+      canCollectReward: !autopilotStatus.active,
       activeTime: autopilotStatus.activeTime,
     },
     boosterData: {

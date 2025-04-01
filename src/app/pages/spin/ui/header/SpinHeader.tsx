@@ -17,24 +17,21 @@ import { useStore } from "../../../../hooks/store";
 import style from "./SpinHeader.module.scss";
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+
 export const SpinHeader = ({ className, ...props }: Props) => {
   const { autoPilotCollectReward } = useStore();
   const { luckySpinStatus, getLuckySpinStatus } = useLuckySpin();
   const { autopilotStatus, getAutopilotStatus } = useAutopilot();
 
-  const autopilotData = useMemo(
-    () => calculateAutopilotBoosterData(autopilotStatus, getAutopilotStatus),
-    [autopilotStatus]
-  );
+  const autopilotData = () =>
+    calculateAutopilotBoosterData(autopilotStatus, getAutopilotStatus);
 
-  const luckySpinData = useMemo(
-    () => calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus),
-    [luckySpinStatus]
-  );
+  const luckySpinData = () =>
+    calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus);
 
   const boosters = useMemo(
-    () => [autopilotData.boosterData, luckySpinData.boosterData],
-    [autopilotData, luckySpinData]
+    () => [autopilotData().boosterData, luckySpinData().boosterData],
+    [autopilotStatus, luckySpinStatus]
   );
 
   const autoPilotPopupAction = async () => {
@@ -50,7 +47,7 @@ export const SpinHeader = ({ className, ...props }: Props) => {
         boosterTitle: "Autopilot",
         boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
         boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
-        ...autopilotData.popupData,
+        ...autopilotData().popupData,
       } satisfies PopupAutopilotData,
       action: autoPilotPopupAction,
     },
@@ -62,7 +59,7 @@ export const SpinHeader = ({ className, ...props }: Props) => {
           "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
         boosterRemark:
           "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
-        ...luckySpinData.popupData,
+        ...luckySpinData().popupData,
       },
     },
   ]);
