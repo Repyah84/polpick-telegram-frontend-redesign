@@ -43,7 +43,7 @@ export const PopupFriends = ({ data }: Props) => {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={styles.popupFriends}>
       <div className={styles.imageContainer}>
         <img src={alien} alt="alien" className={styles.alien} />
 
