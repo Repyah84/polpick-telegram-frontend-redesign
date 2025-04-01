@@ -37,12 +37,6 @@ export const EarnLuckyPage = () => {
 
       setQuests(() => ({ total: quests.total, items: newQuests }));
     }
-
-    const timeout = setTimeout(() => {
-      revalidateQuests();
-
-      clearTimeout(timeout);
-    }, 10000);
   };
 
   return (
@@ -61,6 +55,7 @@ export const EarnLuckyPage = () => {
                 resetQuest={questReset}
                 quest={quest}
                 validatingQuest={validatingQuest}
+                revalidateQuests={revalidateQuests}
               />
             ))
         )}

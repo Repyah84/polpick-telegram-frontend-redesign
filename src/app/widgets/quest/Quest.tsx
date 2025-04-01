@@ -17,6 +17,7 @@ import { PolPickQuests } from "../../types/quest/quests";
 import style from "./Quest.module.scss";
 
 import arrow from "../../../assets/img/svg/arrow.svg";
+import { useCountdownTimer } from "../../hooks/timer";
 
 interface Props {
   readonly quest: PolPickQuestData;
@@ -27,6 +28,7 @@ interface Props {
   readonly questClaim: (questId: number) => Promise<PolPickQuests | null>;
   readonly resetQuest: (questId: number) => Promise<unknown>;
   readonly validatingQuest: (id: number) => void;
+  readonly revalidateQuests: () => Promise<PolPickQuests | null>;
 }
 
 export const QuestWidget = ({
@@ -35,10 +37,15 @@ export const QuestWidget = ({
   questClaim,
   resetQuest,
   validatingQuest,
+  revalidateQuests,
 }: Props) => {
   const { trackEvent } = useMetrics(null);
 
   const [loading, setLoading] = useState(false);
+
+  const { timerRun } = useCountdownTimer({
+    timerEnd: revalidateQuests,
+  });
 
   const onClaimClick = async () => {
     if (loading) {
@@ -74,6 +81,8 @@ export const QuestWidget = ({
       quest.socialMediaType !== "Telegram"
     ) {
       validatingQuest(id);
+
+      timerRun(10000);
     }
   };
 
