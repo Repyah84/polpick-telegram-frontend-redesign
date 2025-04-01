@@ -3,11 +3,20 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { BoxComponent } from "../../../../components/box/Box";
 import { QuestStatus } from "../../../../types/quest/quest-status.enum";
 
-// import load from "../../../../../assets/img/svg/load.svg";
-
 import style from "./Badge.module.scss";
 
-export interface BadgeProps
+const getBoxColor = (badgeType: QuestStatus) => {
+  switch (badgeType) {
+    case "error":
+      return "redLight";
+    case "validating":
+      return "lightOrange";
+    default:
+      return "greenLight";
+  }
+};
+
+interface BadgeProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   readonly badgeType: QuestStatus;
 }
@@ -18,7 +27,7 @@ export const Badge = ({
   children,
   ...props
 }: BadgeProps) => {
-  const boxColor = badgeType === "error" ? "redLight" : "greenLight";
+  const boxColor = getBoxColor(badgeType);
 
   return (
     <BoxComponent
@@ -30,8 +39,6 @@ export const Badge = ({
           className={mergeClassNames(style.badge, className)}
           {...props}
         >
-          {/* {type === "pending" && <img src={load} alt="load" />} */}
-
           {children}
         </div>
       }

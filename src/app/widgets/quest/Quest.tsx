@@ -1,3 +1,5 @@
+import { SixDotsRotate } from "react-svg-spinners";
+
 import { PolPickQuestData } from "../../types/quest/quest-data";
 import { PolPickQuestType } from "../../types/quest/quest-type.enum";
 import { questImageFilter } from "./utils/quest-image-filter";
@@ -24,6 +26,7 @@ interface Props {
   ) => Promise<PolPickQuests | null>;
   readonly questClaim: (questId: number) => Promise<PolPickQuests | null>;
   readonly resetQuest: (questId: number) => Promise<unknown>;
+  readonly validatingQuest: (id: number) => void;
 }
 
 export const QuestWidget = ({
@@ -31,6 +34,7 @@ export const QuestWidget = ({
   questOpenExternalLink,
   questClaim,
   resetQuest,
+  validatingQuest,
 }: Props) => {
   const { trackEvent } = useMetrics(null);
 
@@ -63,44 +67,59 @@ export const QuestWidget = ({
 
   const onLinkFlick = (id: number, link: string) => () => {
     questOpenExternalLink(id, link);
+
+    if (
+      quest.type !== PolPickQuestType.FARM &&
+      quest.type !== PolPickQuestType.INVITATION &&
+      quest.socialMediaType !== "Telegram"
+    ) {
+      validatingQuest(id);
+    }
   };
 
   if (
     quest.type === PolPickQuestType.INVITATION ||
     quest.type === PolPickQuestType.FARM
   ) {
-    <CardComponent
-      has-status={quest.status}
-      className={style.quest}
-      image={
-        <img width={38} height={38} src={questImageFilter(quest)} alt="quest" />
-      }
-      cardContent={
-        <QuestContent
-          description={quest.text}
-          rewardCoins={quest.reward}
-          title={questTitle(quest)}
-        />
-      }
-      action={
-        <div className={style.action}>
-          {quest.status !== QuestStatus.COMPLETED ? (
-            <ButtonCommon
-              buttonBorderRadius="8px"
-              disabled={quest.status === QuestStatus.NEW}
-              buttonColor="pending"
-              onClick={onClaimClick}
-            >
-              <span className={style.btnValidationContent}>Validation</span>
-            </ButtonCommon>
-          ) : (
-            <Badge className={style.badgeContent} badgeType={quest.status}>
-              <span>{quest.status}</span>
-            </Badge>
-          )}
-        </div>
-      }
-    />;
+    return (
+      <CardComponent
+        has-status={quest.status}
+        className={style.quest}
+        image={
+          <img
+            width={38}
+            height={38}
+            src={questImageFilter(quest)}
+            alt="quest"
+          />
+        }
+        cardContent={
+          <QuestContent
+            description={quest.text}
+            rewardCoins={quest.reward}
+            title={questTitle(quest)}
+          />
+        }
+        action={
+          <div className={style.action}>
+            {quest.status !== QuestStatus.COMPLETED ? (
+              <ButtonCommon
+                buttonBorderRadius="8px"
+                disabled={quest.status === QuestStatus.NEW}
+                buttonColor="pending"
+                onClick={onClaimClick}
+              >
+                <span className={style.btnValidationContent}>Validation</span>
+              </ButtonCommon>
+            ) : (
+              <Badge className={style.badgeContent} badgeType={quest.status}>
+                <span>{quest.status}</span>
+              </Badge>
+            )}
+          </div>
+        }
+      />
+    );
   }
 
   if (
@@ -140,11 +159,21 @@ export const QuestWidget = ({
               </ButtonCommon>
             ) : quest.status !== QuestStatus.NEW ? (
               <Badge badgeType={quest.status}>
-                <span className={style.badgeContent}>
-                  {quest.status === QuestStatus.COMPLETED
-                    ? "claimed"
-                    : quest.status}
-                </span>
+                {quest.status === "validating" ? (
+                  <div className={style.validationBadgeContent}>
+                    <SixDotsRotate color="#FAD15F" width={18} height={18} />
+
+                    <div className={style.ml4}>
+                      <span>{quest.status}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <span className={style.badgeContent}>
+                    {quest.status === QuestStatus.COMPLETED
+                      ? "claimed"
+                      : quest.status}
+                  </span>
+                )}
               </Badge>
             ) : (
               <></>
