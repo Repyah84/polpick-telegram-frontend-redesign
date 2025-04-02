@@ -82,6 +82,10 @@ export const useQuestValidation = (
     );
 
     if (questsData !== null) {
+      if (questsData[cacheQuest.id]) {
+        return;
+      }
+
       quests = { ...questsData, ...quests };
     }
 
