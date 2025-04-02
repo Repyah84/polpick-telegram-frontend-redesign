@@ -132,9 +132,7 @@ export const useQuestValidation = (
       questOpenExternalLink(cacheQuest.id, cacheQuest.externalLink);
 
       if (
-        cacheQuest.status !== QuestStatus.COMPLETED &&
-        cacheQuest.status !== QuestStatus.ERROR &&
-        cacheQuest.status !== QuestStatus.IN_PROGRESS &&
+        cacheQuest.status === QuestStatus.NEW &&
         cacheQuest.socialMediaType !== "Telegram"
       ) {
         addQuest();
