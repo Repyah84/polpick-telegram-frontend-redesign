@@ -129,11 +129,16 @@ export const useQuestValidation = (
       cacheQuest.type !== PolPickQuestType.FARM &&
       cacheQuest.type !== PolPickQuestType.INVITATION
     ) {
-      if (cacheQuest.socialMediaType !== "Telegram") {
+      questOpenExternalLink(cacheQuest.id, cacheQuest.externalLink);
+
+      if (
+        cacheQuest.status !== QuestStatus.COMPLETED &&
+        cacheQuest.status !== QuestStatus.ERROR &&
+        cacheQuest.status !== QuestStatus.IN_PROGRESS &&
+        cacheQuest.socialMediaType !== "Telegram"
+      ) {
         addQuest();
       }
-
-      questOpenExternalLink(cacheQuest.id, cacheQuest.externalLink);
     }
   };
 
