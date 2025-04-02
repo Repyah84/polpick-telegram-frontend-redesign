@@ -3,11 +3,10 @@ import { VewTransition } from "../../widgets/view-transition/ViewTransition";
 import { useUserSkin } from "../../hooks/user-skin";
 import { useNavigate } from "react-router-dom";
 import { PolPickPages } from "../../types/pages.enum";
-import { SkinContextProvider } from "../../providers/skin";
 
 import style from "./Build.module.scss";
 
-const BuildPageContent = () => {
+export const BuildPage = () => {
   const navigate = useNavigate();
 
   const { userSkinCash } = useUserSkin();
@@ -32,13 +31,5 @@ const BuildPageContent = () => {
     <div className={style.buildPage}>
       {userSkinCash && <VewTransition matchesLevel={3} />}
     </div>
-  );
-};
-
-export const BuildPage = () => {
-  return (
-    <SkinContextProvider>
-      <BuildPageContent />
-    </SkinContextProvider>
   );
 };
