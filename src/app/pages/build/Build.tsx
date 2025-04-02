@@ -30,7 +30,7 @@ const BuildPageContent = () => {
 
   return (
     <div className={style.buildPage}>
-      <VewTransition matchesLevel={3} />
+      {userSkinCash && <VewTransition matchesLevel={3} />}
     </div>
   );
 };
