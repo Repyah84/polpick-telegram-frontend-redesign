@@ -1,10 +1,10 @@
-import { SixDotsRotate } from "react-svg-spinners";
+import { BarsRotateFade } from "react-svg-spinners";
 
 import { PolPickQuestData } from "../../types/quest/quest-data";
 import { PolPickQuestType } from "../../types/quest/quest-type.enum";
 import { questImageFilter } from "./utils/quest-image-filter";
 import { useMetrics } from "../../hooks/metrics";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardComponent } from "../../components/card/Card";
 import { QuestContent } from "./ui/quest-content/QuestContent";
 import { questTitle } from "./utils/quest-title";
@@ -18,6 +18,8 @@ import style from "./Quest.module.scss";
 
 import arrow from "../../../assets/img/svg/arrow.svg";
 import { useCountdownTimer } from "../../hooks/timer";
+import { useLocalStorage } from "../../hooks/local-storage";
+import { PolpickStorageKey } from "../../types/storage-key";
 
 interface Props {
   readonly quest: PolPickQuestData;
@@ -40,11 +42,30 @@ export const QuestWidget = ({
   revalidateQuests,
 }: Props) => {
   const { trackEvent } = useMetrics(null);
-
   const [loading, setLoading] = useState(false);
+  const { getSDataFromStorage, setToStorage } = useLocalStorage();
+
+  const timeEndFc = () => {
+    revalidateQuests();
+
+    const savedQuestsIds = getSDataFromStorage<string>(
+      PolpickStorageKey.QUESTS
+    );
+
+    if (savedQuestsIds === null) {
+      return;
+    }
+
+    const parsedQuests: string[] = JSON.parse(savedQuestsIds);
+    const filteredQuests = parsedQuests.filter(
+      (qId) => qId !== quest.id.toString()
+    );
+
+    setToStorage(PolpickStorageKey.QUESTS, JSON.stringify(filteredQuests));
+  };
 
   const { timerRun } = useCountdownTimer({
-    timerEnd: revalidateQuests,
+    timerEnd: timeEndFc,
   });
 
   const onClaimClick = async () => {
@@ -82,9 +103,49 @@ export const QuestWidget = ({
     ) {
       validatingQuest(id);
 
-      timerRun(10000);
+      const savedQuestsIds = getSDataFromStorage<string>(
+        PolpickStorageKey.QUESTS
+      );
+
+      let questArray: string[] = [];
+
+      if (savedQuestsIds === null) {
+        questArray = [quest.id.toString()];
+      } else {
+        const parsedQuests = JSON.parse(savedQuestsIds);
+        questArray = [...parsedQuests, quest.id.toString()];
+      }
+
+      setToStorage(PolpickStorageKey.QUESTS, JSON.stringify(questArray));
     }
   };
+
+  const visibilityChange = () => {
+    const quests = getSDataFromStorage<string>(PolpickStorageKey.QUESTS);
+
+    if (quests === null) {
+      return;
+    }
+
+    const parsedQuests: string[] = JSON.parse(quests);
+    const isQuestIdSaved = parsedQuests.find(
+      (qId) => qId === quest.id.toString()
+    );
+
+    if (document.visibilityState === "visible") {
+      if (!!isQuestIdSaved) {
+        timerRun(3000);
+      }
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("visibilitychange", visibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", visibilityChange);
+    };
+  }, []);
 
   if (
     quest.type === PolPickQuestType.INVITATION ||
@@ -170,7 +231,7 @@ export const QuestWidget = ({
               <Badge badgeType={quest.status}>
                 {quest.status === "validating" ? (
                   <div className={style.validationBadgeContent}>
-                    <SixDotsRotate color="#FAD15F" width={18} height={18} />
+                    <BarsRotateFade color="#FAD15F" width={18} height={18} />
 
                     <div className={style.ml4}>
                       <span>{quest.status}</span>

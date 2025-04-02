@@ -1,11 +1,14 @@
 import { DetailedHTMLProps, HTMLAttributes } from "react";
 import { mergeClassNames } from "../../../../libs/spinner/utils";
-import { BoxComponent } from "../../../../components/box/Box";
+import {
+  BoxComponent,
+  BoxComponentColor,
+} from "../../../../components/box/Box";
 import { QuestStatus } from "../../../../types/quest/quest-status.enum";
 
 import style from "./Badge.module.scss";
 
-const getBoxColor = (badgeType: QuestStatus) => {
+const getBoxColor = (badgeType: QuestStatus): BoxComponentColor => {
   switch (badgeType) {
     case "error":
       return "redLight";
