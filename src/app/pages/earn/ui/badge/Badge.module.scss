@@ -29,6 +29,11 @@
     --polpik-badge-bg: hsla(144, 96%, 26%, 1);
     --polpik-badge-color: hsla(144, 75%, 49%, 1);
   }
+
+  &[has-type="validating"] {
+    --polpik-badge-bg: #F8902C;
+    --polpik-badge-color: #FAD15F;
+  }
 }
 
 .box {

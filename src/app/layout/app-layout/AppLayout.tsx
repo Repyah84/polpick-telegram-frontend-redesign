@@ -10,7 +10,6 @@ import { QuestContext } from "../../contexts/quest";
 import { TopBarDynamic } from "../../widgets/top-bar-dynamic/TopBarDynamic";
 import { UserContext } from "../../contexts/user";
 import { MeteorCounter } from "../../entities/meteor-counter";
-// import { BgAnimation } from "../../widgets/bg-animation/BgAnimation";
 import { TonConnect } from "../../entities/ton";
 import { WebsocketsContext } from "../../contexts/websockets";
 import { Animation } from "../../widgets/animation/Animation";
@@ -19,56 +18,62 @@ import { LottieContext } from "../../contexts/lottie";
 import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
 import { Tutorial } from "../../widgets/tutorial/Tutorial";
 import { TutorialContext } from "../../contexts/tutorial";
+import { VisibilityContextProvider } from "../../providers/visibility";
+import { Visible } from "../../entities/visible";
 
 import style from "./AppLayout.module.scss";
 
 export const AppLayout = () => {
   return (
-    <LottieContext>
-      <SoundContext>
-        <UserContext>
-          <PopupContext>
-            <SnackbarContext>
-              <LeaderboardContext>
-                <QuestContext>
-                  <StoreContext>
-                    <TonConnect>
-                      <TutorialContext>
-                        <WebsocketsContext>
-                          <GameContext>
-                            <Tutorial />
+    <VisibilityContextProvider>
+      <LottieContext>
+        <SoundContext>
+          <UserContext>
+            <PopupContext>
+              <SnackbarContext>
+                <LeaderboardContext>
+                  <QuestContext>
+                    <StoreContext>
+                      <TonConnect>
+                        <TutorialContext>
+                          <WebsocketsContext>
+                            <GameContext>
+                              <Visible>
+                                <Tutorial />
 
-                            <div className={style.appLayout}>
-                              <BgDarkWidget className={style.bgDark} />
+                                <div className={style.appLayout}>
+                                  <BgDarkWidget className={style.bgDark} />
 
-                              <MeteorCounter>
-                                <TopBarDynamic className={style.header} />
-                              </MeteorCounter>
+                                  <MeteorCounter>
+                                    <TopBarDynamic className={style.header} />
+                                  </MeteorCounter>
 
-                              <VewTransition
-                                matchesLevel={2}
-                                className={style.main}
-                              />
+                                  <VewTransition
+                                    matchesLevel={2}
+                                    className={style.main}
+                                  />
 
-                              <NavbarWidget className={style.footer} />
+                                  <NavbarWidget className={style.footer} />
 
-                              {/* <BgAnimation className={style.bgAnimation} /> */}
+                                  <Animation
+                                    className={style.animationContainer}
+                                  />
+                                </div>
 
-                              <Animation className={style.animationContainer} />
-                            </div>
-
-                            <PopupEntity />
-                          </GameContext>
-                        </WebsocketsContext>
-                      </TutorialContext>
-                    </TonConnect>
-                  </StoreContext>
-                </QuestContext>
-              </LeaderboardContext>
-            </SnackbarContext>
-          </PopupContext>
-        </UserContext>
-      </SoundContext>
-    </LottieContext>
+                                <PopupEntity />
+                              </Visible>
+                            </GameContext>
+                          </WebsocketsContext>
+                        </TutorialContext>
+                      </TonConnect>
+                    </StoreContext>
+                  </QuestContext>
+                </LeaderboardContext>
+              </SnackbarContext>
+            </PopupContext>
+          </UserContext>
+        </SoundContext>
+      </LottieContext>
+    </VisibilityContextProvider>
   );
 };

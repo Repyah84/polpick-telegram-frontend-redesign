@@ -38,21 +38,27 @@ export const useCountdownTimer = ({
   const timerValueRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [timerValue, setTimerValue] = useState(value);
+  const [timerValue, setTimerValue] = useState<{
+    value: number | undefined;
+    step: number;
+  }>({
+    value,
+    step: step ?? TIMER_COUNTDOWN_VALUE,
+  });
   const [timeByMs, setTimeByMs] = useState<number>(0);
   const [time, setTime] = useState<TimeDate>(format ?? TIMER_DEFAULT_VALUE);
-  const [countdownValue, setCountdownValue] = useState(
-    step ?? TIMER_COUNTDOWN_VALUE
-  );
 
   useEffect(() => {
-    if (timerValue === undefined) {
+    if (timerValue.value === undefined) {
       return;
     }
 
-    const rest = timerValue % countdownValue;
+    const value = timerValue.value;
+    const step = timerValue.step;
 
-    const clearTime = timerValue - rest;
+    const rest = value % step;
+
+    const clearTime = value - rest;
 
     if (clearTime <= 0) {
       return;
@@ -60,12 +66,12 @@ export const useCountdownTimer = ({
 
     timerUpdate(clearTime);
 
-    startTimer(timerAction, rest === 0 ? countdownValue : rest);
+    startTimer(timerAction, rest === 0 ? step : rest);
 
     return () => {
       clearTimer();
     };
-  }, [timerValue, countdownValue]);
+  }, [timerValue]);
 
   const timerUpdate = (value: number) => {
     timerValueRef.current = value;
@@ -76,7 +82,8 @@ export const useCountdownTimer = ({
   };
 
   const timerAction = () => {
-    const time = timerValueRef.current - countdownValue;
+    const step = timerValue.step;
+    const time = timerValueRef.current - step;
 
     timerUpdate(time);
 
@@ -89,7 +96,7 @@ export const useCountdownTimer = ({
     }
 
     if (time > 0) {
-      startTimer(timerAction, countdownValue);
+      startTimer(timerAction, step);
     }
   };
 
@@ -119,8 +126,7 @@ export const useCountdownTimer = ({
   };
 
   const timerRun = (time: number, step?: number) => {
-    setTimerValue(() => time);
-    setCountdownValue(() => step ?? TIMER_COUNTDOWN_VALUE);
+    setTimerValue({ value: time, step: step ?? TIMER_COUNTDOWN_VALUE });
   };
 
   return { time, timeByMs, timerRun, clearTimer };
