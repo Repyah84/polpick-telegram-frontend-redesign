@@ -1,3 +1,7 @@
+import { CSSProperties, useState } from "react";
+
+import { mergeClassNames } from "../../libs/spinner/utils";
+
 import { ChestType } from "../../types/chest/chest-type";
 import { SingleChestReward } from "../../types/chest/chest-rewards";
 import { ChestRewardInfo } from "../../types/chest/chest-reward-info";
@@ -15,7 +19,6 @@ import MeteorBackground from "../../../assets/img/svg/chest-backgrounds/meteor.s
 import StarlightBackground from "../../../assets/img/svg/chest-backgrounds/starlight.svg";
 import GalacticBackground from "../../../assets/img/svg/chest-backgrounds/galactic.svg";
 import EternalBackground from "../../../assets/img/svg/chest-backgrounds/eternal.svg";
-import { CSSProperties, useState } from "react";
 
 interface ChestParameters {
   chestBackground: string;
@@ -61,7 +64,7 @@ export const OpenChest = ({ stateData }: Props) => {
   };
 
   return (
-    <div className={style.chestOpenLayout}>
+    <div>
       <h2 className={style.title}>
         You opened a <br /> {title}
       </h2>
@@ -75,8 +78,15 @@ export const OpenChest = ({ stateData }: Props) => {
           is-loaded={isLoaded.toString()}
         />
 
-        <div is-loaded={isLoaded.toString()} className={style.chestBgContainer}>
-          <img src={chestBackground} alt="background" />
+        <div
+          is-loaded={isLoaded.toString()}
+          className={mergeClassNames(style.chestBgContainer)}
+        >
+          <img
+            className={style.imgDefault}
+            src={chestBackground}
+            alt="background"
+          />
         </div>
       </div>
 
