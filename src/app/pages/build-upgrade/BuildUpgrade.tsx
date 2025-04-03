@@ -11,6 +11,8 @@ import { PolPickPages } from "../../types/pages.enum";
 import { RouterSpinAnimation } from "../../types/spine-animations/router-state";
 import { PolpickSpineAnimations } from "../../types/spine-animations/animations";
 
+import bgImage from "../../../assets/img/webp/platform.webp?inline";
+
 import style from "./BuildUpgrade.module.scss";
 
 export const BuildUpgradePage = () => {
@@ -89,6 +91,8 @@ export const BuildUpgradePage = () => {
           />
 
           <div className={style.content}>
+            <img src={bgImage} className={style.bgImage} />
+
             <AstronautWidget
               level={userSkinCash.level}
               skinLevel={userSkinCash.skinLevel}

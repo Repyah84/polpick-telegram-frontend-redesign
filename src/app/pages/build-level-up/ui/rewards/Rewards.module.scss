@@ -20,5 +20,8 @@
 }
 
 .image {
+  position: absolute;
+  width: 115%;
+
   object-fit: cover;
 }
