@@ -17,55 +17,63 @@ import { LottieContext } from "../../contexts/lottie";
 import { BgDarkWidget } from "../../widgets/bg-dark/BgDark";
 import { Tutorial } from "../../widgets/tutorial/Tutorial";
 import { TutorialContext } from "../../contexts/tutorial";
+import { VisibilityContextProvider } from "../../providers/visibility";
+import { Visible } from "../../entities/visible";
 import { SkinContextProvider } from "../../providers/skin";
 
 import style from "./AppLayout.module.scss";
 
 export const AppLayout = () => {
   return (
-    <LottieContext>
-      <SoundContext>
-        <UserContext>
-          <SkinContextProvider>
-            <PopupContext>
-              <LeaderboardContext>
-                <QuestContext>
-                  <StoreContext>
-                    <TonConnect>
-                      <TutorialContext>
-                        <WebsocketsContext>
-                          <GameContext>
-                            <Tutorial />
+    <VisibilityContextProvider>
+      <LottieContext>
+        <SoundContext>
+          <UserContext>
+            <SkinContextProvider>
+              <PopupContext>
+                <LeaderboardContext>
+                  <QuestContext>
+                    <StoreContext>
+                      <TonConnect>
+                        <TutorialContext>
+                          <WebsocketsContext>
+                            <GameContext>
+                              <Visible>
+                                <Tutorial />
 
-                            <div className={style.appLayout}>
-                              <BgDarkWidget className={style.bgDark} />
+                                <div className={style.appLayout}>
+                                  <BgDarkWidget className={style.bgDark} />
 
-                              <MeteorCounter>
-                                <TopBarDynamic className={style.header} />
-                              </MeteorCounter>
+                                  <MeteorCounter>
+                                    <TopBarDynamic className={style.header} />
+                                  </MeteorCounter>
 
-                              <VewTransition
-                                matchesLevel={2}
-                                className={style.main}
-                              />
+                                  <VewTransition
+                                    matchesLevel={2}
+                                    className={style.main}
+                                  />
 
-                              <NavbarWidget className={style.footer} />
+                                  <NavbarWidget className={style.footer} />
 
-                              <Animation className={style.animationContainer} />
-                            </div>
+                                  <Animation
+                                    className={style.animationContainer}
+                                  />
+                                </div>
 
-                            <PopupEntity />
-                          </GameContext>
-                        </WebsocketsContext>
-                      </TutorialContext>
-                    </TonConnect>
-                  </StoreContext>
-                </QuestContext>
-              </LeaderboardContext>
-            </PopupContext>
-          </SkinContextProvider>
-        </UserContext>
-      </SoundContext>
-    </LottieContext>
+                                <PopupEntity />
+                              </Visible>
+                            </GameContext>
+                          </WebsocketsContext>
+                        </TutorialContext>
+                      </TonConnect>
+                    </StoreContext>
+                  </QuestContext>
+                </LeaderboardContext>
+              </PopupContext>
+            </SkinContextProvider>
+          </UserContext>
+        </SoundContext>
+      </LottieContext>
+    </VisibilityContextProvider>
   );
 };

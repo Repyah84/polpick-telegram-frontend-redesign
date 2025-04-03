@@ -19,7 +19,7 @@ export const BuildTitle = ({
 }: Props) => {
   return (
     <div className={mergeClassNames(style.buildTitle, className)} {...props}>
-      <h2>
+      <h2 className={style.title}>
         {isMaxLevel && (
           <span>
             reached <br /> max level
@@ -30,7 +30,7 @@ export const BuildTitle = ({
           <></>
         ) : hasUpgrade ? (
           <span>
-            Congratulations! <br /> You have leveled up
+            Congratulations! <br /> You've leveled up
           </span>
         ) : (
           <span>

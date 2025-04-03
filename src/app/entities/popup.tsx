@@ -24,13 +24,13 @@ export const PopupEntity = memo(() => {
       <>
         <PopupComponent hasPopup={popup.type === "autopilot"}>
           <PopupWrapper wrapperColor="darkBlue" closeFn={close}>
-            <PopupAutopilot data={popup.data} onClose={close} />
+            <PopupAutopilot data={popup.data} onClose={close} action={action} />
           </PopupWrapper>
         </PopupComponent>
 
         <PopupComponent hasPopup={popup.type === "lucky-spin"}>
           <PopupWrapper wrapperColor="lightBlue" closeFn={close}>
-            <PopupLuckySpin data={popup.data} onClose={close} />
+            <PopupLuckySpin data={popup.data} />
           </PopupWrapper>
         </PopupComponent>
 

@@ -7,7 +7,7 @@ import remarkIcon from "../../../assets/img/svg/remark.svg";
 import style from "./PopupBooster.module.scss";
 
 export interface PopupBoosterData {
-  readonly boosterTitle: ReactNode;
+  readonly boosterTitle: string;
   readonly boosterDescription: string;
   readonly boosterTimer: number;
   readonly boosterRemark: string;
@@ -18,7 +18,7 @@ type Props = DetailedHTMLProps<
   HTMLDivElement
 > & {
   readonly boosterImage: ReactNode;
-  readonly boosterContent: ReactNode;
+  readonly boosterContent?: ReactNode;
   readonly boosterAction?: ReactNode;
 } & PopupBoosterData;
 

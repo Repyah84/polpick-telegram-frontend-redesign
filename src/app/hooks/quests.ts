@@ -16,7 +16,7 @@ export const useQuests = () => {
 
   const { openLink, openTelegramLink } = useTelegramSdk();
 
-  const revalidate = () =>
+  const revalidateQuests = () =>
     questsData().then((response) => {
       setQuests(response);
 
@@ -25,18 +25,20 @@ export const useQuests = () => {
 
   const questClaim = async (questId: number) =>
     getQuestActionVerify(questId).then(() => {
-      return revalidate();
+      return revalidateQuests();
     });
 
   const questOpenExternalLink = async (id: number, link: string) =>
     getQuestActionGo(id).then(() => {
       if (link.includes("t.me/")) {
         openTelegramLink(link);
+
+        return revalidateQuests();
       } else {
         openLink(link);
-      }
 
-      return revalidate();
+        return null;
+      }
     });
 
   const questReset = async (questId: number) => reset(questId);
@@ -45,7 +47,7 @@ export const useQuests = () => {
     quests,
     questClaim,
     questOpenExternalLink,
-    revalidate,
+    revalidateQuests,
     questReset,
     setQuests,
   };

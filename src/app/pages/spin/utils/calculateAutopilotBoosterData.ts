@@ -15,7 +15,8 @@ interface CalculateAutopilotBoosterDataResult {
 }
 
 export const calculateAutopilotBoosterData = (
-  autopilotStatus: PolPickStoreAutoPilotStatus | null
+  autopilotStatus: PolPickStoreAutoPilotStatus | null,
+  getAutoPilotStatus: () => void
 ): CalculateAutopilotBoosterDataResult => {
   if (autopilotStatus === null) {
     return {
@@ -56,7 +57,7 @@ export const calculateAutopilotBoosterData = (
       boosterTimer: clearTime,
       currentValue: autopilotCurrentValue,
       maxValue: autopilotStatus.maxFarm,
-      canCollectReward: !autopilotStatus.rewardReceived,
+      canCollectReward: !autopilotStatus.active,
       activeTime: autopilotStatus.activeTime,
     },
     boosterData: {
@@ -64,6 +65,7 @@ export const calculateAutopilotBoosterData = (
       type: "autopilot",
       time: clearTime,
       isVisible: isVisibleAutopilot,
+      timeOverHandler: getAutoPilotStatus,
     },
   };
 };

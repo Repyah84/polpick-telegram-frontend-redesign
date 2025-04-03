@@ -13,8 +13,6 @@ export const useAccess = () => {
   useEffect(() => {
     const platform = getPlatform();
 
-    console.log("APP+MODE", mode);
-
     if (
       mode === AppMode.DEVELOPMENT ||
       mode === AppMode.STAGING ||

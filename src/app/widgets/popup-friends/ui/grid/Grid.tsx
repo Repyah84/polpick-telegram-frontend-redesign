@@ -1,4 +1,3 @@
-import { PolPickReferralsProgram } from "../../../../types/referrals/program";
 import { PolPickReferralsPrograms } from "../../../../types/referrals/programs";
 import { PolPikReferralsStepInfo } from "../../../../types/referrals/step";
 import { GridBigCard } from "../grid-big-card/GridBigCard";
@@ -15,7 +14,7 @@ export const Grid = ({ programInfo, rewardInfo }: Props) => {
   return (
     <div className={styles.container}>
       <div className={styles.col}>
-        <div className={styles.row}>
+        <div className={styles.rowCard}>
           <GridBigCard
             reward={rewardInfo.rewardAmount}
             income={rewardInfo.percentageOfIncome}
@@ -30,7 +29,7 @@ export const Grid = ({ programInfo, rewardInfo }: Props) => {
         </div>
 
         <div className={styles.row}>
-          {programInfo.items?.map((item: PolPickReferralsProgram, index) => {
+          {programInfo.items?.map((item, index) => {
             return (
               <GridSmallCard
                 key={index}
