@@ -15,9 +15,11 @@ import { PopupWithdrawResult } from "../widgets/popup-withdraw-result/PopupWithd
 import { PopupLuckySpin } from "../widgets/lucky-spin/PopupLuckySpin";
 import { PopupTutorialChestOpen } from "../widgets/popup-tutorial-chest-open/PopupTutorialChestOpen";
 import { memo } from "react";
+import { useViewport } from "../hooks/viewport";
 
 export const PopupEntity = memo(() => {
   const { popup, close, action } = usePopup();
+  const { changePopupPosition, popupPosition } = useViewport();
 
   return (
     popup && (
@@ -79,9 +81,17 @@ export const PopupEntity = memo(() => {
           </PopupWrapper>
         </PopupComponent>
 
-        <PopupComponent hasPopup={popup.type === "withdraw"}>
+        <PopupComponent
+          itemPosition={popupPosition}
+          hasPopup={popup.type === "withdraw"}
+        >
           <PopupWrapper wrapperColor="darkGreen" closeFn={close}>
-            <PopupWithdraw data={popup.data} close={close} action={action} />
+            <PopupWithdraw
+              data={popup.data}
+              close={close}
+              action={action}
+              changePopupPosition={changePopupPosition}
+            />
           </PopupWrapper>
         </PopupComponent>
 

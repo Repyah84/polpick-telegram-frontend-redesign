@@ -11,6 +11,7 @@ type Props = DetailedHTMLProps<
   readonly inputValue?: number;
   readonly hasError: string | boolean;
   readonly valueChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  readonly changePopupPosition: (position: "up" | "down") => void;
 };
 
 export const PopupWithdrawInput = ({
@@ -18,6 +19,7 @@ export const PopupWithdrawInput = ({
   inputValue,
   valueChange,
   className,
+  changePopupPosition,
   ...props
 }: Props) => {
   return (
@@ -34,6 +36,8 @@ export const PopupWithdrawInput = ({
         error={hasError}
         inputPostfix={<span>USDT</span>}
         onChange={valueChange}
+        onBlur={() => changePopupPosition("down")}
+        onClick={() => changePopupPosition("up")}
       />
     </div>
   );

@@ -23,10 +23,12 @@ export const PopupWithdraw = ({
   data,
   action,
   close,
+  changePopupPosition,
 }: {
   data: unknown;
   action: (value: WithdrawBody) => Promise<void>;
   close: () => void;
+  changePopupPosition: (position: "up" | "down") => void;
 }) => {
   const [
     {
@@ -119,6 +121,7 @@ export const PopupWithdraw = ({
               inputValue={value}
               valueChange={valueChange}
               className={style.input}
+              changePopupPosition={changePopupPosition}
             />
           )}
         </div>

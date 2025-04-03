@@ -20,6 +20,7 @@ import { TutorialContext } from "../../contexts/tutorial";
 import { VisibilityContextProvider } from "../../providers/visibility";
 import { Visible } from "../../entities/visible";
 import { SkinContextProvider } from "../../providers/skin";
+import { ViewportContext } from "../../contexts/viewport";
 
 import style from "./AppLayout.module.scss";
 
@@ -29,48 +30,50 @@ export const AppLayout = () => {
       <LottieContext>
         <SoundContext>
           <UserContext>
-            <SkinContextProvider>
-              <PopupContext>
-                <LeaderboardContext>
-                  <QuestContext>
-                    <StoreContext>
-                      <TonConnect>
-                        <TutorialContext>
-                          <WebsocketsContext>
-                            <GameContext>
-                              <Visible>
-                                <Tutorial />
+            <ViewportContext>
+              <SkinContextProvider>
+                <PopupContext>
+                  <LeaderboardContext>
+                    <QuestContext>
+                      <StoreContext>
+                        <TonConnect>
+                          <TutorialContext>
+                            <WebsocketsContext>
+                              <GameContext>
+                                <Visible>
+                                  <Tutorial />
 
-                                <div className={style.appLayout}>
-                                  <BgDarkWidget className={style.bgDark} />
+                                  <div className={style.appLayout}>
+                                    <BgDarkWidget className={style.bgDark} />
 
-                                  <MeteorCounter>
-                                    <TopBarDynamic className={style.header} />
-                                  </MeteorCounter>
+                                    <MeteorCounter>
+                                      <TopBarDynamic className={style.header} />
+                                    </MeteorCounter>
 
-                                  <VewTransition
-                                    matchesLevel={2}
-                                    className={style.main}
-                                  />
+                                    <VewTransition
+                                      matchesLevel={2}
+                                      className={style.main}
+                                    />
 
-                                  <NavbarWidget className={style.footer} />
+                                    <NavbarWidget className={style.footer} />
 
-                                  <Animation
-                                    className={style.animationContainer}
-                                  />
-                                </div>
+                                    <Animation
+                                      className={style.animationContainer}
+                                    />
+                                  </div>
 
-                                <PopupEntity />
-                              </Visible>
-                            </GameContext>
-                          </WebsocketsContext>
-                        </TutorialContext>
-                      </TonConnect>
-                    </StoreContext>
-                  </QuestContext>
-                </LeaderboardContext>
-              </PopupContext>
-            </SkinContextProvider>
+                                  <PopupEntity />
+                                </Visible>
+                              </GameContext>
+                            </WebsocketsContext>
+                          </TutorialContext>
+                        </TonConnect>
+                      </StoreContext>
+                    </QuestContext>
+                  </LeaderboardContext>
+                </PopupContext>
+              </SkinContextProvider>
+            </ViewportContext>
           </UserContext>
         </SoundContext>
       </LottieContext>
