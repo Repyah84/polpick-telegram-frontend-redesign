@@ -80,7 +80,7 @@ export const PopupWithdraw = ({
   const error =
     !validatorRequired(value) ||
     (!validatorMax(value) && "Not enough USDT") ||
-    (!validatorMin(value) && "Not enough USDT");
+    (!validatorMin(value) && `Minimum withdrawal is ${minCurrencyValue} USDT`);
 
   const isUserLevelEnough = userLevel >= userLevelAllowance;
 

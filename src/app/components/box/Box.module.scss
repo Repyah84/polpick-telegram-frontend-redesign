@@ -211,6 +211,10 @@
     --polpick-box-component-bg: var(--polpick-color-wrong-xll);
   }
 
+  &[has-color="lightOrange"] {
+    --polpick-box-component-bg: hsla(29, 94%, 57%, 1);
+  }
+
   &[has-color="outline"] {
     --polpick-box-component-bg: none;
   }

@@ -3,4 +3,5 @@ export enum QuestStatus {
   IN_PROGRESS = "in_progress",
   COMPLETED = "completed",
   ERROR = "error",
+  VALIDATING = "validating",
 }

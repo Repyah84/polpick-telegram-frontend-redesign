@@ -4,6 +4,8 @@
   text-align: center;
 
   color: var(--polpick-text-color-white);
+}
 
-  @include mixins.fontBangers(20px);
+.title {
+  @include mixins.fontBangers(32px);
 }

@@ -43,3 +43,14 @@
 .badgeContent {
   padding: 0 12px;
 }
+
+.validationBadgeContent {
+  padding: 0 12px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.ml4 {
+  margin-left: 4px;
+}

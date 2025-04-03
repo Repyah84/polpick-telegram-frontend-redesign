@@ -1,8 +1,8 @@
-import { useQuests } from "../../hooks/quests";
 import { QuestWidget } from "../../widgets/quest/Quest";
+import { useQuests } from "../../hooks/quests";
+import { PolPickQuestData } from "../../types/quest/quest-data";
 
 import style from "./EarnLucky.module.scss";
-import { PolPickQuestData } from "../../types/quest/quest-data";
 
 const sortColBack: (a: PolPickQuestData, b: PolPickQuestData) => number = (
   a,
@@ -10,7 +10,7 @@ const sortColBack: (a: PolPickQuestData, b: PolPickQuestData) => number = (
 ) => Number(a.isRewardClaimed) - Number(b.isRewardClaimed);
 
 export const EarnLuckyPage = () => {
-  const { quests, questClaim, questReset, questOpenExternalLink } = useQuests();
+  const { quests } = useQuests();
 
   return (
     <div className={style.earnLucky}>
@@ -20,15 +20,7 @@ export const EarnLuckyPage = () => {
         ) : (
           quests.items
             .sort(sortColBack)
-            .map((quest) => (
-              <QuestWidget
-                key={quest.id}
-                questClaim={questClaim}
-                questOpenExternalLink={questOpenExternalLink}
-                resetQuest={questReset}
-                quest={quest}
-              />
-            ))
+            .map((quest) => <QuestWidget key={quest.id} quest={quest} />)
         )}
       </div>
     </div>

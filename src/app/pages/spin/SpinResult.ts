@@ -81,6 +81,12 @@ export const useSpinResult = (
     };
   }, [showResult]);
 
+  useEffect(() => {
+    if (slotsResult === null || slotsResult.reward === null) {
+      stopAutoSpin();
+    }
+  }, [slotsResult]);
+
   const popupAction = async () => {
     chestOpenResultTimer.current = setTimeout(() => {
       openPopup({
