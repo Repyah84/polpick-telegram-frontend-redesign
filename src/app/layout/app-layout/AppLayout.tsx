@@ -1,5 +1,4 @@
 import { PopupContext } from "../../contexts/popup";
-import { SnackbarContext } from "../../contexts/snackbar";
 import { SoundContext } from "../../contexts/sound";
 import { NavbarWidget } from "../../widgets/nav-bar/NavBar";
 import { VewTransition } from "../../widgets/view-transition/ViewTransition";
@@ -20,6 +19,7 @@ import { Tutorial } from "../../widgets/tutorial/Tutorial";
 import { TutorialContext } from "../../contexts/tutorial";
 import { VisibilityContextProvider } from "../../providers/visibility";
 import { Visible } from "../../entities/visible";
+import { SkinContextProvider } from "../../providers/skin";
 
 import style from "./AppLayout.module.scss";
 
@@ -29,8 +29,8 @@ export const AppLayout = () => {
       <LottieContext>
         <SoundContext>
           <UserContext>
-            <PopupContext>
-              <SnackbarContext>
+            <SkinContextProvider>
+              <PopupContext>
                 <LeaderboardContext>
                   <QuestContext>
                     <StoreContext>
@@ -69,8 +69,8 @@ export const AppLayout = () => {
                     </StoreContext>
                   </QuestContext>
                 </LeaderboardContext>
-              </SnackbarContext>
-            </PopupContext>
+              </PopupContext>
+            </SkinContextProvider>
           </UserContext>
         </SoundContext>
       </LottieContext>
