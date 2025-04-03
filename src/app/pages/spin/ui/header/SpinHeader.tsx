@@ -8,42 +8,37 @@ import { getBoosterImage } from "../../../../widgets/booster/utils/GetBoosterIma
 import { usePopup } from "../../../../hooks/popup";
 import { PopupAutopilotData } from "../../../../widgets/popup-autopilot/PopupAutopilot";
 import { PopupType } from "../../../../contexts/popup";
-import { PolPickStoreAutoPilotStatus } from "../../../../types/store/auto-pilot-status";
-import { LuckySpinStatus } from "../../../../types/store/lucky-spin-status";
 import { calculateAutopilotBoosterData } from "../../utils/calculateAutopilotBoosterData";
 import { calculateLuckySpinData } from "../../utils/calculateLuckySpinData";
+import { useAutopilot } from "../../../../hooks/autopilot";
+import { useLuckySpin } from "../../../../hooks/lucky-spin";
+import { useStore } from "../../../../hooks/store";
 
 import style from "./SpinHeader.module.scss";
 
-type SpinHeaderProps = DetailedHTMLProps<
-  HTMLAttributes<HTMLDivElement>,
-  HTMLDivElement
-> & {
-  readonly autopilotStatus: PolPickStoreAutoPilotStatus | null;
-  readonly luckySpinStatus: LuckySpinStatus | null;
-  readonly getAutopilotStatus: () => void;
-  readonly getLuckySpinStatus: () => void;
-};
+type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
-export const SpinHeader = ({
-  autopilotStatus,
-  luckySpinStatus,
-  getAutopilotStatus,
-  getLuckySpinStatus,
-  className,
-  ...props
-}: SpinHeaderProps) => {
-  const autopilotData = calculateAutopilotBoosterData(autopilotStatus);
+export const SpinHeader = ({ className, ...props }: Props) => {
+  const { autoPilotCollectReward } = useStore();
+  const { luckySpinStatus, getLuckySpinStatus } = useLuckySpin();
+  const { autopilotStatus, getAutopilotStatus } = useAutopilot();
 
-  const luckySpinData = useMemo(
-    () => calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus),
-    [luckySpinStatus]
-  );
+  const autopilotData = () =>
+    calculateAutopilotBoosterData(autopilotStatus, getAutopilotStatus);
+
+  const luckySpinData = () =>
+    calculateLuckySpinData(luckySpinStatus, getLuckySpinStatus);
 
   const boosters = useMemo(
-    () => [autopilotData.boosterData, luckySpinData.boosterData],
-    [autopilotData, luckySpinData]
+    () => [autopilotData().boosterData, luckySpinData().boosterData],
+    [autopilotStatus, luckySpinStatus]
   );
+
+  const autoPilotPopupAction = async () => {
+    await autoPilotCollectReward();
+
+    getAutopilotStatus();
+  };
 
   const { open } = usePopup([
     {
@@ -52,9 +47,9 @@ export const SpinHeader = ({
         boosterTitle: "Autopilot",
         boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
         boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
-        ...autopilotData.popupData,
-        getAutopilotStatus,
+        ...autopilotData().popupData,
       } satisfies PopupAutopilotData,
+      action: autoPilotPopupAction,
     },
     {
       type: "lucky-spin",
@@ -64,7 +59,7 @@ export const SpinHeader = ({
           "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
         boosterRemark:
           "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
-        ...luckySpinData.popupData,
+        ...luckySpinData().popupData,
       },
     },
   ]);
@@ -74,7 +69,7 @@ export const SpinHeader = ({
   };
 
   return (
-    <div {...props} className={mergeClassNames(style.spinHeader, className)}>
+    <div className={mergeClassNames(style.spinHeader, className)} {...props}>
       <div className={style.naItems}>
         <NavItemFriends />
 

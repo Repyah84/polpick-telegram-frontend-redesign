@@ -1,80 +1,60 @@
-import { FC, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { PopupBooster, PopupBoosterData } from "../popup-booster/PopupBooster";
 import { PopupAutopilotProgress } from "./ui/Progress";
 import { OrionComponent } from "../../components/orion/Orion";
 import { ButtonBigComponent } from "../../components/button-big/ButtonBig";
-import { useStore } from "../../hooks/store";
 
 import alien from "../../../assets/img/webp/alien.webp";
 
 import style from "./PopupAutopilot.module.scss";
+import { useCountdownTimer } from "../../hooks/timer";
 
 export interface PopupAutopilotData extends PopupBoosterData {
   readonly currentValue: number;
   readonly maxValue: number;
   readonly canCollectReward: boolean;
   readonly activeTime: number;
-  readonly getAutopilotStatus: () => void;
 }
 
 interface PopupAutopilotProps {
   readonly data: unknown;
+  readonly action: (value?: unknown) => Promise<void>;
   readonly onClose: () => void;
 }
 
-export const PopupAutopilot: FC<PopupAutopilotProps> = ({ data, onClose }) => {
-  const {
-    currentValue,
-    maxValue,
-    canCollectReward,
-    activeTime,
-    getAutopilotStatus,
-    ...popupData
-  } = data as PopupAutopilotData;
-  const { autoPilotCollectReward } = useStore();
+export const PopupAutopilot = ({
+  data,
+  action,
+  onClose,
+}: PopupAutopilotProps) => {
+  const { currentValue, maxValue, canCollectReward, activeTime, ...popupData } =
+    data as PopupAutopilotData;
+
   const [farmedCoins, setFarmedCoins] = useState(currentValue);
+
   const farmPerSecond = (maxValue / activeTime) * 1000;
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const timerStart = () => {
-    timer.current = setInterval(() => {
-      if (farmedCoins >= maxValue) {
-        clearTimer();
-      } else {
-        setFarmedCoins((prev) => prev + farmPerSecond);
-      }
-    }, 1000);
-  };
+  const updateCoinsAmount = () => {
+    if (farmedCoins >= maxValue) {
+      clearTimer();
 
-  const clearTimer = () => {
-    if (timer.current === null) {
       return;
     }
 
-    clearInterval(timer.current);
-
-    timer.current = null;
+    setFarmedCoins((prev) => prev + farmPerSecond);
   };
 
-  useEffect(() => {
-    if (farmedCoins >= maxValue) {
-      clearTimer();
-    }
-  }, [farmedCoins]);
+  const { clearTimer } = useCountdownTimer({
+    value: activeTime,
+    timerComplete: updateCoinsAmount,
+  });
 
-  useEffect(() => {
-    timerStart();
+  const onCollect = () => {
+    action().finally(() => {
+      setFarmedCoins(0);
 
-    return () => {
-      clearTimer();
-    };
-  }, []);
-
-  const onCollect = async () => {
-    await autoPilotCollectReward();
-    getAutopilotStatus();
-    onClose();
-    setFarmedCoins(0);
+      onClose();
+    });
   };
 
   return (
@@ -98,15 +78,12 @@ export const PopupAutopilot: FC<PopupAutopilotProps> = ({ data, onClose }) => {
         />
       }
       boosterAction={
-        canCollectReward ? (
-          <ButtonBigComponent
-            onClick={onCollect}
-            buttonColor="primary"
-            buttonContent="collect"
-          />
-        ) : (
-          <></>
-        )
+        <ButtonBigComponent
+          disabled={!canCollectReward}
+          onClick={onCollect}
+          buttonColor="primary"
+          buttonContent="collect"
+        />
       }
       {...popupData}
     />

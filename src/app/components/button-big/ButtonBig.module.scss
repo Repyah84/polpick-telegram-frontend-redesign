@@ -16,7 +16,7 @@
   @include mixins.fontBangers(24px);
 }
 
-.buttonBigComponent:active .active {
+.buttonBigComponent:active:not(:disabled) .active {
   opacity: 1;
 }
 
@@ -47,4 +47,10 @@
   transition: opacity 300ms;
 
   opacity: 0;
+}
+
+.buttonBigComponent:disabled {
+  filter: grayscale(0.7);
+
+  cursor: default;
 }
