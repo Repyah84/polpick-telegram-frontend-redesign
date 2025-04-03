@@ -5,7 +5,7 @@ import { useCountdownTimer } from "../../../../hooks/timer";
 import { ProgressBarComponent } from "../../../../components/progress-bar/ProgressBar";
 import { CountAnimation } from "../../../../components/count-animation/CountAnimation";
 
-import energy from "../../../../../assets/img/webp/energy-container.webp";
+import energy from "../../../../../assets/img/webp/widget-battery.webp";
 
 import style from "./Energy.module.scss";
 
