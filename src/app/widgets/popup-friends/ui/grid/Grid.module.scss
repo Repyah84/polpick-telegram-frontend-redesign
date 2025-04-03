@@ -1,21 +1,30 @@
-.container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 0 16px;
+@use "../../../../../styles/layout";
+
+%_row {
+  display: flex;
+  justify-content: space-between;
 }
 
+.container {
+  padding: 0 16px;
+}
 
 .col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  @extend %container;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .row {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+}
+
+.rowCard {
+  @extend %_row;
+
+  column-gap: 8px;
 }
