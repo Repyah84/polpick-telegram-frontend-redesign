@@ -31,7 +31,7 @@ export const AstronautLevelUpWidget = ({
   hasMaxLevel,
   startAnimation,
   addAnimation,
-  delay = 450,
+  delay = 500,
   className,
   animationEnd,
   isReadyToUpdate,
