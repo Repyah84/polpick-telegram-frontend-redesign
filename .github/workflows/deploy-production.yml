@@ -69,48 +69,48 @@ jobs:
             ENVIRONMENT=production
           # proveance: []
 
-  # deploy-production:
-  #   name: deploy-production
-  #   needs: [ build ]
-  #   runs-on: 
-  #     - self-hosted
-  #     - sites.production
+  deploy-production:
+    name: deploy-production
+    needs: [ build ]
+    runs-on: 
+      - self-hosted
+      - sites.production
 
-  #   permissions:
-  #     packages: read
+    permissions:
+      packages: read
       
-  #   defaults:
-  #     run:
-  #       working-directory: /projects/polpick-docker/production
+    defaults:
+      run:
+        working-directory: /projects/polpick-docker/production
 
-  #   strategy:
-  #     matrix:
-  #       include:
-  #         - service-name: polpick-telegram-frontend
-  #           version-variable: POLPICK_TELEGRAM_FRONTEND_VERSION
+    strategy:
+      matrix:
+        include:
+          - service-name: polpick-telegram-frontend
+            version-variable: POLPICK_TELEGRAM_FRONTEND_VERSION
 
-  #   steps:
-  #     - name: Log in to the registry
-  #       uses: docker/login-action@v3
-  #       with:
-  #         registry: ${{ env.REGISTRY }}
-  #         username: ${{ github.actor }}
-  #         password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Log in to the registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
           
-  #     - name: update version
-  #       run: |
-  #         sed -i "s/^${{ matrix.version-variable }}=.*/${{ matrix.version-variable }}=${{  github.ref_name }}/" .env
+      - name: update version
+        run: |
+          sed -i "s/^${{ matrix.version-variable }}=.*/${{ matrix.version-variable }}=${{  github.ref_name }}/" .env
 
-  #     - name: pull docker images
-  #       run: |
-  #         docker compose -f ${{ secrets.DOCKER_COMPOSE_FILE_PRODUCTION }} pull ${{ matrix.service-name }}
+      - name: pull docker images
+        run: |
+          docker compose -f ${{ secrets.DOCKER_COMPOSE_FILE_PRODUCTION }} pull ${{ matrix.service-name }}
 
-  #     - name: restart with a new version
-  #       run: |
-  #         docker compose -f ${{ secrets.DOCKER_COMPOSE_FILE_PRODUCTION }} up ${{ matrix.service-name }} -d 
+      - name: restart with a new version
+        run: |
+          docker compose -f ${{ secrets.DOCKER_COMPOSE_FILE_PRODUCTION }} up ${{ matrix.service-name }} -d 
         
-  #     - name: clean dangling and unused images
-  #       run: |
-  #         docker image prune -a -f
+      - name: clean dangling and unused images
+        run: |
+          docker image prune -a -f
       
       
