@@ -272,7 +272,7 @@ export const Chart = ({
         .ease(d3.easeLinear)
         .duration(1000)
         .attr("x1", offset + OFFSET + PRICE_BLOCK_OFFSET)
-        .attr("x2", offset + OFFSET - 10 + offsetTime)
+        .attr("x2", offset + OFFSET + 10 + offsetTime)
         .attr("y1", ySc(price))
         .attr("y2", ySc(price));
 
@@ -286,7 +286,7 @@ export const Chart = ({
         .transition()
         .ease(d3.easeLinear)
         .duration(TRANSITION_DURATION)
-        .attr("x", offset - FLAG_OFFSET - 10 + offsetTime);
+        .attr("x", offset - FLAG_OFFSET + 10 + offsetTime);
 
       animationOffset.current = aOs + 1;
     }
@@ -314,7 +314,7 @@ export const Chart = ({
     const xSc = xScale.current;
     const ySc = yScale.current;
 
-    const offset = xSc(data.length - 1);
+    const offset = xSc(data.length - 2);
     const chain = xSc(data.length - 1) - xSc(data.length - 2);
     const offsetTime = (gameDuration / 1000) * chain;
 
@@ -349,7 +349,7 @@ export const Chart = ({
      */
     $finishLine.attr("x", offset - FLAG_OFFSET - 10 + offsetTime);
 
-    animationOffset.current = 2;
+    animationOffset.current = 3;
 
     setIsVisible(true);
 
