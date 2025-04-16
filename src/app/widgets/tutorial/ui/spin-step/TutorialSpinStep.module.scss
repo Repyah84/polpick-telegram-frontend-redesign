@@ -69,6 +69,11 @@
   width: calc(100% + 12px * 2);
 }
 
+.description {
+  margin: 0 auto;
+  max-width: 240px;
+}
+
 .image {
   position: absolute;
   top: 0;

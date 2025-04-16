@@ -70,7 +70,9 @@ export const Placeholder = ({ className, ...props }: Props) => {
         </div>
 
         <div className={style.socialContainer}>
-          <h3 className={style.more}>More info in official channels</h3>
+          <h3 className={style.more}>
+            Find more info on our official channels.
+          </h3>
 
           <PlaceholderSocial className={style.social} />
         </div>

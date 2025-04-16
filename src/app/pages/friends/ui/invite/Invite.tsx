@@ -36,8 +36,6 @@ export const Invite = ({ rewardInfo, link, programInfo }: InviteProps) => {
         link: link,
         programInfo,
         rewardInfo,
-        descr:
-          "The more friends you invite, the higher the instant payout for them",
       } satisfies PopupFriendsData,
     });
   };

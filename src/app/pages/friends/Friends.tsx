@@ -30,9 +30,9 @@ export const FriendsPage = () => {
       <Title
         text="Invite friend and earn"
         coins={referralsStepInfo?.rewardAmount ?? 0}
-        descr={`Receive up to ${
+        descr={`Invite your space crew & earn ${
           referralsStepInfo?.premiumPercentageOfIncome ?? 0
-        }% from each invited user from  each of your referrals`}
+        }%  of their cosmic gains.`}
       />
 
       <Invite

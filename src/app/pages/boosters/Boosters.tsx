@@ -10,7 +10,6 @@ const NAV_ITEMS: PolpickLinkToggle[] = [
   {
     link: PolPickPages.BOOSTERS,
     title: "Temporary",
-    icon: <img width={24} />,
   },
   {
     link: `${PolPickPages.BOOSTERS}/${PolPickPages.BOOSTERS_PERMANENT}`,

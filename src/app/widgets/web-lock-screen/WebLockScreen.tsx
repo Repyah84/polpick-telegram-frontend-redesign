@@ -42,7 +42,7 @@ export const WebLockScreenWidget = () => {
 
       <h2 className={style.subTitle}>Go to mobile Telegram</h2>
 
-      <h3 className={style.available}>Game only available for smartphones</h3>
+      <h3 className={style.available}>Available only on Telegram mobile</h3>
 
       <img
         width={272}

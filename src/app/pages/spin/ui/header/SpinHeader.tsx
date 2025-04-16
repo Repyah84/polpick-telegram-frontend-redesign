@@ -13,6 +13,7 @@ import { calculateLuckySpinData } from "../../utils/calculateLuckySpinData";
 import { useAutopilot } from "../../../../hooks/autopilot";
 import { useLuckySpin } from "../../../../hooks/lucky-spin";
 import { useStore } from "../../../../hooks/store";
+import { LuckySpinData } from "../../../../widgets/lucky-spin/PopupLuckySpin";
 
 import style from "./SpinHeader.module.scss";
 
@@ -45,8 +46,8 @@ export const SpinHeader = ({ className, ...props }: Props) => {
       type: "autopilot",
       data: {
         boosterTitle: "Autopilot",
-        boosterDescription: `The bot is on and will continue to collect coins until you reach the limit. You can still tap and get rewards for this activity while it’s running.`,
-        boosterRemark: `You can use the bot only three times per day. For the second run, first claim the rewards and then start the bot.`,
+        boosterDescription: `The bot will stay active and collect coins until the limit is reached. You can still tap and earn rewards while it’s running.`,
+        boosterRemark: `You can activate Autopilot up to three times a day. Before starting a new run, make sure to collect your rewards.`,
         ...autopilotData().popupData,
       } satisfies PopupAutopilotData,
       action: autoPilotPopupAction,
@@ -56,11 +57,10 @@ export const SpinHeader = ({ className, ...props }: Props) => {
       data: {
         boosterTitle: "Lucky Spin",
         boosterDescription:
-          "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
-        boosterRemark:
-          "Lorem ipsum dolor sit amet consectetur. Etiam sem nisi augue vestibulum tempor convallis curabitur aliquam gravida.",
+          "Activate LuckySpins to boost your chances of winning rare slot rewards. Spin smart before the timer runs out!",
+        boosterRemark: `LuckySpins is now active and giving you a limited-time boost in luck. For the next few minutes, your chances of hitting rare slot rewards are significantly higher. Spin wisely, time your moves, and make every pull count. This is your moment to win big so don’t let it slip through your fingers.`,
         ...luckySpinData().popupData,
-      },
+      } satisfies LuckySpinData,
     },
   ]);
 

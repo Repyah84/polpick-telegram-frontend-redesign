@@ -29,7 +29,7 @@ export const TutorialFailed = () => {
             Failed to <br /> complete the task!
           </TutorialTitle>
 
-          <p>It seems that you should try again to claim your reward!</p>
+          <p>Every astronaut falls sometimes. Try again!</p>
         </div>
       }
       tutorialCardContent={

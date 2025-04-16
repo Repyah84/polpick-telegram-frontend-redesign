@@ -7,10 +7,10 @@ import { mergeClassNames } from "../../../../libs/spinner/utils";
 import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
 import { PolPickStoreRocketUpdates } from "../../../../types/store/rocket-updates";
 
-import styles from "./EnergyUpgrade.module.scss";
-
 import EnergyImage from "../../../../../assets/img/webp/battery-up.webp";
 import SmallEnergyImage from "../../../../../assets/img/webp/roulette/small-energy.webp";
+
+import styles from "./EnergyUpgrade.module.scss";
 
 export const EnergyUpgrade: FC<PolPickStoreRocketUpdates> = ({
   name,
@@ -31,12 +31,16 @@ export const EnergyUpgrade: FC<PolPickStoreRocketUpdates> = ({
           isActive ? "" : styles.inactive
         )}
       >
-        <img src={EnergyImage} alt="" className={styles.avatar} />
         <div className={styles.headerContainer}>
           <h2 className={styles.header}>{name}</h2>
           <p className={styles.description}>{BOOSTERS_DESCRIPTIONS[type]}</p>
         </div>
+
         <div className={styles.reward}>
+          <div className={styles.imageContainer}>
+            <img src={EnergyImage} className={styles.avatar} />
+          </div>
+
           <div className={styles.rewardItem}>
             {isActive && (
               <div className={styles.rewardCount}>

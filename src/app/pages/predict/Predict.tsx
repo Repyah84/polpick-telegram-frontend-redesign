@@ -84,7 +84,6 @@ export const PredictPage = () => {
             {win !== null && valueIsNotNull(lottie.rocketandcoins) && (
               <GameOverComponent
                 hasMultiplayer={false}
-                coinsWon={historyBets[0]?.winAmount + bet}
                 isStreak={isStreak}
                 streak={streak}
                 price={price}

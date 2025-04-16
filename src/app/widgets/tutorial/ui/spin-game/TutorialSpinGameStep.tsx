@@ -52,7 +52,7 @@ export const TutorialSpinGameStep = () => {
               Spin and let the luck be with you
             </TutorialTitle>
 
-            <p>Lorem ipsum dolor sit amet consectetur.</p>
+            <p>One lucky pull can change everything.</p>
           </div>
         }
         tutorialCardContent={

@@ -40,10 +40,8 @@ export const TutorialSkip = () => {
             Are you sure that you want to skip the task?
           </TutorialTitle>
 
-          <p>
-            If you decide to skip this task you will{" "}
-            <span className={style.textAccept}>LOSE</span>{" "}
-            <span className={style.textAccept}>your WON BALANCE</span>!
+          <p className={style.description}>
+            Your earnings will be lost in deep space. Confirm skip?
           </p>
         </div>
       }

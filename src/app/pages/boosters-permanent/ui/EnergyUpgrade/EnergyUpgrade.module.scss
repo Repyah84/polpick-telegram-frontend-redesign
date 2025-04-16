@@ -6,7 +6,7 @@
 
 .card {
   background: linear-gradient(360deg, #01000a 0%, #110476 82%);
-  height: 200px;
+  // height: 200px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -19,12 +19,20 @@
   opacity: 60%;
 }
 
+.imageContainer {
+  position: relative;
+
+  height: 117px;
+}
+
 .avatar {
   position: absolute;
+
+  left: -58px;
+  height: 175px;
+  top: -25%;
+
   z-index: 1;
-  bottom: -12px;
-  left: -40px;
-  height: 170px;
 }
 
 .header {
@@ -34,7 +42,7 @@
 }
 
 .headerContainer {
-  min-height: 62px;
+  // min-height: 62px;
 }
 
 .description {
@@ -46,10 +54,9 @@
 }
 
 .reward {
-  height: 72px;
+  // height: 72px;
   display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
+  justify-content: space-between;
 }
 
 .rewardItem {

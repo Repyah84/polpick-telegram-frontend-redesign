@@ -13,9 +13,9 @@ import outline from "../../../../../assets/img/svg/wallet/outline.svg";
 import style from "./Hero.module.scss";
 
 const DESCRIPTIONS: string[] = [
-  "Collect rockets as points for drop",
-  "Send all to the moon",
-  "Collect rockets as points for drop",
+  "Earn Lucky Currency automatically every hour",
+  "Used as points to increase your $ROCKET airdrop share",
+  "Boost your production by playing, spinning, and progressing",
 ];
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;

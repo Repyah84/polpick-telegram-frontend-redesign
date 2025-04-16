@@ -19,7 +19,9 @@ export const TutorialChestsStep = () => {
             Buy chests with real money or reach top 3 and gain them!
           </TutorialTitle>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p className={style.description}>
+            Top the leaderboard or buy your way to interstellar rewards.
+          </p>
         </div>
       }
       tutorialCardContent={

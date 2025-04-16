@@ -52,7 +52,7 @@ export const TutorialBoosters = () => {
               Use Boosters to Elevate your chances
             </TutorialTitle>
 
-            <p>Lorem ipsum dolor sit amet consectetur.</p>
+            <p>Elevate your mission, amplify your fortune.</p>
           </div>
         }
         tutorialCardContent={

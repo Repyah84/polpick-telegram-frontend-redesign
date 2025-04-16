@@ -1,12 +1,10 @@
 import { PolPickStoreItemType } from "../types/store/item-type";
 
 export const BOOSTERS_DESCRIPTIONS: Record<PolPickStoreItemType, string> = {
-  lucky_spin:
-    "For the next 10 minutes get extra chance to win rare rewards from slot machine",
-  auto_pilot:
-    "When the bot is on it will be collecting coins until you reach the limit.",
+  lucky_spin: "Supercharge your spins for 10 minutes and chase rare loot!",
+  auto_pilot: "Let the bot collect coins automatically while you chill.",
   double_reward: "",
   recharge_energy: "",
   rocket_updates:
-    "The more friends you invite, the higher the instant payout for them",
+    "Increase your maximum energy capacity to play longer and earn more. Each upgrade boosts your total energy limit.",
 };

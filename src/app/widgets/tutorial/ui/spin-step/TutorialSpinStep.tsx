@@ -52,7 +52,9 @@ export const TutorialSpinStep = () => {
             <PlaceholderTitle asShadow={true} className={style.shadow} />
           </div>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p className={style.description}>
+            Your interstellar journey begins now. Are you ready, astronaut?
+          </p>
         </div>
       }
       tutorialCardContent={

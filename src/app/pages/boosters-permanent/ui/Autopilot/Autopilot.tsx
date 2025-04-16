@@ -136,18 +136,16 @@ export const Autopilot = ({
           : ""
       }  ${isActive ? styles.active : ""}`}
     >
-      <img
-        src={AutopilotImage}
-        alt="autopilot"
-        className={`${styles.avatar} ${opacity}`}
-      />
-
       <div className={`${styles.headerContainer} ${opacity}`}>
         <h2 className={styles.header}>{name}</h2>
         <p className={styles.description}>{description}</p>
       </div>
 
       <div className={styles.reward}>
+        <div className={styles.imageContainer}>
+          <img src={AutopilotImage} className={`${styles.avatar} ${opacity}`} />
+        </div>
+
         <div className={styles.rewardItem}>
           {(!isUserHaveLevel2 || !isPurchased) && (
             <>

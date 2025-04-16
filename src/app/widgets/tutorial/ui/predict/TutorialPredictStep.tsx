@@ -17,7 +17,7 @@ export const TutorialPredictStep = () => {
         <div>
           <TutorialTitle titleSize="S">Switch Between games</TutorialTitle>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p>Jump across galaxies of gameplay.</p>
         </div>
       }
       tutorialCardContent={

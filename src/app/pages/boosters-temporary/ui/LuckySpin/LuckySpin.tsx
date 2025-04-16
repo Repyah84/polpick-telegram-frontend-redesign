@@ -1,15 +1,12 @@
 import { Counter } from "../../../boosters/ui/counter/Counter";
 import { LuckySpinButton } from "../LuckySpinButton/LuckySpinButton";
-
 import { useStore } from "../../../../hooks/store";
-
 import { PolPickStoreLuckySpin } from "../../../../types/store/lucky-spin";
-
 import { BOOSTERS_DESCRIPTIONS } from "../../../../const/boosters-descriptions";
 
-import styles from "./LuckySpin.module.scss";
-
 import SlotIcon from "../../../../../assets/img/svg/slot-icon.svg";
+
+import styles from "./LuckySpin.module.scss";
 
 export const LuckySpin = ({
   name,
@@ -42,24 +39,24 @@ export const LuckySpin = ({
           <h2 className={styles.header}>{name}</h2>
           <p className={styles.description}>{BOOSTERS_DESCRIPTIONS[type]}</p>
         </div>
-        <div className={styles.count}>
-          <img src={SlotIcon} alt="slot" className={styles.slot} />
-          <Counter
-            used={chargesUsed}
-            total={charges}
-            className={styles.counter}
-          />
-        </div>
-      </div>
 
-      <LuckySpinButton
-        counterTime={counterTime}
-        getStoreItems={getStoreItems}
-        isStatusBuy={isStatusBuy}
-        onButtonClick={onButtonClick}
-        price={price}
-        status={status}
-      />
+        <div className={styles.count}>
+          <div className={styles.imageContainer}>
+            <img src={SlotIcon} alt="slot" className={styles.slot} />
+          </div>
+
+          <Counter used={chargesUsed} total={charges} />
+        </div>
+
+        <LuckySpinButton
+          counterTime={counterTime}
+          getStoreItems={getStoreItems}
+          isStatusBuy={isStatusBuy}
+          onButtonClick={onButtonClick}
+          price={price}
+          status={status}
+        />
+      </div>
     </div>
   );
 };

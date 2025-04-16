@@ -25,7 +25,7 @@ export const TutorialChestOpenStep = () => {
         <div>
           <TutorialTitle titleSize="L">Congratulations!</TutorialTitle>
 
-          <p>on completing the tutorial, here is a welcome bonus from us</p>
+          <p>Ready to see what’s inside? Open your prize!</p>
         </div>
       }
       tutorialCardContent={

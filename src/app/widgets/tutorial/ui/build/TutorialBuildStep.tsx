@@ -19,7 +19,7 @@ export const TutorialBuildStep = () => {
             Upgrade Your character to gain more real money!{" "}
           </TutorialTitle>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p>Power up to earn more in every mission.</p>
 
           <h3 className={style.subTitle}>get more</h3>
         </div>
