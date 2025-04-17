@@ -5,7 +5,6 @@
 }
 
 .card {
-  height: 200px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -24,12 +23,6 @@
   background: linear-gradient(0.04deg, #01000a 0.04%, #00bbff 117.85%);
 }
 
-.counter {
-  position: absolute;
-  top: 0;
-  right: 10px;
-}
-
 .header {
   text-align: center;
 
@@ -39,26 +32,38 @@
 }
 
 .headerContainer {
-  min-height: 62px;
+  // min-height: 62px;
 }
 
 .description {
-  color: #d9d9d9;
+  margin: 0 auto;
+
+  padding-top: 5px;
+  max-width: 135px;
+
   font-size: 10px;
   text-align: center;
-  padding-top: 5px;
+  color: var(--polpick-text-color-white-xll);
   font-family: "Inria Sans", serif;
-  max-width: 135px;
 }
 
 .count {
   position: relative;
-  height: 72px;
+
+  margin-top: 10px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.imageContainer {
+  height: 121px;
 }
 
 .slot {
   position: absolute;
-  width: 95px;
-  top: 0px;
+
+  width: 76%;
+  top: 10%;
   left: 0;
 }

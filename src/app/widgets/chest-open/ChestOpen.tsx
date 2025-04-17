@@ -42,8 +42,7 @@ export const ChestOpen = ({
         </div>
 
         <p className={style.description}>
-          Lorem ipsum dolor sit amet consectetur. Amet enim nullam vitae gravida
-          dui aliquam. Quam quis sed quam magna gravida.
+          Only the luckiest astronauts score what’s inside.
         </p>
       </div>
 

@@ -188,6 +188,10 @@
 }
 
 .more {
+  max-width: 300px;
+
+  text-align: center;
+
   color: var(--polpick-text-color-white);
 
   @include mixins.fontBangers(22px);

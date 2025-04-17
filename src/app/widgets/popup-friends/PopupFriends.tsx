@@ -7,12 +7,12 @@ import { Grid } from "./ui/grid/Grid";
 import { Link } from "./ui/link/Link";
 
 import alien from "../../../assets/img/webp/robot-and-coin.webp";
+import bgImage from "../../../assets/img/webp/wallet-bg-image.webp";
 
 import styles from "./PopupFriends.module.scss";
 
 export interface PopupFriendsData {
   title: string;
-  descr: string;
   link: string | null;
   rewardInfo: PolPikReferralsStepInfo;
   programInfo: PolPickReferralsPrograms;
@@ -23,8 +23,7 @@ interface Props {
 }
 
 export const PopupFriends = ({ data }: Props) => {
-  const { title, descr, link, programInfo, rewardInfo } =
-    data as PopupFriendsData;
+  const { title, link, programInfo, rewardInfo } = data as PopupFriendsData;
 
   const { openTelegramLink } = useTelegramSdk();
 
@@ -53,12 +52,18 @@ export const PopupFriends = ({ data }: Props) => {
           className={styles.star}
         />
 
-        <div className={styles.header}>
-          <h2>{title}</h2>
-
-          <p>{descr}</p>
-        </div>
+        <img src={bgImage} className={styles.bgImage} />
       </div>
+
+      <h2 className={styles.title}>{title}</h2>
+
+      <p className={styles.description}>
+        Each new invite increases their launch reward!
+      </p>
+
+      <p className={styles.subDescription}>
+        The more astronauts you bring, the richer their rewards.
+      </p>
 
       <Grid rewardInfo={rewardInfo} programInfo={programInfo} />
 

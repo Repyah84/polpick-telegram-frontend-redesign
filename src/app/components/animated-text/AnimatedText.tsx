@@ -1,7 +1,5 @@
 import style from "./AnimatedText.module.scss";
 
-import coinSvg from "../../../assets/img/svg/coin.svg";
-
 type AnimatedTextProps = {
   readonly textPartFirst: string;
   readonly textPartSecond: string;
@@ -31,15 +29,6 @@ const AnimatedText = ({
             </span>
           );
         })}
-      </div>
-
-      <div
-        className={style.coins}
-        style={{
-          animationDelay: `${0.3}s`,
-        }}
-      >
-        <img width={20} height={20} src={coinSvg} alt="coin" />
       </div>
 
       <div

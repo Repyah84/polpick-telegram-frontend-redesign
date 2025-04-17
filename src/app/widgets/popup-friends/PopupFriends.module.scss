@@ -1,22 +1,42 @@
 @use "../../../styles/mixins";
 
+%_description {
+  position: relative;
+
+  font-family: sans-serif;
+  font-size: 14px;
+  text-align: center;
+
+  color: var(--polpick-text-color-white-xll);
+
+  z-index: 1;
+}
+
 .popupFriends {
   display: block;
 }
 
-.imageContainer {
-  position: relative;
-  padding: 0 16px;
-  margin-bottom: 20px;
-  height: 180px;
-}
-
-.alien {
+.header {
   position: absolute;
+  bottom: 0;
+  text-align: center;
   left: 50%;
   translate: -50% 0;
   z-index: 1;
-  width: 126px;
+}
+
+.imageContainer {
+  position: relative;
+
+  height: 126px;
+}
+
+.bgImage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  translate: -50% -50%;
 }
 
 .star {
@@ -27,24 +47,36 @@
   translate: -50% 0;
 }
 
-.header {
-  position: absolute;
-  bottom: 0;
+.title {
+  position: relative;
+
   text-align: center;
+
+  z-index: 1;
+
+  @include mixins.fontBangers(22px);
+}
+
+.description {
+  @extend %_description;
+
+  margin-top: 5px;
+}
+
+.subDescription {
+  @extend %_description;
+
+  max-width: 260px;
+
+  margin: 0 auto 25px;
+}
+
+.alien {
+  position: absolute;
   left: 50%;
   translate: -50% 0;
   z-index: 1;
-
-  h2 {
-    @include mixins.fontBangers(22px);
-  }
-
-  p {
-    font-size: 14px;
-    width: 240px;
-    align-items: center;
-    font-family: sans-serif;
-  }
+  width: 126px;
 }
 
 .button {

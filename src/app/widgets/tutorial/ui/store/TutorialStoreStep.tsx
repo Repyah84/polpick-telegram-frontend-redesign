@@ -19,7 +19,7 @@ export const TutorialStoreStep = () => {
             purchase upgrades and coin to unlock levels
           </TutorialTitle>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p>Buy your way into new cosmic challenges.</p>
         </div>
       }
       tutorialCardContent={

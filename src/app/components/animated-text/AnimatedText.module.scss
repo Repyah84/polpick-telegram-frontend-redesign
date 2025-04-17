@@ -40,13 +40,6 @@
   color: var(--polpick-text-color-cold);
 }
 
-.coins {
-  font-family: "Electrolize";
-  gap: 0px;
-  display: inline-block;
-  animation: jumpIn 2.7s ease-in-out forwards, jumpOut 2.7s ease-in-out forwards;
-}
-
 @keyframes jumpIn {
   0% {
     transform: translateY(100%) translateX(100%);

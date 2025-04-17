@@ -17,7 +17,6 @@ interface Props {
   readonly win: boolean | null;
   readonly price: number;
   readonly lastPrise: number;
-  readonly coinsWon: number;
   readonly rocketandcoins: unknown;
   readonly hasMultiplayer: boolean;
 }
@@ -28,7 +27,6 @@ export const GameOverComponent = ({
   win,
   streak,
   isStreak,
-  coinsWon,
   rocketandcoins,
   hasMultiplayer,
 }: Props) => {
@@ -58,7 +56,6 @@ export const GameOverComponent = ({
     }
 
     startPlaySound("loose");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [win]);
 
   return (
@@ -76,11 +73,11 @@ export const GameOverComponent = ({
               {win ? (
                 <AnimatedText
                   hasMultiplayer={hasMultiplayer}
-                  textPartFirst={"You win"}
-                  textPartSecond={`${coinsWon}!`}
+                  textPartFirst={"Mission success!"}
+                  textPartSecond={""}
                 />
               ) : (
-                "Almost Captain!"
+                "Mission failed"
               )}
             </h2>
 

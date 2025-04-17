@@ -19,7 +19,7 @@ export const TutorialEarnStep = () => {
             complete tasks TO achieve faster growth
           </TutorialTitle>
 
-          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <p>Grind the galaxy, earn rewards, grow faster.</p>
         </div>
       }
       tutorialCardContent={

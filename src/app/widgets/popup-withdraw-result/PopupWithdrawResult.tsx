@@ -21,17 +21,16 @@ const RESULT_TITLES: { [ket in PopupWithdrawResultType]: Typography } = {
   error: {
     title: "oops...Withdrawal went wrong",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Volutpat sit ut scelerisque malesuada consequat hac est viverra. In sem maecenas aenean nam semper commodo.",
+      "Error detected! Your balance is untouched, but we couldn’t send the funds. Reboot and retry.",
   },
   pending: {
-    title: "withdrawal is pending",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Volutpat sit ut scelerisque malesuada consequat hac est viverra. In sem maecenas aenean nam semper commodo.",
+    title: "withdrawal pending",
+    description: "Please wait...",
   },
   success: {
     title: "Successful withdrawal",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Volutpat sit ut scelerisque malesuada consequat hac est viverra. In sem maecenas aenean nam semper commodo.",
+      "Your crypto capsule has landed safely. Funds secured.Time to gear up for your next interstellar mission!",
   },
 };
 

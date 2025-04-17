@@ -22,8 +22,7 @@ export const PopupNotEnoughEnergy = () => {
         </h2>
 
         <p className={style.description}>
-          Lorem ipsum dolor sit amet consectetur. Amet enim nullam vitae gravida
-          dui aliquam. Quam quis sed quam magna gravida.
+          Your rocket’s grounded! Collect more energy to launch again.
         </p>
 
         <PopupNotEnoughEnergyAction className={style.action} />
