@@ -93,7 +93,7 @@ export const Chart = ({
     }
 
     if (game === "down") {
-      return price >= lastPrice ? RED_COLOR : GREEN_COLOR;
+      return price > lastPrice ? RED_COLOR : GREEN_COLOR;
     }
 
     return GREY_COLOR;
@@ -193,7 +193,7 @@ export const Chart = ({
 
     setPointWithPriceLabelPosition({
       x: xSc(data.length - 1),
-      y: ySc(data[data.length - 1].y + 4) - height,
+      y: ySc(Math.round(data[data.length - 1].y)) - height - 8,
     });
   }, [data, height, getWidth]);
 
