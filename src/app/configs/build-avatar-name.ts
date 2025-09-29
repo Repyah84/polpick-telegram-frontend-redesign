@@ -1,6 +1,6 @@
 export const BUILD_AVATAR_NAME_CONFIG: Record<number, string> = {
   1: "AstroBot",
-  2: "AstrоCat",
+  2: "AstroCat",
   3: "AstroBee",
   4: "AstroDino",
   5: "AstroNova",
