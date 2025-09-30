@@ -1,1 +1,1 @@
-export const MIXPANEL_KEY = "7f819867912ae8a87d3e622b0f534114";
+export const MIXPANEL_KEY = "";
